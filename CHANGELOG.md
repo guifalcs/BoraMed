@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-02 | Melhoria | Fim da promoção de reta final no Avançado Mensal
+
+- **Preço:** Avançado Mensal volta a **R$ 69,90**. Saem o preço riscado e o selo "Promoção reta final" da landing, de `/planos` e do checkout.
+- **Semestral do Avançado:** volta a mostrar a âncora "R$ 419,40" e o "Economize R$ 120,00" na landing e em `/planos`, porque a economia contra o mensal voltou a ser real.
+- **Banco:** migration `20261202120000_encerra_promo_avancado_mensal` (`preco_centavos = 6990`, `preco_original_centavos = null`). A coluna e o suporte a promoção no frontend ficam para usar de novo.
+- **Mantido da promoção:** o badge do toggle em `/planos` segue usando o maior desconto entre os tiers (-42%, Essencial), igual à landing.
+- Docs: `docs/business-rules.md` e `docs/campanhas/README.md`.
+
 ## 2026-11-25 | Melhoria | Promoção de reta final no Avançado Mensal
 
 - **Preço:** Avançado Mensal cai de R$ 69,90 para **R$ 49,90**, o mesmo valor por mês do Avançado Semestral (R$ 299,40 / 6). Cupons continuam aplicados sobre o preço novo, no servidor.

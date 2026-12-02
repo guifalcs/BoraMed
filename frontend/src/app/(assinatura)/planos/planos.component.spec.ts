@@ -42,8 +42,7 @@ const PLANO_MOCKS: Plano[] = [
     slug: 'mensal',
     nome: 'Avançado Mensal',
     descricao: 'Acesso completo por 1 mês.',
-    preco_centavos: 4990,
-    preco_original_centavos: 6990,
+    preco_centavos: 6990,
     moeda: 'BRL',
     frequency: 1,
     frequency_type: 'months',
@@ -156,24 +155,44 @@ describe('PlanosComponent', () => {
     expect(router.navigate).toHaveBeenCalledWith(['/checkout', 'mensal']);
   });
 
-  it('mensal em promoção exibe o preço original riscado e o selo', () => {
+  it('sem promoção ativa não exibe preço riscado nem selo', () => {
+    component.onCicloChange('mensal');
+    fixture.detectChanges();
+    const el: HTMLElement = fixture.nativeElement;
+
+    expect(component.precoOriginal(component.planoAvancado()!)).toBeNull();
+    expect(el.querySelector('[data-testid="plano-promo-flag"]')).toBeNull();
+  });
+
+  it('plano em promoção (preco_original_centavos) exibe o preço original riscado e o selo', () => {
+    const emPromo = PLANO_MOCKS.map((p) =>
+      p.slug === 'mensal' ? { ...p, preco_centavos: 4990, preco_original_centavos: 6990 } : p,
+    );
+    component.planos.set(emPromo);
     component.onCicloChange('mensal');
     fixture.detectChanges();
     const el: HTMLElement = fixture.nativeElement;
 
     expect(component.precoOriginal(component.planoAvancado()!)).toBe('R$\u00a069,90');
-    expect(component.precoOriginal(component.planoEssencial()!)).toBeNull();
     expect(el.querySelector('[data-testid="plano-preco-original"]')?.textContent).toContain('69,90');
     expect(el.querySelector('[data-testid="plano-promo-flag"]')?.textContent).toContain('Promoção reta final');
   });
 
-  it('semestral do Avançado sem economia não exibe âncora nem "Economize"', () => {
+  it('semestral sem economia contra o mensal não exibe âncora nem "Economize"', () => {
+    const semPreco = PLANO_MOCKS.map((p) => (p.slug === 'mensal' ? { ...p, preco_centavos: 4990 } : p));
+    component.planos.set(semPreco);
     const semestral = component.planoAvancado()!;
 
     expect(component.economia(semestral)).toBeNull();
     expect(component.anchorTotal(semestral)).toBeNull();
-    // O Essencial segue com desconto real no semestral.
     expect(component.economia(component.planoEssencial()!)).not.toBeNull();
+  });
+
+  it('semestral do Avançado com economia exibe âncora e "Economize"', () => {
+    const semestral = component.planoAvancado()!;
+
+    expect(component.economia(semestral)).toBe('R$\u00a0120,00');
+    expect(component.anchorTotal(semestral)).toBe('R$\u00a0419,40');
   });
 
   it('badge do toggle usa o maior desconto entre os tiers', () => {
