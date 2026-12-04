@@ -27,8 +27,8 @@ def gaps():
     n = int(re.search(r'Pages:\s+(\d+)', info).group(1))
     out = []
     for p in range(1, n + 1):
-        subprocess.run(['pdftoppm', '-r', '20', '-png', '-f', str(p), '-l', str(p), '-singlefile', PDF, '/tmp/_bm_pg'], check=True)
-        im = Image.open('/tmp/_bm_pg.png').convert('L'); w, h = im.size
+        subprocess.run(['pdftoppm', '-r', '20', '-png', '-f', str(p), '-l', str(p), '-singlefile', PDF, f'/tmp/_bm_pg_{os.getpid()}'], check=True)
+        im = Image.open(f'/tmp/_bm_pg_{os.getpid()}.png').convert('L'); w, h = im.size
         x0, x1, y0, y1 = int(w * .12), int(w * .9), int(h * .1), int(h * .915); last = y0
         for y in range(y0, y1):
             if any(im.getpixel((x, y)) < 200 for x in range(x0, x1, 2)): last = y
