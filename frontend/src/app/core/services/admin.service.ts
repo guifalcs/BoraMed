@@ -1053,6 +1053,7 @@ export interface AdminMaterialArquivo {
   storage_path: string;
   mime_type: string;
   tamanho_bytes: number | null;
+  periodo: number | null;
   ordem: number;
   ativo: boolean;
   criado_em: string;
@@ -2479,7 +2480,7 @@ export class AdminService {
   async listarMateriaisArquivos(categoriaId: string): Promise<ServiceResult<AdminMaterialArquivo[]>> {
     const { data, error } = await this.supabase
       .from('material_arquivo')
-      .select('id,categoria_id,topico_id,titulo,descricao,storage_path,mime_type,tamanho_bytes,ordem,ativo,criado_em')
+      .select('id,categoria_id,topico_id,titulo,descricao,storage_path,mime_type,tamanho_bytes,periodo,ordem,ativo,criado_em')
       .eq('categoria_id', categoriaId)
       .order('ordem')
       .order('criado_em');
@@ -2488,12 +2489,12 @@ export class AdminService {
   }
 
   async criarMaterialArquivo(
-    input: Pick<AdminMaterialArquivo, 'categoria_id' | 'titulo' | 'descricao' | 'storage_path' | 'mime_type' | 'tamanho_bytes'>,
+    input: Pick<AdminMaterialArquivo, 'categoria_id' | 'titulo' | 'descricao' | 'storage_path' | 'mime_type' | 'tamanho_bytes' | 'periodo'>,
   ): Promise<ServiceResult<AdminMaterialArquivo>> {
     const { data, error } = await this.supabase
       .from('material_arquivo')
       .insert(input)
-      .select('id,categoria_id,topico_id,titulo,descricao,storage_path,mime_type,tamanho_bytes,ordem,ativo,criado_em')
+      .select('id,categoria_id,topico_id,titulo,descricao,storage_path,mime_type,tamanho_bytes,periodo,ordem,ativo,criado_em')
       .single();
     if (error) return { ok: false, error: error.message };
     return { ok: true, data: data as AdminMaterialArquivo };
@@ -2501,13 +2502,13 @@ export class AdminService {
 
   async atualizarMaterialArquivo(
     id: string,
-    input: Partial<Pick<AdminMaterialArquivo, 'titulo' | 'descricao' | 'ordem' | 'ativo'>>,
+    input: Partial<Pick<AdminMaterialArquivo, 'titulo' | 'descricao' | 'periodo' | 'ordem' | 'ativo'>>,
   ): Promise<ServiceResult<AdminMaterialArquivo>> {
     const { data, error } = await this.supabase
       .from('material_arquivo')
       .update(input)
       .eq('id', id)
-      .select('id,categoria_id,topico_id,titulo,descricao,storage_path,mime_type,tamanho_bytes,ordem,ativo,criado_em')
+      .select('id,categoria_id,topico_id,titulo,descricao,storage_path,mime_type,tamanho_bytes,periodo,ordem,ativo,criado_em')
       .single();
     if (error) return { ok: false, error: error.message };
     return { ok: true, data: data as AdminMaterialArquivo };

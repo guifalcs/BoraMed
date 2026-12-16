@@ -902,6 +902,7 @@ export type Database = {
           id: string
           mime_type: string
           ordem: number
+          periodo: number | null
           storage_path: string
           tamanho_bytes: number | null
           titulo: string
@@ -915,6 +916,7 @@ export type Database = {
           id?: string
           mime_type?: string
           ordem?: number
+          periodo?: number | null
           storage_path: string
           tamanho_bytes?: number | null
           titulo: string
@@ -928,6 +930,7 @@ export type Database = {
           id?: string
           mime_type?: string
           ordem?: number
+          periodo?: number | null
           storage_path?: string
           tamanho_bytes?: number | null
           titulo?: string

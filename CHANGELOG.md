@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-16 | Melhoria | Filtro de período e PDF no celular nos materiais de estudo
+
+- **Aluno:** a lista de arquivos da categoria ganha o filtro "Período", pré-selecionado com o período do cadastro (sem período no perfil, abre em "Todos os períodos"). Combina com a busca por nome.
+- **Admin:** `/admin/materiais` pede o período no upload e na edição do arquivo; vazio = material geral, que aparece em qualquer período.
+- **Banco:** migration `20261216120000_material_arquivo_periodo` cria `material_arquivo.periodo` (smallint, nullable, check 1–12) e marca os 9 resumos APG existentes como 1º período.
+- **iPhone/Android: PDF abre dentro do app.** Antes o celular só mostrava o botão "Abrir documento", que levava o PDF para fora do app, porque o Safari renderiza só a 1ª página de um PDF em `<iframe>`. Agora as páginas são desenhadas com pdf.js (build legacy, carregado sob demanda) e roláveis no próprio visualizador. Para poupar memória, só as páginas perto da tela ficam renderizadas. O botão de abrir fora vira fallback, se o pdf.js falhar. Desktop segue no `<iframe>`.
+- **Verificação:** testado no navegador com dados locais (aluno do 2º período, 11 PDFs reais), Chromium emulando iPhone 15 para o visualizador (24 páginas, no máximo 4 em canvas), desktop sem regressão; 1.012 testes unitários.
+- Docs: `docs/business-rules.md` e `docs/architecture.md` (ADR-028).
+
 ## 2026-12-02 | Melhoria | Fim da promoção de reta final no Avançado Mensal
 
 - **Preço:** Avançado Mensal volta a **R$ 69,90**. Saem o preço riscado e o selo "Promoção reta final" da landing, de `/planos` e do checkout.

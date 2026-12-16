@@ -39,6 +39,17 @@
             Arquivos ({{ arquivosFiltrados().length }})
           </h2>
 
+          <!-- Filtro por período -->
+          <div class="mb-3">
+            <app-ui-select
+              label="Período"
+              name="periodo"
+              [options]="periodoOpcoes"
+              [value]="periodoFiltro()"
+              (valueChange)="atualizarPeriodo($event)"
+            />
+          </div>
+
           <!-- Busca por nome -->
           <div class="relative mb-3">
             <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]">
@@ -56,7 +67,11 @@
 
           @if (arquivosFiltrados().length === 0) {
             <p class="rounded-xl border border-dashed border-[var(--color-border)] px-4 py-6 text-center text-sm text-[var(--color-text-muted)]">
-              Nenhum arquivo encontrado.
+              @if (periodoFiltro() !== 0 && !termoBusca().trim()) {
+                Ainda não há materiais do {{ periodoFiltro() }}º período nesta categoria.
+              } @else {
+                Nenhum arquivo encontrado.
+              }
             </p>
           } @else {
           <ul

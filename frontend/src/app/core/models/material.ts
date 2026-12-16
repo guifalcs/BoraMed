@@ -28,6 +28,8 @@ export interface MaterialArquivo {
   storage_path: string;
   mime_type: string;
   tamanho_bytes: number | null;
+  /** Período do curso (1–12). null = material geral, aparece em qualquer filtro. */
+  periodo: number | null;
   ordem: number;
   ativo: boolean;
   criado_em: string;

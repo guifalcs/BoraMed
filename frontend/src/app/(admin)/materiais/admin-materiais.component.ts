@@ -12,6 +12,7 @@ import { NotificationService } from '../../core/services/notification.service';
 import { UiConfirmDialogComponent } from '../../shared/components/ui/confirm-dialog/ui-confirm-dialog.component';
 import { UiIconComponent } from '../../shared/components/ui/icon/ui-icon.component';
 import { PdfUploadComponent } from '../../shared/components/pdf-upload/pdf-upload.component';
+import { PERIODO_OPTIONS } from '../../core/models/periodo';
 import { ArrowLeft, Pencil, Trash2, FolderOpen, Plus } from 'lucide-angular';
 
 type ViewMode = 'categorias' | 'arquivos';
@@ -68,10 +69,14 @@ export class AdminMateriaisComponent implements OnInit {
   protected readonly novoArqDescricao = signal('');
   protected readonly novoArqStoragePath = signal('');
   protected readonly novoArqTamanho = signal<number>(0);
+  protected readonly novoArqPeriodo = signal<number | null>(null);
 
   protected readonly editArqTitulo = signal('');
   protected readonly editArqDescricao = signal('');
+  protected readonly editArqPeriodo = signal<number | null>(null);
   protected readonly editArqOrdem = signal(0);
+
+  protected readonly periodoOptions = PERIODO_OPTIONS;
   protected readonly editArqAtivo = signal(true);
 
   protected readonly prefixSlug = computed(() => this.categoriaAtiva()?.slug ?? 'materiais');
@@ -215,6 +220,7 @@ export class AdminMateriaisComponent implements OnInit {
       storage_path: this.novoArqStoragePath(),
       mime_type: 'application/pdf',
       tamanho_bytes: this.novoArqTamanho() || null,
+      periodo: this.novoArqPeriodo(),
     });
     if (result.ok) {
       this.arquivos.update((l) => [...l, result.data]);
@@ -233,6 +239,7 @@ export class AdminMateriaisComponent implements OnInit {
     this.editandoArqId.set(arq.id);
     this.editArqTitulo.set(arq.titulo);
     this.editArqDescricao.set(arq.descricao ?? '');
+    this.editArqPeriodo.set(arq.periodo);
     this.editArqOrdem.set(arq.ordem);
     this.editArqAtivo.set(arq.ativo);
   }
@@ -247,6 +254,7 @@ export class AdminMateriaisComponent implements OnInit {
     const result = await this.adminService.atualizarMaterialArquivo(arq.id, {
       titulo: this.editArqTitulo().trim(),
       descricao: this.editArqDescricao().trim() || null,
+      periodo: this.editArqPeriodo(),
       ordem: this.editArqOrdem(),
       ativo: this.editArqAtivo(),
     });
