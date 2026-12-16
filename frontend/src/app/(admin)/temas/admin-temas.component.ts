@@ -20,6 +20,10 @@ const PAGE_SIZE = 20;
 
 const DATA_CURTA_FMT = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
 
+/** Minúsculas e sem acento, para "imunologia" achar "Imunológica". */
+const normalizar = (texto: string): string =>
+  texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
 interface TipoProvaOpcao { value: string; label: string; }
 
 const TIPOS_PROVA: readonly TipoProvaOpcao[] = [
@@ -41,9 +45,20 @@ export class AdminTemasComponent implements OnInit {
 
   protected readonly temas = signal<AdminTema[]>([]);
   protected readonly pagina = signal(0);
+  protected readonly busca = signal('');
+  /** Filtra por nome do tema ou sigla da disciplina. */
+  protected readonly temasFiltrados = computed(() => {
+    const termo = normalizar(this.busca());
+    if (!termo) return this.temas();
+    return this.temas().filter(
+      (t) =>
+        normalizar(t.nome).includes(termo) ||
+        normalizar(this.disciplinaSiglaFor(t.disciplina_id)).includes(termo),
+    );
+  });
   protected readonly temasPagina = computed(() => {
     const inicio = this.pagina() * PAGE_SIZE;
-    return this.temas().slice(inicio, inicio + PAGE_SIZE);
+    return this.temasFiltrados().slice(inicio, inicio + PAGE_SIZE);
   });
   protected readonly isLoading = signal(true);
   protected readonly criando = signal(false);
@@ -94,8 +109,13 @@ export class AdminTemasComponent implements OnInit {
     this.isLoading.set(false);
   }
 
+  protected atualizarBusca(valor: string): void {
+    this.busca.set(valor);
+    this.pagina.set(0);
+  }
+
   protected mudarPagina(pagina: number): void {
-    const totalPaginas = Math.max(1, Math.ceil(this.temas().length / PAGE_SIZE));
+    const totalPaginas = Math.max(1, Math.ceil(this.temasFiltrados().length / PAGE_SIZE));
     this.pagina.set(Math.max(0, Math.min(pagina, totalPaginas - 1)));
   }
 

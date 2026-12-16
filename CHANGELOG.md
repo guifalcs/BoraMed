@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-16 | Melhoria | Busca de texto nos temas do admin
+
+- **`/admin/temas`:** campo de busca acima da tabela que filtra enquanto digita, por nome do tema ou sigla da disciplina, sem diferenciar maiúsculas nem acentos ("respiratoria" acha "Respiratória"). Mostra "N de M" com termo ativo, volta para a 1ª página a cada busca e avisa quando nada é encontrado. A paginação passa a contar só os resultados filtrados.
+- Filtro no cliente: a tela já carrega todos os temas de uma vez, então não há mudança de banco.
+- **Verificação:** 4 testes novos em `admin-temas.component.spec.ts`; testado no navegador com os 49 temas do banco local.
+
 ## 2026-12-16 | Melhoria | Filtro de período e PDF no celular nos materiais de estudo
 
 - **Aluno:** a lista de arquivos da categoria ganha o filtro "Período", pré-selecionado com o período do cadastro (sem período no perfil, abre em "Todos os períodos"). Combina com a busca por nome.
