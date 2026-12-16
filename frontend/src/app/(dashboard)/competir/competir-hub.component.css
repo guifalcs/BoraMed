@@ -117,8 +117,10 @@ h1 {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+/* 46 + 2×8 de margem = 62px, a altura de um .stat pronto (medida); com 68px
+   o painel encolhia 22px por linha quando os números chegavam. */
 .stat-skeleton {
-  height: 68px;
+  height: 46px;
   margin: 8px;
   background: var(--color-surface-2);
   border-radius: 8px;
@@ -454,6 +456,10 @@ figcaption {
   background: #eff6ff;
   border: 1px solid #dbeafe;
   border-radius: 10px;
+}
+.my-position--carregando {
+  background: var(--color-surface-2);
+  border-color: transparent;
 }
 .my-position p {
   font-size: 0.6875rem;

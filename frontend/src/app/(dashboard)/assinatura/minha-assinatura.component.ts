@@ -50,7 +50,17 @@ const METODO_PAGAMENTO_LABEL: Record<string, string> = {
       <h1 class="text-2xl font-bold text-gray-900">Minha assinatura</h1>
 
       @if (loading()) {
-        <p class="mt-6 text-gray-500">Carregando…</p>
+        <!-- Card reservado na altura do card pronto (pago e gratuito ficam perto
+             disso): o "Carregando…" tinha uma linha e o resto da página descia
+             ~300px quando a assinatura chegava. -->
+        <div class="mt-6 h-[321px] rounded-xl border border-gray-200 bg-white p-6 sm:h-[301px]" role="status" aria-label="Carregando assinatura">
+          @for (largura of ['w-1/3', 'w-1/2', 'w-2/5', 'w-1/2']; track $index) {
+            <div class="flex items-center justify-between border-gray-100 py-3 [&:not(:first-child)]:border-t">
+              <div class="h-4 w-20 animate-pulse rounded bg-gray-100"></div>
+              <div class="h-4 animate-pulse rounded bg-gray-100" [class]="largura"></div>
+            </div>
+          }
+        </div>
       } @else if (!assinatura()) {
         <div class="mt-6 rounded-xl border border-gray-200 bg-white p-6">
           <div class="flex items-center justify-between">

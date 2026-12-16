@@ -55,6 +55,40 @@
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <style>
+      /* Fica no index.html, não no styles.css: o CSS crítico embutido pelo build
+         descarta @font-face, e a família de reserva só existiria depois que a
+         folha completa chegasse, tarde demais para segurar o primeiro texto. */
+      /* ── Fontes de reserva com as medidas das fontes web ─────
+         Enquanto Inter e Bricolage chegam do Google Fonts, o texto aparece numa
+         fonte do sistema ajustada para ocupar o mesmo espaço: a troca muda o
+         desenho das letras, não a quebra de linha. Um ajuste por peso, porque a
+         Inter alarga mais que a Arial conforme engrossa. Valores das métricas dos
+         arquivos das fontes, conferidos no texto real da landing com
+         tests/layout-shift/calibrar-fontes.mjs (ver docs/ui/layout-shift.md).
+         "Arial" cobre iPhone, Mac e Windows; "Roboto" cobre o Android, que não tem
+         Arial (valores do Roboto calculados dos arquivos, sem medição em aparelho). */
+      @font-face { font-family: "Inter Fallback"; src: local("Arial"), local("ArialMT"); font-weight: 100 500;
+        size-adjust: 106.55%; ascent-override: 90.92%; descent-override: 22.73%; line-gap-override: 0%; }
+      @font-face { font-family: "Inter Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 600;
+        size-adjust: 102.08%; ascent-override: 94.90%; descent-override: 23.73%; line-gap-override: 0%; }
+      @font-face { font-family: "Inter Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 700;
+        size-adjust: 103.02%; ascent-override: 94.04%; descent-override: 23.51%; line-gap-override: 0%; }
+      @font-face { font-family: "Inter Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 800 900;
+        size-adjust: 104.20%; ascent-override: 92.97%; descent-override: 23.24%; line-gap-override: 0%; }
+      @font-face { font-family: "Inter Fallback R"; src: local("Roboto"), local("Roboto-Regular"); font-weight: 100 500;
+        size-adjust: 105.98%; ascent-override: 91.41%; descent-override: 22.85%; line-gap-override: 0%; }
+      @font-face { font-family: "Inter Fallback R"; src: local("Roboto Bold"), local("Roboto-Bold"); font-weight: 600;
+        size-adjust: 108.49%; ascent-override: 89.29%; descent-override: 22.32%; line-gap-override: 0%; }
+      @font-face { font-family: "Inter Fallback R"; src: local("Roboto Bold"), local("Roboto-Bold"); font-weight: 700;
+        size-adjust: 109.49%; ascent-override: 88.48%; descent-override: 22.12%; line-gap-override: 0%; }
+      @font-face { font-family: "Inter Fallback R"; src: local("Roboto Bold"), local("Roboto-Bold"); font-weight: 800 900;
+        size-adjust: 110.75%; ascent-override: 87.47%; descent-override: 21.87%; line-gap-override: 0%; }
+      @font-face { font-family: "Bricolage Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 100 900;
+        size-adjust: 97.45%; ascent-override: 95.43%; descent-override: 27.71%; line-gap-override: 0%; }
+      @font-face { font-family: "Bricolage Fallback R"; src: local("Roboto Bold"), local("Roboto-Bold"); font-weight: 100 900;
+        size-adjust: 103.58%; ascent-override: 89.79%; descent-override: 26.07%; line-gap-override: 0%; }
+    </style>
   </head>
   <body>
     <app-root></app-root>

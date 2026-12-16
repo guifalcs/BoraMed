@@ -350,6 +350,13 @@
                 : 'Conclua um simulado para participar'
             }}</span>
           </div>
+        } @else if (isLoadingPosicao()) {
+          <!-- Mesmo bloco com texto invisível: a posição chega depois da lista e
+               empurrava o ranking 130px para baixo. -->
+          <div class="my-position my-position--carregando animate-pulse" aria-hidden="true">
+            <div><p>&nbsp;</p><strong>&nbsp;</strong></div>
+            <span>&nbsp;</span>
+          </div>
         }
         @if (isLoadingRanking()) {
           <div class="ranking-loading" role="status">

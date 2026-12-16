@@ -208,7 +208,7 @@
     <router-outlet />
   </main>
 
-  <nav class="bottom-nav" aria-label="Navegação principal">
+  <nav class="bottom-nav" aria-label="Navegação principal" [style.--itens]="bottomNavItens().length">
     @for (item of bottomNavItens(); track item.route) {
       @if (item.bloqueado) {
         <button

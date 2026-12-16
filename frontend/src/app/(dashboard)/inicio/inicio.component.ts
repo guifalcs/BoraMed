@@ -108,6 +108,8 @@ export class InicioComponent {
   protected readonly streak = signal<StreakEstudoV2 | null>(null);
   protected readonly rankingPosicao = signal<MinhaPosicaoRanking | null>(null);
   protected readonly desafio = signal<DesafioDiario | null>(null);
+  /** Primeira resposta (cache ou rede) aplicada; antes disso o desafio tem lugar reservado. */
+  protected readonly carregado = signal(false);
   protected readonly historicoTentativas = signal<TentativaHistoricoItem[]>([]);
   protected readonly temaRecomendado = signal<{ nome: string; taxa: number | null } | null>(null);
 
@@ -261,6 +263,7 @@ export class InicioComponent {
     if (resolved.desafioResult.ok) {
       this.desafio.set(resolved.desafioResult.data);
     }
+    this.carregado.set(true);
   }
 
   // ── Helpers de cor (thresholds centralizados) ─────────

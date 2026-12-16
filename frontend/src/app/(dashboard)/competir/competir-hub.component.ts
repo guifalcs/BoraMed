@@ -80,6 +80,7 @@ export class CompetirHubComponent {
 
   protected readonly isLoadingStats = signal(true);
   protected readonly isLoadingRanking = signal(true);
+  protected readonly isLoadingPosicao = signal(this.rankingService.minhaPosicao() === null);
   protected readonly isLoadingDesafio = signal(true);
   protected readonly isSubmittingDesafio = signal(false);
   protected readonly alternativaSelecionada = signal<string | null>(null);
@@ -216,6 +217,7 @@ export class CompetirHubComponent {
     this.posicaoError.set(null);
     const result = await this.rankingService.carregarMinhaPosicao();
     if (!result.ok) this.posicaoError.set(result.error);
+    this.isLoadingPosicao.set(false);
   }
 
   protected async loadDesafio(): Promise<void> {

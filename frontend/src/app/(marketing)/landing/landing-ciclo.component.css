@@ -581,7 +581,7 @@
 
   .ciclo-tab__resumo {
     display: block;
-    max-width: 34ch;
+    max-width: 21.42em; /* = 34ch na Inter */
     margin-top: 0.35rem;
     color: rgba(255, 255, 255, 0.76);
     font-size: 0.9375rem;

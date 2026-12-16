@@ -56,3 +56,4 @@ tests/screenshots/out/
 tests/screenshots/comparacao-mobile.html
 
 tests/screenshots/comparacao-propostas.html
+tests/layout-shift/out/

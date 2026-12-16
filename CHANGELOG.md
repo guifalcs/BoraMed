@@ -1,5 +1,34 @@
 # Changelog
 
+## 2026-12-16 | Melhoria | Campos do perfil na largura toda no celular
+
+- **Perfil:** no celular, os campos de dados pessoais ocupam a largura do card e não mudam mais de largura quando a fonte carrega.
+- **Medição:** `tests/layout-shift/proxy-gzip.mjs` comprime como a produção; sem ele o servidor local exagera pulos de HTML parcial.
+- Docs: `docs/ui/layout-shift.md`.
+
+## 2026-12-16 | Melhoria | Telas que não pulam quando os dados chegam
+
+- **Planos:** enquanto os planos carregam aparece o esqueleto dos dois cards no tamanho certo; o rodapé não pula mais para fora da tela.
+- **Início:** o desafio do dia tem lugar guardado desde o primeiro quadro (no computador, os cards de baixo andavam uma coluna para o lado quando ele chegava); "Evolução das notas" não mostra mais o estado vazio antes das notas chegarem.
+- **Assinatura:** card reservado no lugar do "Carregando…"; o resto da página não desce mais ~300px.
+- **Competitivo:** o bloco "Sua posição" tem lugar guardado e não empurra mais o ranking.
+- **Caderno de erros:** esqueleto do resumo na altura dos cards prontos.
+- Docs: `docs/ui/layout-shift.md`.
+
+## 2026-12-16 | Melhoria | Barra de baixo que não se rearruma ao abrir
+
+- **Celular:** a barra de navegação de baixo deixou de espalhar e depois espremer os itens enquanto a página carrega (o último item chegava depois). Agora são 5 colunas iguais desde o primeiro quadro; cada item ocupa a coluna inteira e "Início" fica no centro.
+- Docs: `docs/ui/layout-shift.md`.
+
+## 2026-12-16 | Melhoria | Texto que não pula quando a fonte carrega
+
+- **Fontes de reserva medidas:** enquanto Inter e Bricolage chegam, o texto aparece em Arial (ou Roboto no Android) ajustada para a mesma largura e altura; a troca não muda mais a quebra de linha.
+- **Landing:** o título do topo deixou de pular de 4 para 3 linhas no carregamento (CLS 0,10 → 0).
+- **Competitivo:** o botão "Fazer simulado" não cai mais para a linha de baixo quando a fonte chega.
+- **Larguras da landing:** `max-width` em `ch` virou `em` (o `ch` mudava com a fonte).
+- Medição: `tests/layout-shift/` (build local de produção, medidor em Slow 4G, calibração das fontes).
+- Docs: `docs/ui/layout-shift.md`.
+
 ## 2026-12-16 | Melhoria | Toque no resto do app
 
 - **Competitivo:** o toque nos botões e links passou a responder também ao dedo (antes só com mouse) e afunda em vez de descer 1px.

@@ -721,6 +721,12 @@
     gap: 1.5rem;
   }
 
+  /* Largura toda, e não a do conteúdo: centralizada e encolhida, a coluna
+     mudava de largura quando a fonte web chegava. */
+  .dados-fields-col {
+    align-self: stretch;
+  }
+
   .dados-fields-grid {
     grid-template-columns: 1fr;
   }

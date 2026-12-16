@@ -40,7 +40,7 @@
 
 .section-lead {
   margin: 1.1rem 0 0;
-  max-width: 56ch;
+  max-width: 35.28em; /* = 56ch na Inter */
   color: var(--lp-body);
   font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
   line-height: 1.6;

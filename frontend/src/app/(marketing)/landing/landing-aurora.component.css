@@ -34,7 +34,7 @@
 }
 
 .aurora__title {
-  max-width: 14ch;
+  max-width: 8.26em; /* = 14ch na Bricolage, sem depender da fonte carregada */
   margin: 0;
   color: #fff;
   font-family: var(--lp-display);
@@ -196,7 +196,7 @@
 }
 
 .ac-score b {
-  min-width: 2ch;
+  min-width: 1.18em; /* = 2ch na Bricolage */
   color: var(--lp-ink);
   font-family: var(--lp-display);
   font-size: 2.4rem;

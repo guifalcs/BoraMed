@@ -29,7 +29,7 @@
 }
 
 .mode__text p {
-  max-width: 42ch;
+  max-width: 26.46em; /* = 42ch na Inter */
   margin: 0.6rem 0 0;
   color: var(--lp-body);
   font-size: 0.96875rem;

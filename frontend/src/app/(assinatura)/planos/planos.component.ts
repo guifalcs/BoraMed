@@ -157,7 +157,26 @@ function calcularPercentualEconomia(mensal: Plano, semestral: Plano): number {
           }
 
           @if (loading()) {
-            <div class="py-20 text-center text-gray-500">Carregando planos…</div>
+            <!-- Esqueleto no tamanho dos cards prontos (medidos com os planos atuais):
+                 o texto "Carregando…" tinha ~200px e o rodapé pulava 1.400px no celular
+                 quando os planos chegavam. Se o conteúdo dos cards mudar muito, remedir. -->
+            <div role="status" aria-label="Carregando planos">
+              <div class="mx-auto mb-10 h-[50px] max-w-xs animate-pulse rounded-xl bg-gray-100"></div>
+              <div class="grid items-start gap-6 md:grid-cols-2">
+                @for (altura of ['h-[743px] lg:h-[651px] order-2 md:order-1', 'h-[611px] lg:h-[539px] order-1 md:order-2']; track altura) {
+                  <div class="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm" [class]="altura">
+                    <div class="h-6 w-32 animate-pulse rounded bg-gray-100"></div>
+                    <div class="mt-3 h-4 w-48 animate-pulse rounded bg-gray-100"></div>
+                    <div class="mt-8 h-10 w-40 animate-pulse rounded bg-gray-100"></div>
+                    <div class="mt-8 space-y-3">
+                      <div class="h-4 animate-pulse rounded bg-gray-100"></div>
+                      <div class="h-4 animate-pulse rounded bg-gray-100"></div>
+                      <div class="h-4 w-4/5 animate-pulse rounded bg-gray-100"></div>
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
           } @else {
             <!-- Toggle de ciclo de pagamento -->
             <div class="mx-auto mb-10 max-w-xs">

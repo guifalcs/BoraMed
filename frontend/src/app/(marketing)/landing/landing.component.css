@@ -29,7 +29,7 @@
   --lp-good-wash: #d1fae5;
   --lp-bad: #dc2626;
   --lp-focus: var(--lp-blue);
-  --lp-display: 'Bricolage Grotesque', Inter, 'Segoe UI', sans-serif;
+  --lp-display: 'Bricolage Grotesque', 'Bricolage Fallback', 'Bricolage Fallback R', Inter, 'Segoe UI', sans-serif;
   --lp-radius-xl: 28px;
   --lp-radius-lg: 20px;
   --lp-shadow-card:
@@ -247,7 +247,7 @@
 }
 
 .hero__title {
-  max-width: 12ch;
+  max-width: 7.08em; /* = 12ch na Bricolage; em não muda quando a fonte troca (ch mudava) */
   margin: 0;
   color: var(--lp-ink);
   font-family: var(--lp-display);
@@ -653,7 +653,7 @@
 }
 
 .proof__label {
-  max-width: 22ch;
+  max-width: 13.86em; /* = 22ch na Inter */
   color: var(--lp-muted);
   font-size: 0.875rem;
   line-height: 1.45;
@@ -723,7 +723,7 @@
 }
 
 .faq__a p {
-  max-width: 62ch;
+  max-width: 39.06em; /* = 62ch na Inter */
   margin: 0;
   padding: 0 2.5rem 1.5rem 0;
   color: var(--lp-body);
