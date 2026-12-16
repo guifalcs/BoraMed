@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  DestroyRef,
   effect,
   ElementRef,
   HostListener,
@@ -13,12 +14,15 @@ import {
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { DomSanitizer } from '@angular/platform-browser';
+import type { PDFDocumentLoadingTask, PDFDocumentProxy, RenderTask } from 'pdfjs-dist';
 import { ExternalLink, FileX2, Maximize2, Minimize2, ZoomIn, ZoomOut } from 'lucide-angular';
 import { UiIconComponent } from '../ui/icon/ui-icon.component';
 
 const ZOOM_MIN = 0.5;
 const ZOOM_MAX = 3;
 const ZOOM_STEP = 0.25;
+// Teto de densidade do canvas: acima de 2x o ganho visual é pequeno e a memória do iOS estoura.
+const DPR_MAX = 2;
 
 @Component({
   selector: 'app-pdf-viewer',
@@ -28,13 +32,21 @@ const ZOOM_STEP = 0.25;
   template: `
     <div class="pdf-viewer" #viewer [class.pdf-viewer--fullscreen]="isFullscreen()">
       @if (signedUrl()) {
-        @if (isMobile()) {
+        @if (isMobile() && !erroMobile()) {
           <!--
-            No iOS/Android o navegador renderiza apenas a primeira página de um PDF
-            embutido em <iframe> e não permite rolar o conteúdo. Por isso, no mobile,
-            abrimos o documento no visualizador nativo (em nova aba), onde a rolagem
-            funciona normalmente.
+            iOS/Android só renderizam a 1ª página de um PDF em <iframe> (e o Chrome
+            Android nem isso). No mobile as páginas são desenhadas em <canvas> pelo pdf.js.
           -->
+          @if (loading()) {
+            <div class="pdf-skeleton">
+              <div class="pdf-skeleton__bar"></div>
+              <div class="pdf-skeleton__bar pdf-skeleton__bar--short"></div>
+              <div class="pdf-skeleton__bar"></div>
+            </div>
+          }
+          <div class="pdf-scroll pdf-pages" #pages [class.pdf-scroll--hidden]="loading()"></div>
+        } @else if (isMobile()) {
+          <!-- Fallback: pdf.js falhou, abre no visualizador nativo. -->
           <div class="pdf-mobile">
             <app-ui-icon [icon]="fileErrorIcon" [size]="40" class="pdf-mobile__icon" />
             <p class="pdf-mobile__text">
@@ -203,6 +215,14 @@ const ZOOM_STEP = 0.25;
         pointer-events: none;
       }
 
+      .pdf-pages {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 0.5rem;
+        -webkit-overflow-scrolling: touch;
+      }
+
       .pdf-frame {
         display: block;
         height: 100%;
@@ -295,17 +315,26 @@ export class PdfViewerComponent {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly viewer = viewChild.required<ElementRef<HTMLDivElement>>('viewer');
   private readonly scrollEl = viewChild<ElementRef<HTMLDivElement>>('scroll');
+  private readonly pagesEl = viewChild<ElementRef<HTMLDivElement>>('pages');
 
   signedUrl = input<string | null>(null);
 
   protected readonly loading = signal(false);
   protected readonly isFullscreen = signal(false);
   protected readonly zoom = signal(1);
+  /** pdf.js falhou no mobile: cai no botão de abrir no visualizador nativo. */
+  protected readonly erroMobile = signal(false);
+
+  private loadingTask: PDFDocumentLoadingTask | null = null;
+  private observer: IntersectionObserver | null = null;
+  private readonly renderTasks = new Map<HTMLElement, RenderTask>();
+  /** Páginas dentro da faixa de renderização; a que sai no meio do getPage não é desenhada. */
+  private readonly visiveis = new Set<HTMLElement>();
 
   /**
    * iOS e Android renderizam apenas a primeira página de PDFs embutidos em
-   * <iframe> e não permitem rolagem do conteúdo. Nesses casos exibimos um
-   * botão para abrir o documento no visualizador nativo.
+   * <iframe> e não permitem rolagem do conteúdo. Nesses casos as páginas são
+   * desenhadas com pdf.js (ver carregarPdf).
    */
   protected readonly isMobile = signal(this.detectMobile());
 
@@ -333,7 +362,115 @@ export class PdfViewerComponent {
       const url = this.signedUrl();
       this.loading.set(!!url);
       this.zoom.set(1);
+      this.erroMobile.set(false);
     }, { allowSignalWrites: true });
+
+    // Mobile: carrega o PDF com pdf.js quando o container de páginas existir.
+    effect((onCleanup) => {
+      const url = this.signedUrl();
+      const container = this.pagesEl()?.nativeElement;
+      if (!url || !container) return;
+      let cancelado = false;
+      onCleanup(() => {
+        cancelado = true;
+        this.limparPdf();
+      });
+      this.carregarPdf(url, container, () => cancelado).catch(() => {
+        if (cancelado) return;
+        this.loading.set(false);
+        this.erroMobile.set(true);
+      });
+    }, { allowSignalWrites: true });
+
+    inject(DestroyRef).onDestroy(() => this.limparPdf());
+  }
+
+  private async carregarPdf(url: string, container: HTMLDivElement, cancelado: () => boolean): Promise<void> {
+    const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');
+    pdfjs.GlobalWorkerOptions.workerSrc = '/pdfjs/pdf.worker.min.mjs';
+    if (cancelado()) return;
+
+    this.loadingTask = pdfjs.getDocument({ url });
+    const doc = await this.loadingTask.promise;
+    if (cancelado()) return;
+
+    // Placeholders com a proporção da 1ª página; cada página corrige a sua ao renderizar.
+    const primeira = (await doc.getPage(1)).getViewport({ scale: 1 });
+    if (cancelado()) return;
+    const placeholders = Array.from({ length: doc.numPages }, (_, i) => {
+      const div = document.createElement('div');
+      // Estilo inline: elementos criados via JS não recebem o CSS encapsulado do componente.
+      div.className = 'pdf-page';
+      div.dataset['page'] = String(i + 1);
+      div.style.cssText = `width:100%;flex-shrink:0;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);aspect-ratio:${primeira.width} / ${primeira.height}`;
+      return div;
+    });
+    container.replaceChildren(...placeholders);
+
+    // Renderiza só o que está a até 1 tela de distância e libera o resto (memória do iOS).
+    this.observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const div = e.target as HTMLDivElement;
+          if (e.isIntersecting) {
+            this.visiveis.add(div);
+            void this.renderizarPagina(doc, div);
+          } else {
+            this.visiveis.delete(div);
+            this.liberarPagina(div);
+          }
+        }
+      },
+      { root: container, rootMargin: '100% 0px' },
+    );
+    placeholders.forEach((div) => this.observer!.observe(div));
+    this.loading.set(false);
+  }
+
+  private async renderizarPagina(doc: PDFDocumentProxy, div: HTMLDivElement): Promise<void> {
+    if (this.renderTasks.has(div) || div.firstChild) return;
+    const page = await doc.getPage(Number(div.dataset['page']));
+    if (!this.visiveis.has(div) || this.renderTasks.has(div)) return;
+    const base = page.getViewport({ scale: 1 });
+    div.style.aspectRatio = `${base.width} / ${base.height}`;
+    const dpr = Math.min(window.devicePixelRatio || 1, DPR_MAX);
+    const viewport = page.getViewport({ scale: (div.clientWidth / base.width) * dpr });
+
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.floor(viewport.width);
+    canvas.height = Math.floor(viewport.height);
+    canvas.style.cssText = 'display:block;width:100%;height:100%';
+    const task = page.render({ canvas, viewport });
+    this.renderTasks.set(div, task);
+    try {
+      await task.promise;
+      if (this.visiveis.has(div)) div.replaceChildren(canvas);
+    } catch {
+      // Cancelado por liberarPagina (saiu da tela) — nada a fazer.
+    } finally {
+      this.renderTasks.delete(div);
+    }
+  }
+
+  private liberarPagina(div: HTMLDivElement): void {
+    this.renderTasks.get(div)?.cancel();
+    const canvas = div.querySelector('canvas');
+    if (canvas) {
+      // Zerar o tamanho devolve a memória do canvas na hora (o iOS demora a coletar).
+      canvas.width = 0;
+      canvas.height = 0;
+    }
+    div.replaceChildren();
+  }
+
+  private limparPdf(): void {
+    this.observer?.disconnect();
+    this.observer = null;
+    this.renderTasks.forEach((t) => t.cancel());
+    this.renderTasks.clear();
+    this.visiveis.clear();
+    void this.loadingTask?.destroy();
+    this.loadingTask = null;
   }
 
   /**

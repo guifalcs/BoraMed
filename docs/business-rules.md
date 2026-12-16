@@ -9,11 +9,18 @@
 * **MaterialTopico** — agrupamento opcional dentro de uma categoria (criado no schema, UI futura). FK nullable em `material_arquivo`.
 * **MaterialArquivo** — um PDF armazenado no bucket privado `materiais`. Vinculado obrigatoriamente a uma categoria, opcionalmente a um tópico.
 
+### Filtro por período
+
+* Cada `material_arquivo` tem `periodo` (1–12, CHECK no banco). `NULL` = material geral, aparece em qualquer período filtrado.
+* Na tela da categoria (`/dashboard/materiais/:slug`) o aluno filtra por período. O filtro abre pré-selecionado com o `profiles.periodo` do cadastro; sem período no perfil, abre em "Todos os períodos". A escolha não é salva.
+* O admin define o período no upload e na edição do arquivo em `/admin/materiais`.
+
 ### Acesso e autenticação
 
 * Categorias, tópicos e arquivos só são visíveis para **assinantes ativos** (`tem_assinatura_ativa() = true`). Admins têm acesso irrestrito (incluindo registros `ativo = false`).
 * Alunos sem assinatura ativa são barrados pelo `lazySubscriptionGuard` antes de chegar à rota `/dashboard/materiais`.
 * A visualização de PDF é feita via **signed URL temporária** (TTL 3600s), gerada on-demand ao clicar no arquivo. A URL expira; não há link permanente.
+* O PDF abre dentro do app também no celular (iOS/Android), renderizado com pdf.js. Abrir fora do app só acontece como fallback, se a renderização falhar.
 
 ### Conteúdo
 

@@ -132,6 +132,15 @@
             <input class="admin-input" [ngModel]="novoArqDescricao()" (ngModelChange)="novoArqDescricao.set($event)" />
           </div>
           <div>
+            <label class="admin-label">Período</label>
+            <select class="admin-input" [ngModel]="novoArqPeriodo()" (ngModelChange)="novoArqPeriodo.set($event)">
+              <option [ngValue]="null">Todos os períodos (material geral)</option>
+              @for (p of periodoOptions; track p.value) {
+                <option [ngValue]="p.value">{{ p.label }}</option>
+              }
+            </select>
+          </div>
+          <div>
             <label class="admin-label">Arquivo PDF</label>
             <app-pdf-upload
               [currentPath]="novoArqStoragePath() || null"
@@ -170,6 +179,15 @@
                     <input class="admin-input" [ngModel]="editArqDescricao()" (ngModelChange)="editArqDescricao.set($event)" />
                   </div>
                   <div>
+                    <label class="admin-label">Período</label>
+                    <select class="admin-input" [ngModel]="editArqPeriodo()" (ngModelChange)="editArqPeriodo.set($event)">
+                      <option [ngValue]="null">Todos os períodos (material geral)</option>
+                      @for (p of periodoOptions; track p.value) {
+                        <option [ngValue]="p.value">{{ p.label }}</option>
+                      }
+                    </select>
+                  </div>
+                  <div>
                     <label class="admin-label">Ordem</label>
                     <input type="number" class="admin-input" [ngModel]="editArqOrdem()" (ngModelChange)="editArqOrdem.set(+$event)" />
                   </div>
@@ -189,7 +207,7 @@
                   <div>
                     <p class="font-semibold text-[var(--color-text)]">{{ arq.titulo }}</p>
                     <p class="text-xs text-[var(--color-text-muted)]">
-                      {{ arq.storage_path }} · {{ formatarTamanho(arq.tamanho_bytes) }} · {{ arq.ativo ? 'ativo' : 'inativo' }}
+                      {{ arq.periodo ? arq.periodo + 'º período' : 'Todos os períodos' }} · {{ arq.storage_path }} · {{ formatarTamanho(arq.tamanho_bytes) }} · {{ arq.ativo ? 'ativo' : 'inativo' }}
                     </p>
                   </div>
                   <div class="flex shrink-0 gap-2">
