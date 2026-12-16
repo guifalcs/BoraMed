@@ -210,7 +210,7 @@ export class LandingComponent implements OnDestroy {
 
   private static readonly AVANCADO_FEATURES: readonly string[] = [
     'Tudo do plano Essencial',
-    'Montar simulados sem limite (processual e laboratório) do 1º período, com impressão em PDF',
+    'Montar simulados sem limite (processual e laboratório) até o 2º período, com impressão em PDF',
     'Materiais de estudo',
     'Flashcards: decks oficiais, seus e da comunidade',
   ];

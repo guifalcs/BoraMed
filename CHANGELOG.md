@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 | Ajuste | Plano Avançado cobre até o 2º período
+
+- **Texto do plano:** na landing e em `/planos`, o benefício do Avançado passa de "simulados sem limite (processual e laboratório) do 1º período" para "até o 2º período". Só muda o texto, nada de banco.
+
 ## 2026-12-16 | Melhoria | Busca de texto nos temas do admin
 
 - **`/admin/temas`:** campo de busca acima da tabela que filtra enquanto digita, por nome do tema ou sigla da disciplina, sem diferenciar maiúsculas nem acentos ("respiratoria" acha "Respiratória"). Mostra "N de M" com termo ativo, volta para a 1ª página a cada busca e avisa quando nada é encontrado. A paginação passa a contar só os resultados filtrados.

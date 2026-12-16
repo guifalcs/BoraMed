@@ -77,7 +77,7 @@ const ESSENCIAL_NAO_INCLUSO: readonly string[] = [
 
 const AVANCADO_BENEFICIOS: readonly string[] = [
   'Tudo do plano Essencial',
-  'Montar simulados sem limite (processual e laboratório) do 1º período, com impressão em PDF',
+  'Montar simulados sem limite (processual e laboratório) até o 2º período, com impressão em PDF',
   'Materiais de estudo',
   'Flashcards',
 ];
