@@ -52,6 +52,14 @@ markdown li > p {
   --gradient-brand-accent: radial-gradient(circle at 20% 85%, rgba(13, 148, 136, 0.22), transparent 28%);
   /* Curva única de UI: sai rápido e assenta, sem o "mole" do ease-out nativo. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  /* Popover (menu, dropdown, select): fecha mais rápido do que abre. */
+  --dur-popover-in: 180ms;
+  --dur-popover-out: 130ms;
+  /* Modal e gaveta: um pouco mais lentos que o popover, por serem maiores. */
+  --dur-modal-in: 220ms;
+  --dur-modal-out: 160ms;
+  /* Curva de gaveta/sheet do iOS (Ionic): arranca e assenta longo. */
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 html {
@@ -92,6 +100,190 @@ a,
   transform: scale(var(--press-scale, 0.97));
 }
 
+/* ── Popover que nasce do gatilho ────────────────────── */
+
+/* Menus, dropdowns e selects crescem a partir do botão que os abriu: o
+   componente define `--bm-origin` (ex.: `top left`, `bottom right`).
+   Entrada por transição + @starting-style, não keyframes: abrir e fechar
+   rápido inverte de onde está, sem recomeçar do zero. A escala usa a
+   propriedade `scale`, que se soma ao `transform` de posicionamento.
+   Saída: `animate.leave="bm-popover-sai"` no elemento do @if. */
+.bm-popover {
+  transform-origin: var(--bm-origin, top);
+  transition:
+    opacity var(--dur-popover-in) var(--ease-out),
+    scale var(--dur-popover-in) var(--ease-out);
+}
+
+@starting-style {
+  .bm-popover {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+.bm-popover.bm-popover-sai {
+  opacity: 0;
+  scale: 0.96;
+  transition-duration: var(--dur-popover-out);
+  pointer-events: none;
+}
+
+/* ── Chevron de abrir/fechar ─────────────────────────── */
+
+/* Um chevron só, que gira 180° quando o conteúdo abre (em vez de trocar o
+   ícone de baixo pelo de cima): o giro mostra a mudança de estado. Vai no
+   host do `app-ui-icon`, que é inline por padrão e não giraria. */
+.bm-chevron {
+  display: inline-flex;
+  transition: rotate var(--dur-popover-in) var(--ease-out);
+}
+
+.bm-chevron-aberto {
+  rotate: 180deg;
+}
+
+/* Ícone que troca por outro (copiar → copiado): o novo entra crescendo e
+   esmaecendo em vez de trocar seco. Usar em cada ramo do @if/@else. */
+.bm-icone-entra {
+  display: inline-flex;
+  transition: opacity 200ms var(--ease-out), scale 200ms var(--ease-out), filter 200ms var(--ease-out);
+}
+
+@starting-style {
+  .bm-icone-entra {
+    opacity: 0;
+    scale: 0.4;
+    filter: blur(2px);
+  }
+}
+
+/* ── Toast ──────────────────────────────────────────── */
+
+/* Entra pela direita (desktop) ou de cima (celular) e sai pelo mesmo
+   caminho, mais rápido. Fica no host do `app-ui-toast`, dentro do @for. */
+.bm-toast {
+  display: block;
+  transition: opacity 220ms var(--ease-out), translate 220ms var(--ease-out);
+}
+
+@starting-style {
+  .bm-toast {
+    opacity: 0;
+    translate: 1rem 0;
+  }
+}
+
+.bm-toast.bm-toast-sai {
+  opacity: 0;
+  translate: 1rem 0;
+  transition-duration: 150ms;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  @starting-style {
+    .bm-toast {
+      translate: 0 -0.5rem;
+    }
+  }
+
+  .bm-toast.bm-toast-sai {
+    translate: 0 -0.5rem;
+  }
+}
+
+/* ── Modal, sheet e gaveta ───────────────────────────── */
+
+/* `.bm-modal` no fundo escurecido (o elemento do @if), `.bm-modal-card` no
+   card. O fundo esmaece e o card assenta do centro (modal não tem gatilho de
+   origem). Saída: `animate.leave="bm-modal-sai"` no fundo; o fundo para de
+   pegar clique na hora em que começa a fechar.
+   `.bm-sheet-card`: no celular o card mora na base da tela e sobe de baixo,
+   como sheet do iOS; do `sm` para cima vira modal comum. */
+.bm-modal {
+  transition: opacity var(--dur-modal-in) var(--ease-out);
+}
+
+.bm-modal-card {
+  transition:
+    opacity var(--dur-modal-in) var(--ease-out),
+    scale var(--dur-modal-in) var(--ease-out);
+}
+
+.bm-sheet-card {
+  transition:
+    opacity var(--dur-modal-in) var(--ease-out),
+    translate 320ms var(--ease-drawer),
+    scale var(--dur-modal-in) var(--ease-out);
+}
+
+@starting-style {
+  .bm-modal {
+    opacity: 0;
+  }
+
+  .bm-modal-card {
+    opacity: 0;
+    scale: 0.95;
+  }
+
+  .bm-sheet-card {
+    translate: 0 100%;
+  }
+}
+
+.bm-modal.bm-modal-sai {
+  opacity: 0;
+  pointer-events: none;
+  transition-duration: var(--dur-modal-out);
+}
+
+.bm-modal-sai .bm-modal-card {
+  opacity: 0;
+  scale: 0.97;
+  transition-duration: var(--dur-modal-out);
+}
+
+.bm-modal-sai .bm-sheet-card {
+  translate: 0 100%;
+  transition-duration: var(--dur-modal-out);
+}
+
+@media (min-width: 640px) {
+  @starting-style {
+    .bm-sheet-card {
+      translate: none;
+      opacity: 0;
+      scale: 0.95;
+    }
+  }
+
+  .bm-modal-sai .bm-sheet-card {
+    translate: none;
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+
+/* Gaveta lateral (entra pela direita). Saída: `animate.leave="bm-gaveta-sai"`. */
+.bm-gaveta {
+  transition: translate 320ms var(--ease-drawer);
+}
+
+@starting-style {
+  .bm-gaveta {
+    translate: 100% 0;
+  }
+}
+
+.bm-gaveta.bm-gaveta-sai {
+  translate: 100% 0;
+  transition-duration: 200ms;
+  transition-timing-function: var(--ease-out);
+  pointer-events: none;
+}
+
 html,
 body {
   min-height: 100%;
@@ -114,10 +306,13 @@ input {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* Reduzir movimento é tirar deslocamento, não todo o feedback: cor e
+     opacidade continuam em transição (hover, foco, fade de menu), e o que
+     é transform/scale/translate muda na hora, sem trajeto na tela. */
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, opacity, box-shadow !important;
   }
 
   /* Spinners e barras de loading comunicam "carregando" — são feedback

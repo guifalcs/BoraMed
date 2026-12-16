@@ -55,7 +55,8 @@ h1 {
   text-align: center;
   transition:
     background-color 150ms ease,
-    border-color 150ms ease;
+    border-color 150ms ease,
+    transform 160ms var(--ease-out);
 }
 .secondary-action {
   border: 1px solid var(--color-border);
@@ -270,7 +271,8 @@ figcaption {
   margin-bottom: 10px;
   transition:
     border-color 150ms ease,
-    background-color 150ms ease;
+    background-color 150ms ease,
+    transform 160ms var(--ease-out);
 }
 .alternative-label {
   display: flex;
@@ -756,9 +758,8 @@ h1 {
     margin-inline: 12px;
   }
 }
-@media (hover: hover) and (pointer: fine) {
-  button:not(:disabled):active,
-  a:active {
-    transform: translateY(1px);
-  }
+/* Toque: vale para dedo e mouse (antes só respondia com mouse). */
+button:not(:disabled):active,
+a:active {
+  transform: scale(0.97);
 }

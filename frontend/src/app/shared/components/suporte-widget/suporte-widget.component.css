@@ -15,15 +15,28 @@
   cursor: pointer;
   box-shadow: -3px 3px 14px rgba(37, 99, 235, 0.35);
   transform: translateX(calc(100% - 1.75rem));
-  transition: transform 0.65s cubic-bezier(0.65, 0, 0.35, 1), box-shadow 0.55s ease, background 0.4s;
+  /* 220ms em --ease-out, igual ao estojo do marca-texto logo acima: as duas
+     abas da borda saem e voltam no mesmo ritmo. */
+  transition:
+    transform 220ms var(--ease-out),
+    box-shadow 220ms ease,
+    background 220ms ease;
   white-space: nowrap;
 }
 
-.widget-btn:hover,
 .widget-btn--aberto {
   background: #1d4ed8;
   transform: translateX(0);
   box-shadow: -4px 4px 20px rgba(37, 99, 235, 0.45);
+}
+
+/* Só com mouse: no toque o hover deixava a aba presa para fora depois do tap. */
+@media (hover: hover) and (pointer: fine) {
+  .widget-btn:hover {
+    background: #1d4ed8;
+    transform: translateX(0);
+    box-shadow: -4px 4px 20px rgba(37, 99, 235, 0.45);
+  }
 }
 
 .widget-btn-label {
@@ -53,13 +66,8 @@
   display: flex;
   flex-direction: column;
   box-shadow: -4px 0 32px rgba(0, 0, 0, 0.12);
-  animation: slide-in 0.22s ease-out;
 }
 
-@keyframes slide-in {
-  from { transform: translateX(100%); opacity: 0; }
-  to   { transform: translateX(0);    opacity: 1; }
-}
 
 /* Header */
 .drawer-header {

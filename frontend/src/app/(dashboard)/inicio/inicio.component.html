@@ -26,7 +26,7 @@
   @if (resumoTentativaAtiva(); as resumo) {
     <a
       [routerLink]="provasRoute()"
-      class="bento group mb-4 flex items-center gap-3 overflow-hidden rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50 px-5 py-4 text-amber-900 shadow-sm transition-all hover:shadow-md"
+      class="bento group mb-4 flex items-center gap-3 overflow-hidden rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50 px-5 py-4 text-amber-900 shadow-sm bm-press [--press-scale:0.985] hover:shadow-md"
       style="--d:0ms"
     >
       <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-400/90 text-white shadow-sm">
@@ -166,10 +166,10 @@
       @if (d.disponivel && d.minha_resposta === null) {
         <a
           routerLink="/dashboard/competitivo"
-          class="bento group relative flex flex-col justify-between overflow-hidden rounded-2xl p-6 text-white shadow-lg transition-all hover:-translate-y-0.5 hover:shadow-xl col-span-2 lg:col-span-4"
+          class="bento group relative flex flex-col justify-between overflow-hidden rounded-2xl p-6 text-white shadow-lg bm-press [--press-scale:0.985] hover:-translate-y-0.5 hover:shadow-xl col-span-2 lg:col-span-4"
           style="--d:220ms; background: linear-gradient(150deg,#4f1d96 0%,#5b21b6 45%,#1e40af 100%)"
         >
-          <div class="animate-float pointer-events-none absolute -right-6 -top-8 h-28 w-28 rounded-full bg-white/10"></div>
+          <div class="pointer-events-none absolute -right-6 -top-8 h-28 w-28 rounded-full bg-white/10"></div>
           <div class="relative flex items-center justify-between">
             <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/20 backdrop-blur-sm">
               <app-ui-icon [icon]="desafioPendenteIcon" [size]="22" />
@@ -278,7 +278,7 @@
     <!-- Ranking -->
     <a
       routerLink="/dashboard/competitivo"
-      class="bento card group relative flex flex-col justify-between overflow-hidden transition-all hover:-translate-y-0.5 hover:shadow-lg lg:col-span-3"
+      class="bento card group relative flex flex-col justify-between overflow-hidden bm-press [--press-scale:0.985] hover:-translate-y-0.5 hover:shadow-lg lg:col-span-3"
       style="--d:460ms"
     >
       <div class="flex items-center justify-between">
@@ -336,7 +336,7 @@
         <a
           routerLink="/dashboard/simulados/montar"
           [queryParams]="{ tema: tema.nome, qtd: 10, modo: 'estudo' }"
-          class="card group relative flex items-center gap-3 overflow-hidden transition-all hover:-translate-y-0.5 hover:shadow-lg"
+          class="card group relative flex items-center gap-3 overflow-hidden bm-press [--press-scale:0.985] hover:-translate-y-0.5 hover:shadow-lg"
         >
           <span class="accent-strip" style="background: linear-gradient(90deg,#dc2626,#fb7185)"></span>
           <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600">
@@ -375,7 +375,7 @@
       @if (!temaRecomendado() && !(streak() && streak()!.atual > 0)) {
         <a
           [routerLink]="provasRoute()"
-          class="card group relative flex flex-1 flex-col justify-center overflow-hidden text-center transition-all hover:-translate-y-0.5 hover:shadow-lg"
+          class="card group relative flex flex-1 flex-col justify-center overflow-hidden text-center bm-press [--press-scale:0.985] hover:-translate-y-0.5 hover:shadow-lg"
         >
           <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-[var(--color-primary)]">
             <app-ui-icon [icon]="trendingIcon" [size]="24" />
@@ -390,7 +390,7 @@
         href="https://chat.whatsapp.com/JriNxPNzlmp3JJLTrL9rFi"
         target="_blank"
         rel="noopener noreferrer"
-        class="card group relative flex items-center gap-3 overflow-hidden transition-all hover:-translate-y-0.5 hover:shadow-lg"
+        class="card group relative flex items-center gap-3 overflow-hidden bm-press [--press-scale:0.985] hover:-translate-y-0.5 hover:shadow-lg"
       >
         <span class="accent-strip" style="background: linear-gradient(90deg,#16a34a,#4ade80)"></span>
         <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-green-50 text-green-600">

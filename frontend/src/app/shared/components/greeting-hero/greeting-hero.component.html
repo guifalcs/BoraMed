@@ -5,8 +5,8 @@
   <!-- Radial highlights -->
   <div class="pointer-events-none absolute inset-0" style="background: radial-gradient(circle at 82% 22%, rgba(255,255,255,0.18), transparent 26%), radial-gradient(circle at 20% 85%, rgba(13,148,136,0.22), transparent 28%);"></div>
   <!-- Círculos decorativos -->
-  <div class="animate-float pointer-events-none absolute -right-8 -top-8 h-40 w-40 rounded-full bg-white opacity-5"></div>
-  <div class="animate-float-delayed pointer-events-none absolute -bottom-6 -left-6 h-28 w-28 rounded-full bg-white opacity-5"></div>
+  <div class="pointer-events-none absolute -right-8 -top-8 h-40 w-40 rounded-full bg-white opacity-5"></div>
+  <div class="pointer-events-none absolute -bottom-6 -left-6 h-28 w-28 rounded-full bg-white opacity-5"></div>
 
   <div class="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
     <!-- Saudação -->
@@ -27,7 +27,7 @@
     <div class="shrink-0">
       <a
         [routerLink]="rotaCta()"
-        class="inline-flex items-center gap-2 rounded-xl bg-white/20 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-sm transition-all hover:bg-white/30 hover:shadow-md"
+        class="bm-press group inline-flex items-center gap-2 rounded-xl bg-white/20 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-sm hover:bg-white/30 hover:shadow-md"
       >
         {{ labelCta() }}
         <span class="transition-transform group-hover:translate-x-0.5">→</span>

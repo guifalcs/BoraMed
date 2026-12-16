@@ -385,7 +385,6 @@
 }
 
 .perfil-conquista-card[data-tier="bronze"]:hover {
-  transform: translateY(-2px);
   box-shadow:
     0 4px 14px rgba(180, 83, 9, 0.3),
     0 0 0 1px rgba(217, 119, 6, 0.3);
@@ -398,7 +397,6 @@
 }
 
 .perfil-conquista-card[data-tier="silver"]:hover {
-  transform: translateY(-2px);
   box-shadow:
     0 4px 14px rgba(71, 85, 105, 0.3),
     0 0 0 1px rgba(148, 163, 184, 0.35);
@@ -411,7 +409,6 @@
 }
 
 .perfil-conquista-card[data-tier="gold"]:hover {
-  transform: translateY(-2px);
   box-shadow:
     0 4px 16px rgba(202, 138, 4, 0.35),
     0 0 0 1px rgba(234, 179, 8, 0.35);
@@ -428,7 +425,6 @@
 }
 
 .perfil-conquista-card[data-tier="legendary"]:hover {
-  transform: translateY(-2px);
   box-shadow:
     0 4px 18px rgba(30, 64, 175, 0.3),
     0 0 0 1px rgba(124, 58, 237, 0.35);

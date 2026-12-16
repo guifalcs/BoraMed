@@ -78,6 +78,12 @@ export class NotificacoesSinoComponent implements OnInit {
   protected readonly fixedPos = signal<DropdownPos | null>(null);
   /** Direção para modo não-sidebar (position:absolute via CSS). */
   protected readonly openUp = signal(false);
+  /** Canto do painel encostado no sino: a entrada cresce a partir dele. */
+  protected readonly origem = computed(() => {
+    const vertical = this.fixedPos()?.openUp ? 'bottom' : 'top';
+    // Na sidebar o painel abre à direita do sino; no topo, alinhado pela direita do botão.
+    return `${vertical} ${this.sidebar() ? 'left' : 'right'}`;
+  });
   /** Tamanho definido pelo usuário; null = tamanho padrão do CSS. Vale só enquanto aberto. */
   protected readonly tamanho = signal<DropdownTamanho | null>(null);
 

@@ -15,13 +15,27 @@
   background: transparent;
   color: #6b7280;
   cursor: pointer;
-  transition: background 0.15s, color 0.15s;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    transform 160ms var(--ease-out);
 }
 
-.sino-btn:hover,
 .sino-btn--ativo {
   background: #f3f4f6;
   color: #111827;
+}
+
+/* Só com mouse: no toque o hover grudava cinza depois de fechar o painel. */
+@media (hover: hover) and (pointer: fine) {
+  .sino-btn:hover {
+    background: #f3f4f6;
+    color: #111827;
+  }
+}
+
+.sino-btn:active {
+  transform: scale(0.94);
 }
 
 .badge {
@@ -56,7 +70,6 @@
   border: 1px solid #e5e7eb;
   border-radius: 0.75rem;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
-  animation: fade-in 0.15s ease-out;
   overflow: hidden;
   /* Força compositing layer própria para sobrepor cards com transform/animation */
   will-change: transform;
@@ -76,35 +89,11 @@
   right: unset;
 }
 
-/* Abre para cima: translada pela própria altura */
+/* Abre para cima: translada pela própria altura. `translate` (e não
+   `transform`) porque é aplicado antes do `scale` da entrada: o canto de
+   origem fica parado em vez de escorregar junto com a escala. */
 .dropdown--fixed.dropdown--open-up {
-  transform: translateY(calc(-100% - 8px));
-}
-
-@keyframes fade-in {
-  from { opacity: 0; transform: translateY(-6px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-/* Sidebar + abre para cima tem animação invertida */
-.dropdown--open-up {
-  animation: fade-in-up 0.15s ease-out;
-}
-
-@keyframes fade-in-up {
-  from { opacity: 0; transform: translateY(6px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-/* Sidebar + abre para cima: translateY combinado */
-.dropdown--fixed.dropdown--open-up {
-  animation: fade-in-up-fixed 0.15s ease-out;
-  transform: translateY(calc(-100% - 8px));
-}
-
-@keyframes fade-in-up-fixed {
-  from { opacity: 0; transform: translateY(calc(-100% - 8px + 6px)); }
-  to   { opacity: 1; transform: translateY(calc(-100% - 8px)); }
+  translate: 0 calc(-100% - 8px);
 }
 
 /* ── Conteúdo ── */

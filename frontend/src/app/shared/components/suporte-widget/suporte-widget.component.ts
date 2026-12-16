@@ -11,7 +11,6 @@ import { NgClass } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
   ChevronDown,
-  ChevronUp,
   FileImage,
   FileVideo,
   LifeBuoy,
@@ -47,7 +46,6 @@ export class SuporteWidgetComponent {
   protected readonly iconSend = Send;
   protected readonly iconMessage = MessageCircle;
   protected readonly iconDown = ChevronDown;
-  protected readonly iconUp = ChevronUp;
   protected readonly iconPaperclip = Paperclip;
   protected readonly iconFileImage = FileImage;
   protected readonly iconFileVideo = FileVideo;

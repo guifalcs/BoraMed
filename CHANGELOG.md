@@ -1,5 +1,60 @@
 # Changelog
 
+## 2026-12-16 | Melhoria | Toque no resto do app
+
+- **Competitivo:** o toque nos botões e links passou a responder também ao dedo (antes só com mouse) e afunda em vez de descer 1px.
+- **Planos, checkout e PIX:** botões de assinar, aplicar cupom, pagar com PIX, copiar código e recarregar afundam ao toque (`bm-press`).
+- **Entrar com Google:** afunda ao toque.
+- **Materiais e guias:** cards e linhas trocam `transition-all` pelo toque padrão.
+- **Perfil:** os cards de conquista (não clicáveis) não levantam mais no hover.
+- Docs: `docs/ui/animacoes.md`.
+
+## 2026-12-16 | Melhoria | Início mais rápido e cards que respondem ao toque
+
+- **Entrada:** a cascata dos cards caiu de ~1,1s para ~0,6s e roda só na primeira visita da sessão; voltar ao início pela navegação mostra tudo no lugar, sem os anéis e barras se redesenharem.
+- **Hover:** os cards clicáveis (desafio, ranking, tema, streak, comunidade, aviso) voltaram a levantar no hover — a animação de entrada prendia o `transform` e anulava o efeito.
+- **Toque:** os mesmos cards e o botão do topo afundam levemente ao toque (`bm-press`); a seta do botão do topo agora anda no hover (faltava o `group`).
+- **Decoração:** as bolhas flutuantes em loop do topo e do desafio ficaram paradas.
+- Docs: `docs/ui/animacoes.md`.
+
+## 2026-12-16 | Melhoria | Chevrons que giram, toast com saída e ícone do PIX
+
+- **Chevrons:** grade de questões no celular, comentários, recurso, chamados e FAQ do suporte usam um chevron só que gira 180° ao abrir, em vez de trocar seco o ícone de baixo pelo de cima.
+- **Toast:** além de entrar, agora sai pelo mesmo caminho (antes sumia seco); entrada por transição, interrompível.
+- **PIX:** o botão Copiar troca o ícone por ✓ ao copiar, com o ícone novo entrando.
+- **Padrão:** `.bm-chevron`, `.bm-icone-entra`, `.bm-toast` em `styles.css`.
+- Docs: `docs/ui/animacoes.md`.
+
+## 2026-12-16 | Melhoria | Modais, sheet e gaveta com entrada e saída
+
+- **Modais:** paywall (aberto por todo item bloqueado), pesquisa rápida, dados obrigatórios, aviso e visualizador de imagem passam a entrar com o fundo esmaecendo e o card assentando do centro, e a sair esmaecendo (220ms / 160ms). Antes, paywall, pesquisa e dados obrigatórios apareciam e sumiam secos; aviso e visualizador tinham só entrada por keyframes.
+- **Trocar cartão:** no celular sobe da base da tela como sheet do iOS; no desktop entra como modal.
+- **Suporte:** a gaveta entra pela direita na curva de gaveta do iOS e sai deslizando; o fundo esmaece em vez de surgir seco.
+- **Curtidas do deck:** mesma entrada dos modais.
+- **Padrão:** `.bm-modal`, `.bm-modal-card`, `.bm-sheet-card`, `.bm-gaveta` em `styles.css`, com os tokens `--dur-modal-in/out` e `--ease-drawer`.
+- Docs: `docs/ui/animacoes.md`.
+
+## 2026-12-16 | Melhoria | Marca-texto e aba do suporte mais rápidos
+
+- **Estojo do marca-texto:** abrir e guardar (pelo botão ou pelo atalho `G`) passa de 650ms em curva lenta para 220ms com `--ease-out`. A paleta de cores cresce a partir do canto do estojo e fecha esmaecendo, em vez de aparecer seca.
+- **Aba do suporte:** mesmo ritmo do estojo, logo acima dela (220ms). O hover que puxa a aba para fora vale só com mouse; no toque ela ficava presa para fora.
+- Docs: `docs/ui/animacoes.md`.
+
+## 2026-12-16 | Melhoria | Navegação responde ao toque
+
+- **Tab bar (iPhone):** o item encolhe e esmaece no instante do toque. Antes não havia nenhum retorno até a tela trocar.
+- **Sidebar, card do usuário e itens dos menus:** o fundo acende na hora do toque e apaga em 130ms ao soltar; card e itens da sidebar encolhem levemente. Avatar e sino encolhem ao pressionar.
+- **Hover só com mouse:** os `:hover` de CSS da estrutura e do sino ficam restritos a `(hover: hover) and (pointer: fine)`; no toque o fundo cinza grudava depois do tap.
+- **Sem pulso:** o marcador do item ativo da sidebar parou de pulsar (animação infinita no elemento mais visto do app).
+- Docs: `docs/ui/animacoes.md`.
+
+## 2026-12-16 | Melhoria | Menus e dropdowns abrem a partir do gatilho
+
+- **Menus, select e sino:** o menu do perfil (desktop e mobile), o sino de notificações, `ui-select` e `ui-multiselect` passam a crescer a partir do botão que os abriu (escala 0,96 → 1 + opacidade, 180ms) e a fechar esmaecendo (130ms). Antes, o menu do perfil aparecia e sumia seco, e select/sino entravam por keyframes sem saída e sem poder ser interrompidos.
+- **Padrão novo:** `.bm-popover` + `animate.leave="bm-popover-sai"` + `--bm-origin` em `styles.css`, com os tokens `--dur-popover-in`/`--dur-popover-out`. Chevron do select na mesma curva.
+- **Movimento reduzido:** o reset global deixa de zerar todas as transições; com "reduzir movimento" o deslocamento some, mas cor e opacidade continuam em transição.
+- Docs: `docs/ui/animacoes.md` (novo).
+
 ## 2026-12-16 | Ajuste | Plano Avançado cobre até o 2º período
 
 - **Texto do plano:** na landing e em `/planos`, o benefício do Avançado passa de "simulados sem limite (processual e laboratório) do 1º período" para "até o 2º período". Só muda o texto, nada de banco.

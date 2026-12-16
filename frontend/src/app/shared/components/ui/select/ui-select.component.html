@@ -34,7 +34,7 @@
     </button>
 
     @if (isOpen()) {
-      <ul class="ui-select__dropdown" role="listbox" [attr.aria-label]="label()" [ngStyle]="dropdownStyles()">
+      <ul class="ui-select__dropdown bm-popover" animate.leave="bm-popover-sai" role="listbox" [attr.aria-label]="label()" [ngStyle]="dropdownStyles()">
         @for (option of options(); track option.value) {
           <li
             class="ui-select__option"

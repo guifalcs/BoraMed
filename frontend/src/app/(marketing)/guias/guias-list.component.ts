@@ -47,7 +47,7 @@ import { GUIAS } from './guias.data';
           @for (guia of guias; track guia.slug) {
             <a
               [routerLink]="['/guias', guia.slug]"
-              class="block rounded-2xl border border-gray-200 p-6 transition-all hover:border-indigo-300 hover:shadow-md"
+              class="bm-press [--press-scale:0.985] block rounded-2xl border border-gray-200 p-6 hover:border-indigo-300 hover:shadow-md"
             >
               <h2 class="text-lg font-semibold text-gray-900 mb-2">{{ guia.h1 }}</h2>
               <p class="text-sm text-gray-600 leading-relaxed mb-4">{{ guia.resumo }}</p>

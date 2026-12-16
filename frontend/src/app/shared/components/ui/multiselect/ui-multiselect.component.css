@@ -96,7 +96,7 @@
 .ui-select__chevron {
   flex-shrink: 0;
   color: var(--color-text-muted);
-  transition: transform 0.18s ease;
+  transition: transform var(--dur-popover-in) var(--ease-out);
 }
 
 .ui-select__chevron--open {
@@ -119,18 +119,8 @@
     0 2px 4px -1px rgba(0, 0, 0, 0.05);
   max-height: 16rem;
   overflow-y: auto;
-  animation: dropdown-in 0.12s ease;
-}
-
-@keyframes dropdown-in {
-  from {
-    opacity: 0;
-    transform: translateY(-0.25rem);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  /* Sempre abre abaixo do gatilho: cresce a partir do topo (ver .bm-popover). */
+  --bm-origin: top center;
 }
 
 /* ── Option ──────────────────────────────────────────── */

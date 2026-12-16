@@ -85,7 +85,7 @@
                   type="button"
                   role="option"
                   [attr.aria-selected]="arquivoSelecionado()?.id === arquivo.id"
-                  class="group flex w-full items-center gap-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-left transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                  class="group flex w-full items-center gap-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-left bm-press [--press-scale:0.985] hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
                   [class.border-blue-400]="arquivoSelecionado()?.id === arquivo.id"
                   [class.bg-blue-50]="arquivoSelecionado()?.id === arquivo.id"
                   [class.shadow-sm]="arquivoSelecionado()?.id === arquivo.id"

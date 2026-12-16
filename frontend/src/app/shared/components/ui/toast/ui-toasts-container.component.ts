@@ -10,6 +10,8 @@ import { UiToastComponent } from './ui-toast.component';
     <div class="toasts-container">
       @for (n of notifications(); track n.id) {
         <app-ui-toast
+          class="bm-toast"
+          animate.leave="bm-toast-sai"
           [type]="n.type"
           [message]="n.message"
           (dismiss)="notificationService.dismiss(n.id)"

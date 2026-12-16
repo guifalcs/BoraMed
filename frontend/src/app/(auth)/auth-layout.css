@@ -176,7 +176,11 @@ button.link:disabled {
   font-size: 0.9375rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
+  transition: background 0.15s, border-color 0.15s, transform 160ms var(--ease-out);
+}
+
+.btn-google:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .btn-google:hover:not(:disabled) {

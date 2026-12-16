@@ -150,10 +150,12 @@ export class GrifoToolbarComponent {
    * hover. Sobra só o suficiente para o ícone aparecer — no toque, onde hover
    * não existe, essa sobra é o alvo do dedo. Aberto, ele vem inteiro para
    * dentro da tela: a paleta não pode ficar meio de fora.
+   * 220ms em `--ease-out`, igual à aba do suporte: o atalho `G` também abre o
+   * estojo, e ação de teclado não pode esperar animação longa.
    */
   protected readonly classesBarra = computed(() => {
     const base =
-      'pointer-events-auto flex items-center gap-1 border border-[var(--color-border)] bg-[var(--color-surface)] p-1.5 shadow-lg transition-transform duration-[650ms] ease-[cubic-bezier(0.65,0,0.35,1)]';
+      'pointer-events-auto flex items-center gap-1 border border-[var(--color-border)] bg-[var(--color-surface)] p-1.5 shadow-lg transition-transform duration-[220ms] ease-[var(--ease-out)]';
     // Aberta, a paleta tem atalhos + recentes + espectro + borracha + limpar:
     // no celular isso passa da largura da tela, então ela quebra em duas
     // fileiras em vez de vazar pela borda. `rounded-3xl` é o mesmo desenho do

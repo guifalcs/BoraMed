@@ -1,11 +1,12 @@
 @if (visivel()) {
   <div
-    class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
+    class="bm-modal fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
+    animate.leave="bm-modal-sai"
     role="dialog"
     aria-modal="true"
     aria-label="Complete seus dados"
   >
-    <div class="w-full max-w-md overflow-hidden rounded-2xl bg-[var(--color-surface)] shadow-xl">
+    <div class="bm-modal-card w-full max-w-md overflow-hidden rounded-2xl bg-[var(--color-surface)] shadow-xl">
       <div class="px-6 pt-6">
         <h2 class="text-lg font-bold text-[var(--color-text)]">Só mais um passo antes de começar!</h2>
         <p class="mt-1.5 text-sm leading-relaxed text-[var(--color-text-muted)]">

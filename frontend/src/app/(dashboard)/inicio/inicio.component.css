@@ -27,20 +27,25 @@
 }
 
 /* ── Entrada escalonada dos blocos ────────────────────── */
+/* Anima `translate` (não `transform`) e só preenche para trás: depois da
+   entrada o card fica livre para o hover levantar e o toque afundar. */
 .bento {
-  animation: bento-rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  animation-delay: var(--d, 0ms);
+  animation: bento-rise 320ms var(--ease-out) backwards;
+  animation-delay: calc(var(--d, 0ms) * 0.5);
 }
 
 @keyframes bento-rise {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    translate: 0 8px;
   }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+}
+
+/* Visitas seguintes na mesma sessão: tudo já no lugar. */
+:host(.sem-entrada) .bento,
+:host(.sem-entrada) .gauge-arc,
+:host(.sem-entrada) .bar-grow {
+  animation: none;
 }
 
 /* ── Desenho do anel (gauge) ──────────────────────────── */

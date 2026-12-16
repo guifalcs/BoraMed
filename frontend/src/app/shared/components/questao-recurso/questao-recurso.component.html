@@ -26,7 +26,7 @@
               <app-ui-icon [icon]="iconTexto" [size]="15" />
               {{ recursoAberto() ? 'Ocultar recurso' : 'Ver recurso' }}
             </span>
-            <app-ui-icon [icon]="recursoAberto() ? iconChevronUp : iconChevronDown" [size]="16" />
+            <app-ui-icon [icon]="iconChevronDown" [size]="16" class="bm-chevron" [class.bm-chevron-aberto]="recursoAberto()" />
           </button>
           @if (recursoAberto()) {
             <p class="mt-2 whitespace-pre-wrap rounded-lg bg-white px-3 py-2 text-sm leading-relaxed text-[var(--color-text)]">{{ recursoTexto() }}</p>
@@ -55,7 +55,7 @@
               </span>
             </span>
           </span>
-          <app-ui-icon [icon]="recursoAberto() ? iconChevronUp : iconChevronDown" [size]="18" class="shrink-0 text-indigo-700" />
+          <app-ui-icon [icon]="iconChevronDown" [size]="18" class="bm-chevron shrink-0 text-indigo-700" [class.bm-chevron-aberto]="recursoAberto()" />
         </button>
         @if (recursoAberto()) {
           <p class="mt-2 whitespace-pre-wrap rounded-lg bg-white px-3 py-2 text-sm leading-relaxed text-[var(--color-text)]">{{ recursoTexto() }}</p>

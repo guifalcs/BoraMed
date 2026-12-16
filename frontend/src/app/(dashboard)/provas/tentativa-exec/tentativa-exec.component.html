@@ -106,7 +106,7 @@
           [attr.aria-expanded]="mostrarGrade()"
         >
           {{ questaoAtualIdx() + 1 }} / {{ questoes().length }}
-          <app-ui-icon [icon]="mostrarGrade() ? chevronUpIcon : chevronDownIcon" [size]="14" />
+          <app-ui-icon [icon]="chevronDownIcon" [size]="14" class="bm-chevron" [class.bm-chevron-aberto]="mostrarGrade()" />
         </button>
 
         <!-- Desktop: só texto -->

@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { isPlatformBrowser } from '@angular/common';
-import { Bookmark, ChevronDown, ChevronUp, FileX } from 'lucide-angular';
+import { Bookmark, ChevronDown, FileX } from 'lucide-angular';
 import { TentativaService } from '../../../core/services/tentativa.service';
 import { ProvaService } from '../../../core/services/prova.service';
 import { TimerService } from '../../../core/services/timer.service';
@@ -105,7 +105,6 @@ export class TentativaExecComponent implements OnInit, OnDestroy {
   protected readonly eliminadas = signal<ReadonlySet<string>>(new Set<string>());
 
   protected readonly chevronDownIcon = ChevronDown;
-  protected readonly chevronUpIcon = ChevronUp;
   protected readonly bookmarkIcon = Bookmark;
   protected readonly fileXIcon = FileX;
 

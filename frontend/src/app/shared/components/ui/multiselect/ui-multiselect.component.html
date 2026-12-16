@@ -29,7 +29,7 @@
     </button>
 
     @if (isOpen()) {
-      <ul class="ui-select__dropdown" role="listbox" [attr.aria-label]="label()" [ngStyle]="dropdownStyles()">
+      <ul class="ui-select__dropdown bm-popover" animate.leave="bm-popover-sai" role="listbox" [attr.aria-label]="label()" [ngStyle]="dropdownStyles()">
         @for (grupo of groupedOptions(); track $index) {
           @if (grupo.group) {
             <li class="ui-select__group-label" role="presentation">{{ grupo.group }}</li>

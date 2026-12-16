@@ -60,6 +60,10 @@ interface BarraEvolucao {
   variante: Variante;
 }
 
+// O início é a tela mais aberta do app: a entrada em cascata roda só na
+// primeira visita da sessão (navegação no cliente). No servidor não marca.
+let entradaJaRodou = false;
+
 @Component({
   selector: 'app-inicio',
   standalone: true,
@@ -74,11 +78,13 @@ interface BarraEvolucao {
   templateUrl: './inicio.component.html',
   styleUrl: './inicio.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[class.sem-entrada]': 'semEntrada' },
 })
 export class InicioComponent {
   private readonly tentativaService = inject(TentativaService);
   private readonly router = inject(Router);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  protected readonly semEntrada = this.isBrowser && entradaJaRodou;
   private readonly historicoService = inject(HistoricoService);
   private readonly gamificacaoService = inject(GamificacaoService);
   private readonly rankingService = inject(RankingService);
@@ -180,6 +186,7 @@ export class InicioComponent {
   });
 
   constructor() {
+    if (this.isBrowser) entradaJaRodou = true;
     // Navega instantaneamente; os dados são carregados aqui (sem bloquear a
     // rota). A barra de progresso global dá feedback enquanto chegam.
     if (this.isBrowser) {

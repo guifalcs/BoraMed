@@ -29,8 +29,8 @@ const CONTAINER_ID = 'trocar-cartao-brick-container';
   imports: [CommonModule, UiIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-0 sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label="Trocar cartão da assinatura">
-      <div class="max-h-[92vh] w-full max-w-md overflow-y-auto rounded-t-2xl bg-white p-5 sm:rounded-2xl">
+    <div class="bm-modal fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-0 sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label="Trocar cartão da assinatura">
+      <div class="bm-sheet-card max-h-[92vh] w-full max-w-md overflow-y-auto rounded-t-2xl bg-white p-5 sm:rounded-2xl">
         <div class="flex items-center justify-between">
           <h2 class="text-lg font-bold text-gray-900">Trocar cartão</h2>
           <button

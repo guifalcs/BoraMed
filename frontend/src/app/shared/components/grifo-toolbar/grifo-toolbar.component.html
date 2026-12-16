@@ -15,8 +15,10 @@
   }
 
   @if (ativo() && paletaAberta()) {
+    <!-- Cresce a partir do canto do estojo, logo abaixo (ver .bm-popover). -->
     <div
-      class="pointer-events-auto w-[min(21rem,calc(100vw-1.5rem))] rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-3 shadow-xl"
+      class="bm-popover pointer-events-auto w-[min(21rem,calc(100vw-1.5rem))] rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-3 shadow-xl [--bm-origin:bottom_right]"
+      animate.leave="bm-popover-sai"
       role="group"
       aria-label="Cores do marca-texto"
     >

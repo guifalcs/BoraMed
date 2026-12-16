@@ -11,7 +11,7 @@ import {
   PLATFORM_ID,
 } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { Copy, QrCode, type LucideIconData } from 'lucide-angular';
+import { Check, Copy, QrCode, type LucideIconData } from 'lucide-angular';
 import { UiIconComponent } from '../../shared/components/ui/icon/ui-icon.component';
 import type { PixInfo } from '../../core/models/checkout.types';
 
@@ -62,10 +62,14 @@ import type { PixInfo } from '../../core/models/checkout.types';
           <button
             type="button"
             (click)="copiar()"
-            class="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+            class="bm-press inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
             data-testid="pix-copiar"
           >
-            <app-ui-icon [icon]="copiarIcon" [size]="15" />
+            @if (copiado()) {
+              <app-ui-icon [icon]="copiadoIcon" [size]="15" class="bm-icone-entra" />
+            } @else {
+              <app-ui-icon [icon]="copiarIcon" [size]="15" class="bm-icone-entra" />
+            }
             {{ copiado() ? 'Copiado!' : 'Copiar' }}
           </button>
         </div>
@@ -84,6 +88,7 @@ export class PixPanelComponent implements OnInit, OnDestroy {
 
   readonly qrIcon: LucideIconData = QrCode;
   readonly copiarIcon: LucideIconData = Copy;
+  readonly copiadoIcon: LucideIconData = Check;
   readonly copiado = signal(false);
 
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));

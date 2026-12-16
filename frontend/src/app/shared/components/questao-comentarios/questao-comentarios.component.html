@@ -16,7 +16,7 @@
         </span>
       }
     </span>
-    <app-ui-icon [icon]="expandido() ? chevronUpIcon : chevronDownIcon" [size]="16" class="text-[var(--color-text-muted)]" />
+    <app-ui-icon [icon]="chevronDownIcon" [size]="16" class="bm-chevron text-[var(--color-text-muted)]" [class.bm-chevron-aberto]="expandido()" />
   </button>
 
   <!-- Conteúdo expandido -->

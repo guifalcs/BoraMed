@@ -111,6 +111,27 @@
 
 .likes-modal::backdrop {
   background: rgba(15, 23, 42, 0.45);
+  transition: opacity var(--dur-modal-in) var(--ease-out);
+}
+
+/* Entrada no padrão dos modais (ver .bm-modal-card em styles.css): o card
+   assenta do centro e o fundo esmaece. É `<dialog>` com showModal(), então a
+   entrada vale para o próprio dialog e o ::backdrop. */
+.likes-modal[open] {
+  transition:
+    opacity var(--dur-modal-in) var(--ease-out),
+    scale var(--dur-modal-in) var(--ease-out);
+}
+
+@starting-style {
+  .likes-modal[open] {
+    opacity: 0;
+    scale: 0.95;
+  }
+
+  .likes-modal[open]::backdrop {
+    opacity: 0;
+  }
 }
 .likes-modal button:focus-visible {
   outline: 2px solid var(--color-action);

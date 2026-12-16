@@ -1,13 +1,14 @@
 @if (aberto() && conteudo(); as texto) {
   <div
-    class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
+    class="bm-modal fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
+    animate.leave="bm-modal-sai"
     (click)="fechar()"
     role="dialog"
     aria-modal="true"
     [attr.aria-label]="texto.titulo"
   >
     <div
-      class="w-full max-w-md overflow-hidden rounded-2xl bg-[var(--color-surface)] shadow-xl"
+      class="bm-modal-card w-full max-w-md overflow-hidden rounded-2xl bg-[var(--color-surface)] shadow-xl"
       (click)="$event.stopPropagation()"
     >
       <!-- Cabeçalho no gradiente institucional -->

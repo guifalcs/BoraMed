@@ -32,7 +32,7 @@ const RADIAL_HIGHLIGHTS =
   template: `
     <button
       type="button"
-      class="group relative w-full overflow-hidden rounded-2xl p-6 text-left shadow-md transition-all hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2"
+      class="group relative w-full overflow-hidden rounded-2xl p-6 text-left shadow-md bm-press [--press-scale:0.98] hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2"
       [style.background]="categoria().gradiente"
       (click)="abrir.emit(categoria())"
     >

@@ -9,7 +9,7 @@ import {
   untracked,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { ChevronDown, ChevronUp, LucideIconData, MessageSquare } from 'lucide-angular';
+import { ChevronDown, LucideIconData, MessageSquare } from 'lucide-angular';
 
 import { ComentarioQuestaoService } from '../../../core/services/comentario-questao.service';
 import { UiIconComponent } from '../ui/icon/ui-icon.component';
@@ -33,7 +33,6 @@ export class QuestaoComentariosComponent {
 
   protected readonly messageSquareIcon: LucideIconData = MessageSquare;
   protected readonly chevronDownIcon: LucideIconData = ChevronDown;
-  protected readonly chevronUpIcon: LucideIconData = ChevronUp;
 
   private readonly isBrowser: boolean;
 

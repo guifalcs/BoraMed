@@ -74,7 +74,7 @@
 
         @if (menuAberto()) {
           <div class="desktop-menu-backdrop" (click)="fecharMenu()"></div>
-          <div class="desktop-menu" role="menu">
+          <div class="desktop-menu bm-popover" animate.leave="bm-popover-sai" role="menu">
             <a class="desktop-menu-item" routerLink="/dashboard/perfil" (click)="fecharMenu()" role="menuitem">
               <app-ui-icon [icon]="userIcon" [size]="18" />
               <span>Perfil</span>
@@ -133,7 +133,7 @@
 
       @if (menuAberto()) {
         <div class="mobile-menu-backdrop" (click)="fecharMenu()"></div>
-        <div class="mobile-menu" role="menu">
+        <div class="mobile-menu bm-popover" animate.leave="bm-popover-sai" role="menu">
           <span class="mobile-menu-label">Módulos</span>
           @for (item of perfilMenuModulos(); track item.route) {
             @if (item.bloqueado) {

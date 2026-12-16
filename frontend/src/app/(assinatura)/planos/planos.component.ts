@@ -117,7 +117,7 @@ function calcularPercentualEconomia(mensal: Plano, semestral: Plano): number {
           <button
             type="button"
             (click)="sair()"
-            class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-gray-500 hover:bg-gray-100 hover:text-gray-700"
+            class="bm-press inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-gray-500 hover:bg-gray-100 hover:text-gray-700"
           >
             <app-ui-icon [icon]="logoutIcon" [size]="16" />
             Sair
@@ -149,7 +149,7 @@ function calcularPercentualEconomia(mensal: Plano, semestral: Plano): number {
               </p>
               <a
                 routerLink="/dashboard/assinatura"
-                class="mt-3 inline-block whitespace-nowrap rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-700 sm:mt-0"
+                class="bm-press mt-3 inline-block whitespace-nowrap rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-700 sm:mt-0"
               >
                 Reativar assinatura
               </a>
@@ -227,7 +227,7 @@ function calcularPercentualEconomia(mensal: Plano, semestral: Plano): number {
                     <button
                       type="button"
                       (click)="assinar(pe)"
-                      class="mt-8 w-full rounded-xl bg-blue-600 px-4 py-3 font-semibold text-white transition hover:bg-blue-700"
+                      class="bm-press mt-8 w-full rounded-xl bg-blue-600 px-4 py-3 font-semibold text-white hover:bg-blue-700"
                     >
                       Assinar Essencial
                     </button>
@@ -312,7 +312,7 @@ function calcularPercentualEconomia(mensal: Plano, semestral: Plano): number {
                     <button
                       type="button"
                       (click)="assinar(pa)"
-                      class="mt-8 w-full rounded-xl bg-white px-4 py-3 font-semibold text-blue-700 transition hover:bg-gray-100"
+                      class="bm-press mt-8 w-full rounded-xl bg-white px-4 py-3 font-semibold text-blue-700 hover:bg-gray-100"
                     >
                       Assinar Avançado
                     </button>

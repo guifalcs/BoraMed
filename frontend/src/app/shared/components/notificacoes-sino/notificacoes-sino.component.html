@@ -14,8 +14,10 @@
 
   @if (aberto()) {
     <div
-      class="dropdown dropdown--fixed"
+      class="dropdown dropdown--fixed bm-popover"
+      animate.leave="bm-popover-sai"
       [class.dropdown--open-up]="!!fixedPos()?.openUp"
+      [style.--bm-origin]="origem()"
       [style.top.px]="fixedPos()?.top"
       [style.left.px]="fixedPos()?.left"
       [style.width.px]="tamanho()?.w"

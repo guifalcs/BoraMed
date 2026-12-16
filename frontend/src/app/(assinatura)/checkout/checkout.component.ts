@@ -93,7 +93,7 @@ const JANELA_CARTAO_EM_ANALISE_MS = 15 * 60 * 1000;
             <button
               type="button"
               (click)="recarregar()"
-              class="mt-4 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+              class="bm-press mt-4 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
             >
               Tentar novamente
             </button>
@@ -167,7 +167,7 @@ const JANELA_CARTAO_EM_ANALISE_MS = 15 * 60 * 1000;
                     (click)="aplicarCupom(cupomRef.value)"
                     [disabled]="validandoCupom()"
                     data-testid="cupom-aplicar"
-                    class="shrink-0 rounded-xl bg-gray-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-gray-800 disabled:opacity-60"
+                    class="bm-press shrink-0 rounded-xl bg-gray-900 px-4 py-2 text-sm font-semibold text-white hover:bg-gray-800 disabled:opacity-60"
                   >
                     {{ validandoCupom() ? 'Validando…' : 'Aplicar' }}
                   </button>
@@ -231,7 +231,7 @@ const JANELA_CARTAO_EM_ANALISE_MS = 15 * 60 * 1000;
                           type="button"
                           (click)="pagarComPix()"
                           [disabled]="gerandoPix()"
-                          class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+                          class="bm-press inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
                           data-testid="pagar-com-pix"
                         >
                           <app-ui-icon [icon]="pixIcon" [size]="16" />

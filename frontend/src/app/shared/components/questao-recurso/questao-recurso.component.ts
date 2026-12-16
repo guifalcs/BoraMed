@@ -6,7 +6,7 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { Ban, ChevronDown, ChevronUp, FileText, Info, Scale, Undo2 } from 'lucide-angular';
+import { Ban, ChevronDown, FileText, Info, Scale, Undo2 } from 'lucide-angular';
 import { UiIconComponent } from '../ui/icon/ui-icon.component';
 
 /**
@@ -47,7 +47,6 @@ export class QuestaoRecursoComponent {
   protected readonly iconTexto = FileText;
   protected readonly iconUndo = Undo2;
   protected readonly iconChevronDown = ChevronDown;
-  protected readonly iconChevronUp = ChevronUp;
 
   protected readonly recursoAberto = signal(false);
 
