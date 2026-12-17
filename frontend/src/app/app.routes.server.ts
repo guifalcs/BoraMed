@@ -37,6 +37,9 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'imprimir/comissao/:cupomId/:competencia', renderMode: RenderMode.Client },
   { path: 'imprimir/simulado/montado', renderMode: RenderMode.Client },
   { path: 'imprimir/simulado/:provaId', renderMode: RenderMode.Client },
-  { path: 'dashboard/**', renderMode: RenderMode.Server },
+  // Client: em produção o painel sempre foi entregue como CSR (o fallback de
+  // proxy acima mascarava o Server). Ligar o SSR do painel é um passo próprio,
+  // com custo de função e de consultas ao Supabase por abertura.
+  { path: 'dashboard/**', renderMode: RenderMode.Client },
   { path: '**', renderMode: RenderMode.Prerender },
 ];

@@ -141,6 +141,8 @@ publicado**.
   O contador não é à prova de script (a RPC é pública), por isso o rótulo é
   "visualizações", não "pessoas". Slug inexistente ou rascunho para não-admin
   responde **404**; a pré-visualização de rascunho sai com `Cache-Control: private, no-store`.
+  Até 17/12/2026 a Vercel recebia a casca CSR (sem título/OG): ver "Proxy da Vercel"
+  em `docs/ui/planos-ssr.md`.
 * **Cadernos** (migration `20261105190000_gabaritos_cadernos.sql`):
   * Tabela `gabarito_prova_caderno` (`id`, `gabarito_id`, `slug`, `nome`, `ordem`), com a
     mesma RLS admin-only e sem grant para `anon`. `gabarito_prova_questao` passa a ter

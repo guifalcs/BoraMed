@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-17 | Correção | Renderização no servidor volta a funcionar na Vercel
+
+- **Causa:** o servidor Angular recebia o cabeçalho `x-forwarded-for` da Vercel sem confiar nele e, por segurança, entregava a página vazia. Em produção, planos e gabaritos nunca saíam prontos do servidor.
+- **Planos:** agora chega com os preços também em produção (no 4G, ~1 s em vez de ~8 s).
+- **Gabaritos:** o link no WhatsApp volta a mostrar o título da prova (prévia/OG) e a página é indexável.
+- **Painel:** continua montado no navegador, como sempre esteve em produção (`dashboard/**` = Client).
+- Docs: `docs/ui/planos-ssr.md` (seção "Proxy da Vercel").
+
 ## 2026-12-17 | Melhoria | Tela de planos abre em 1 segundo no 4G
 
 - **/planos renderizada no servidor:** a página chega já com os preços. No 4G lento, os preços apareciam em ~8 s (tela em branco até o JavaScript baixar); agora em ~1 s.

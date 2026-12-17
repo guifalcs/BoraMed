@@ -25,5 +25,22 @@ branco, como quem abre o link do WhatsApp/e-mail).
 - Navegação dentro do app (sem SSR) segue o caminho de antes: esqueleto, busca,
   planos.
 
+## Proxy da Vercel (`trustProxyHeaders`)
+
+A Vercel manda `x-forwarded-for`, `x-forwarded-host` e `x-forwarded-proto` em
+toda requisição. O `AngularNodeAppEngine` sem opção só confia em host e proto;
+ao ver `x-forwarded-for` ele avisa no log e entrega a casca CSR. Resultado: em
+produção nenhuma rota `RenderMode.Server` (painel, gabaritos, planos) rodava no
+servidor, enquanto no `localhost` (sem proxy) tudo funcionava. Corrigido em
+`server.ts` com `trustProxyHeaders: true`; o host segue validado por
+`allowedHosts` no `angular.json`.
+
+Para reproduzir local: `curl -H 'X-Forwarded-For: 1.2.3.4' localhost:<porta>/planos`
+(sem a correção: 200 com casca vazia; com ela: 302 para `/#planos`).
+
+O painel (`dashboard/**`) passou para `RenderMode.Client`, que é o que produção
+sempre entregou. Ligar o SSR dele é um passo separado: custa tempo de função na
+Vercel e consultas ao Supabase em cada abertura.
+
 **Nunca Prerender:** o HTML de build não tem usuário, e o carregamento frio
 caía no `/login`.

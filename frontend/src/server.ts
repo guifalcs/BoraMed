@@ -16,7 +16,11 @@ import type { CookieSerializeOptions } from 'cookie';
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
-const angularApp = new AngularNodeAppEngine();
+// A Vercel manda `x-forwarded-for` (e host/proto) em toda requisição. Sem
+// confiar neles o Angular cai para CSR em silêncio: em produção nenhuma rota
+// `RenderMode.Server` era de fato renderizada no servidor. O host continua
+// validado contra `allowedHosts` (angular.json).
+const angularApp = new AngularNodeAppEngine({ trustProxyHeaders: true });
 
 /**
  * Serve static files from /browser
