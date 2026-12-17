@@ -14,7 +14,7 @@ import { Meta } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
 
 import { SeoService } from '../../core/seo/seo.service';
-import { SITE_URL } from '../../core/seo/seo.config';
+import { HOME_DESCRIPTION, HOME_TITLE, SITE_URL } from '../../core/seo/seo.config';
 import { LandingAuroraComponent } from './landing-aurora.component';
 import { LandingCicloComponent } from './landing-ciclo.component';
 import { LANDING_DUVIDAS } from './landing-dados';
@@ -120,15 +120,13 @@ export class LandingComponent {
 
   private configureSeo(): void {
     this.seo.update({
-      title: 'BoraMed | Simulados de medicina no modelo da Afya',
-      description:
-        'Mais de 7 mil questões em simulados de medicina autorais no modelo das avaliações da Afya, com diagnóstico por tema, correção de questões discursivas por IA (Aurora) e flashcards da comunidade. Comece a treinar hoje.',
+      title: HOME_TITLE,
+      description: HOME_DESCRIPTION,
       path: '/',
       titleHasBrand: true,
     });
 
-    // Schemas globais da marca — identidade no Knowledge Graph e caixa de
-    // busca nos resultados do Google (sitelinks search box).
+    // Schemas globais da marca: nome do site no resultado e identidade no Knowledge Graph.
     this.seo.setWebSiteSchema();
     this.seo.setOrganizationSchema();
 
@@ -142,15 +140,16 @@ export class LandingComponent {
       operatingSystem: 'Web',
       inLanguage: 'pt-BR',
       description:
-        'Plataforma independente de simulados de medicina com mais de 7 mil questões autorais no modelo das provas da Afya, incluindo correção de questões discursivas por IA (Aurora). Sem vínculo oficial com a Afya.',
+        'Plataforma independente de simulados de medicina com mais de 7.000 questões autorais no modelo das provas da Afya: treinos nacionais, por tema e de laboratório, questões discursivas corrigidas por IA (Aurora), flashcards e gabaritos extraoficiais. Sem vínculo com a Afya.',
       audience: {
         '@type': 'Audience',
         audienceType: 'Estudantes de medicina',
       },
       offers: {
         '@type': 'AggregateOffer',
-        lowPrice: '13.90',
-        highPrice: '69.90',
+        // Valores cobrados de fato (PRECOS_LANDING): 23,90 e 69,90 no mês; 83,40 e 299,40 no semestre.
+        lowPrice: '23.90',
+        highPrice: '299.40',
         priceCurrency: 'BRL',
         offerCount: 4,
       },

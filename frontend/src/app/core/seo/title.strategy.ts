@@ -2,13 +2,13 @@ import { Injectable, inject } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRouteSnapshot, RouterStateSnapshot, TitleStrategy } from '@angular/router';
 
-import { SITE_NAME, TITLE_SUFFIX } from './seo.config';
+import { HOME_TITLE, SITE_NAME, TITLE_SUFFIX } from './seo.config';
 
 /**
  * Título aplicado quando a rota não declara `title` e também não delega o
  * controle ao `SeoService`. Espelha o `<title>` do index.html.
  */
-export const DEFAULT_TITLE = `${SITE_NAME} | Simulados de medicina no modelo da Afya`;
+export const DEFAULT_TITLE = HOME_TITLE;
 
 /**
  * Estratégia de título do BoraMed.

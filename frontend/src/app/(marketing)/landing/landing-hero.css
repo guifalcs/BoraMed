@@ -196,7 +196,7 @@
   height: 24px;
   display: block;
 }
-.lp .side a {
+.lp .side span {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -205,7 +205,7 @@
   color: var(--body);
   font-weight: 500;
 }
-.lp .side a.on {
+.lp .side span.on {
   background: #fff;
   color: var(--blue-deep);
   font-weight: 600;
@@ -251,7 +251,7 @@
   align-items: center;
   gap: 12px;
 }
-.lp .exam-top h4 {
+.lp .exam-top p {
   font: 700 20px/1.2 var(--fd);
   letter-spacing: -0.01em;
 }
@@ -388,13 +388,13 @@
   gap: 14px;
   background: #fff;
 }
-.lp .sheet h5 {
+.lp .sheet p {
   font: 700 15px var(--fd);
   display: flex;
   justify-content: space-between;
   align-items: baseline;
 }
-.lp .sheet h5 small {
+.lp .sheet p small {
   font: 500 12px var(--ft);
   color: var(--muted);
 }
@@ -482,7 +482,7 @@
     0 2px 5px rgb(5 10 40 / 0.07),
     0 24px 50px -14px rgb(5 10 40 / 0.45);
 }
-.lp .card h6 {
+.lp .card p {
   font: 700 15px var(--fd);
   margin-bottom: 12px;
 }

@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, computed, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnDestroy,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { UiButtonComponent } from '../../shared/components/ui/button/ui-button.component';
 import { UiInputComponent } from '../../shared/components/ui/input/ui-input.component';
@@ -39,13 +46,15 @@ export class LoginComponent implements OnDestroy {
   private cooldownTimer: ReturnType<typeof setInterval> | null = null;
 
   /** Veio da vitrine de um gabarito: o login já devolve para ele via `?next`. */
-  protected readonly vindoDeGabarito = computed(() => destinoPermitido(this.route.snapshot.queryParamMap.get('next')));
+  protected readonly vindoDeGabarito = computed(() =>
+    destinoPermitido(this.route.snapshot.queryParamMap.get('next')),
+  );
 
   constructor() {
     this.seo.update({
       title: 'Entrar',
       description:
-        'Acesse sua conta no BoraMed e continue treinando com mais de 5 mil questões comentadas em simulados de medicina no modelo das avaliações.',
+        'Entre no BoraMed e continue treinando: mais de 7.000 questões autorais em simulados de medicina no modelo das provas da Afya.',
       path: '/login',
     });
   }
