@@ -59,6 +59,22 @@ o vendedor `TESTUSER3402939129792842109` (app "BoraMed Sandbox Assinatura",
 - Banner de recusa anterior confunde o runner: `delete from pagamento_intencao`
   entre os casos.
 
+### Bateria completa (2026-12-17)
+
+- `f5-cartoes.mjs`: `MOBILE=1` roda em 390x844; `RETRY=<titular>` mede se a
+  recusa ficou visível e tenta de novo na mesma página. Titulares cobertos no
+  avulso: APRO, OTHE, CONT, CALL, FUND, SECU, EXPI, FORM, CARD, INST, DUPL,
+  LOCK, CTNA, ATTE, BLAC, UNSU, TEST.
+- Na assinatura o sandbox devolve sempre `CC_VAL_433`, qualquer que seja o
+  titular de recusa: não dá para exercitar motivos específicos.
+- **3DS:** o Status Screen Brick responde `404 Failed to get payment data` em
+  `GET /bricks/payments/<id>` com o par `TEST-` do vendedor de teste, então o
+  challenge não abre no sandbox (nem o de sucesso nem o de falha). A tela de
+  falha foi validada; o challenge em si, não.
+- Estados da tela de status que o sandbox não produz (Pix pago, expirado,
+  estornado, recusa tardia) foram forçados com `update pagamento_intencao`
+  no banco local, com a tela aberta.
+
 ## Variáveis dos runners
 
 - `EMAIL` — login na plataforma (default `teste@boramed.com` / senha `Teste123!`).

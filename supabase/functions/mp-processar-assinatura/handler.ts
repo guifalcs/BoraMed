@@ -2,6 +2,7 @@ import type { Deps } from "../_shared/deps.ts";
 import { hasActiveAccess } from "../_shared/access.ts";
 import { corsHeaders, json } from "../_shared/cors.ts";
 import { mpPost } from "../_shared/mp-api.ts";
+import { ehMetodoSemCartao } from "../mp-processar-pagamento/handler.ts";
 
 // Cria a assinatura MENSAL recorrente a partir do card token gerado pelo
 // Payment Brick embutido: POST /preapproval com status 'authorized' — o MP
@@ -161,20 +162,23 @@ export async function handleProcessarAssinatura(
     });
   }
 
-  // 6. Rate limit: máx. 5 intenções por 15min por usuário
+  // 6. Rate limit: máx. 5 tentativas de CARTÃO por 15min por usuário (Pix do
+  //    mensal é avulso e tem teto próprio no mp-processar-pagamento).
   if (!existente) {
     const desde = new Date(deps.now().getTime() - RATE_LIMIT_WINDOW_MS)
       .toISOString();
     const { data: recentes } = await admin
       .from("pagamento_intencao")
-      .select("id")
+      .select("id, metodo")
       .eq("user_id", user.id)
       .gte("criado_em", desde);
-    if ((recentes ?? []).length >= RATE_LIMIT_MAX) {
+    const cartao = ((recentes ?? []) as Array<{ metodo?: string | null }>)
+      .filter((r) => !ehMetodoSemCartao(r.metodo));
+    if (cartao.length >= RATE_LIMIT_MAX) {
       return reply(
         {
           error:
-            "Muitas tentativas de pagamento. Aguarde alguns minutos e tente novamente.",
+            "Muitas tentativas com cartão em pouco tempo. Por segurança, aguarde 15 minutos para tentar de novo com cartão, ou pague 1 mês com Pix agora: a aprovação é na hora.",
         },
         429,
       );

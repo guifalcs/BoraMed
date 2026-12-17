@@ -28,7 +28,8 @@ const CASES = process.argv[2]
     ];
 
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1280, height: 1600 } });
+// MOBILE=1 roda no viewport de iPhone (390x844) para revisar a recusa no celular.
+const page = await browser.newPage(process.env.MOBILE ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 } : { viewport: { width: 1280, height: 1600 } });
 page.on('console', (m) => {
   if (m.type() === 'error' && !/ERR_BLOCKED_BY_CLIENT|favicon/.test(m.text()))
     console.log('  [console.error]', m.text().slice(0, 300));
@@ -116,6 +117,27 @@ async function runCase({ holder, installments }) {
   if (outcome === 'recusa') {
     const txt = await page.locator('[data-testid="checkout-recusa"]').innerText();
     console.log('RECUSA →', txt.replace(/\n+/g, ' — '));
+    // RETRY=<titular>: mede se a recusa ficou visível e tenta de novo na mesma página.
+    if (process.env.RETRY) {
+      await page.waitForTimeout(1500);
+      const vis = await page.locator('[data-testid="checkout-recusa"]').evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        return { topo: Math.round(r.top), base: Math.round(r.bottom), janela: innerHeight, foco: document.activeElement?.tagName };
+      });
+      console.log('VISIBILIDADE →', JSON.stringify(vis), vis.topo >= 0 && vis.topo < vis.janela ? 'NA TELA' : 'FORA DA TELA');
+      await page.screenshot({ path: `${OUT}/caso-${holder}-viewport.png` });
+      const pagar = page.locator('#payment-brick-container').getByRole('button', { name: /^Pagar/ });
+      console.log('BOTÃO PAGAR habilitado →', await pagar.isEnabled());
+      await page.locator('#payment-brick-container input[name="HOLDER_NAME"]').fill(process.env.RETRY);
+      await pagar.click();
+      const r2 = await Promise.race([
+        page.waitForURL(/checkout\/status\//, { timeout: 60000 }).then(() => 'status-page'),
+        page.waitForTimeout(45000).then(() => 'sem mudança em 45s'),
+      ]);
+      await page.waitForTimeout(3000);
+      console.log('RETRY →', r2, '|', (await page.locator('body').innerText()).replace(/\n+/g, ' | ').slice(0, 200));
+      await page.screenshot({ path: `${OUT}/caso-${holder}-retry.png`, fullPage: true });
+    }
   } else {
     await page.waitForTimeout(4000); // polling/render da tela de status
     const txt = await page.locator('main, body').first().innerText();

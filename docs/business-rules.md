@@ -467,6 +467,8 @@ dela e mantém o contrato antigo (NULL para quem não paga).
   rate limit de 5 tentativas/15min por usuário **e por tipo de meio** (cartão
   x Pix/boleto: o teto existe contra card testing, então recusas no cartão
   nunca bloqueiam o Pix), bloqueio 409 com acesso ativo.
+  A assinatura (`mp-processar-assinatura`) segue a mesma regra: o teto conta
+  só tentativas de cartão e a mensagem do 429 aponta o Pix de 1 mês.
   Cada tentativa vira uma linha em `pagamento_intencao` (o frontend acompanha
   por polling; RLS "select own").
 * **Recusa de pagamento (nov/2026)**: ninguém pode ficar sem saber o motivo

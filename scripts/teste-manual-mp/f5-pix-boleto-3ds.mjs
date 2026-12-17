@@ -30,6 +30,7 @@ for (let i = 0; i < 4 && !logado; i++) {
 if (!logado) throw new Error('login falhou');
 console.log('LOGIN OK');
 
+page.on('response', (r) => { if (r.status() >= 400) console.log('HTTP', r.status(), r.url().replace(/public_key=[^&]+/, 'public_key=…').slice(0, 200)); });
 page.on('request', (r) => {
   if (r.url().includes('mp-processar-pagamento'))
     console.log('REQ BODY →', (r.postData() ?? '').slice(0, 1200));

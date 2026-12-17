@@ -99,8 +99,14 @@ export class TrocarCartaoModalComponent implements OnInit, OnDestroy {
         customization: {
           paymentMethods: { creditCard: 'all', maxInstallments: 1 },
           visual: {
+            // Só há cartão: abre o formulário direto, sem o toque no seletor.
+            defaultPaymentOption: { creditCardForm: true },
             // O fluxo não cobra nada; rotula o botão como troca, não "Pagar".
-            texts: { formSubmit: 'Salvar cartão' },
+            texts: {
+              formSubmit: 'Salvar cartão',
+              // O selo padrão do Brick dizia "Parcelamento disponível".
+              paymentMethods: { creditCardValueProp: 'Usado nas próximas cobranças' },
+            },
             style: {
               customVariables: { baseColor: '#2451D8', borderRadiusMedium: '12px' },
             },
