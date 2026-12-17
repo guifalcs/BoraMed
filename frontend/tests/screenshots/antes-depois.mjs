@@ -25,21 +25,24 @@ const roteiro = await import(pathToFileURL(resolve(roteiroArg)).href);
 const VIEWPORTS = {
   celular: { width: 390, height: 844, mobile: true },
   desktop: { width: 1280, height: 800, mobile: false },
+  // Celular pequeno (iPhone SE de 1ª geração, Androids de entrada): onde o texto aperta primeiro.
+  pequeno: { width: 320, height: 640, mobile: true },
 };
 const vp = VIEWPORTS[viewportArg];
 const lados = [
-  { rotulo: 'ANTES', url: process.env['ANTES_URL'] ?? 'http://localhost:4211' },
-  { rotulo: 'DEPOIS', url: process.env['DEPOIS_URL'] ?? 'http://localhost:4210' },
+  // ANTES_EMAIL/DEPOIS_EMAIL: um usuário por lado (ex.: demo × pior caso, skill break-ui).
+  { rotulo: process.env['ANTES_ROTULO'] ?? 'ANTES', url: process.env['ANTES_URL'] ?? 'http://localhost:4211', email: process.env['ANTES_EMAIL'] },
+  { rotulo: process.env['DEPOIS_ROTULO'] ?? 'DEPOIS', url: process.env['DEPOIS_URL'] ?? 'http://localhost:4210', email: process.env['DEPOIS_EMAIL'] },
 ];
 const saida = fileURLToPath(new URL('./out/antes-depois/', import.meta.url));
 const tmp = `${saida}tmp-${roteiro.nome}-${viewportArg}/`;
 await rm(tmp, { recursive: true, force: true });
 await mkdir(tmp, { recursive: true });
 
-async function logar(page, url) {
+async function logar(page, url, email) {
   await page.goto(`${url}/login`, { waitUntil: 'networkidle' });
   // Outro usuário do seed (ex.: sem assinatura, para ver o paywall): LOGIN_EMAIL=...
-  await page.getByLabel(/e-?mail/i).fill(process.env['LOGIN_EMAIL'] ?? 'flashcard-tester@boramed.com');
+  await page.getByLabel(/e-?mail/i).fill(email ?? process.env['LOGIN_EMAIL'] ?? 'flashcard-tester@boramed.com');
   await page.getByLabel(/senha/i).first().fill('Teste123!');
   await page.getByRole('button', { name: 'Entrar', exact: true }).click();
   await page.waitForURL(/dashboard/, { waitUntil: 'commit' });
@@ -87,7 +90,7 @@ const videos = await Promise.all(
   lados.map(async (lado) => {
     // Login fora da gravação: o vídeo começa já no dashboard.
     const auth = await browser.newContext({ viewport: vp, isMobile: vp.mobile, hasTouch: vp.mobile });
-    await logar(await auth.newPage(), lado.url);
+    await logar(await auth.newPage(), lado.url, lado.email);
     const storageState = await auth.storageState();
     await auth.close();
 
@@ -149,7 +152,7 @@ await browser.close();
 
 const fonte = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf';
 const rotulo = (txt) =>
-  `drawtext=fontfile=${fonte}:text=${txt}:x=(w-tw)/2:y=12:fontsize=22:fontcolor=0x0f172a`;
+  `drawtext=fontfile=${fonte}:text='${txt}':x=(w-tw)/2:y=12:fontsize=22:fontcolor=0x0f172a`;
 // Faixa branca em cima para o rótulo não cobrir a tela gravada.
 const faixa = 'pad=iw:ih+46:0:46:white';
 const destino = `${saida}${roteiro.nome}-${viewportArg}.mp4`;
@@ -159,7 +162,7 @@ execFileSync('ffmpeg', [
   '-ss', String(videos[0].corte), '-i', videos[0].arquivo,
   '-ss', String(videos[1].corte), '-i', videos[1].arquivo,
   '-filter_complex',
-  `[0:v]${faixa},${rotulo('ANTES')},pad=iw+16:ih:0:0:white[l];[1:v]${faixa},${rotulo('DEPOIS')}[r];[l][r]hstack=inputs=2:shortest=1,pad=ceil(iw/2)*2:ceil(ih/2)*2`,
+  `[0:v]${faixa},${rotulo(lados[0].rotulo)},pad=iw+16:ih:0:0:white[l];[1:v]${faixa},${rotulo(lados[1].rotulo)}[r];[l][r]hstack=inputs=2:shortest=1,pad=ceil(iw/2)*2:ceil(ih/2)*2`,
   '-c:v', 'libx264', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', destino,
 ]);
 await rm(tmp, { recursive: true, force: true });

@@ -195,7 +195,7 @@
 
 .perfil-competitivo-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
   margin-top: 0.75rem;
 }
@@ -310,7 +310,7 @@
 
 .perfil-conquistas-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0.75rem;
   margin-top: 1rem;
 }
@@ -361,6 +361,8 @@
 }
 
 .perfil-conquista-nome {
+  /* Card estreito: "Multidisciplinar" quebra com hífen, não no meio a seco. */
+  hyphens: auto;
   font-size: 0.75rem;
   font-weight: 700;
   line-height: 1.3;
@@ -525,7 +527,7 @@
 
 .dados-fields-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
 }
 
@@ -537,7 +539,7 @@
 
 .senha-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
 }
 
@@ -613,8 +615,11 @@
   align-items: center;
 }
 
+/* E-mail institucional não tem onde quebrar: sem isso alargava a coluna e
+   empurrava todos os campos para fora do card. */
 .perfil-email-readonly {
   margin: 0;
+  overflow-wrap: anywhere;
   min-height: 3rem;
   display: flex;
   align-items: center;
@@ -742,7 +747,7 @@
   }
 
   .dados-fields-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .dados-email-field {
@@ -750,7 +755,7 @@
   }
 
   .senha-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .perfil-nivel-card,
@@ -770,7 +775,7 @@
 
   .perfil-competitivo-grid,
   .perfil-conquistas-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   /* Terceira linha dos cards, parágrafo de privacidade e helper do e-mail:

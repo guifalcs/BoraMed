@@ -119,6 +119,7 @@
                 type="text"
                 autocomplete="name"
                 placeholder="Seu nome completo"
+                [maxlength]="80"
                 [required]="true"
                 [value]="nomeCompleto()"
                 [error]="nomeCompletoError()"

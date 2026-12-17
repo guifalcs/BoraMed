@@ -102,8 +102,10 @@
         </div>
 
         <div class="min-w-0">
-          <p class="text-3xl font-extrabold leading-tight text-[var(--color-text)]">
-            {{ formatNumber(nivelInfo().xp) }}<span class="ml-1 text-base font-bold text-[var(--color-text-muted)]">XP</span>
+          <!-- Celular pequeno com XP de veterano (248.930): a fonte acompanha a tela
+               e o "XP" desce de linha em vez de ser cortado na borda do card. -->
+          <p class="flex flex-wrap items-baseline gap-x-1 text-[clamp(1.375rem,7.5vw,1.875rem)] font-extrabold leading-tight text-[var(--color-text)]">
+            {{ formatNumber(nivelInfo().xp) }}<span class="text-base font-bold text-[var(--color-text-muted)]">XP</span>
           </p>
           <p class="mt-1 text-xs text-[var(--color-text-muted)]">
             Faltam <span class="font-bold text-violet-600">{{ formatNumber(nivelInfo().faltam) }} XP</span> para o nível {{ nivelInfo().nivel + 1 }}

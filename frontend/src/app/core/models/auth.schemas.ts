@@ -19,7 +19,7 @@ export type LoginInput = z.infer<typeof loginSchema>;
 
 export const signupSchema = z
   .object({
-    fullName: z.string().min(2, 'Nome muito curto').trim(),
+    fullName: z.string().trim().min(2, 'Nome muito curto').max(80, 'Nome muito longo (máx. 80 caracteres)'),
     email: emailField,
     password: strongPassword,
     confirmPassword: z.string(),

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-17 | Correção | Telas que aguentam nome longo, XP alto e muitos avisos
+
+- **Perfil:** e-mail longo não empurra mais os campos para fora do card; o card competitivo cabe em celular pequeno.
+- **Sino:** mostra o total real de avisos não lidos ("99+"), não mais no máximo 20.
+- **Início:** XP alto cabe no cartão de progresso em celular pequeno.
+- **Ranking:** nome longo em até 2 linhas, com o nome inteiro ao tocar.
+- **Conquistas:** palavra longa quebra com hífen.
+- **Nome completo:** limite de 80 caracteres no cadastro e no perfil.
+- Docs: `docs/ui/break-ui.md`; dados de teste em `frontend/tests/break-ui/pior-caso.sql`.
+
 ## 2026-12-17 | Melhoria | Celular com cara de app: toque e bordas do iPhone
 
 - **Hover só com mouse:** cards, botões, abas e perguntas do suporte não ficam mais com a cor/sombra de hover presa depois de tocados no celular (66 regras em 22 componentes).

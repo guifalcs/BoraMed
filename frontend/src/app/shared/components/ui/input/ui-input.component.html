@@ -23,6 +23,7 @@
         [autocomplete]="autocomplete()"
         [placeholder]="placeholder()"
         [required]="required()"
+        [attr.maxlength]="maxlength()"
         [attr.aria-invalid]="error() ? true : null"
         (input)="handleInput($event)"
       />
@@ -44,6 +45,7 @@
       [autocomplete]="autocomplete()"
       [placeholder]="placeholder()"
       [required]="required()"
+      [attr.maxlength]="maxlength()"
       [attr.aria-invalid]="error() ? true : null"
       (input)="handleInput($event)"
     />
