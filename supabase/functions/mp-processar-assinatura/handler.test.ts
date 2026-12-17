@@ -425,6 +425,33 @@ Deno.test("processar-assinatura: cartão recusado (4xx do MP) → 200 rejected +
   assertEquals(int?.status_detail, "card_rejected:cannot_process_card");
 });
 
+Deno.test("processar-assinatura: recusa genérica (CC_VAL_433) → busca o motivo real no pagamento de validação", async () => {
+  const db = baseDb();
+  const fn = ((input: string | URL | Request) => {
+    const url = String(input);
+    const busca = url.includes("/v1/payments/search");
+    return Promise.resolve({
+      ok: busca,
+      status: busca ? 200 : 400,
+      json: () =>
+        Promise.resolve(
+          busca
+            ? { results: [{ status: "rejected", status_detail: "cc_rejected_high_risk" }] }
+            : { message: "CC_VAL_433 Credit card validation has failed" },
+        ),
+    } as Response);
+  }) as typeof fetch;
+  const res = await handleProcessarAssinatura(
+    request(goodBody()),
+    makeDeps({ db, fetch: fn, now: NOW, caller: { id: "user-1", email: "aluno@boramed.com" } }),
+  );
+  const out = await res.json();
+  assertEquals(out.status, "rejected");
+  assertEquals(out.status_detail, "cc_rejected_high_risk");
+  const int = find(db, "pagamento_intencao", (r) => r.idempotency_key === ATTEMPT);
+  assertEquals(int?.status_detail, "cc_rejected_high_risk");
+});
+
 Deno.test("processar-assinatura: 5xx do MP → 502 e intenção volta a criada", async () => {
   const db = baseDb();
   const { fn } = captureFetch({ status: 500, body: {} });

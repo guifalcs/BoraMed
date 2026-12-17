@@ -487,6 +487,30 @@ Deno.test("webhook payment acesso_unico approved: concede acesso por N meses e r
   assertEquals(pag?.metodo_pagamento, "pix");
 });
 
+Deno.test("webhook payment rejeitado da validação de assinatura: grava o motivo real na intenção", async () => {
+  const REF = "54a367fa-8ac6-4c84-9601-2027735c0732";
+  const db = new FakeDb({
+    pagamento_intencao: [{
+      id: REF,
+      user_id: "user-9",
+      tipo: "assinatura",
+      status: "recusada",
+      status_detail: "card_rejected:cc_val_433_credit_card_validation_has_failed",
+    }],
+  });
+  const fetch = fakeFetch([
+    {
+      match: "/v1/payments/PAY-V",
+      body: { external_reference: REF, status: "rejected", status_detail: "cc_rejected_high_risk", metadata: {} },
+    },
+  ]);
+  const req = await signedWebhookRequest({ secret: SECRET, type: "payment", dataId: "PAY-V" });
+  const res = await handleWebhook(req, makeDeps({ db, fetch, now: NOW }));
+  assertEquals(res.status, 200);
+  assertEquals(find(db, "pagamento_intencao", (r) => r.id === REF)?.status_detail, "cc_rejected_high_risk");
+  assertEquals(db.rows("assinatura").length, 0);
+});
+
 Deno.test("webhook payment approved com concessão pendente (falha ao cancelar a recorrente) → 409 pede retry", async () => {
   const db = new FakeDb({
     plano: [{ id: "pl-sem", slug: "semestral" }],
