@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, HostListener, inject } from '@angular/core';
 import { ImageViewerService } from '../../../core/services/image-viewer.service';
+import { RetomaSaidaDirective } from '../../directives/retoma-saida.directive';
 
 /**
  * Overlay de imagem em tela cheia. Deve ser montado UMA vez no shell do dashboard,
@@ -8,6 +9,7 @@ import { ImageViewerService } from '../../../core/services/image-viewer.service'
  * ImageViewerService.
  */
 @Component({
+  imports: [RetomaSaidaDirective],
   selector: 'app-image-viewer',
   standalone: true,
   templateUrl: './image-viewer.component.html',

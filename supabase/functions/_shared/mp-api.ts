@@ -62,12 +62,14 @@ export async function mpPut(
   opts: MpClientOpts,
   path: string,
   payload: Record<string, unknown>,
+  extraHeaders?: Record<string, string>,
 ): Promise<MpPostResult> {
   const res = await opts.fetch(`${MP_API}${path}`, {
     method: 'PUT',
     headers: {
       Authorization: `Bearer ${opts.token}`,
       'Content-Type': 'application/json',
+      ...extraHeaders,
     },
     body: JSON.stringify(payload),
   });

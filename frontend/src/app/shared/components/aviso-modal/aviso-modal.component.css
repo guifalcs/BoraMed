@@ -68,3 +68,18 @@
   line-height: 1.6;
   white-space: pre-line;
 }
+
+/* Celular: sheet que sobe de baixo (alça de arrastar no template). */
+@media (max-width: 639px) {
+  .backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .modal {
+    max-height: 92dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 1rem 1rem 0 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}

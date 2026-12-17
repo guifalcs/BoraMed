@@ -177,6 +177,30 @@ Deno.test('gerenciar trocar_cartao: PUT com card_token_id, status local preserva
   assertEquals(find(db, 'assinatura', (r) => r.id === 'a1')?.status, 'authorized');
 });
 
+Deno.test('gerenciar trocar_cartao: repassa o Device ID no header X-meli-session-id', async () => {
+  const headers: Array<Record<string, string>> = [];
+  const fetchFn = ((_input: string | URL | Request, init?: RequestInit) => {
+    headers.push(init?.headers as Record<string, string>);
+    return Promise.resolve({
+      ok: true,
+      status: 200,
+      json: () => Promise.resolve({ status: 'authorized' }),
+    } as Response);
+  }) as typeof globalThis.fetch;
+  await handleGerenciarAssinatura(
+    request({ acao: 'trocar_cartao', card_token_id: 'tok-novo', device_id: 'armor.abc123' }),
+    makeDeps({ db: baseDb(), fetch: fetchFn, now: NOW, caller: { id: 'user-1' } }),
+  );
+  assertEquals(headers[0]['X-meli-session-id'], 'armor.abc123');
+
+  // Valor fora da whitelist nunca vai cru para o MP.
+  await handleGerenciarAssinatura(
+    request({ acao: 'trocar_cartao', card_token_id: 'tok-novo', device_id: 'x y\nInjetado: 1' }),
+    makeDeps({ db: baseDb(), fetch: fetchFn, now: NOW, caller: { id: 'user-1' } }),
+  );
+  assertEquals(headers[1]['X-meli-session-id'], undefined);
+});
+
 Deno.test('gerenciar trocar_cartao: cartão novo recusado (4xx) → 200 card_updated:false, assinatura intacta', async () => {
   const db = baseDb();
   const fetch = fakeFetch([{ match: '/preapproval/PRE-1', status: 400, body: { message: 'invalid card' } }]);

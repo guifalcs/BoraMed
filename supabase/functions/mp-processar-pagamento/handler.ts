@@ -179,7 +179,12 @@ export async function handleProcessarPagamento(req: Request, deps: Deps): Promis
     .maybeSingle();
   if (!plano) return reply({ error: 'plano não encontrado' }, 404);
   if (!plano.ativo) return reply({ error: 'plano inativo' }, 400);
-  if (plano.recorrente) return reply({ error: 'plano não é de pagamento único' }, 400);
+  // Plano recorrente (mensal): o cartão assina via mp-processar-assinatura;
+  // aqui só entra o Pix avulso (1 mês, sem renovação) — a saída para quem não
+  // tem cartão ou teve o cartão recusado.
+  if (plano.recorrente && fd.payment_method_id !== 'pix') {
+    return reply({ error: 'Neste plano, o cartão é por assinatura. Para pagar avulso, use o Pix.' }, 400);
+  }
 
   // 4. Bloqueia cobrança dupla enquanto houver acesso ativo.
   //    NÃO barra assinatura `paused` aqui: este é o pagamento ÚNICO (semestral,

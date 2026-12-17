@@ -11,6 +11,7 @@ import {
 import { NgStyle } from '@angular/common';
 import { Check, ChevronDown, LucideIconData } from 'lucide-angular';
 import { UiIconComponent } from '../icon/ui-icon.component';
+import { RetomaSaidaDirective } from '../../../directives/retoma-saida.directive';
 
 export interface SelectOption<T extends string | number = string | number> {
   value: T;
@@ -22,7 +23,7 @@ export interface SelectOption<T extends string | number = string | number> {
 @Component({
   selector: 'app-ui-select',
   standalone: true,
-  imports: [UiIconComponent, NgStyle],
+  imports: [RetomaSaidaDirective, UiIconComponent, NgStyle],
   templateUrl: './ui-select.component.html',
   styleUrl: './ui-select.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

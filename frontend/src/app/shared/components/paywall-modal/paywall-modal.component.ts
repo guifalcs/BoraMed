@@ -3,6 +3,8 @@ import { Router } from '@angular/router';
 import { Check, Sparkles, X } from 'lucide-angular';
 import { UiIconComponent } from '../ui/icon/ui-icon.component';
 import { PaywallService } from '../../../core/services/paywall.service';
+import { PuxadorSheetDirective } from '../../directives/puxador-sheet.directive';
+import { RetomaSaidaDirective } from '../../directives/retoma-saida.directive';
 
 /**
  * Modal de upsell disparado pelo `PaywallService`. Montado uma única vez no
@@ -15,7 +17,7 @@ import { PaywallService } from '../../../core/services/paywall.service';
 @Component({
   selector: 'app-paywall-modal',
   standalone: true,
-  imports: [UiIconComponent],
+  imports: [RetomaSaidaDirective, UiIconComponent, PuxadorSheetDirective],
   templateUrl: './paywall-modal.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

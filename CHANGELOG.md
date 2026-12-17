@@ -21,6 +21,33 @@ Medido em build de produção local, com celular lento simulado (CPU 4× mais le
 - **Safari:** sumiu uma faixa azul de 32 px entre a chamada final e o rodapé.
 - Sem mudança visual: posição de todos os elementos conferida antes e depois, no Chrome e no WebKit, em celular e desktop. Regras em `docs/ui/landing.md` ("Carga no celular").
 
+## 2026-12-17 | Correção | Gestos e janelas que podem ser interrompidos no meio
+
+- **Segurar e soltar não conta mais como arremesso:** arrastar a janela ou o flashcard até perto da metade, parar o dedo e soltar faz ela voltar. Antes, a janela fechava e o card se respondia sozinho.
+- **Pegar no meio do movimento:** a janela que ainda sobe ou o card que ainda volta param embaixo do dedo, sem pular.
+- **Flashcard arremessado:** a resposta vale no instante em que o dedo solta e o próximo card já aparece por baixo.
+- **Reabrir no meio do fechamento:** o sino, o menu do perfil, a gaveta de suporte e as janelas continuam de onde estavam. Antes piscavam ou voltavam do começo.
+- **Escape** fecha o menu do perfil e o sino.
+- Docs: `docs/ui/interrupt-ui.md`.
+## 2026-12-17 | Mudança | Plano mensal volta a ser assinatura
+
+- **Cartão assina:** Essencial Mensal e Avançado Mensal voltam a renovar todo mês no cartão, com cancelamento a qualquer momento em Minha assinatura.
+- **Pix continua no mensal:** paga 1 mês avulso, sem renovação. Quem tem o cartão recusado na assinatura recebe a opção "Pagar 1 mês com Pix" na mesma tela.
+- **Cupom:** vale no Pix do mensal; a assinatura no cartão cobra sempre o preço cheio.
+- **Quem já tem mensal avulso** segue com acesso até o fim do período; na renovação já entra no modelo novo.
+- **Semestral** não muda.
+- **Mercado Pago:** a assinatura é criada sem plano associado (os planos antigos eram da conta anterior) e a troca de cartão passa a enviar o Device ID, como o Mercado Pago recomenda.
+
+
+## 2026-12-17 | Melhoria | Celular com cara de iOS: barras de vidro, títulos grandes e gestos de arrastar
+
+- **Cabeçalho e barra de baixo** ficaram translúcidos, como no iPhone: o conteúdo passa borrado por trás ao rolar.
+- Quem pede menos transparência ou mais contraste no sistema continua vendo as barras brancas sólidas.
+- **Título grande** igual em todas as telas principais do celular (Simulados, Caderno, Histórico, Materiais, Perfil), como Flashcards e Competitivo já tinham; telas internas mantêm o título normal.
+- Títulos com letras um pouco mais juntas e quebra de linha equilibrada.
+- **Janelas que sobem de baixo:** no celular, o aviso de recurso pago, os avisos, a pesquisa rápida e o trocar cartão sobem de baixo e fecham arrastando a alça para baixo (um peteleco basta). No computador continuam no centro.
+- **Flashcards:** com a resposta à mostra, arraste o card para a direita para "Acertei" ou para a esquerda para "Errei". Um selo mostra para onde ele vai antes de soltar; os botões continuam valendo.
+- Docs: `docs/ui/apple-design.md`.
 ## 2026-12-17 | Infra | Mercado Pago passa para a conta do BoraMed
 
 - Os pagamentos saem da conta pessoal do Guilherme e passam a cair na conta aberta para o BoraMed (aplicação "BoraMed Pagamentos", `7920726988897770`).

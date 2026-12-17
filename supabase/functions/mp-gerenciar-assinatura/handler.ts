@@ -32,7 +32,7 @@ export async function handleGerenciarAssinatura(req: Request, deps: Deps): Promi
   if (callerError || !callerData.user) return reply({ error: 'unauthorized' }, 401);
   const user = callerData.user;
 
-  let body: { acao?: string; card_token_id?: string };
+  let body: { acao?: string; card_token_id?: string; device_id?: string };
   try {
     body = await req.json();
   } catch {
@@ -65,9 +65,16 @@ export async function handleGerenciarAssinatura(req: Request, deps: Deps): Promi
   const mp = { fetch: deps.fetch, token: mpToken };
 
   if (acao === 'trocar_cartao') {
-    const res = await mpPut(mp, `/preapproval/${assin.mp_preapproval_id}`, {
-      card_token_id: body.card_token_id,
-    });
+    // O MP pede o Device ID também na troca de cartão (mesmo header da criação).
+    const deviceId = typeof body.device_id === 'string' && /^[\w.:-]{1,256}$/.test(body.device_id)
+      ? body.device_id
+      : undefined;
+    const res = await mpPut(
+      mp,
+      `/preapproval/${assin.mp_preapproval_id}`,
+      { card_token_id: body.card_token_id },
+      deviceId ? { 'X-meli-session-id': deviceId } : undefined,
+    );
     if (!res.ok) {
       console.error('MP PUT preapproval (trocar_cartao) error:', res.status);
       // Recusa do novo cartão é resultado de negócio: a UI mostra a mensagem

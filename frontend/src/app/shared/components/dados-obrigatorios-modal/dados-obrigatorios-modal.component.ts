@@ -13,6 +13,7 @@ import { FACULDADE_UNIDADE_OPTIONS, type FaculdadeUnidade } from '../../../core/
 import { PERIODO_OPTIONS } from '../../../core/models/periodo';
 import { UiSelectComponent } from '../ui/select/ui-select.component';
 import { UiButtonComponent } from '../ui/button/ui-button.component';
+import { RetomaSaidaDirective } from '../../directives/retoma-saida.directive';
 
 // Gate obrigatório: sem botão de fechar, sem Esc, sem clique no backdrop.
 // Cobra só o que falta no perfil (unidade Afya e/ou período) e some sozinho
@@ -20,7 +21,7 @@ import { UiButtonComponent } from '../ui/button/ui-button.component';
 @Component({
   selector: 'app-dados-obrigatorios-modal',
   standalone: true,
-  imports: [UiSelectComponent, UiButtonComponent],
+  imports: [RetomaSaidaDirective, UiSelectComponent, UiButtonComponent],
   templateUrl: './dados-obrigatorios-modal.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

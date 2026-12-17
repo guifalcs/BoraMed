@@ -126,8 +126,7 @@ const JANELA_CARTAO_EM_ANALISE_MS = 15 * 60 * 1000;
             </div>
           </div>
 
-          <!-- Cupom de desconto (só pagamento único; a edge reconfere no pagamento) -->
-          @if (!plano()!.recorrente) {
+          <!-- Cupom de desconto (a edge reconfere no pagamento; no mensal vale só no Pix) -->
             <div class="mt-4 rounded-2xl border border-gray-200 bg-white p-4">
               @if (cupomAplicado(); as cod) {
                 <div class="flex items-center justify-between gap-3">
@@ -177,7 +176,6 @@ const JANELA_CARTAO_EM_ANALISE_MS = 15 * 60 * 1000;
                 }
               }
             </div>
-          }
 
           <!-- Pagamento anterior ainda em andamento: evita cobrança dupla -->
           @if (pendente(); as pend) {
@@ -235,7 +233,7 @@ const JANELA_CARTAO_EM_ANALISE_MS = 15 * 60 * 1000;
                           data-testid="pagar-com-pix"
                         >
                           <app-ui-icon [icon]="pixIcon" [size]="16" />
-                          {{ gerandoPix() ? 'Gerando Pix…' : 'Pagar com Pix (aprovação na hora)' }}
+                          {{ gerandoPix() ? 'Gerando Pix…' : rotuloPix() }}
                         </button>
                       }
                       @if (rec.ofertaMensal && planoMensalAlternativo()) {
@@ -253,6 +251,17 @@ const JANELA_CARTAO_EM_ANALISE_MS = 15 * 60 * 1000;
                 </div>
               </div>
             </div>
+          }
+
+          @if (plano()!.recorrente) {
+            <p class="mt-4 text-sm leading-relaxed text-gray-600" data-testid="nota-mensal">
+              @if (cupomAplicado()) {
+                O cupom vale no Pix, que libera 1 mês sem renovação. Para assinar no cartão, remova o cupom.
+              } @else {
+                No cartão, a assinatura renova todo mês e você cancela quando quiser. No Pix, você paga 1 mês,
+                sem renovação.
+              }
+            </p>
           }
 
           <!-- Container do Payment Brick (campos de cartão em iframes PCI do MP) -->
@@ -346,13 +355,13 @@ export class CheckoutComponent implements OnInit, OnDestroy {
     // Cupom aplicado antes nesta aba (ex.: voltando da tela de status após
     // uma recusa): reaplica ANTES de montar o Brick, para o valor já sair
     // com desconto. Inválido para este plano → descarta em silêncio.
-    if (!plano.recorrente) await this.restaurarCupomComPrazo();
+    await this.restaurarCupomComPrazo();
     await this.montarBrick(plano);
 
     // "Pagar com Pix" vindo da tela de status (recusa do cartão): gera o Pix
     // direto, sem o aluno ter de achar a aba Pix dentro do Brick. O parâmetro
     // sai da URL antes, para um reload não gerar outro Pix.
-    if (this.route.snapshot.queryParamMap.get('metodo') === QUERY_PAGAR_COM_PIX && !plano.recorrente) {
+    if (this.route.snapshot.queryParamMap.get('metodo') === QUERY_PAGAR_COM_PIX) {
       void this.router.navigate([], { relativeTo: this.route, queryParams: {}, replaceUrl: true });
       await this.pagarComPix();
     }
@@ -405,10 +414,10 @@ export class CheckoutComponent implements OnInit, OnDestroy {
     return null;
   }
 
-  /** Pix só faz sentido como saída de uma recusa de CARTÃO num plano de pagamento único. */
+  /** Pix só faz sentido como saída de uma recusa de CARTÃO (no mensal, vale 1 mês avulso). */
   private podeOfertarPix(metodoFalhou: string | null | undefined): boolean {
     const p = this.plano();
-    return !!p && !p.recorrente && (metodoFalhou == null || ehMetodoCartao(metodoFalhou));
+    return !!p && (metodoFalhou == null || ehMetodoCartao(metodoFalhou));
   }
 
   private podeOfertarMensal(statusDetail: string | null | undefined): boolean {
@@ -419,7 +428,7 @@ export class CheckoutComponent implements OnInit, OnDestroy {
   /** Plano mensal mais barato (sugerido quando falta limite no semestral). */
   planoMensalAlternativo(): Plano | null {
     const mensais = this.planos()
-      .filter((p) => p.frequency === 1 && p.frequency_type === 'months' && !p.recorrente)
+      .filter((p) => p.frequency === 1 && p.frequency_type === 'months')
       .sort((a, b) => a.preco_centavos - b.preco_centavos);
     return mensais[0] ?? null;
   }
@@ -450,7 +459,7 @@ export class CheckoutComponent implements OnInit, OnDestroy {
    */
   async pagarComPix(): Promise<void> {
     const p = this.plano();
-    if (!p || p.recorrente || this.gerandoPix()) return;
+    if (!p || this.gerandoPix()) return;
     this.gerandoPix.set(true);
     this.pendente.set(null);
     try {
@@ -475,6 +484,10 @@ export class CheckoutComponent implements OnInit, OnDestroy {
     window.location.reload();
   }
 
+  rotuloPix(): string {
+    return this.plano()?.recorrente ? 'Pagar 1 mês com Pix (aprovação na hora)' : 'Pagar com Pix (aprovação na hora)';
+  }
+
   descricaoPlano(): string {
     const p = this.plano();
     if (!p) return '';
@@ -486,7 +499,7 @@ export class CheckoutComponent implements OnInit, OnDestroy {
   notaPreco(): string {
     const p = this.plano();
     if (!p) return '';
-    if (p.recorrente) return 'por mês';
+    if (p.recorrente) return this.cupomAplicado() ? '1 mês no Pix, sem renovação' : 'por mês';
     const max = this.maxParcelas(p);
     return max > 1 ? `em até ${max}x sem juros` : 'pagamento único';
   }
@@ -623,10 +636,13 @@ export class CheckoutComponent implements OnInit, OnDestroy {
 
   private async montarBrick(plano: Plano): Promise<void> {
     this.montandoBrick.set(true);
-    // Recorrente (legado): só cartão em 1x. Pagamento único: cartão + Pix +
-    // boleto, parcelado conforme o período do plano (mensal 1x, semestral 6x).
+    // Mensal (recorrente): cartão assina em 1x e o Pix paga 1 mês avulso. Com
+    // cupom só o Pix aparece — a assinatura cobra sempre o preço cheio.
+    // Semestral: cartão + Pix + boleto, em até 6x.
     const paymentMethods = plano.recorrente
-      ? { creditCard: 'all', maxInstallments: 1 }
+      ? this.cupomAplicado()
+        ? { bankTransfer: 'all' }
+        : { creditCard: 'all', bankTransfer: 'all', maxInstallments: 1 }
       : {
           creditCard: 'all',
           bankTransfer: 'all',
@@ -676,7 +692,8 @@ export class CheckoutComponent implements OnInit, OnDestroy {
     this.recusa.set(null);
     // O aviso de pagamento em andamento NÃO sai aqui: se o cartão anterior
     // ainda está em análise, ele segue visível (e bloqueia a oferta de Pix).
-    if (plano.recorrente) {
+    // No mensal, só o cartão (que vem com token) vira assinatura; Pix é avulso.
+    if (plano.recorrente && data.formData.token) {
       await this.submeterAssinatura(plano, data.formData);
     } else {
       await this.submeterPagamento(plano, data.formData);
@@ -696,7 +713,7 @@ export class CheckoutComponent implements OnInit, OnDestroy {
         mensagem: res.error,
         // Teto de tentativas do CARTÃO (anti card testing): o Pix tem teto
         // próprio e continua disponível.
-        ofertaPix: res.status === 429 && ehCartao && !plano.recorrente && !this.pendente()?.cartao,
+        ofertaPix: res.status === 429 && ehCartao && !this.pendente()?.cartao,
         ofertaMensal: false,
       });
       throw new Error(res.error);
@@ -707,7 +724,7 @@ export class CheckoutComponent implements OnInit, OnDestroy {
         titulo: info.titulo,
         mensagem: info.mensagem,
         // Com um cartão anterior ainda em análise, Pix agora arrisca cobrança dupla.
-        ofertaPix: ehCartao && !plano.recorrente && !this.pendente()?.cartao,
+        ofertaPix: ehCartao && !this.pendente()?.cartao,
         ofertaMensal: ehCartao && plano.frequency > 1 && recusaPorLimite(res.status_detail),
       });
       throw new Error(res.status_detail ?? 'rejected');
@@ -733,12 +750,12 @@ export class CheckoutComponent implements OnInit, OnDestroy {
       formData.payer?.identification,
     );
     if (!res.ok) {
-      this.mostrarRecusa({ titulo: 'Não foi possível processar', mensagem: res.error, ofertaPix: false, ofertaMensal: false });
+      this.mostrarRecusa({ titulo: 'Não foi possível processar', mensagem: res.error, ofertaPix: !this.pendente()?.cartao, ofertaMensal: false });
       throw new Error(res.error);
     }
     if (res.status === 'rejected') {
       const info = mapStatusDetail(res.status_detail);
-      this.mostrarRecusa({ titulo: info.titulo, mensagem: info.mensagem, ofertaPix: false, ofertaMensal: false });
+      this.mostrarRecusa({ titulo: info.titulo, mensagem: info.mensagem, ofertaPix: !this.pendente()?.cartao, ofertaMensal: false });
       throw new Error(res.status_detail ?? 'rejected');
     }
     this.router.navigate(['/checkout/status', res.intencao_id]);

@@ -34,6 +34,7 @@ import { UpgradeBadgeComponent } from '../shared/components/upgrade-badge/upgrad
 import { UpgradeCardComponent } from '../shared/components/upgrade-card/upgrade-card.component';
 import type { PaywallContexto } from '../core/models/paywall.types';
 import type { NivelAcesso } from '../core/models/subscription.types';
+import { RetomaSaidaDirective } from '../shared/directives/retoma-saida.directive';
 
 interface NavItem {
   label: string;
@@ -69,7 +70,8 @@ interface NavItemEstado extends NavItem {
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, UiIconComponent, UiAvatarComponent, OnboardingTourComponent, ImpersonationBannerComponent, AvisoModalComponent, PesquisaModalComponent, NotificacoesSinoComponent, SuporteWidgetComponent, ImageViewerComponent, PaywallModalComponent, DadosObrigatoriosModalComponent, UpgradeBadgeComponent, UpgradeCardComponent],
+  host: { '(document:keydown.escape)': 'fecharMenu()' },
+  imports: [RetomaSaidaDirective, RouterOutlet, RouterLink, RouterLinkActive, UiIconComponent, UiAvatarComponent, OnboardingTourComponent, ImpersonationBannerComponent, AvisoModalComponent, PesquisaModalComponent, NotificacoesSinoComponent, SuporteWidgetComponent, ImageViewerComponent, PaywallModalComponent, DadosObrigatoriosModalComponent, UpgradeBadgeComponent, UpgradeCardComponent],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

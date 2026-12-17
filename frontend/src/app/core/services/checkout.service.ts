@@ -224,7 +224,11 @@ export class CheckoutService {
   /** Troca o cartão da assinatura mensal (Brick só-cartão → card token novo). */
   async trocarCartao(cardTokenId: string): Promise<{ ok: boolean; error?: string }> {
     const { data, error } = await this.supabase.functions.invoke('mp-gerenciar-assinatura', {
-      body: { acao: 'trocar_cartao', card_token_id: cardTokenId },
+      body: {
+        acao: 'trocar_cartao',
+        card_token_id: cardTokenId,
+        ...(this.deviceId() ? { device_id: this.deviceId() } : {}),
+      },
     });
     if (error) {
       return { ok: false, error: await this.mensagemErro(error, 'Não foi possível trocar o cartão.') };

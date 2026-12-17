@@ -1,6 +1,6 @@
 @if (aberto() && conteudo(); as texto) {
   <div
-    class="bm-modal fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
+    class="bm-modal fixed inset-0 z-[9999] flex items-end justify-center bg-black/50 p-0 backdrop-blur-sm sm:items-center sm:p-4"
     animate.leave="bm-modal-sai"
     (click)="fechar()"
     role="dialog"
@@ -8,9 +8,10 @@
     [attr.aria-label]="texto.titulo"
   >
     <div
-      class="bm-modal-card w-full max-w-md overflow-hidden rounded-2xl bg-[var(--color-surface)] shadow-xl"
+      class="bm-sheet-card relative max-h-[92dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-t-2xl bg-[var(--color-surface)] pb-[env(safe-area-inset-bottom,0px)] shadow-xl sm:overflow-hidden sm:rounded-2xl sm:pb-0"
       (click)="$event.stopPropagation()"
     >
+      <div class="bm-puxador bm-puxador--claro" appPuxadorSheet (puxou)="fechar()"></div>
       <!-- Cabeçalho no gradiente institucional -->
       <div class="relative px-6 py-6 text-white" [style.background]="GRADIENTE">
         <div class="pointer-events-none absolute inset-0" [style.background]="HIGHLIGHTS"></div>
