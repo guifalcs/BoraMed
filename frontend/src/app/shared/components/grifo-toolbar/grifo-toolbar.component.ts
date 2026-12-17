@@ -19,6 +19,7 @@ import {
 } from '../../utils/grifo';
 import { corDoTextoSobre, gerarEspectroGrifo } from '../../utils/grifo-cor';
 import { UiIconComponent } from '../ui/icon/ui-icon.component';
+import { RetomaSaidaDirective } from '../../directives/retoma-saida.directive';
 
 /**
  * Estojo de marca-texto flutuante da prova.
@@ -30,7 +31,7 @@ import { UiIconComponent } from '../ui/icon/ui-icon.component';
 @Component({
   selector: 'app-grifo-toolbar',
   standalone: true,
-  imports: [UiIconComponent],
+  imports: [RetomaSaidaDirective, UiIconComponent],
   templateUrl: './grifo-toolbar.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

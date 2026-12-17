@@ -12,11 +12,12 @@ import { NgStyle } from '@angular/common';
 import { Check, ChevronDown, LucideIconData } from 'lucide-angular';
 import { UiIconComponent } from '../icon/ui-icon.component';
 import type { SelectOption } from '../select/ui-select.component';
+import { RetomaSaidaDirective } from '../../../directives/retoma-saida.directive';
 
 @Component({
   selector: 'app-ui-multiselect',
   standalone: true,
-  imports: [UiIconComponent, NgStyle],
+  imports: [RetomaSaidaDirective, UiIconComponent, NgStyle],
   templateUrl: './ui-multiselect.component.html',
   styleUrl: './ui-multiselect.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

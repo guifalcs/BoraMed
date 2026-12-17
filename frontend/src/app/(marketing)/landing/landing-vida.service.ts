@@ -198,20 +198,38 @@ export class LandingVida implements OnDestroy {
       quadro ||= win.requestAnimationFrame(move);
     });
 
+    // Só quem está perto da tela é medido: medir dentro de uma seção ainda não montada
+    // (`content-visibility`) obrigaria o navegador a montá-la, e a baixar a gravura dela.
+    const perto = new Set<HTMLElement>();
     let rolando = 0;
     const rola = () => {
       rolando = 0;
       luzes?.style.setProperty('--s', win.scrollY.toFixed(0));
       // lê todas as medidas antes de escrever: intercalar força um recálculo de estilo por elemento
-      const caixas = comRolagem.map((e) => e.parentElement?.getBoundingClientRect());
-      comRolagem.forEach((e, i) => {
+      const vez = [...perto];
+      const caixas = vez.map((e) => e.parentElement?.getBoundingClientRect());
+      vez.forEach((e, i) => {
         const r = caixas[i];
-        if (!r || r.bottom < -300 || r.top > win.innerHeight + 300) return;
+        if (!r) return;
         const desvio = (r.top + r.height / 2 - win.innerHeight / 2) * Number(e.dataset['p']);
         e.style.transform = `translateY(${desvio.toFixed(1)}px)`;
       });
     };
-    this.ouve('scroll', () => (rolando ||= win.requestAnimationFrame(rola)));
+    const agenda = () => (rolando ||= win.requestAnimationFrame(rola));
+    this.ouve('scroll', agenda);
+    for (const e of comRolagem) {
+      if (!e.parentElement) continue;
+      this.enquantoVisivel(
+        e.parentElement,
+        (visivel) => {
+          if (visivel) agenda();
+          if (visivel) perto.add(e);
+          else perto.delete(e);
+        },
+        0,
+        '300px 0px',
+      );
+    }
     rola();
   }
 
@@ -270,6 +288,7 @@ export class LandingVida implements OnDestroy {
       quadro ||= win.requestAnimationFrame(() => {
         quadro = 0;
         for (const b of bolhas) {
+          if (b.closest('.fora')) continue; // seção longe da tela: medir a faria ser montada
           const r = b.getBoundingClientRect();
           if (!r.width || r.bottom < 0 || r.top > win.innerHeight) continue;
           const dx = this.ponteiro.x - r.left - r.width / 2;

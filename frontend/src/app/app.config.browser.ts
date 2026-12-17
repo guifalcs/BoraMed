@@ -1,14 +1,13 @@
 import { ErrorHandler, mergeApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { environment } from '../environments/environment';
 import { appConfig } from './app.config';
+import { sentry } from './core/sentry';
 
 class SentryErrorHandler implements ErrorHandler {
   handleError(error: unknown): void {
     console.error(error);
     if (environment.sentryDsn) {
-      void import('@sentry/angular').then(({ createErrorHandler }) => {
-        createErrorHandler().handleError(error);
-      });
+      void sentry().then(({ createErrorHandler }) => createErrorHandler().handleError(error));
     }
   }
 }

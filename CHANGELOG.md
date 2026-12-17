@@ -19,6 +19,46 @@ Resultado da bateria de testes no sandbox do Mercado Pago (cartão avulso, assin
 - **Recusa anterior da assinatura:** ao voltar ao checkout, o aviso mostra o motivo específico.
 
 
+## 2026-12-17 | Melhoria | Barra de carregamento do topo não pisca à toa
+
+- A barra só aparece quando o carregamento passa de 200ms. As navegações rápidas não piscam mais; nas lentas ela continua aparecendo.
+- Docs: `docs/ui/remove-animations.md`.
+
+## 2026-12-17 | Melhoria | Menos animação decorativa na área do aluno
+
+- O gradiente do topo do início e o brilho dos cards de números não correm mais em laço.
+- O anel de nível e as barras de evolução das notas aparecem prontos, sem se redesenhar do zero.
+- Removidas animações sem uso do CSS global.
+- Docs: `docs/ui/remove-animations.md`.
+## 2026-12-17 | Melhoria | Landing carrega mais rápido no celular
+
+Medido em build de produção local, com celular lento simulado (CPU 4× mais lenta, 4G lento), mediana de rodadas intercaladas antes e depois:
+
+| | Antes | Depois |
+| --- | --- | --- |
+| Lighthouse celular (nota de desempenho) | 66 | 82 |
+| Maior elemento na tela (LCP, Lighthouse) | 5,7 s | 3,8 s |
+| Página pronta para uso (TTI, Lighthouse) | 7,9 s | 4,2 s |
+| Peso baixado na carga | 1.051 kB | 489 kB |
+| JavaScript baixado na carga | 593 kB | 312 kB |
+| Trabalho do navegador nos primeiros 9 s | 4,1 s | 2,3 s |
+
+- **Seção longe da tela não é montada** (`content-visibility`): o navegador deixava de recalcular a página inteira a cada fonte que chegava, e as gravuras das seções de baixo (260 kB) só baixam quando a pessoa rola até perto.
+- **Visitante sem sessão não baixa o cliente do Supabase** para descobrir que não está logado: a hero ganhava vida só depois desse download (entre 4,2 e 5,0 s no celular lento; agora entre 2,1 e 2,5 s). Quem tem sessão segue sendo levado ao painel como antes.
+- **O painel não é mais pré-carregado para visitante** (uns 160 kB): só para quem tem sessão ou está no login ou no cadastro.
+- **Sentry liga depois da carga**, com o navegador ocioso. Erro que aconteça antes liga na hora e é reportado.
+- **A fonte Inter não baixa mais na landing** (48 kB que nenhum texto usava).
+- **Safari:** sumiu uma faixa azul de 32 px entre a chamada final e o rodapé.
+- Sem mudança visual: posição de todos os elementos conferida antes e depois, no Chrome e no WebKit, em celular e desktop. Regras em `docs/ui/landing.md` ("Carga no celular").
+
+## 2026-12-17 | Correção | Gestos e janelas que podem ser interrompidos no meio
+
+- **Segurar e soltar não conta mais como arremesso:** arrastar a janela ou o flashcard até perto da metade, parar o dedo e soltar faz ela voltar. Antes, a janela fechava e o card se respondia sozinho.
+- **Pegar no meio do movimento:** a janela que ainda sobe ou o card que ainda volta param embaixo do dedo, sem pular.
+- **Flashcard arremessado:** a resposta vale no instante em que o dedo solta e o próximo card já aparece por baixo.
+- **Reabrir no meio do fechamento:** o sino, o menu do perfil, a gaveta de suporte e as janelas continuam de onde estavam. Antes piscavam ou voltavam do começo.
+- **Escape** fecha o menu do perfil e o sino.
+- Docs: `docs/ui/interrupt-ui.md`.
 ## 2026-12-17 | Mudança | Plano mensal volta a ser assinatura
 
 - **Cartão assina:** Essencial Mensal e Avançado Mensal voltam a renovar todo mês no cartão, com cancelamento a qualquer momento em Minha assinatura.

@@ -22,6 +22,7 @@ import { Router } from '@angular/router';
 import { AppNotificacaoService } from '../../../core/services/app-notification.service';
 import { UiIconComponent } from '../ui/icon/ui-icon.component';
 import type { AppNotificacao, AppNotificacaoTipo } from '../../../core/models/app-notification.types';
+import { RetomaSaidaDirective } from '../../directives/retoma-saida.directive';
 
 interface TipoConfig {
   icon: LucideIconData;
@@ -58,7 +59,7 @@ const VIEWPORT_MARGIN = 8;
 @Component({
   selector: 'app-notificacoes-sino',
   standalone: true,
-  imports: [UiIconComponent],
+  imports: [RetomaSaidaDirective, UiIconComponent],
   templateUrl: './notificacoes-sino.component.html',
   styleUrl: './notificacoes-sino.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -236,6 +237,11 @@ export class NotificacoesSinoComponent implements OnInit {
   protected formatarData(iso: string): string {
     const d = new Date(iso);
     return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
+  }
+
+  @HostListener('document:keydown.escape')
+  protected onEscape(): void {
+    if (this.aberto()) this.fechar();
   }
 
   @HostListener('document:click', ['$event'])

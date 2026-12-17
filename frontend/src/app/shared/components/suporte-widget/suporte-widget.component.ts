@@ -27,13 +27,14 @@ import {
   SUPORTE_ANEXOS_MAX_FILES,
   SuporteService,
 } from '../../../core/services/suporte.service';
+import { RetomaSaidaDirective } from '../../directives/retoma-saida.directive';
 
 type Aba = 'nova' | 'solicitacoes' | 'faq';
 
 @Component({
   selector: 'app-suporte-widget',
   standalone: true,
-  imports: [FormsModule, NgClass, UiIconComponent],
+  imports: [RetomaSaidaDirective, FormsModule, NgClass, UiIconComponent],
   templateUrl: './suporte-widget.component.html',
   styleUrl: './suporte-widget.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -21,6 +21,15 @@
   background-size: 40% 100%;
   background-repeat: no-repeat;
   animation: nav-progress-slide 1s ease-in-out infinite;
+  /* Só aparece se o carregamento passar de 200ms: as navegações rápidas
+     (a maioria, 6–50ms) não piscam uma barra que some no quadro seguinte. */
+  transition: opacity 150ms var(--ease-out) 200ms;
+}
+
+@starting-style {
+  .nav-progress {
+    opacity: 0;
+  }
 }
 
 @keyframes nav-progress-slide {

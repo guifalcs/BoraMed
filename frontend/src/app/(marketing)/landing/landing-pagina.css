@@ -248,6 +248,30 @@
   width: min(1160px, 100% - 2 * clamp(20px, 4vw, 56px));
   margin: 0 auto;
 }
+/* Seção longe da tela não é montada: estilo, layout, pintura e o download das gravuras ficam para
+   quando ela chega perto. No celular, a página inteira era recalculada a cada pedaço de HTML e a
+   cada fonte que chegava. A altura é um palpite (a média das seções, sem o respiro; no celular elas são
+   mais altas, ver landing-celular.css); depois de montada o navegador lembra a real (`auto`). */
+.lp main > section,
+.lp main > * > section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}
+/* Com destino certo (âncora clicada ou `#id` na URL) monta tudo: com alturas de palpite a rolagem cairia fora do lugar. */
+.lp.inteira main > section,
+.lp.inteira main > * > section,
+.lp:has(:target) main > section,
+.lp:has(:target) main > * > section {
+  content-visibility: visible;
+  contain: layout style paint;
+}
+/* Seção adiada recorta o que sai dela, e a gravura dos gabaritos, com a paralaxe, passa da borda de baixo
+   (até uns 60 px em tela alta e estreita). A caixa da seção desce 96 px por baixo da seguinte; a margem
+   negativa devolve o lugar, então nada muda de posição. */
+.lp #gabaritos {
+  padding-bottom: calc(clamp(72px, 9vw, 128px) + 96px);
+  margin-bottom: -96px;
+}
 .lp .sec {
   position: relative;
   padding: clamp(72px, 9vw, 128px) 0;

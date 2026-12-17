@@ -15,6 +15,7 @@ import type {
   RespostaItemInput,
 } from '../../../core/models/pesquisa.types';
 import { PuxadorSheetDirective } from '../../directives/puxador-sheet.directive';
+import { RetomaSaidaDirective } from '../../directives/retoma-saida.directive';
 
 interface ValorResposta {
   texto: string;
@@ -34,7 +35,7 @@ const VALOR_VAZIO: ValorResposta = { texto: '', numero: null, opcaoIds: [] };
 @Component({
   selector: 'app-pesquisa-modal',
   standalone: true,
-  imports: [UiIconComponent, PuxadorSheetDirective],
+  imports: [RetomaSaidaDirective, UiIconComponent, PuxadorSheetDirective],
   templateUrl: './pesquisa-modal.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
