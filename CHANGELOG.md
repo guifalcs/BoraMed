@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-12-17 | Mudança | Parcelamento sem juros passa a ser em até 3x
+
+- **Semestral no cartão:** o parcelamento máximo cai de 6x para 3x, no checkout e na validação do servidor.
+- **Textos:** página de planos, landing, FAQ e descrição dos planos passam a dizer "em até 3x sem juros" (com o valor da parcela em 3x).
+- **Mensal** segue à vista (assinatura no cartão ou Pix de 1 mês).
+
+## 2026-12-17 | Correção | Checkout: saídas claras em todos os erros de pagamento
+
+Resultado da bateria de testes no sandbox do Mercado Pago (cartão avulso, assinatura, Pix, boleto e 3DS, no computador e no celular).
+
+- **Verificação do banco (3DS) que não abre:** a tela mostrava dois erros empilhados e nenhum botão. Agora explica que nada foi cobrado e oferece "Pagar com Pix agora" e "Tentar novamente".
+- **Plano mensal:** o selo do cartão dizia "Parcelamento disponível"; passa a dizer "Assinatura mensal, cancele quando quiser". Com cupom, o Pix já abre selecionado e o resumo deixa de falar em assinatura.
+- **Limite de tentativas na assinatura:** passa a contar só tentativas de cartão e a mensagem aponta o Pix de 1 mês (antes dizia só para aguardar).
+- **Pix que falha ao ser gerado:** mensagem própria com botão para tentar de novo (antes mandava conferir o CPF do cartão).
+- **Pix expirado:** o botão "Gerar novo Pix" gera o código direto, sem voltar ao formulário.
+- **Trocar cartão:** o formulário abre direto no cartão e o selo deixa de falar em parcelamento.
+- **Recusa anterior da assinatura:** ao voltar ao checkout, o aviso mostra o motivo específico.
+
+
 ## 2026-12-17 | Melhoria | Barra de carregamento do topo não pisca à toa
 
 - A barra só aparece quando o carregamento passa de 200ms. As navegações rápidas não piscam mais; nas lentas ela continua aparecendo.

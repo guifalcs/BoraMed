@@ -2,6 +2,9 @@
 // na tela Minha Assinatura: o que aparece e o que acontece ao clicar Cancelar.
 import { chromium } from '../../frontend/node_modules/playwright/index.mjs';
 
+// Frontend local (outra sessão pode estar na 4200): BASE=http://localhost:4290
+const BASE = process.env.BASE ?? 'http://localhost:4200';
+
 const OUT = process.env.OUT_DIR ?? '.';
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 1400 } });
@@ -10,17 +13,17 @@ page.on('response', async (r) => {
     console.log('EDGE →', r.status(), (await r.text().catch(() => '')).slice(0, 200));
 });
 
-await page.goto('http://localhost:4200/login', { waitUntil: 'networkidle' });
+await page.goto(`${BASE}/login`, { waitUntil: 'networkidle' });
 let ok = false;
 for (let i = 0; i < 4 && !ok; i++) {
-  await page.getByLabel(/e-?mail/i).fill(process.env.EMAIL ?? 'teste@boramed.com');
+  await page.locator('input[type="email"]').fill(process.env.EMAIL ?? 'teste@boramed.com');
   await page.locator('input[type="password"]').fill('Teste123!');
-  await page.getByRole('button', { name: 'Entrar', exact: true }).click();
+  await page.locator('button[type="submit"]').click();
   ok = await page.waitForURL((u) => !/\/login/.test(String(u)), { timeout: 15000 }).then(() => true).catch(() => false);
 }
 if (!ok) throw new Error('login falhou');
 
-await page.goto('http://localhost:4200/dashboard/assinatura');
+await page.goto(`${BASE}/dashboard/assinatura`);
 await page.waitForTimeout(4000);
 console.log('TELA:', (await page.locator('body').innerText()).replace(/\n+/g, ' | ').slice(0, 900));
 await page.screenshot({ path: `${OUT}/manual-mensal-tela.png`, fullPage: true });

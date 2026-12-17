@@ -40,8 +40,8 @@ export const PRECOS_LANDING: Record<CicloLanding, Record<PlanoLanding, Preco>> =
   },
   semestral: {
     gratis: GRATIS,
-    essencial: { valor: '13,90', obs: 'R$ 83,40 no semestre, em até 6x sem juros.', de: '23,90' },
-    avancado: { valor: '49,90', obs: 'R$ 299,40 no semestre, em até 6x sem juros.', de: '69,90' },
+    essencial: { valor: '13,90', obs: 'R$ 83,40 no semestre, em até 3x sem juros.', de: '23,90' },
+    avancado: { valor: '49,90', obs: 'R$ 299,40 no semestre, em até 3x sem juros.', de: '69,90' },
   },
 };
 

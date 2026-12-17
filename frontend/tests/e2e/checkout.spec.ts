@@ -148,6 +148,11 @@ window.MercadoPago = class {
           div.setAttribute('data-testid', 'stub-status-screen');
           div.textContent = 'Challenge 3DS (stub)';
           el.appendChild(div);
+          // creq 'falha': simula o challenge que não abre (o Brick chama onError).
+          if (settings.initialization?.additionalInfo?.creq === 'falha') {
+            settings.callbacks.onError({ message: 'Failed to get payment data' });
+            return { unmount: () => {} };
+          }
         }
         if (settings.callbacks && settings.callbacks.onReady) settings.callbacks.onReady();
         return { unmount: () => {} };
@@ -246,7 +251,7 @@ const intencaoBase = {
   mp_payment_id: '999',
   valor_centavos: 29940,
   metodo: 'master',
-  parcelas: 6,
+  parcelas: 3,
   status: 'pendente',
   status_detail: null,
   expira_em: null,
@@ -780,6 +785,40 @@ test.describe('Checkout embutido (/checkout/:plano)', () => {
 
     await expect(page.getByRole('heading', { name: /Confirmação do seu banco/i })).toBeVisible({ timeout: 10_000 });
     await expect(page.getByTestId('stub-status-screen')).toBeVisible({ timeout: 10_000 });
+  });
+
+  test('3DS que não abre → saídas claras (Pix e tentar de novo), sem o erro genérico do Brick', async ({ page }) => {
+    await setupCheckout(page, '/checkout/semestral', {
+      intencao: () => ({
+        ...intencaoBase,
+        status: 'pendente',
+        status_detail: 'pending_challenge',
+      }),
+      extraRoutes: async (p) => {
+        await p.route('**/functions/v1/mp-processar-pagamento**', (route) => {
+          void route.fulfill({
+            status: 200,
+            contentType: 'application/json',
+            body: JSON.stringify({
+              intencao_id: 'int-e2e-1',
+              payment_id: '999',
+              status: 'pending',
+              status_detail: 'pending_challenge',
+              three_ds: { external_resource_url: 'https://acs.banco.com/challenge', creq: 'falha' },
+            }),
+          });
+        });
+      },
+    });
+
+    await expect(page.getByTestId('stub-pagar')).toBeVisible({ timeout: 10_000 });
+    await page.getByTestId('stub-pagar').click();
+
+    await expect(page.getByRole('heading', { name: /Confirmação do seu banco/i })).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByTestId('tres-ds-falhou')).toContainText('nenhum valor foi cobrado', { timeout: 10_000 });
+    await expect(page.getByTestId('stub-status-screen')).toBeHidden();
+    await expect(page.getByTestId('status-pagar-com-pix')).toBeVisible();
+    await expect(page.getByTestId('tentar-novamente')).toBeVisible();
   });
 
   test('pagamento em análise (pending_contingency) → estado pendente informativo', async ({ page }) => {

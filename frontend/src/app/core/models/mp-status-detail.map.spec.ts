@@ -52,6 +52,12 @@ describe('mapStatusDetail', () => {
     expect(mapStatusDetail('mp_request_error:2067').titulo).toBe('Não foi possível processar');
   });
 
+  it('cartão sem suporte a recorrência tem mensagem própria (não a genérica)', () => {
+    const info = mapStatusDetail('card_rejected:unsupported_credit_card_for_recurring_payment');
+    expect(info.titulo).toBe('Este cartão não aceita assinatura');
+    expect(info.mensagem).toContain('Pix');
+  });
+
   it('código desconhecido, vazio ou nulo cai no fallback com saída pelo Pix', () => {
     for (const d of ['cc_rejected_codigo_novo_do_mp', '', null, undefined]) {
       const info = mapStatusDetail(d);

@@ -252,6 +252,26 @@ Deno.test("processar-assinatura: rate limit 5/15min → 429", async () => {
   assertEquals(res.status, 429);
 });
 
+Deno.test("processar-assinatura: Pix avulso recente não conta no teto de cartão", async () => {
+  const recentes = Array.from({ length: 5 }, (_, i) => ({
+    id: `int-${i}`,
+    user_id: "user-1",
+    metodo: "pix",
+    idempotency_key: `00000000-0000-0000-0000-00000000000${i}`,
+    criado_em: new Date(NOW.getTime() - 60 * 1000).toISOString(),
+  }));
+  const res = await handleProcessarAssinatura(
+    request(goodBody()),
+    makeDeps({
+      db: baseDb({ pagamento_intencao: recentes }),
+      fetch: captureFetch({ body: authorizedPre }).fn,
+      now: NOW,
+      caller: { id: "user-1", email: "aluno@boramed.com" },
+    }),
+  );
+  assertEquals(res.status, 200);
+});
+
 Deno.test("processar-assinatura authorized: payload correto (preço do banco, status authorized, e-mail da conta), assinatura criada", async () => {
   const db = baseDb();
   const { fn, calls } = captureFetch({ body: authorizedPre });

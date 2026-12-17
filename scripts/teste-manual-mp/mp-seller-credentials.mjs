@@ -10,7 +10,11 @@ import { dirname } from 'node:path';
 const OUT = dirname(fileURLToPath(import.meta.url));
 const APP_ID = process.env.MP_SELLER_APP_ID ?? '908829636068202';
 
-const browser = await chromium.launch({ args: ['--disable-blink-features=AutomationControlled'] });
+// HEADED=1: o MP às vezes pede a senha de novo nesta página; o humano resolve na janela.
+const browser = await chromium.launch({
+  headless: !process.env.HEADED,
+  args: ['--disable-blink-features=AutomationControlled'],
+});
 const ctx = await browser.newContext({
   viewport: { width: 1366, height: 900 },
   locale: 'pt-BR',
@@ -22,6 +26,9 @@ await page.goto(`https://www.mercadopago.com.br/developers/panel/app/${APP_ID}/c
   waitUntil: 'domcontentloaded',
   timeout: 60000,
 });
+if (process.env.HEADED) {
+  await page.waitForURL(/panel\/app\/\d+\/credentials\/production/, { timeout: 300000 }).catch(() => {});
+}
 await page.waitForTimeout(6000);
 console.log('URL:', page.url());
 

@@ -24,7 +24,7 @@ const planoMocks = [
     id: 'plano-essencial-semestral-1',
     slug: 'essencial-semestral',
     nome: 'Essencial Semestral',
-    descricao: 'Acesso aos treinos nacionais por 6 meses. Pague em até 6x sem juros.',
+    descricao: 'Acesso aos treinos nacionais por 6 meses. Pague em até 3x sem juros.',
     preco_centavos: 8340,
     moeda: 'BRL',
     frequency: 6,

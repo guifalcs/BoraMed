@@ -3,6 +3,9 @@
 // APRO em 6x (aprovado → /checkout/status). MP TEST real, sem mocks.
 import { chromium } from '../../frontend/node_modules/playwright/index.mjs';
 
+// Frontend local (outra sessão pode estar na 4200): BASE=http://localhost:4290
+const BASE = process.env.BASE ?? 'http://localhost:4200';
+
 const OUT = process.env.OUT_DIR ?? '.';
 // Mastercard de teste MLB por padrão. Com credenciais do vendedor de teste o
 // BIN 503143 não resolve — use Visa: CARD='4235 6477 2802 5682' (ou 4509 9535
@@ -25,19 +28,20 @@ const CASES = process.argv[2]
     ];
 
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1280, height: 1600 } });
+// MOBILE=1 roda no viewport de iPhone (390x844) para revisar a recusa no celular.
+const page = await browser.newPage(process.env.MOBILE ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 } : { viewport: { width: 1280, height: 1600 } });
 page.on('console', (m) => {
   if (m.type() === 'error' && !/ERR_BLOCKED_BY_CLIENT|favicon/.test(m.text()))
     console.log('  [console.error]', m.text().slice(0, 300));
 });
 
 // Login (retry: SSR pode ainda não ter hidratado no primeiro clique)
-await page.goto('http://localhost:4200/login', { waitUntil: 'networkidle' });
+await page.goto(`${BASE}/login`, { waitUntil: 'networkidle' });
 let logado = false;
 for (let i = 0; i < 4 && !logado; i++) {
-  await page.getByLabel(/e-?mail/i).fill(EMAIL);
+  await page.locator('input[type="email"]').fill(EMAIL);
   await page.locator('input[type="password"]').fill('Teste123!');
-  await page.getByRole('button', { name: 'Entrar', exact: true }).click();
+  await page.locator('button[type="submit"]').click();
   logado = await page
     .waitForURL((u) => !/\/login/.test(u.pathname ?? String(u)), { timeout: 15000 })
     .then(() => true)
@@ -63,7 +67,7 @@ async function fillSecureField(frameName, selectorCandidates, value) {
 
 async function runCase({ holder, installments }) {
   console.log(`\n=== CASO ${holder}${installments ? ` (${installments}x)` : ''} ===`);
-  await page.goto(`http://localhost:4200/checkout/${process.env.PLANO ?? 'semestral'}`);
+  await page.goto(`${BASE}/checkout/${process.env.PLANO ?? 'semestral'}`);
   await page.waitForSelector('#payment-brick-container iframe', { timeout: 30000 });
   await page.getByText('Cartão de crédito', { exact: false }).first().click();
   await page.waitForSelector('#payment-brick-container input[name="HOLDER_NAME"]', { timeout: 15000 });
@@ -102,7 +106,8 @@ async function runCase({ holder, installments }) {
   }
 
   await page.screenshot({ path: `${OUT}/caso-${holder}-preenchido.png`, fullPage: true });
-  await page.getByRole('button', { name: /^Pagar/ }).click();
+  // Escopo no Brick: o banner de recusa também tem um botão "Pagar … com Pix".
+  await page.locator('#payment-brick-container').getByRole('button', { name: /^Pagar/ }).click();
 
   const outcome = await Promise.race([
     page.waitForURL(/checkout\/status\//, { timeout: 60000 }).then(() => 'status-page'),
@@ -112,6 +117,27 @@ async function runCase({ holder, installments }) {
   if (outcome === 'recusa') {
     const txt = await page.locator('[data-testid="checkout-recusa"]').innerText();
     console.log('RECUSA →', txt.replace(/\n+/g, ' — '));
+    // RETRY=<titular>: mede se a recusa ficou visível e tenta de novo na mesma página.
+    if (process.env.RETRY) {
+      await page.waitForTimeout(1500);
+      const vis = await page.locator('[data-testid="checkout-recusa"]').evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        return { topo: Math.round(r.top), base: Math.round(r.bottom), janela: innerHeight, foco: document.activeElement?.tagName };
+      });
+      console.log('VISIBILIDADE →', JSON.stringify(vis), vis.topo >= 0 && vis.topo < vis.janela ? 'NA TELA' : 'FORA DA TELA');
+      await page.screenshot({ path: `${OUT}/caso-${holder}-viewport.png` });
+      const pagar = page.locator('#payment-brick-container').getByRole('button', { name: /^Pagar/ });
+      console.log('BOTÃO PAGAR habilitado →', await pagar.isEnabled());
+      await page.locator('#payment-brick-container input[name="HOLDER_NAME"]').fill(process.env.RETRY);
+      await pagar.click();
+      const r2 = await Promise.race([
+        page.waitForURL(/checkout\/status\//, { timeout: 60000 }).then(() => 'status-page'),
+        page.waitForTimeout(45000).then(() => 'sem mudança em 45s'),
+      ]);
+      await page.waitForTimeout(3000);
+      console.log('RETRY →', r2, '|', (await page.locator('body').innerText()).replace(/\n+/g, ' | ').slice(0, 200));
+      await page.screenshot({ path: `${OUT}/caso-${holder}-retry.png`, fullPage: true });
+    }
   } else {
     await page.waitForTimeout(4000); // polling/render da tela de status
     const txt = await page.locator('main, body').first().innerText();
