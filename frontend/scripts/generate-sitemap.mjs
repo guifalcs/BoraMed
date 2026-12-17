@@ -8,8 +8,8 @@
 import { readFile, writeFile } from 'fs/promises';
 import { join } from 'path';
 
-const SITE_URL = 'https://boramedoficial.com.br';
 const ROOT = join(import.meta.dirname, '..');
+const SEO_CONFIG = join(ROOT, 'src', 'app', 'core', 'seo', 'seo.config.ts');
 const GUIAS_DATA = join(ROOT, 'src', 'app', '(marketing)', 'guias', 'guias.data.ts');
 const OUTPUT = join(ROOT, 'public', 'sitemap.xml');
 
@@ -38,10 +38,10 @@ async function getGuias() {
   }));
 }
 
-function urlEntry({ path, changefreq, priority, lastmod }) {
+function urlEntry(siteUrl, { path, changefreq, priority, lastmod }) {
   return [
     '  <url>',
-    `    <loc>${SITE_URL}${path}</loc>`,
+    `    <loc>${siteUrl}${path}</loc>`,
     `    <lastmod>${lastmod ?? today}</lastmod>`,
     `    <changefreq>${changefreq}</changefreq>`,
     `    <priority>${priority}</priority>`,
@@ -49,13 +49,21 @@ function urlEntry({ path, changefreq, priority, lastmod }) {
   ].join('\n');
 }
 
+/** O endereço vem do mesmo lugar que o canonical das páginas: uma cópia aqui já ficou para trás (sem `www`). */
+async function getSiteUrl() {
+  const m = (await readFile(SEO_CONFIG, 'utf-8')).match(/export const SITE_URL = '([^']+)'/);
+  if (!m) throw new Error('SITE_URL não encontrado em seo.config.ts');
+  return m[1];
+}
+
 async function main() {
+  const siteUrl = await getSiteUrl();
   const guias = await getGuias();
   const all = [...staticRoutes, ...guias];
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...all.map(urlEntry),
+    ...all.map((rota) => urlEntry(siteUrl, rota)),
     '</urlset>',
     '',
   ].join('\n');
