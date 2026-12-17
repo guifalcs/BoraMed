@@ -33,6 +33,32 @@ update public.profiles set email='test_user_3564881035891632645@testuser.com' wh
 (Um `db reset` recria `teste@boramed.com` — repita o update. Passe o e-mail aos
 runners via `EMAIL=...`.)
 
+### Vendedor de teste da conta nova (2026-12-17)
+
+Depois da migração do Mercado Pago para a conta do BoraMed foram criados, nela,
+o vendedor `TESTUSER3402939129792842109` (app "BoraMed Sandbox Assinatura",
+6224738799711157) e o comprador `test_user_4729700066845293860@testuser.com`.
+
+- Essa app **não tem credenciais `TEST-`** (a página nem existe): serve só para
+  `/preapproval`, com o par `APP_USR`. Para Pix/boleto/3DS (`/v1/payments`)
+  continue no par `TEST-` do vendedor antigo + comprador antigo — com `APP_USR`
+  o MP responde `401 Unauthorized use of live credentials`.
+- `/preapproval` com par `TEST-` responde `400 Resource not found`.
+- Mastercard de teste: `/preapproval` devolve
+  `Unsupported_credit_card_for_recurring_payment` e o Brick nem resolve o BIN.
+  Use o Visa `4235 6477 2802 5682`.
+- `mp-seller-login.mjs` aceita `MP_TEST_SELLER=<usuário>` e, sem
+  `MP_TEST_SELLER_PASS`, o humano digita a senha na janela. Confira que o login
+  foi do usuário de TESTE (cookie `orgnickp` em `session.json`), não da conta real.
+- `api-assinatura.mjs`: fumaça do contrato direto na API (cria sem plano
+  associado, consulta, troca cartão com Device ID, cancela). `HOLDER=OTHE`
+  exercita a recusa (`CC_VAL_433`).
+- Runners de tela aceitam `BASE=http://localhost:4290` (a 4200 costuma estar
+  ocupada por outra sessão) e o usuário local não pode ser admin (admin tem
+  acesso e o checkout redireciona): `update profiles set papel='aluno'`.
+- Banner de recusa anterior confunde o runner: `delete from pagamento_intencao`
+  entre os casos.
+
 ## Variáveis dos runners
 
 - `EMAIL` — login na plataforma (default `teste@boramed.com` / senha `Teste123!`).

@@ -2,6 +2,9 @@
 // Uso: node f5-pix-boleto-3ds.mjs pix|boleto|3ds
 import { chromium } from '../../frontend/node_modules/playwright/index.mjs';
 
+// Frontend local (outra sessão pode estar na 4200): BASE=http://localhost:4290
+const BASE = process.env.BASE ?? 'http://localhost:4200';
+
 const OUT = process.env.OUT_DIR ?? '.';
 const MODO = process.argv[2];
 if (!['pix', 'boleto', '3ds'].includes(MODO)) throw new Error('modo: pix|boleto|3ds');
@@ -13,12 +16,12 @@ page.on('console', (m) => {
     console.log('  [console.error]', m.text().slice(0, 250));
 });
 
-await page.goto('http://localhost:4200/login', { waitUntil: 'networkidle' });
+await page.goto(`${BASE}/login`, { waitUntil: 'networkidle' });
 let logado = false;
 for (let i = 0; i < 4 && !logado; i++) {
-  await page.getByLabel(/e-?mail/i).fill(process.env.EMAIL ?? 'teste@boramed.com');
+  await page.locator('input[type="email"]').fill(process.env.EMAIL ?? 'teste@boramed.com');
   await page.locator('input[type="password"]').fill('Teste123!');
-  await page.getByRole('button', { name: 'Entrar', exact: true }).click();
+  await page.locator('button[type="submit"]').click();
   logado = await page
     .waitForURL((u) => !/\/login/.test(u.pathname ?? String(u)), { timeout: 15000 })
     .then(() => true)
@@ -32,7 +35,7 @@ page.on('request', (r) => {
     console.log('REQ BODY →', (r.postData() ?? '').slice(0, 1200));
 });
 
-await page.goto('http://localhost:4200/checkout/semestral');
+await page.goto(`${BASE}/checkout/semestral`);
 await page.waitForSelector('#payment-brick-container iframe', { timeout: 30000 });
 await page.waitForTimeout(2000);
 

@@ -208,8 +208,16 @@ const MAPA: Record<string, StatusDetailInfo> = {
   card_rejected: {
     titulo: 'Cartão recusado',
     mensagem:
-      'Não foi possível validar o cartão para a assinatura. Confira os dados ou tente outro cartão.',
+      'Não foi possível validar o cartão para a assinatura. Confira os dados, tente outro cartão ou pague 1 mês com Pix.',
     acao: 'retry',
+  },
+  // Bandeira/tipo sem suporte a cobrança recorrente (visto no sandbox com o
+  // BIN de teste da Mastercard; em produção cobre débito e pré-pago).
+  'card_rejected:unsupported_credit_card_for_recurring_payment': {
+    titulo: 'Este cartão não aceita assinatura',
+    mensagem:
+      'Este cartão não permite cobrança recorrente. Use outro cartão de crédito ou pague 1 mês com Pix.',
+    acao: 'trocar_metodo',
   },
   first_charge_rejected: {
     titulo: 'Cartão recusado',

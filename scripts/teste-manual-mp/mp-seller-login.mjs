@@ -1,7 +1,7 @@
 // Login HEADED no Mercado Pago como o vendedor de teste (o humano resolve o
 // reCAPTCHA; o script preenche o resto) e salva a sessão em session.json ao
 // lado deste arquivo. Uso:
-//   MP_TEST_SELLER_PASS='<senha>' node scripts/teste-manual-mp/mp-seller-login.mjs
+//   [MP_TEST_SELLER_PASS='<senha>'] node scripts/teste-manual-mp/mp-seller-login.mjs
 import { chromium } from '../../frontend/node_modules/playwright/index.mjs';
 import { fileURLToPath } from 'node:url';
 import { dirname } from 'node:path';
@@ -9,7 +9,7 @@ import { dirname } from 'node:path';
 const OUT = dirname(fileURLToPath(import.meta.url));
 const USER = process.env.MP_TEST_SELLER ?? 'TESTUSER7012000526337652922';
 const PASS = process.env.MP_TEST_SELLER_PASS ?? '';
-if (!PASS) throw new Error('defina MP_TEST_SELLER_PASS');
+// Sem MP_TEST_SELLER_PASS o humano digita a senha na própria janela.
 
 const browser = await chromium.launch({
   headless: false,
@@ -40,7 +40,7 @@ let done = false;
       const pass = frame.locator('input[type="password"]').first();
       if (await pass.isVisible().catch(() => false)) {
         const val = await pass.inputValue().catch(() => '');
-        if (!val) {
+        if (!val && PASS) {
           await pass.fill(PASS).catch(() => {});
           await frame.locator('button[type="submit"]').first().click().catch(() => {});
           console.log('senha preenchida pelo watcher');
