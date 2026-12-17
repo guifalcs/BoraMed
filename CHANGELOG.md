@@ -9,6 +9,16 @@
 - **Semestral** não muda.
 - **Mercado Pago:** a assinatura é criada sem plano associado (os planos antigos eram da conta anterior) e a troca de cartão passa a enviar o Device ID, como o Mercado Pago recomenda.
 
+
+## 2026-12-17 | Melhoria | Celular com cara de iOS: barras de vidro, títulos grandes e gestos de arrastar
+
+- **Cabeçalho e barra de baixo** ficaram translúcidos, como no iPhone: o conteúdo passa borrado por trás ao rolar.
+- Quem pede menos transparência ou mais contraste no sistema continua vendo as barras brancas sólidas.
+- **Título grande** igual em todas as telas principais do celular (Simulados, Caderno, Histórico, Materiais, Perfil), como Flashcards e Competitivo já tinham; telas internas mantêm o título normal.
+- Títulos com letras um pouco mais juntas e quebra de linha equilibrada.
+- **Janelas que sobem de baixo:** no celular, o aviso de recurso pago, os avisos, a pesquisa rápida e o trocar cartão sobem de baixo e fecham arrastando a alça para baixo (um peteleco basta). No computador continuam no centro.
+- **Flashcards:** com a resposta à mostra, arraste o card para a direita para "Acertei" ou para a esquerda para "Errei". Um selo mostra para onde ele vai antes de soltar; os botões continuam valendo.
+- Docs: `docs/ui/apple-design.md`.
 ## 2026-12-17 | Infra | Mercado Pago passa para a conta do BoraMed
 
 - Os pagamentos saem da conta pessoal do Guilherme e passam a cair na conta aberta para o BoraMed (aplicação "BoraMed Pagamentos", `7920726988897770`).

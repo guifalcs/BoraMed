@@ -80,9 +80,39 @@
   background: var(--color-action);
 }
 .exec-card {
+  position: relative;
   height: clamp(18rem, 44dvh, 30rem);
   min-width: 0;
   margin: 1.25rem 0;
+}
+/* Selo do arrasto lateral (diretiva appArrastarCard): aparece conforme o card
+   anda para o lado, mostrando onde ele vai cair antes de soltar. */
+.exec-card[data-rumo]::after {
+  position: absolute;
+  top: 1.25rem;
+  z-index: 3;
+  padding: 0.3rem 0.75rem;
+  border: 2.5px solid currentColor;
+  border-radius: 0.5rem;
+  background: rgb(255 255 255 / 0.92);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: var(--forca, 0);
+  pointer-events: none;
+}
+.exec-card[data-rumo='direita']::after {
+  content: 'Acertei';
+  left: 1.25rem;
+  color: var(--color-success);
+  rotate: -8deg;
+}
+.exec-card[data-rumo='esquerda']::after {
+  content: 'Errei';
+  right: 1.25rem;
+  color: var(--color-danger);
+  rotate: 8deg;
 }
 .exec-card--alto {
   height: clamp(20rem, 60dvh, 40rem);

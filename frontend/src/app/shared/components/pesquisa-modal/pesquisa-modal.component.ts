@@ -14,6 +14,7 @@ import type {
   PesquisaPergunta,
   RespostaItemInput,
 } from '../../../core/models/pesquisa.types';
+import { PuxadorSheetDirective } from '../../directives/puxador-sheet.directive';
 
 interface ValorResposta {
   texto: string;
@@ -33,7 +34,7 @@ const VALOR_VAZIO: ValorResposta = { texto: '', numero: null, opcaoIds: [] };
 @Component({
   selector: 'app-pesquisa-modal',
   standalone: true,
-  imports: [UiIconComponent],
+  imports: [UiIconComponent, PuxadorSheetDirective],
   templateUrl: './pesquisa-modal.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

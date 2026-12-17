@@ -31,6 +31,7 @@ import {
 import { UiButtonComponent } from '../../../shared/components/ui/button/ui-button.component';
 import { UiIconComponent } from '../../../shared/components/ui/icon/ui-icon.component';
 import { UiConfirmDialogComponent } from '../../../shared/components/ui/confirm-dialog/ui-confirm-dialog.component';
+import { ArrastarCardDirective } from '../../../shared/directives/arrastar-card.directive';
 
 type EstadoResposta = 'acertou' | 'errou';
 
@@ -46,6 +47,7 @@ const JANELA_PRELOAD = 3;
   imports: [
     DeckCardComponent,
     FlashcardFlipComponent,
+    ArrastarCardDirective,
     PageHeaderComponent,
     UiButtonComponent,
     UiIconComponent,
