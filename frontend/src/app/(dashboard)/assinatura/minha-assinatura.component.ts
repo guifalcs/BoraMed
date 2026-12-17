@@ -171,16 +171,19 @@ const METODO_PAGAMENTO_LABEL: Record<string, string> = {
           }
 
           <div class="mt-6 flex flex-wrap gap-3">
-            @if (gerenciavelNoMp() && assinatura()!.status === 'authorized') {
-              <button
-                type="button"
-                (click)="abrirTrocarCartao()"
-                [disabled]="processando()"
-                class="rounded-xl border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-60"
-                data-testid="trocar-cartao"
-              >
-                Trocar cartão
-              </button>
+            @if (recorrente() && assinatura()!.status === 'authorized') {
+              <!-- Asaas não tem troca de cartão: o aluno cancela e assina de novo. -->
+              @if (gerenciavelNoMp()) {
+                <button
+                  type="button"
+                  (click)="abrirTrocarCartao()"
+                  [disabled]="processando()"
+                  class="rounded-xl border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-60"
+                  data-testid="trocar-cartao"
+                >
+                  Trocar cartão
+                </button>
+              }
               <button
                 type="button"
                 (click)="abrirConfirmacao()"
@@ -208,7 +211,7 @@ const METODO_PAGAMENTO_LABEL: Record<string, string> = {
               </button>
             }
           </div>
-          @if (gerenciavelNoMp() && assinatura()!.status === 'authorized') {
+          @if (recorrente() && assinatura()!.status === 'authorized') {
             <p class="mt-2 text-xs text-gray-500">
               Ao cancelar, você mantém o acesso até a data da próxima cobrança.
             </p>
@@ -392,7 +395,7 @@ export class MinhaAssinaturaComponent implements OnInit {
    * recorrência é o preapproval.
    */
   recorrente(): boolean {
-    return this.gerenciavelNoMp();
+    return this.gerenciavelNoMp() || !!this.assinatura()?.asaas_subscription_id;
   }
 
   /**
@@ -408,7 +411,7 @@ export class MinhaAssinaturaComponent implements OnInit {
   acessoManualAtivo(): boolean {
     const a = this.assinatura();
     return (
-      !this.gerenciavelNoMp() &&
+      !this.recorrente() &&
       !a?.mp_payment_id &&
       a?.status === 'authorized' &&
       this.temAcessoAgora()
@@ -457,7 +460,7 @@ export class MinhaAssinaturaComponent implements OnInit {
     // "Próxima cobrança" só faz sentido com um preapproval real no MP;
     // acessos manuais/cortesia mostram "Acesso até" sem valor.
     return (
-      this.gerenciavelNoMp() &&
+      this.recorrente() &&
       this.assinatura()?.status === 'authorized' &&
       !this.emCarencia()
     );

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-17 | Funcionalidade | Assinatura mensal no cartão pelo Asaas (desligada em produção)
+
+- **Por quê:** o produto de assinatura do Mercado Pago recusa quase todo cartão na validação (1 aprovada em 17 tentativas desde julho), e ele não permite cobrar cartão salvo sem o código de segurança.
+- **O que muda quando ligar:** no plano mensal, o botão "Assinar com cartão" leva o aluno à página de pagamento do Asaas; ao pagar, a assinatura nasce no BoraMed pelo aviso do Asaas e renova todo mês. Pix e semestral continuam no Mercado Pago.
+- **Minha assinatura:** assinaturas do Asaas mostram próxima cobrança e podem ser canceladas; para trocar o cartão, o aluno cancela e assina de novo.
+- **Estado:** ligado só no ambiente local (`assinaturaCartaoAsaas`). Entra em produção quando a conta real do Asaas estiver aprovada.
+- Docs: `docs/asaas-assinatura.md`, `docs/business-rules.md`.
+
 ## 2026-12-17 | Melhoria | Início entra com hierarquia
 
 - Na primeira visita da sessão, a saudação entra primeiro e com mais destaque; progresso e evolução das notas vêm logo depois; o resto chega junto, só esmaecendo. Tudo assenta em 0,45s (antes 0,6s).
