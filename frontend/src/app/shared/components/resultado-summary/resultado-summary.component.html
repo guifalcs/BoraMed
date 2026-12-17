@@ -1,6 +1,6 @@
 <div class="mx-auto max-w-2xl space-y-6 py-8 px-4">
   <!-- Nota principal — hero card limpo -->
-  <div class="animate-rise-in rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-8 text-center shadow-sm">
+  <div class="animate-rise-in rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-8 text-center shadow-sm" style="--sobe: 12px; --dur: 450ms">
     <p class="text-sm font-medium text-[var(--color-text-muted)] mb-1">Sua nota</p>
     <p class="text-6xl font-extrabold tracking-tight tabular-nums" [class]="notaClass()">{{ formatarNota(nota()) }}%</p>
     @if (deltaNota() !== null) {
@@ -33,7 +33,7 @@
   </div>
 
   <!-- Stats secundários -->
-  <div class="animate-rise-in grid grid-cols-3 gap-3" style="--i: 1">
+  <div class="animate-rise-in grid grid-cols-3 gap-3" style="--atraso: 90ms; --sobe: 6px; --dur: 380ms">
     <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-4 text-center"
       [class.border-l-4]="true"
       [class.border-l-[var(--color-success)]]="nota() >= 70"
@@ -59,7 +59,7 @@
 
   <!-- Aviso de questões anuladas (fora da nota) -->
   @if (questoesAnuladas() > 0) {
-    <p class="rounded-xl border border-amber-100 bg-amber-50 px-4 py-3 text-center text-xs font-medium text-amber-800">
+    <p class="animate-rise-in rounded-xl border border-amber-100 bg-amber-50 px-4 py-3 text-center text-xs font-medium text-amber-800" style="--atraso: 90ms; --sobe: 0px; --dur: 300ms">
       @if (questoesAnuladas() === 1) {
         1 questão anulada não entrou nesta nota.
       } @else {
@@ -70,7 +70,7 @@
 
   <!-- Distribuição por tema -->
   @if (resultado().distribuicao_temas.length > 0) {
-    <div class="animate-rise-in rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6" style="--i: 2">
+    <div class="animate-rise-in rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6" style="--atraso: 150ms; --sobe: 4px; --dur: 380ms">
       <h3 class="mb-4 text-sm font-semibold text-[var(--color-text)]">Desempenho por tema</h3>
       <ul class="space-y-3">
         @for (d of resultado().distribuicao_temas; track d.tema.id) {
@@ -100,7 +100,7 @@
   }
 
   <!-- Próximos passos -->
-  <div class="animate-rise-in space-y-4" style="--i: 3">
+  <div class="animate-rise-in space-y-4" style="--atraso: 190ms; --sobe: 0px; --dur: 300ms">
     <div class="grid grid-cols-1 gap-3 md:grid-flow-col md:auto-cols-fr">
       @if (temQuestoesErradas() && !provaRemovida()) {
         <a

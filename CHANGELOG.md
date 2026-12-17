@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-17 | Melhoria | Resultado do simulado entra como uma onda
+
+- A nota entra primeiro e com mais destaque; a barra enche logo que o card assenta; os blocos seguintes chegam com cada vez menos movimento. Tudo assenta em ~0,7s (antes ~1s).
+- O aviso de questões anuladas entra junto com os números, em vez de aparecer antes dos blocos de cima.
+- Docs: `docs/ui/choreograph.md`.
 ## 2026-12-17 | Mudança | Parcelamento sem juros passa a ser em até 3x
 
 - **Semestral no cartão:** o parcelamento máximo cai de 6x para 3x, no checkout e na validação do servidor.

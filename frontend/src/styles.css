@@ -468,10 +468,12 @@ input {
 
 /* ── Entrada do resultado do simulado ────────────────── */
 
-/* Momento raro e de emoção alta: os blocos sobem em cascata e a barra da nota
-   se revela da esquerda. `--i` é a posição do bloco na cascata. */
+/* Momento raro e de emoção alta. A nota é a protagonista: sobe mais e primeiro;
+   a barra enche logo que o card assenta (efeito da nota); o resto acompanha
+   com menos deslocamento e intervalos que encurtam (90 → 60 → 40ms), uma onda
+   e não uma fila. Cada bloco define `--atraso`, `--sobe` e `--dur`. */
 @keyframes rise-in {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(var(--sobe, 8px)); }
 }
 
 @keyframes bar-reveal {
@@ -479,22 +481,22 @@ input {
 }
 
 .animate-rise-in {
-  animation: rise-in 400ms var(--ease-out) backwards;
+  animation: rise-in var(--dur, 400ms) var(--ease-out) backwards;
 }
 
 .animate-bar-reveal {
-  animation: bar-reveal 700ms var(--ease-out) backwards;
+  animation: bar-reveal 550ms var(--ease-out) backwards;
 }
 
-/* O atraso da cascata só existe com movimento ligado: no modo reduzido a
-   duração é zerada e um atraso deixaria o bloco invisível à toa. */
+/* O atraso só existe com movimento ligado: no modo reduzido a duração é
+   zerada e um atraso deixaria o bloco invisível à toa. */
 @media (prefers-reduced-motion: no-preference) {
   .animate-rise-in {
-    animation-delay: calc(var(--i, 0) * 60ms);
+    animation-delay: var(--atraso, 0ms);
   }
 
   .animate-bar-reveal {
-    animation-delay: 250ms;
+    animation-delay: 150ms;
   }
 }
 
