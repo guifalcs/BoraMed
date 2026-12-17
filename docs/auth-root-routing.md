@@ -12,6 +12,14 @@ internas continuam protegidas pelo guard Angular.
 
 Sessões de recuperação de senha são encaminhadas para `/redefinir-senha`.
 
+No navegador, a decisão começa pelo cookie: sem `sb-<projeto>-auth-token` não há
+sessão para restaurar (o cliente não lê sessão da URL, `detectSessionInUrl: false`),
+então o guard libera a landing sem baixar o cliente do Supabase
+(`temSessaoGuardada`, em `core/utils/sessao-guardada.util.ts`). Visitante novo no
+celular esperava esse download para a página ganhar vida. O fallback da landing e
+o pré-carregamento do painel usam a mesma checagem. Se um dia a sessão passar a
+viver fora desse cookie, essa função precisa acompanhar.
+
 Como fallback para hidratacao SSR, a propria landing executa uma checagem lazy
 apenas quando a URL ainda e `/`. Isso cobre navegadores que reaproveitam o HTML
 pre-renderizado antes de reexecutar os guards.

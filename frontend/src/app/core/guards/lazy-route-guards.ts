@@ -1,5 +1,7 @@
-import { EnvironmentInjector, inject, runInInjectionContext } from '@angular/core';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { EnvironmentInjector, PLATFORM_ID, inject, runInInjectionContext } from '@angular/core';
 import type { CanActivateFn, GuardResult } from '@angular/router';
+import { temSessaoGuardada } from '../utils/sessao-guardada.util';
 
 export const lazyAuthGuard: CanActivateFn = (route, state) => {
   const injector = inject(EnvironmentInjector);
@@ -16,6 +18,10 @@ export const lazyGuestGuard: CanActivateFn = (route, state) => {
 };
 
 export const lazyRootRedirectGuard: CanActivateFn = (route, state) => {
+  // Visitante sem sessão (quase todo mundo na landing) não espera o cliente do Supabase baixar.
+  if (isPlatformBrowser(inject(PLATFORM_ID)) && !temSessaoGuardada(inject(DOCUMENT).cookie)) {
+    return true;
+  }
   const injector = inject(EnvironmentInjector);
   return import('./root-redirect.guard').then((m) =>
     runInInjectionContext(injector, () => m.rootRedirectGuard(route, state)),

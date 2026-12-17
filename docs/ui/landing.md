@@ -66,6 +66,24 @@ Regras que saíram da medição de 17/12/2026 (rolagem completa com CPU 4× mais
 
 Cuidado com nome de classe: o Tailwind do app também vale aqui. `ring` desenhava um contorno quadrado no anel do diagnóstico (hoje `aro`).
 
+## Carga no celular
+
+Regras que saíram da medição de 17/12/2026 (celular lento simulado: CPU 4× mais lenta, 4G lento, build de produção). Os números estão no CHANGELOG.
+
+- **Seção longe da tela não é montada** (`content-visibility: auto` em cada `section` do `main`, em `landing-pagina.css`). O navegador pula estilo, layout e pintura dela e só baixa a gravura quando ela chega perto. Antes, a página inteira (1.300 elementos) era recalculada a cada pedaço de HTML e a cada fonte que chegava, e as sete gravuras baixavam junto com as fontes.
+  - A altura reservada é um palpite (`contain-intrinsic-size`, um valor para desktop e outro para celular). Seção nova muito mais alta ou mais baixa que a média pede o próprio valor, senão a barra de rolagem pula.
+  - **Não medir o que está longe.** `getBoundingClientRect`, `offsetTop` e parecidos, chamados em elemento de seção não montada, obrigam o navegador a montá-la na hora. `LandingVida.paralaxe` só mede quem um `IntersectionObserver` disse que está perto; os olhos da Aurora pulam seção com a classe `fora`; as linhas da constelação de questões são medidas quando a seção se aproxima.
+  - **Âncora monta tudo antes de rolar** (classe `inteira` no clique, `:has(:target)` quando o `#id` vem na URL). Com alturas de palpite a rolagem cairia fora do destino.
+  - A seção passa a recortar o que sai dela por cima ou por baixo. Só a gravura dos gabaritos saía (a paralaxe a leva até uns 60 px além da borda em tela alta e estreita): a caixa dessa seção desce 96 px por baixo da seguinte, com margem negativa para nada mudar de lugar. Figura nova que atravesse duas seções precisa da mesma folga, ou morar fora delas.
+  - No Safari isso também tirou uma faixa azul de 32 px que aparecia entre a chamada final e o rodapé (margem que vazava da seção; o Chrome não mostrava).
+  - O Safari monta as seções sob demanda como o Chrome, mas baixa as gravuras todas de início: lá o ganho é só de layout e pintura.
+- **Visitante sem sessão não baixa o cliente do Supabase.** A hero só ganhava vida depois de ele baixar, para descobrir que não havia sessão. Agora basta olhar o cookie: ver [auth-root-routing.md](../auth-root-routing.md).
+- **O painel não é pré-carregado aqui** (`SelectivePreloadingStrategy`): só para quem tem sessão ou está no login ou no cadastro.
+- **O Sentry liga depois da carga**, com o navegador ocioso (`main.ts`). Um erro antes disso liga na hora.
+- **A Inter não baixa na landing:** o `body` troca de fonte pela classe `na-landing`, posta já no servidor. Nenhum texto daqui usa Inter, mas a caixa de linha vazia do `app-root` bastava para o navegador pedi-la.
+
+Para medir de novo: build de produção, `tests/layout-shift/proxy-gzip.mjs` na frente (o servidor local não comprime) e Lighthouse no modo celular. A nota varia uns 10 pontos entre rodadas na mesma máquina: comparar sempre a mediana de várias, intercalando antes e depois.
+
 ## Imagens
 
 Em `frontend/public/landing-page/`. As gravuras usadas em CSS (`mascara-*.webp`) são **máscaras alfa**: branco com a transparência no lugar da tinta, pintadas com a cor do CSS (`mask: url(…)`). O alfa tem 16 níveis, o que basta para pontilhado e mantém a pasta em cerca de 361 kB. As duas do hero (`gravura-coracao.webp`, `gravura-cerebro.webp`) seguem em tons de cinza porque quem as lê é o canvas, não o CSS. Navegador sem `mask` não mostra as gravuras (regra `@supports` no fim de `landing-celular.css`).

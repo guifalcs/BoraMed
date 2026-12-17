@@ -145,9 +145,23 @@ export class LandingQuestoesComponent {
 
   constructor() {
     afterNextRender(() => {
-      this.mede();
-      this.vida.ouve('resize', () => requestAnimationFrame(() => this.mede()));
-      void document.fonts.ready.then(() => this.mede());
+      // Mede só com a seção perto da tela: longe ela nem está montada (`content-visibility`),
+      // e medir obrigaria o navegador a montá-la. Ao chegar perto, mede de novo.
+      let perto = false;
+      const mede = () => {
+        if (perto) this.mede();
+      };
+      this.vida.enquantoVisivel(
+        this.palco().nativeElement,
+        (visivel) => {
+          perto = visivel;
+          mede();
+        },
+        0,
+        '600px 0px',
+      );
+      this.vida.ouve('resize', () => requestAnimationFrame(mede));
+      void document.fonts.ready.then(mede);
       if (!this.vida.anima) return;
       this.vida.enquantoVisivel(
         this.palco().nativeElement,
