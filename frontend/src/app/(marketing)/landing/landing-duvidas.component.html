@@ -1,0 +1,40 @@
+<section class="sec" id="duvidas">
+  <div class="wrap fq" [class.todas]="todas()">
+    <div class="fq-t gcopy">
+      <span class="fq-au" aria-hidden="true"
+        ><app-landing-bolha [estado]="lendo() ? 'lendo' : 'parada'"
+      /></span>
+      <h2 class="t2">Dúvidas frequentes</h2>
+      <p class="l2">Não achou a sua? Fala com a gente.</p>
+      <a class="btn o sm" href="mailto:contato@boramed.com.br">Contato</a>
+    </div>
+
+    <div data-r>
+      @for (d of duvidas; track d.pergunta; let i = $index) {
+        <div class="fq-i" [class.on]="abertas().has(i)" [class.fq-x]="i >= visiveis">
+          <button
+            #pergunta
+            type="button"
+            [attr.aria-expanded]="abertas().has(i)"
+            [attr.aria-controls]="'duvida-' + i"
+            (click)="alterna(i)"
+          >
+            {{ d.pergunta }}<i></i>
+          </button>
+          <div class="fq-r" [id]="'duvida-' + i">
+            <div>
+              <p>{{ d.resposta }}</p>
+            </div>
+          </div>
+        </div>
+      }
+      @if (!todas()) {
+        <div class="fq-mais">
+          <button type="button" class="btn o sm" (click)="mostraTodas()">
+            Ver mais {{ extras }} dúvidas
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+</section>

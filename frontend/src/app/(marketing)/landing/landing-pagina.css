@@ -1,0 +1,632 @@
+/* ---------- página ---------- */
+/* um fundo só para a página inteira: o campo da logo, que vai do azul ao roxo ao longo da rolagem. Sem máscara e sem mix-blend (deram defeito de renderização). */
+.lp::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-blend-mode: overlay, normal, normal, normal;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E"),
+    radial-gradient(95vw 1150px at 100% 650px, #6a25db 0%, rgb(106 37 219 / 0) 70%) no-repeat,
+    radial-gradient(80vw 650px at 0 0, #1e40af 0%, rgb(30 64 175 / 0) 70%) no-repeat,
+    linear-gradient(
+      #2b4be0 0,
+      #2b4be0 1000px,
+      #3f3add 1700px,
+      #5b2dda 2500px,
+      #4722c2 3500px,
+      #311c9c 4500px,
+      #281a84 5700px
+    );
+}
+.lp .hero {
+  overflow-x: clip;
+  color: #fff;
+}
+/* ---------- vida: nada fica parado ---------- */
+/* luzes e faixas do campo: derivam sozinhas (keyframes), passeiam com a rolagem (--s) e cedem ao cursor (data-d). Só transform, sem máscara nem blend. */
+.lp .luzes {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  --s: 0;
+}
+.lp .luz {
+  position: absolute;
+  width: var(--w);
+  aspect-ratio: 1;
+}
+.lp .luz i,
+.lp .faixa i {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.lp .luz i {
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--c), transparent);
+  animation: lp-deriva var(--t) ease-in-out infinite alternate;
+}
+.lp .l1 {
+  --w: max(62vw, 440px);
+  --c: rgb(168 85 247 / 0.55);
+  --t: 17s;
+  right: -14vw;
+  top: 8vh;
+  transform: translate(
+    calc(sin(calc(var(--s) * 0.0016)) * 16vw),
+    calc(cos(calc(var(--s) * 0.0011)) * 12vh)
+  );
+}
+.lp .l2 {
+  --w: max(54vw, 400px);
+  --c: rgb(56 140 255 / 0.5);
+  --t: 23s;
+  left: -16vw;
+  top: 38vh;
+  transform: translate(
+    calc(cos(calc(var(--s) * 0.0013)) * 14vw),
+    calc(sin(calc(var(--s) * 0.0017)) * 14vh)
+  );
+}
+.lp .l3 {
+  --w: max(34vw, 300px);
+  --c: rgb(255 255 255 / 0.13);
+  --t: 13s;
+  left: 34vw;
+  top: -10vh;
+  transform: translate(
+    calc(sin(calc(var(--s) * 0.0021)) * 22vw),
+    calc(sin(calc(var(--s) * 0.0009)) * 30vh)
+  );
+}
+@keyframes lp-deriva {
+  from {
+    transform: translate(-11%, -8%) scale(0.9);
+  }
+  to {
+    transform: translate(12%, 9%) scale(1.12);
+  }
+}
+.lp .faixa {
+  position: absolute;
+  left: -25%;
+  width: 150%;
+  height: 30vh;
+}
+.lp .faixa i {
+  background: linear-gradient(
+    transparent,
+    rgb(255 255 255 / 0.07) 40%,
+    rgb(190 160 255 / 0.11) 60%,
+    transparent
+  );
+  animation: lp-ondula var(--t) linear infinite;
+  animation-delay: var(--a, 0s);
+}
+.lp .f1 {
+  top: 0;
+  --t: 16s;
+  rotate: calc(-16deg + sin(calc(var(--s) * 0.0012)) * 7deg);
+}
+.lp .f2 {
+  top: 0;
+  --t: 23s;
+  --a: -9s;
+  rotate: calc(11deg + cos(calc(var(--s) * 0.001)) * 8deg);
+}
+@keyframes lp-ondula {
+  from {
+    transform: translateY(-50vh) scaleY(0.8);
+    opacity: 0;
+  }
+  18%,
+  82% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(125vh) scaleY(1.3);
+    opacity: 0;
+  }
+}
+/* a faixa de luz atravessa a tela, devagar, sem parar */
+.lp .sec > .wrap,
+.lp .nums > .wrap {
+  position: relative;
+  z-index: 1;
+}
+/* entrada em cena: o texto sobe, cartões e figuras pousam */
+.lp .nums li,
+.lp :is(.gcopy, .tq-top) > * {
+  transition:
+    opacity 600ms ease,
+    translate 700ms var(--ease);
+  transition-delay: calc(var(--k, 0) * 70ms);
+}
+.lp :is(.nums, .sec):not(.vis) :is(li, .gcopy > *, .tq-top > *) {
+  opacity: 0;
+  translate: 0 22px;
+}
+.lp :is(.nums li, .gcopy > *, .tq-top > *):nth-child(2) {
+  --k: 1;
+}
+.lp :is(.nums li, .gcopy > *):nth-child(3) {
+  --k: 2;
+}
+.lp :is(.nums li, .gcopy > *):nth-child(4) {
+  --k: 3;
+}
+.lp .gcopy > :nth-child(5) {
+  --k: 4;
+}
+.lp [data-r] {
+  transition:
+    opacity 700ms ease,
+    scale 900ms var(--ease);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+.lp .sec:not(.vis) [data-r] {
+  opacity: 0;
+  scale: 0.93;
+}
+/* figuras: a moldura anda com a rolagem (data-p); a gravura boia, cede ao cursor (data-d) e acende onde ele passa (--mx/--my) */
+.lp .fig {
+  position: absolute;
+  aspect-ratio: 1;
+}
+.lp .gravura {
+  position: absolute;
+  inset: 0;
+  background: rgb(214 205 255 / 0.74);
+  mask: var(--g) center / contain no-repeat;
+  mask-mode: luminance;
+  animation: lp-boia 9s ease-in-out infinite alternate;
+}
+/* A luz é um filho que só se desloca (--mx/--my de 0 a 100, escritos a cada quadro).
+   Como gradiente no fundo da própria gravura, cada quadro repintava a máscara inteira. */
+.lp .gravura::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 88%;
+  height: 88%;
+  background: radial-gradient(closest-side, #fff 20%, rgb(255 255 255 / 0));
+  translate: calc((var(--mx, 30) - 44) / 0.88 * 1%) calc((var(--my, 35) - 44) / 0.88 * 1%);
+  will-change: translate;
+}
+/* Quem o JS move a cada quadro (rolagem, ponteiro) ganha camada própria: sem isso, cada passo repinta a página por baixo. */
+.lp [data-p],
+.lp .luz {
+  will-change: transform;
+}
+.lp .faixa {
+  will-change: rotate;
+}
+@media (hover: hover) {
+  .lp [data-d] {
+    will-change: translate;
+  }
+}
+/* Quem espera para entrar em cena já fica pronto numa camada: a entrada só compõe, não desenha o cartão no primeiro quadro. */
+.lp :is(.nums, .sec):not(.vis) :is(li, .gcopy > *, .tq-top > *, [data-r]) {
+  will-change: opacity;
+}
+/* seção fora da tela: as animações em laço param (LandingVida põe e tira a classe) */
+.lp .fora *,
+.lp .fora *::before,
+.lp .fora *::after {
+  animation-play-state: paused !important;
+}
+@keyframes lp-boia {
+  from {
+    transform: translateY(6px) rotate(-0.6deg);
+  }
+  to {
+    transform: translateY(-10px) rotate(0.9deg);
+  }
+}
+@keyframes lp-respira {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  46% {
+    transform: scale(1.045);
+  }
+}
+.lp .hero .palco {
+  flex: none;
+  margin-bottom: -150px;
+}
+.lp .hero .palco .fit {
+  height: auto;
+}
+.lp .wrap {
+  width: min(1160px, 100% - 2 * clamp(20px, 4vw, 56px));
+  margin: 0 auto;
+}
+.lp .sec {
+  position: relative;
+  padding: clamp(72px, 9vw, 128px) 0;
+  overflow-x: clip;
+  color: #fff;
+}
+.lp .ga {
+  display: grid;
+}
+.lp .t2 {
+  font: 800 clamp(32px, 3.6vw, 52px) / 1.04 var(--fd);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.lp .l2 {
+  font-size: 18px;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.82);
+  max-width: 40ch;
+  text-wrap: pretty;
+}
+.lp .eye {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 13px var(--ft);
+  color: rgb(255 255 255 / 0.82);
+}
+.lp .eye b {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--blue-deep);
+  font-weight: 700;
+}
+.lp .nota-pe {
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgb(255 255 255 / 0.66);
+  max-width: 52ch;
+}
+.lp .gcopy {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: flex-start;
+}
+/* números: seção quieta de propósito */
+.lp .nums {
+  position: relative;
+  padding: 250px 0 40px;
+  color: #fff;
+  overflow-x: clip;
+}
+.lp .nums ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.lp .nums li {
+  padding: 4px 28px;
+  border-left: 1px solid rgb(255 255 255 / 0.22);
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+.lp .nums li:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+.lp .nums strong {
+  font: 800 44px/1.05 var(--fd);
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+.lp .nums span {
+  font-size: 14px;
+  line-height: 1.4;
+  color: rgb(255 255 255 / 0.8);
+  max-width: 22ch;
+}
+/* gabaritos: a gravura em tinta branca direto no campo, sem moldura; atrás, um clarão */
+.lp .ga {
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: 40px;
+  align-items: center;
+}
+.lp .gpal {
+  position: relative;
+  aspect-ratio: 1;
+  margin: -50px -90px -50px 0;
+}
+.lp .gpal::before {
+  content: '';
+  position: absolute;
+  inset: -14% -22% -10% -6%;
+  background: radial-gradient(closest-side at 58% 46%, rgb(255 255 255 / 0.16), transparent);
+}
+.lp .gimg {
+  inset: 0;
+}
+/* cabeçalho centralizado de seção */
+.lp .tq-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+  margin-bottom: 52px;
+}
+.lp .opts.fim li {
+  cursor: default;
+}
+.lp .opts.fim li:active {
+  transform: none;
+}
+.lp .opts li.ok {
+  box-shadow: inset 0 0 0 1.5px var(--good);
+  background: rgb(14 159 110 / 0.07);
+}
+.lp .opts li.ok .bub {
+  background: var(--good);
+  color: #fff;
+  box-shadow: none;
+}
+.lp .opts li.er {
+  box-shadow: inset 0 0 0 1.5px var(--bad);
+  background: rgb(229 72 77 / 0.06);
+}
+.lp .opts li.er .bub {
+  background: var(--bad);
+  color: #fff;
+  box-shadow: none;
+}
+@keyframes lp-tq-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+/* ciclo: três cartões em pé, cada um com a tela de verdade do produto num painel cinza, título e uma frase. Sem gravura: aqui quem aparece é o app. */
+.lp .cc {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.lp .cc-c {
+  background: #fff;
+  color: var(--ink);
+  border-radius: 28px;
+  padding: 12px 12px 28px;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.05),
+    0 2px 6px rgb(5 10 40 / 0.08),
+    0 34px 60px -24px rgb(5 10 40 / 0.55);
+}
+.lp .cc-c h3 {
+  font: 700 24px/1.2 var(--fd);
+  letter-spacing: -0.01em;
+  margin: 22px 14px 6px;
+}
+.lp .cc-c > p {
+  margin: 0 14px;
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: var(--body);
+  text-wrap: pretty;
+}
+.lp .cc-ui {
+  height: 456px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border-radius: 18px;
+  background: #f1f3f9;
+  font-size: 13px;
+}
+.lp .cc-ui.zera,
+.lp .cc-ui.zera *,
+.lp .cc-ui.zera *::after {
+  transition: none !important;
+}
+.lp .cc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.lp .cc-top strong {
+  font: 700 16px/1.2 var(--fd);
+}
+.lp .cc-ui :is(.chip, .timer) {
+  background: #fff;
+  font-size: 12.5px;
+}
+.lp .cc-ui .timer {
+  padding: 5px 10px;
+}
+.lp .cc-ui .chip.bom {
+  color: #0a7a54;
+  font-weight: 700;
+}
+.lp .cc-ui .segs {
+  margin: 0 0 14px;
+}
+.lp .cc-ui .segs i:not(.d, .c),
+.lp .cc-ui .bar u {
+  background: #dde1ee;
+}
+.lp .cc-ui .stmt {
+  font-size: 14px;
+  line-height: 1.45;
+}
+.lp .cc-ui .meta {
+  margin-bottom: 8px;
+}
+.lp .cc-ui .opts {
+  margin-top: 12px;
+  gap: 7px;
+}
+.lp .cc-ui .opts li {
+  background: #fff;
+  font-size: 12.5px;
+  padding: 8px 10px;
+  gap: 9px;
+}
+.lp .cc-ui .opts li.on {
+  background: #f3f6ff;
+}
+.lp .cc-ui .bub {
+  width: 24px;
+  height: 24px;
+  font-size: 11px;
+}
+.lp .cc-ui .bar {
+  font-size: 13px;
+  margin-top: 10px;
+}
+.lp .cc-ui .bar:first-of-type {
+  margin-top: 0;
+}
+.lp .cc-sub {
+  display: flex;
+  justify-content: space-between;
+  margin: 18px 0 8px;
+  font: 600 12.5px var(--ft);
+  color: var(--muted);
+}
+.lp .cc-sub b {
+  color: var(--ink);
+}
+.lp .cc-er {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 7px;
+}
+.lp .cc-er li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: #fff;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.lp .cc-er small {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.lp .cc-er i {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgb(229 72 77 / 0.13);
+  color: var(--bad);
+}
+.lp .cc-er i svg {
+  width: 11px;
+}
+.lp .cc-hist {
+  margin-top: 8px;
+}
+.lp .cc-hist li {
+  justify-content: space-between;
+}
+.lp .cc-hist b {
+  font: 800 15px var(--fd);
+  font-variant-numeric: tabular-nums;
+}
+.lp .cc-graf {
+  padding: 12px 10px 8px;
+  border-radius: 14px;
+  background: #fff;
+}
+.lp .ci-graf {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.lp .ci-graf line {
+  stroke: rgb(10 16 51 / 0.08);
+}
+.lp .ci-graf polygon {
+  fill: url(#ci-area);
+  opacity: 0;
+  transition: opacity 600ms ease 700ms;
+}
+.lp .ci-graf polyline {
+  fill: none;
+  stroke: url(#ci-linha);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1300ms var(--ease) 200ms;
+}
+.lp .ci-graf circle {
+  fill: #fff;
+  stroke: var(--violet);
+  stroke-width: 3;
+  scale: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: scale 400ms var(--ease) 1250ms;
+}
+.lp .on .ci-graf polyline {
+  stroke-dashoffset: 0;
+}
+.lp .on .ci-graf polygon {
+  opacity: 1;
+}
+.lp .on .ci-graf circle {
+  scale: 1;
+}
+.lp .cc-st {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+.lp .cc-st > div {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #fff;
+}
+.lp .cc-st small {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.lp .cc-st strong {
+  font: 800 22px/1.15 var(--fd);
+  font-variant-numeric: tabular-nums;
+}
+.lp .cc-sem {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+}
+.lp .cc-sem i {
+  flex: 1;
+  height: 5px;
+  border-radius: 3px;
+  background: #dde1ee;
+}
+.lp .cc-sem i.s {
+  background: var(--good);
+}

@@ -1,580 +1,165 @@
-<div #pagina class="landing-page" id="inicio">
-  <header class="site-header" [class.is-scrolled]="isScrolled()">
-    <nav class="container nav" aria-label="Navegação principal">
-      <a class="brand" routerLink="/" aria-label="BoraMed, início">
-        <img src="/brand/logo.webp" alt="BoraMed" class="brand__logo" width="400" height="128" />
-      </a>
+<div #pagina class="lp" (click)="rola($event)">
+  <div class="luzes" aria-hidden="true">
+    <div class="luz l1" data-d="-46"><i></i></div>
+    <div class="luz l2" data-d="38"><i></i></div>
+    <div class="luz l3" data-d="-70"><i></i></div>
+    <div class="faixa f1"><i></i></div>
+    <div class="faixa f2"><i></i></div>
+  </div>
 
-      <div class="nav__links">
-        @for (item of navItems; track item.href) {
-          <a [href]="item.href">{{ item.label }}</a>
-        }
-      </div>
-
-      <div class="nav__actions">
-        <a class="nav__login" routerLink="/login">Entrar</a>
-        <a class="btn btn--primary" routerLink="/cadastro">Começar grátis</a>
-      </div>
-
-      <button
-        class="nav__menu"
-        type="button"
-        [attr.aria-label]="isMenuOpen() ? 'Fechar menu' : 'Abrir menu'"
-        [attr.aria-expanded]="isMenuOpen()"
-        aria-controls="menu-mobile"
-        (click)="toggleMenu()"
-      >
-        <app-ui-icon [icon]="isMenuOpen() ? closeIcon : menuIcon" [size]="22" />
-      </button>
-    </nav>
-
-    @if (isMenuOpen()) {
-      <div class="container mobile-nav" id="menu-mobile">
-        @for (item of navItems; track item.href) {
-          <a [href]="item.href" (click)="closeMenu()">{{ item.label }}</a>
-        }
-        <a routerLink="/login" (click)="closeMenu()">Entrar</a>
-        <a class="btn btn--primary btn--lg" routerLink="/cadastro" (click)="closeMenu()">Começar grátis</a>
-      </div>
-    }
-  </header>
+  <app-landing-hero />
 
   <main>
-    <!-- Hero em planos: fundo (trama e luzes), palco, questão e diagnóstico
-         andam em ritmos diferentes na rolagem e respondem ao ponteiro. -->
-    <section class="hero" aria-labelledby="hero-title" data-sc-act="flow">
-      <div class="hero__far" aria-hidden="true" data-sc-parallax="1.3"></div>
-      <div class="container hero__grid">
-        <div class="hero__copy">
-          <a class="hero__pill" routerLink="/gabaritos">
-            <span>Grátis</span>
-            Gabaritos extraoficiais<span class="hero__pill-extra"> das provas</span>
-            <app-ui-icon [icon]="arrowRightIcon" [size]="14" />
-          </a>
-          <h1 class="hero__title" id="hero-title">
-            Saiba onde você perde pontos <span class="hero__mark">antes da prova.</span>
-          </h1>
-          <p class="hero__lead">
-            Mais de 5 mil questões autorais no modelo das avaliações da Afya. Treine no formato
-            real, descubra seus temas críticos e chegue no dia da prova sem surpresa.
-          </p>
-          <div class="hero__actions">
-            <a class="btn btn--primary btn--lg" routerLink="/cadastro">Começar grátis</a>
-            <a class="btn btn--ghost btn--lg" href="#demo">Testar 3 questões</a>
-          </div>
-          <p class="hero__note">
-            3 simulados grátis, sem cartão de crédito. Plataforma independente, sem vínculo com a Afya.
-          </p>
-        </div>
+    <section class="nums" aria-label="O BoraMed em números">
+      <div class="wrap">
+        <ul>
+          <li>
+            <strong data-n="7000" data-s="+">7.000+</strong
+            ><span>questões autorais no modelo das avaliações</span>
+          </li>
+          <li><strong>1º ao 8º</strong><span>período cobertos nos treinos nacionais</span></li>
+          <li><strong>0 a 100</strong><span>nota da Aurora em cada questão discursiva</span></li>
+          <li><strong>R$ 0</strong><span>para começar: 3 simulados, sem cartão</span></li>
+        </ul>
+      </div>
+    </section>
 
-        <!-- Prévia montada em HTML com conteúdo real do produto (questão do
-             acervo e diagnóstico por tema), no lugar de screenshot genérico. -->
-        <div
-          class="hero__visual"
-          data-sc-spotlight
-          role="img"
-          aria-label="Prévia do BoraMed: questão de um treino nacional em andamento e o diagnóstico dos temas em que você perdeu pontos"
-        >
-          <div class="hero__stage">
-            <div class="exam" data-sc-parallax="-0.5">
-              <div class="exam__bar">
-                <span class="exam__title">Treino nacional</span>
-                <span class="exam__timer">
-                  <app-ui-icon [icon]="timerIcon" [size]="14" />
-                  12:45
-                </span>
-                <span class="exam__finish">Finalizar</span>
-              </div>
-              <div class="exam__progress"><i></i></div>
+    <app-landing-para-quem />
 
-              <div class="exam__body">
-                <div class="exam__meta">
-                  <span class="exam__num">8</span>
-                  <span class="exam__topic">Cardiologia</span>
-                  <span class="exam__count">8 de 20</span>
-                </div>
-                <p class="exam__statement">
-                  Um professor de anatomia apresenta aos alunos um esquema da face posterior do coração
-                  e destaca o seio coronário. Quais são as principais veias tributárias do seio
-                  coronário e os territórios que elas drenam?
-                </p>
-                <ol class="exam__options">
-                  <li class="is-selected">
-                    <span class="bubble">A</span>
-                    <span class="exam__option-text">A veia cardíaca magna drena a face anterior do coração; a média, a face inferior…</span>
-                  </li>
-                  <li>
-                    <span class="bubble">B</span>
-                    <span class="exam__option-text">A veia cardíaca magna drena exclusivamente o ventrículo direito…</span>
-                  </li>
-                  <li>
-                    <span class="bubble">C</span>
-                    <span class="exam__option-text">A veia de Tebesio drena a maior parte do miocárdio ventricular esquerdo…</span>
-                  </li>
-                  <li>
-                    <span class="bubble">D</span>
-                    <span class="exam__option-text">O seio coronário é formado pela confluência das veias pulmonares…</span>
-                  </li>
-                </ol>
-              </div>
+    <section class="sec" id="dores">
+      <div class="wrap">
+        <div class="tq-top"><h2 class="t2">Se você sofre com…</h2></div>
+        <div class="dr">
+          <div class="dr-col">
+            <a class="dor g" href="#ciclo">
+              <p>Véspera de prova <mark>sem saber por onde começar</mark></p>
+              <span
+                >O diagnóstico mostra o que revisar primeiro<ng-container *ngTemplateOutlet="seta"
+              /></span>
+            </a>
+            <a class="dor" href="#aurora">
+              <p>Discursiva <mark>sem ninguém pra corrigir</mark></p>
+              <span
+                >A Aurora corrige na hora, de 0 a 100<ng-container *ngTemplateOutlet="seta"
+              /></span>
+            </a>
+            <div class="dor">
+              <p>Conta de cabeça <mark>pra saber se passa</mark></p>
+              <span>O Minhas notas faz a conta, eixo por eixo</span>
             </div>
           </div>
-
-          <div class="diag" data-sc-parallax="-1.5">
-            <p class="diag__title">Onde você perdeu pontos</p>
-            <ul class="diag__list">
-              @for (topic of heroTopics; track topic.name; let i = $index) {
-                <li class="diag__row" [class.is-critical]="topic.critical" [style.--i]="i">
-                  <span class="diag__name">{{ topic.name }}</span>
-                  <span class="diag__pct">{{ topic.pct }}%</span>
-                  <span class="diag__track"><i [style.width.%]="topic.pct"></i></span>
-                </li>
-              }
-            </ul>
-            <p class="diag__next">
-              Revisar Anatomia primeiro
-              <app-ui-icon [icon]="arrowRightIcon" [size]="14" />
-            </p>
+          <div class="dr-col">
+            <a class="dor" href="#questoes">
+              <p>Questão que <mark>não parece a da sua prova</mark></p>
+              <span
+                >Questões autorais, organizadas por período<ng-container *ngTemplateOutlet="seta"
+              /></span>
+            </a>
+            <a class="dor g" href="#gabaritos">
+              <p>Dias esperando <mark>pra saber quanto tirou</mark></p>
+              <span
+                >Gabarito extraoficial logo depois da prova<ng-container *ngTemplateOutlet="seta"
+              /></span>
+            </a>
+            <div class="fig dr-img" data-p="-0.07" aria-hidden="true">
+              <div
+                class="gravura"
+                data-d="-14"
+                style="--g: url(/landing-page/gravura-papel.webp)"
+              ></div>
+            </div>
           </div>
+          <div class="dor dr-fim"><p>…o BoraMed foi feito pra você.</p></div>
         </div>
       </div>
     </section>
 
-    <section class="proof" aria-label="O BoraMed em números" data-sc-in>
-      <ul class="container proof__list">
-        @for (item of proofItems; track item.value) {
-          <li class="proof__item">
-            <strong class="proof__value" [attr.data-sc-count]="item.count">{{ item.value }}</strong>
-            <span class="proof__label">{{ item.label }}</span>
-          </li>
-        }
-      </ul>
-    </section>
+    <app-landing-questoes />
+    <app-landing-aurora />
 
-    <app-landing-gabaritos />
-
-    <section class="section section--mist" id="demo" aria-labelledby="demo-title">
-      <div class="container demo">
-        <div class="demo__intro" data-sc-in data-sc-stagger="70">
-          <h2 class="section-title" id="demo-title">Você acertaria estas 3 questões na prova?</h2>
-          <p class="section-lead">
-            Três questões reais do acervo, no estilo da sua avaliação. Responda sem cadastro e veja
-            o diagnóstico que o BoraMed montaria para você.
-          </p>
+    <section class="sec" id="gabaritos">
+      <div class="wrap">
+        <div class="ga">
+          <div class="gcopy">
+            <p class="eye"><b>Grátis</b> É só criar a conta, sem cartão</p>
+            <h2 class="t2">Fez a prova hoje? O gabarito sai aqui primeiro.</h2>
+            <p class="l2">
+              Marque o que você respondeu e veja sua nota na hora. Do 1º ao 12º período.
+            </p>
+            <div class="acts">
+              <a class="btn w" routerLink="/gabaritos">Ver gabaritos</a>
+              <a class="btn o" routerLink="/cadastro">Criar conta grátis</a>
+            </div>
+            <p class="nota-pe">
+              Gabarito extraoficial, feito pela equipe BoraMed. O que vale é o oficial da sua
+              instituição. Plataforma independente, sem vínculo com a Afya.
+            </p>
+          </div>
+          <div class="gpal">
+            <div class="fig gimg" data-p="-0.1" data-r aria-hidden="true">
+              <div
+                class="gravura"
+                data-d="-18"
+                style="--g: url(/landing-page/gravura-provas.webp)"
+              ></div>
+            </div>
+          </div>
         </div>
-        <app-landing-demo-quiz class="demo__quiz" data-sc-in />
       </div>
     </section>
 
     <app-landing-ciclo />
 
-    <app-landing-aurora />
-
-    <section class="section section--mist" id="treinos" aria-labelledby="treinos-title">
-      <div class="container">
-        <div class="section-head" data-sc-in data-sc-stagger="70">
-          <h2 class="section-title" id="treinos-title">Quatro formas de treinar.</h2>
-          <p class="section-lead">
-            Prova completa, tema por tema, lâmina na tela ou flashcard. Escolha como quer estudar hoje.
-          </p>
-        </div>
-
-        <div class="modes" data-sc-in data-sc-stagger="90">
-          <article class="mode mode--nacional">
-            <div class="mode__text">
-              <h3 class="mode__title">Treinos nacionais</h3>
-              <p>
-                O simulado mais próximo da prova real: questões autorais no modelo das avaliações
-                nacionais, do 1º ao 8º período.
-              </p>
-            </div>
-            <div class="mode__visual sheet" aria-hidden="true">
-              <div class="sheet__head">
-                <span class="sheet__label">Cartão-resposta</span>
-                <span>Treino nacional do 4º período</span>
-              </div>
-              <ol class="sheet__rows">
-                @for (marked of answerSheet; track $index; let i = $index) {
-                  <li class="sheet__row">
-                    <span class="sheet__n">{{ i + 1 }}</span>
-                    @for (letter of answerLetters; track letter; let j = $index) {
-                      <span class="sheet__bubble" [class.is-filled]="marked === j">{{ letter }}</span>
-                    }
-                  </li>
-                }
-              </ol>
-            </div>
-          </article>
-
-          <article class="mode mode--lab">
-            <div class="mode__visual lab" aria-hidden="true">
-              <img
-                src="/landing-page/lamina-he.webp"
-                alt=""
-                width="748"
-                height="500"
-                loading="lazy"
-                decoding="async"
-              />
-              <span class="lab__zoom"><app-ui-icon [icon]="zoomIcon" [size]="14" /></span>
-            </div>
-            <div class="mode__text">
-              <h3 class="mode__title">Laboratório</h3>
-              <p>Lâminas e peças na tela para treinar o olhar que a prova prática cobra. Acervo do 1º período.</p>
-            </div>
-          </article>
-
-          <article class="mode mode--tema">
-            <div class="mode__text">
-              <h3 class="mode__title">Simulados por tema</h3>
-              <p>
-                Escolha os temas e a quantidade de questões. Um simulado novo a cada tentativa, hoje
-                com conteúdo do 1º período.
-              </p>
-            </div>
-            <div class="mode__visual chips" aria-hidden="true">
-              <div class="chips__list">
-                @for (chip of topicChips; track chip.name) {
-                  <span class="chip" [class.is-on]="chip.selected">
-                    @if (chip.selected) {
-                      <app-ui-icon [icon]="checkIcon" [size]="13" />
-                    }
-                    {{ chip.name }}
-                  </span>
-                }
-              </div>
-              <div class="chips__footer">
-                <span>3 temas</span>
-                <span class="chips__qty">20 questões</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="mode mode--flash">
-            <div class="mode__text">
-              <h3 class="mode__title">Flashcards</h3>
-              <p>
-                Decks prontos do BoraMed ou os seus, com imagens. Publique na comunidade, curta os
-                melhores e veja quem curtiu os seus.
-              </p>
-            </div>
-            <div class="mode__visual flash">
-              <button
-                type="button"
-                class="flash__card"
-                [class.is-flipped]="flashFlipped()"
-                [attr.aria-pressed]="flashFlipped()"
-                aria-label="Flashcard de exemplo: quais são os componentes da tríade de Virchow? Toque para virar."
-                (click)="flashFlipped.set(!flashFlipped())"
-              >
-                <span class="flash__inner" aria-hidden="true">
-                  <span class="flash__face flash__face--front">
-                    <span class="flash__side">Pergunta</span>
-                    <span class="flash__text">Quais são os componentes da tríade de Virchow?</span>
-                    <span class="flash__hint">Toque para virar</span>
-                  </span>
-                  <span class="flash__face flash__face--back">
-                    <span class="flash__side">Resposta</span>
-                    <span class="flash__text">Estase venosa, lesão endotelial e hipercoagulabilidade.</span>
-                    <span class="flash__grade">
-                      <span>Errei</span>
-                      <span class="is-good">Acertei</span>
-                    </span>
-                  </span>
-                </span>
-              </button>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="depoimentos" aria-labelledby="founders-title">
-      <div class="container founders">
-        <figure class="founders__photo" data-sc-in>
-          <img
-            src="/landing-page/arthur-dameao.webp"
-            alt="Arthur Dameão, cofundador do BoraMed"
-            width="708"
-            height="701"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>
-            <strong>Arthur Dameão</strong>
-            <span>Cofundador, estudante da rede Afya</span>
-          </figcaption>
-        </figure>
-
-        <div class="founders__copy" data-sc-in data-sc-stagger="70">
-          <h2 class="section-title" id="founders-title">Feito por quem faz a mesma prova que você.</h2>
-          <p class="section-lead">
-            O BoraMed nasceu quando Arthur, estudante de medicina da rede Afya, procurou onde treinar
-            no formato real das avaliações e não encontrou. Junto com Guilherme, criou a plataforma
-            que ele mesmo usa para estudar.
-          </p>
-          <p class="founders__note">
-            Plataforma independente, sem vínculo com a Afya ou qualquer instituição.
-          </p>
-
-          <div class="quotes">
-            @for (testimonial of testimonials; track testimonial.quote) {
-              <figure class="quote">
-                <blockquote>{{ testimonial.quote }}</blockquote>
-                <figcaption>
-                  {{ testimonial.name }}
-                  @if (testimonial.context) {
-                    <span>{{ testimonial.context }}</span>
-                  }
-                </figcaption>
-              </figure>
-            }
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--mist" id="planos" aria-labelledby="planos-title">
-      <div class="container">
-        <div class="section-head section-head--center" data-sc-in data-sc-stagger="60">
-          <h2 class="section-title" id="planos-title">Comece grátis. Assine quando fizer sentido.</h2>
-          <p class="section-lead">
-            Faça 3 simulados sem pagar nada e sem cartão. Depois, escolha o Essencial para as provas
-            nacionais até o 8º período ou o Avançado para acesso completo. Os dois com pagamento
-            único, sem renovação automática.
-          </p>
-        </div>
-
-        <div class="pricing-toggle">
-          <app-ui-segmented-toggle
-            [options]="cicloOptions"
-            [value]="cicloSelecionado()"
-            ariaLabel="Ciclo de pagamento"
-            (valueChange)="onCicloChange($event)"
-          />
-        </div>
-
-        <div class="pricing-grid" data-sc-in data-sc-stagger="70">
-          <!-- Plano gratuito: fica fora do toggle (não tem ciclo) e ancora a grade
-               por baixo, deixando Essencial e Avançado como a escolha real -->
-          <article class="pricing-card pricing-card--free">
-            <div class="pricing-card__head">
-              <h3>{{ freePlan.name }}</h3>
-              <p class="pricing-tagline">{{ freePlan.tagline }}</p>
-            </div>
-
-            <div class="pricing-price">
-              <strong class="pricing-amount">{{ freePlan.price }}</strong>
-            </div>
-
-            <p class="pricing-note">{{ freePlan.note }}</p>
-
-            <ul class="pricing-features">
-              @for (feature of freePlan.features; track feature) {
-                <li>
-                  <app-ui-icon [icon]="checkIcon" [size]="16" />
-                  <span>{{ feature }}</span>
-                </li>
-              }
-              @for (item of freePlan.naoInclui; track item) {
-                <li class="pricing-feature--off">
-                  <app-ui-icon [icon]="xIcon" [size]="16" />
-                  <span>{{ item }}</span>
-                </li>
-              }
-            </ul>
-
-            <a class="btn btn--ghost btn--lg pricing-cta" routerLink="/cadastro">{{ freePlan.ctaLabel }}</a>
-            <p class="pricing-cta-note">Sem cartão de crédito</p>
-          </article>
-
-          @for (plan of visiblePricingPlans(); track plan.tier) {
-            <article class="pricing-card" [class.is-featured]="plan.featured">
-              <div class="pricing-card__head">
-                <h3>{{ plan.name }}</h3>
-                @if (plan.featured) {
-                  <span class="pricing-flag">Recomendado</span>
-                }
-                <p class="pricing-tagline">{{ plan.tagline }}</p>
-              </div>
-
-              @if (plan.anchorPrice) {
-                <p class="pricing-anchor">
-                  <s [attr.aria-label]="plan.anchorPrice + ', ' + plan.anchorNote">{{ plan.anchorPrice }}</s>
-                  {{ plan.anchorNote }}
-                </p>
-              }
-
-              <div class="pricing-price">
-                <strong class="pricing-amount">{{ plan.price }}</strong>
-                <span class="pricing-period">{{ plan.period }}</span>
-                @if (plan.promoLabel) {
-                  <span class="pricing-economy" data-testid="landing-promo-flag">{{ plan.promoLabel }}</span>
-                } @else if (plan.economy) {
-                  <span class="pricing-economy">Economize {{ plan.economy }}</span>
-                }
-              </div>
-
-              @if (plan.note) {
-                <p class="pricing-note">{{ plan.note }}</p>
-              }
-
-              <ul class="pricing-features">
-                @for (feature of plan.features; track feature) {
-                  <li>
-                    <app-ui-icon [icon]="checkIcon" [size]="16" />
-                    <span>{{ feature }}</span>
-                  </li>
-                }
-              </ul>
-
-              <a
-                class="btn btn--lg pricing-cta"
-                [class.btn--light]="plan.featured"
-                [class.btn--primary]="!plan.featured"
-                routerLink="/cadastro"
-              >
-                {{ plan.ctaLabel }}
-              </a>
-              <p class="pricing-cta-note">Garantia de 7 dias. Cancele quando quiser.</p>
-            </article>
-          }
-        </div>
-
-        <ul class="assurances" data-sc-in data-sc-stagger="60">
-          @for (item of assurances; track item.title) {
-            <li class="assurance">
-              <app-ui-icon [icon]="item.icon" [size]="20" />
-              <div>
-                <strong>{{ item.title }}</strong>
-                <p>{{ item.text }}</p>
-              </div>
-            </li>
-          }
+    <section class="sec rel" id="relatos" aria-label="Relatos de alunos">
+      <div class="wrap">
+        <ul>
+          <li>
+            <blockquote>
+              “Minha experiência com a plataforma foi muito positiva. As questões me ajudaram a
+              treinar pra prova da faculdade.”
+            </blockquote>
+            <cite>Henrique Codeço Rocha Soares</cite>
+          </li>
+          <li>
+            <blockquote>“A plataforma é muito boa e fácil de compreender.”</blockquote>
+            <cite>Gabriel José Rezende Ferreira Sales</cite>
+          </li>
         </ul>
       </div>
     </section>
 
-    <section class="section" id="faq" aria-labelledby="faq-title">
-      <div class="container faq">
-        <div class="faq__intro" data-sc-in data-sc-stagger="60">
-          <h2 class="section-title" id="faq-title">Perguntas frequentes</h2>
-          <p class="section-lead">
-            Não achou sua dúvida? Escreva para
-            <a href="mailto:contato@boramed.com.br">contato&#64;boramed.com.br</a>.
-          </p>
-        </div>
-
-        <div class="faq__list" data-sc-in>
-          @for (faq of faqs; track faq.question; let index = $index) {
-            <div class="faq__item" [class.is-open]="openFaq() === index">
-              <h3 class="faq__q">
-                <button
-                  type="button"
-                  [id]="'faq-btn-' + index"
-                  [attr.aria-expanded]="openFaq() === index"
-                  [attr.aria-controls]="'faq-panel-' + index"
-                  (click)="toggleFaq(index)"
-                >
-                  <span>{{ faq.question }}</span>
-                  <app-ui-icon [icon]="plusIcon" [size]="18" />
-                </button>
-              </h3>
-              @if (openFaq() === index) {
-                <div
-                  class="faq__a"
-                  role="region"
-                  [id]="'faq-panel-' + index"
-                  [attr.aria-labelledby]="'faq-btn-' + index"
-                >
-                  <p>{{ faq.answer }}</p>
-                </div>
-              }
-            </div>
-          }
-        </div>
-      </div>
-    </section>
-
-    <!-- Fechamento: o que o visitante respondeu na demo volta aqui como o
-         começo do diagnóstico dele, em vez de a página recomeçar do zero. -->
-    <section class="final" aria-labelledby="final-title">
-      <div class="container final__inner">
-        <div class="final__copy" data-sc-in data-sc-stagger="80">
-          <h2 class="final__title" id="final-title">
-            <span>A prova já tem data marcada. </span>
-            <span>{{ demo.concluido() ? 'Seu diagnóstico já começou.' : 'Seu diagnóstico ainda não.' }}</span>
-          </h2>
-          <div class="final__actions">
-            <a class="btn btn--light btn--lg" routerLink="/cadastro">Começar grátis</a>
-            <a class="btn btn--ghost-light btn--lg" href="#planos">Ver os planos</a>
-          </div>
-          <p class="final__note">3 simulados grátis, sem cartão de crédito.</p>
-        </div>
-
-        <aside class="verdict" aria-labelledby="verdict-title" data-sc-in>
-          <p class="verdict__label" id="verdict-title">Seu mini-diagnóstico</p>
-          <ol class="verdict__rows">
-            @for (questao of demo.questoes(); track $index; let i = $index) {
-              <li
-                class="verdict__row"
-                [class.is-right]="questao.certa === true"
-                [class.is-wrong]="questao.certa === false"
-              >
-                <span class="bubble">{{ i + 1 }}</span>
-                <span class="verdict__tema">{{ questao.tema }}</span>
-                <span class="verdict__estado">
-                  @if (questao.certa !== null) {
-                    <app-ui-icon [icon]="questao.certa ? checkIcon : xIcon" [size]="14" />
-                  }
-                  {{ questao.certa === null ? 'Sem resposta' : questao.certa ? 'Acertou' : 'Errou' }}
-                </span>
-              </li>
-            }
-          </ol>
-
-          <div aria-live="polite">
-            @if (demo.concluido()) {
-              <p class="verdict__resumo">
-                Você acertou {{ demo.acertos() }} de {{ demo.questoes().length }}.
-                @if (demo.temasParaRevisar().length) {
-                  Para revisar: {{ demo.temasParaRevisar().join(' e ') }}.
-                } @else {
-                  Falta ver se o nível se mantém numa prova inteira.
-                }
-              </p>
-            } @else {
-              <p class="verdict__resumo">
-                @if (demo.respondidas() === 0) {
-                  Responda as 3 questões da demonstração e o resultado aparece aqui.
-                } @else {
-                  Você respondeu {{ demo.respondidas() }} de {{ demo.questoes().length }}. Termine para ver o resultado.
-                }
-              </p>
-              <a class="verdict__link" href="#demo">
-                {{ demo.respondidas() === 0 ? 'Responder as 3 questões' : 'Continuar as questões' }}
-                <app-ui-icon [icon]="arrowRightIcon" [size]="14" />
-              </a>
-            }
-          </div>
-        </aside>
-      </div>
-    </section>
+    <app-landing-planos />
+    <app-landing-duvidas />
+    <app-landing-final />
   </main>
 
-  <footer class="footer">
-    <div class="container footer__inner">
-      <a class="brand brand--light" routerLink="/" aria-label="BoraMed, início">
-        <img src="/brand/logo.webp" alt="BoraMed" class="brand__logo" width="400" height="128" loading="lazy" />
-      </a>
-      <nav class="footer__nav" aria-label="Links do rodapé">
+  <footer class="rod">
+    <div class="cz-ceu a" style="inset: 0"></div>
+    <div class="wrap">
+      <img src="/landing-page/logo-branca.webp" alt="BoraMed" />
+      <nav aria-label="Links do rodapé">
         <a routerLink="/gabaritos">Gabaritos extraoficiais</a>
         <a routerLink="/guias">Guias de estudo</a>
         <a href="mailto:contato@boramed.com.br">Contato</a>
         <a routerLink="/politica-de-privacidade">Privacidade</a>
         <a routerLink="/termos-de-uso">Termos</a>
       </nav>
-      <p class="footer__legal">BoraMed. Plataforma independente de estudo médico, sem vínculo com a Afya.</p>
+      <p>BoraMed. Plataforma independente de estudo médico, sem vínculo com a Afya.</p>
     </div>
+    <div class="rod-nome" data-luz aria-hidden="true">BoraMed</div>
   </footer>
 </div>
+
+<ng-template #seta>
+  <svg
+    viewBox="0 0 16 16"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M3 8h10M9 4l4 4-4 4" />
+  </svg>
+</ng-template>

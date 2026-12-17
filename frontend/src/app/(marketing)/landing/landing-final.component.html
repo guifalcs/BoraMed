@@ -1,0 +1,36 @@
+<section #cena class="sec fim" id="final">
+  <div class="fim-sol" data-p="0.3"><i></i></div>
+  <i class="fim-nuvem" data-d="-10" style="--x: 6%; --y: 150px; --w: 340px"></i>
+  <i
+    class="fim-nuvem"
+    data-d="-18"
+    style="--x: 72%; --y: 96px; --w: 250px; --t: 36s; --o: 0.85"
+  ></i>
+  <i class="fim-nuvem" data-d="-6" style="--x: 38%; --y: 250px; --w: 130px; --t: 44s; --o: 0.6"></i>
+  <div class="fim-b" aria-hidden="true">
+    @for (b of bolhas; track $index; let i = $index) {
+      <span
+        #bolha
+        class="b"
+        [style.--i]="i"
+        [style.--s]="b.tamanho + 'px'"
+        [style.--m]="b.cor"
+        [style.--dy]="b.afunda + 'px'"
+        (pointerenter)="passa($event, i)"
+        (click)="clica(i)"
+        ><app-landing-bolha [estado]="estados()[i]"
+      /></span>
+    }
+  </div>
+  <div class="fim-chao"></div>
+  <div class="wrap">
+    <div class="tq-top">
+      <h2 class="t2">A prova já tem data marcada.<br />Seu diagnóstico ainda não.</h2>
+      <div class="acts">
+        <a class="btn w" routerLink="/cadastro">Começar grátis</a>
+        <a class="btn o" href="#planos">Ver os planos</a>
+      </div>
+      <p class="nota-pe">3 simulados grátis, sem cartão de crédito.</p>
+    </div>
+  </div>
+</section>

@@ -33,7 +33,7 @@ a Vercel (que comprime) quase não tem. Meça através do proxy:
 
 ## Fontes
 
-Inter (texto) e Bricolage Grotesque (títulos da landing) vêm do Google Fonts
+Inter (app), Hanken Grotesk e Gabarito (landing) vêm do Google Fonts
 com `display=swap`: até chegarem, o texto aparece numa fonte do sistema. Se
 essa fonte tem outra largura, a quebra de linha muda quando a web font chega
 e tudo abaixo pula — era o maior pulo da landing (título de 4 para 3 linhas)
@@ -49,8 +49,13 @@ A correção são **fontes de reserva com as medidas da web font**
 - Um `size-adjust` por faixa de peso: a Inter alarga mais que a Arial Bold
   conforme engrossa (600, 700 e 800 têm valores diferentes).
 - As pilhas viraram `Inter, "Inter Fallback", "Inter Fallback R", "Segoe UI",
-  sans-serif` (`styles.css`, `brand-panel`) e `'Bricolage Grotesque',
-  'Bricolage Fallback', 'Bricolage Fallback R', Inter, …` (`--lp-display`).
+  sans-serif` (`styles.css`, `brand-panel`).
+- **Landing 2027.1 (17/12/2026):** a landing trocou Bricolage por Gabarito
+  (títulos) e Inter por Hanken Grotesk (texto). A Bricolage e suas reservas
+  saíram do `index.html`; entraram `"Hanken Fallback"` e `"Gabarito
+  Fallback"` (e as `R`), usadas em `--ft`/`--fd` de `landing-hero.css`. A
+  Hanken regular tem praticamente a largura da Arial (100%); em negrito,
+  94%. Com as web fonts atrasadas 1,5 s, CLS 0,001 no desktop e no celular.
 
 **Por que no `index.html` e não no `styles.css`:** o build embute só o CSS
 crítico no HTML e carrega o resto depois; esse corte descarta `@font-face`.

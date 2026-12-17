@@ -1,0 +1,348 @@
+@media (max-width: 900px) {
+  .lp .fq {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lp .fq-t {
+    position: static;
+  }
+  .lp .fq-i > button {
+    padding: 18px 0;
+    font-size: 17px;
+  }
+  .lp .fq-r p {
+    padding-right: 0;
+    font-size: 15.5px;
+  }
+  .lp .rel {
+    padding: 24px 0 40px;
+  }
+  .lp .rel ul {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .lp .rel li {
+    padding: 0;
+    border-left: 0;
+  }
+  .lp .rel blockquote {
+    font-size: 19px;
+  }
+  .lp .dr {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lp .dr-col {
+    gap: 40px;
+  }
+  .lp .dr-col + .dr-col {
+    padding-top: 40px;
+  }
+  .lp .dor span {
+    font-size: 15px;
+  }
+  .lp .dr-img {
+    width: 170px;
+    margin: -10px 0 -30px auto;
+  }
+  .lp .pq {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lp .pq-c {
+    padding: 20px 18px;
+    border-radius: 24px;
+  }
+  .lp .pq-per {
+    gap: 6px;
+  }
+  .lp .pq-l li {
+    font-size: 14.5px;
+    gap: 10px;
+  }
+  .lp .fim {
+    --h: 110px;
+    min-height: 740px;
+  }
+  .lp .fim-sol i {
+    scale: 0.72;
+  }
+  .lp .fim-b {
+    zoom: 0.6;
+    bottom: calc((var(--h) + 26px) / 0.6);
+    gap: 12px;
+  }
+  .lp .fim-nuvem {
+    width: calc(var(--w) * 0.55);
+  }
+  .lp .rod .wrap {
+    gap: 14px 20px;
+  }
+  .lp .rod img {
+    flex-basis: 100%;
+    height: 26px;
+    object-fit: contain;
+    object-position: left;
+  }
+  .lp .seg button {
+    padding: 0 14px;
+  }
+  .lp .pt {
+    padding: 12px 12px 6px;
+    border-radius: 24px;
+  }
+  .lp .pt-dest {
+    display: none;
+  }
+  .lp .pt-planos {
+    display: grid;
+    width: 100%;
+    --n: 3;
+    background: #eef1fa;
+    box-shadow: none;
+  }
+  .lp .pt-planos button {
+    padding: 0 4px;
+    color: var(--body);
+  }
+  .lp .pt table,
+  .lp .pt thead,
+  .lp .pt thead tr,
+  .lp .pt thead th {
+    display: block;
+  }
+  .lp .pt thead th:first-child,
+  .lp .pt colgroup {
+    display: none;
+  }
+  .lp .pt tbody {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+  }
+  .lp .pt tbody th {
+    width: 58%;
+    padding-left: 8px;
+  }
+  .lp .pt :is(th, td) {
+    padding: 13px 8px;
+  }
+  .lp .pt:not([data-plano='gratis']) [data-c='gratis'],
+  .lp .pt:not([data-plano='essencial']) [data-c='essencial'],
+  .lp .pt:not([data-plano='avancado']) [data-c='avancado'] {
+    display: none;
+  }
+  .lp .pt thead th {
+    margin-top: 12px;
+    padding: 20px 16px;
+    border-radius: 18px;
+    background: #f6f8fd;
+  }
+  .lp .pt thead th.av {
+    color: #fff;
+    background:
+      radial-gradient(130% 80% at 100% 100%, #6a25db, rgb(106 37 219 / 0) 70%),
+      linear-gradient(165deg, #1e40af, #2b4be0 45%, #5b2dda);
+  }
+  .lp .pt thead th.av :is(.pt-sub, .pt-obs, .pt-preco small, .pt-preco s) {
+    color: rgb(255 255 255 / 0.8);
+  }
+  .lp .pt-obs {
+    min-height: 0;
+    max-width: none;
+  }
+  .lp .pt tbody tr:first-child {
+    border-top: 0;
+  }
+  .lp .gar {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    margin-top: 48px;
+  }
+  .lp .cz {
+    height: 520px;
+  }
+  .lp .cz-n {
+    left: var(--xm);
+    top: var(--ym);
+    gap: 8px;
+  }
+  .lp .cz-n .d {
+    width: 92px;
+    height: 92px;
+  }
+  .lp .cz-n b {
+    font-size: 22px;
+  }
+  .lp .cz-n small {
+    font-size: 13px;
+  }
+  .lp .cz-c {
+    top: 50%;
+    width: 104px;
+    height: 104px;
+  }
+  .lp .cz-c::before {
+    inset: -80px;
+  }
+  .lp .cz-txt {
+    min-height: 138px;
+    margin: 22px auto 0;
+  }
+  .lp .cz-txt h3 {
+    font-size: 21px;
+  }
+  .lp .cz-txt p {
+    font-size: 15.5px;
+  }
+  .lp .hero .palco {
+    margin-bottom: -110px;
+  }
+  .lp .nums {
+    padding-top: 170px;
+  }
+  .lp .nums ul {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 0;
+  }
+  .lp .nums li:nth-child(odd) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .lp .nums strong {
+    font-size: 32px;
+  }
+  .lp .ga {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+  .lp .gpal {
+    margin: -10px -20px -20px;
+  }
+  .lp .tq-top {
+    margin-bottom: 32px;
+  }
+  .lp .cc {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .lp .cc-ui {
+    height: auto;
+  }
+  .lp .ad {
+    margin-top: 84px;
+  }
+  .lp .ad-aur {
+    right: 18px;
+    top: -62px;
+    --s: 92px;
+  }
+  .lp .ad-fala {
+    right: 118px;
+    top: -44px;
+    font-size: 13px;
+    padding: 7px 12px;
+    white-space: normal;
+    max-width: 58vw;
+  }
+  .lp .ad-corpo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lp .ad-esq {
+    padding: 18px 16px;
+  }
+  .lp .ad-esq .stmt {
+    font-size: 17px;
+  }
+  .lp .ad-resp {
+    min-height: 190px;
+    font-size: 15px;
+  }
+  .lp .ad-dir {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 18px 16px;
+  }
+  .lp .ad-nota strong {
+    font-size: 52px;
+  }
+  .lp .ad-jan .app-bar span {
+    padding: 3px 14px;
+  }
+}
+/* seletor */
+@media (max-width: 820px) {
+  .lp .nav a:not(.ent, .btn) {
+    display: none;
+  }
+  .lp .palco {
+    width: 100%;
+    display: grid;
+    place-items: center;
+  }
+  .lp .palco .fit,
+  .lp .palco .diag-w,
+  .lp .palco .aur-w,
+  .lp .hero canvas.viva {
+    display: none;
+  }
+  .lp .palco .phone-w {
+    position: static;
+  }
+  /* celular da variante escolhida: botões lado a lado, cartões sobre o telefone e as peças em pixel saindo das bordas */
+  .lp .hero .acts {
+    flex-wrap: nowrap;
+  }
+  .lp .hero .acts .btn {
+    height: 48px;
+    padding: 0 18px;
+    font-size: 15px;
+  }
+  .lp .hero .palco {
+    margin-top: 56px;
+  }
+  .lp .hero .palco .aur-w {
+    display: block;
+    left: 8px;
+    top: -50px;
+    zoom: 0.84;
+    z-index: 2;
+  }
+  .lp .hero .palco .diag-w {
+    display: block;
+    left: auto;
+    right: 6px;
+    top: 470px;
+    zoom: 0.74;
+    z-index: 2;
+  }
+  .lp .hero canvas.viva {
+    display: block;
+    right: -128px;
+    top: 392px;
+    width: 300px;
+  }
+  .lp .hero canvas.viva.esq {
+    left: -150px;
+    right: auto;
+    top: 640px;
+    width: 300px;
+  }
+}
+
+/* barra no celular: sobra o logo, "Entrar" e a chamada, sem quebrar o botão */
+@media (max-width: 820px) {
+  .lp .nav {
+    gap: 16px;
+  }
+  .lp .nav .btn {
+    white-space: nowrap;
+  }
+}
+
+/* As gravuras são máscaras de luminância (arquivo bem menor que com transparência).
+   Navegador sem `mask-mode` mostraria um quadrado branco no lugar: melhor não mostrar. */
+@supports not (mask-mode: luminance) {
+  .lp .gravura,
+  .lp .cz-n .d::after,
+  .lp .fim-nuvem {
+    visibility: hidden;
+  }
+}

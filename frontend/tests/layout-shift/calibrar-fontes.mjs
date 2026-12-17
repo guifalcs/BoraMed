@@ -11,7 +11,9 @@ import { chromium } from 'playwright';
 const url = process.argv[2] ?? 'http://localhost:4322/';
 const casos = [
   ['Inter', 'Inter Fallback', [400, 500, 600, 700, 800], 'p, li, a, button, span, label'],
-  ['Bricolage Grotesque', 'Bricolage Fallback', [700, 800], 'h1, h2, h3'],
+  // landing
+  ['Hanken Grotesk', 'Hanken Fallback', [400, 500, 600, 700], 'p, li, a, button, span, small, em, td, th'],
+  ['Gabarito', 'Gabarito Fallback', [600, 700, 800], 'h1, h2, h3, .cz-n b, .nums strong, .rel blockquote'],
 ];
 
 const browser = await chromium.launch();

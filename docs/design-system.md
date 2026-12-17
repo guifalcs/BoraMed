@@ -511,58 +511,47 @@ Animações (todas removíveis via `prefers-reduced-motion`):
 
 ## Landing (marketing)
 
-A landing pública (`(marketing)/landing/`) tem tipografia e composição próprias, mais editoriais que as do app, mas as cores são as do app: o foco é o azul/violeta da marca. A regra é mostrar o produto, não ilustrá-lo: toda prévia é montada em HTML com conteúdo real (questões do acervo, rótulos das telas do app), nunca screenshot genérico nem ilustração de IA.
+A landing pública (`(marketing)/landing/`) tem identidade própria, separada do app: fundo contínuo em azul e violeta, texto claro, gravuras e movimento. Ordem das seções, dados e como foi construída: [docs/ui/landing.md](ui/landing.md).
 
-Tokens (no `:host` do `LandingComponent`, herdados pelos filhos). Os de marca apontam para as variáveis globais do app, então mudar a marca em `styles.css` muda a landing junto:
+Tokens (na classe raiz `.lp`, em `landing-hero.css`). São valores próprios, não apontam para as variáveis do app:
 
 ```css
---lp-blue: var(--color-action);        /* #2554DC: botão primário, seleção, links, barras */
---lp-blue-deep: var(--color-primary);  /* #1E40AF: texto de botão claro, ícones de destaque */
---lp-violet: #6427D9;                  /* fim do gradiente institucional */
---lp-gradient: var(--gradient-brand);  /* 145deg, #1E40AF → #2451D8 → #6427D9 */
---lp-gradient-glow: ...;               /* luz branca + reflexo verde-água do BrandPanel */
---lp-accent-line: linear-gradient(180deg, #1E40AF, #7C3AED); /* fio do item ativo, como na sidebar */
---lp-ink: #0A1033;                     /* navy do "Bora" do logo: títulos e a chamada final */
---lp-body: #3A4260;                    /* texto corrido */
---lp-muted: #5F6781;                   /* apoio */
---lp-mist: #F4F5FA;                    /* seções alternadas */
---lp-good: #047857;  --lp-bad: #DC2626; /* só desempenho e acerto/erro */
+--blue: #2554DC;   /* marca: botões, seleção, destaque */
+--field: #2B4BE0;  /* azul do campo da logo: topo da página */
+--deep: #1E40AF;   /* azul fundo */
+--violet: #6427D9; /* violeta da marca */
+--ink: #0A1033;    /* texto sobre superfície clara (prévias do produto, tabela de planos) */
+--fd: Gabarito, …;         /* títulos */
+--ft: 'Hanken Grotesk', …; /* texto e UI */
 ```
 
 Tipografia:
 
-* **Títulos**: Bricolage Grotesque 700, carregada junto com a Inter no `index.html`. Exceção à regra de tracking do app: na landing os títulos usam letter spacing negativo (`-0.035em` a `-0.045em`) e `line-height` entre `0.98` e `1.05`.
-* **Texto e UI**: Inter, como no app (as prévias do produto ficam idênticas ao que o aluno vê depois do cadastro).
-* Sem rótulo em caixa-alta acima de título.
-* Destaque de cor em título só na hero: o fim do H1 ("antes da prova.") vai no azul da marca (`--lp-blue-deep`), com um grifo de marca-texto azul→violeta por baixo, o mesmo gesto do grifo da prova e da Aurora. Sem texto em degradê. Nenhum outro título usa destaque, para ele continuar sendo o ponto de entrada da página.
+* **Títulos**: Gabarito 700/800. **Texto e UI**: Hanken Grotesk. As duas só existem na landing; o app continua em Inter.
+* Sem rótulo em caixa-alta acima de título e sem texto em degradê.
 
 Composição:
 
-* O gradiente institucional (com a luz do BrandPanel) aparece em superfícies de marca, sempre a mesma receita: palco da prévia na hero, faixa da Aurora e card do plano recomendado (igual a `/planos`). Nunca em texto, borda, ícone ou chip.
-* Botão primário igual ao do app: `--color-action` sólido, hover `--color-primary-dark`. Sobre gradiente ou navy, botão branco com texto `--lp-blue-deep`.
-* "Como funciona", a chamada final e o rodapé são `--lp-ink`, com luz azul/violeta no alto e grão. As outras seções alternam branco e `--lp-mist`. Sobre o navy, superfícies em vidro (branco a 4–10%, fio de luz no topo) e versões claras das cores: azul `#7AA2FF`, violeta `#B79BFF`, acerto `#0E9F6E`, erro `#E5484D`.
-* Ordem das seções: hero, fatos, gabaritos, demo, como funciona, Aurora, quatro formas, quem fez, planos, dúvidas, fechamento. O navy de "Como funciona" emenda na Aurora, cujo gradiente abre em círculo.
-* Detalhes de marca: bolha ativa no degradê do avatar do app e fio do item ativo no degradê da sidebar.
-* Verde e vermelho só para desempenho e acerto/erro.
-* A bolha de alternativa (círculo com letra, como no cartão-resposta) é o motivo que se repete: alternativas da hero e da demo, cartão-resposta do treino nacional, numeração das etapas de "Como funciona".
-* Raio por hierarquia: `28px` nos palcos, `20px` nos cards, `14–16px` nas peças internas, `999px` só em botões e chips.
+* **Uma página só, não blocos empilhados.** O fundo é um gradiente único do topo ao rodapé, com luzes que andam na rolagem. Nenhuma seção tem fundo próprio de borda a borda.
+* **Gravuras** (coração, cérebro, microscópio, caderno, provas, papel, nuvem) são a linguagem de imagem: uma cor só, pintadas por máscara, acendem perto do ponteiro. **Pixel** apenas no coração e no cérebro do hero.
+* **Prévias do produto** ficam em superfícies claras (janela do app, celular, cartões do ciclo, tabela de planos) com a cara do app: é onde o conteúdo real aparece.
+* **A Aurora é a Bolha**: círculo com dois olhos, três humores (parada, lendo, nota). Nada de ícone genérico de IA.
+* Cada seção usa um padrão diferente (janela, seletor, lista, constelação, demo, cartões, faixa, tabela, sanfona) para a página não repetir o mesmo desenho.
+* Proibido: cartão inclinado "de brinquedo", bolha de cartão-resposta solta no fundo, selo escuro de rótulo, textura pixelada fora do hero.
+* Verde e vermelho só para acerto/erro e incluído/não incluído.
+* Botão principal branco com texto azul; secundário em contorno claro.
 
-Movimento (método, curva de sensação e evidência em [docs/ui/landing.md](ui/landing.md)):
+Movimento:
 
-* A rolagem é dirigida por `LandingScroll` (`landing-scroll.service.ts`), que lê atributos `data-sc-*` do template: `data-sc-act` (ato, publica `--sc-p`), `data-sc-parallax` (plano), `data-sc-reveal` (íris), `data-sc-in`/`data-sc-stagger` (entrada única), `data-sc-count` (número que sobe) e `data-sc-spotlight` (ponteiro). Movimento novo na landing entra por esses atributos, não por listener próprio.
-* Hero em planos: fundo, palco, questão e diagnóstico andam em ritmos diferentes na rolagem e, com mouse, questão e diagnóstico se afastam. Na chegada a alternativa é marcada, o grifo passa no H1, o diagnóstico sobe e as barras crescem. O texto chega parado.
-* "Como funciona" é o único ato preso (3,6 viewports) e o pico da página: as 20 células de um treino de exemplo são marcadas, corrigidas, viram os segmentos das barras por tema e convergem no ponto final da curva de evolução. Os números do exemplo fecham entre si e com a hero; ao mudar um, mudar todos (`QUESTOES` em `landing-ciclo.component.ts` e `heroTopics`).
-* Aurora: o gradiente abre em círculo a partir do card. A correção continua dirigida por estado (grifos um a um, o que faltou, nota até 90).
-* Seções comuns entram uma vez ao aparecer (620ms, 14px, escalonadas em 60–90ms). Planos e dúvidas usam a entrada mais curta. Nada se move sozinho em loop.
-* Fechamento: o mini-diagnóstico mostra o que o visitante respondeu na demo e a segunda linha do título muda para "Seu diagnóstico já começou." quando ele termina as três questões.
-* Movimento reduzido: o runtime não monta. Nada fica preso, a hero chega pronta e "Como funciona" vira abas com troca imediata (também em viewport com menos de 620px de altura). Sem JS a página fica completa: o estado escondido das entradas só é aplicado pelo runtime.
-* Durações do movimento novo ficam em `--d` (animation) e `--t` (transition) no próprio elemento. É o que permite ao modo de revisão `?motion=full` (só em dev) devolver o movimento em máquina que reporta "reduzir movimento".
+* Nada fica 100% parado: gravuras flutuam, luzes do fundo acompanham a rolagem, peças do hero reagem ao ponteiro, a constelação troca de tipo sozinha, a Aurora corrige uma resposta, o relógio do treino anda.
+* Seções entram uma vez ao aparecer. Estado discreto em signals; movimento por quadro em `LandingVida`.
+* Movimento reduzido: tudo chega pronto e parado. Revisão em máquina que reporta "reduzir movimento": `?motion=full` (só em dev).
 
 ## Imagens
 
 * Formato padrão: **WebP** para todas as imagens estáticas e uploads.
 * Ilustrações de estado (erro, onboarding): max 600px de largura.
-* Imagens de landing page: max 800px de largura.
+* Imagens de landing page: max 800px de largura (exceção: `gravura-provas.webp`, 1000px, fundo da seção de gabaritos). Gravuras em tons de cinza, usadas como máscara.
 * Logo: max 400px, servida em WebP (`brand/logo.webp`, `brand/logo-branca.webp`).
 * Logo para email: PNG separado (`brand/logo-branca-email.png`) por compatibilidade.
 * Uploads do usuário/admin: comprimidos automaticamente no cliente para WebP (max 1200px, qualidade 82%) via `core/utils/image-compress.util.ts`.

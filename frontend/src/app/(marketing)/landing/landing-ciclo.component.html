@@ -1,153 +1,137 @@
-<section
-  #ato
-  class="ciclo-section"
-  id="como-funciona"
-  aria-labelledby="ciclo-title"
-  data-sc-act="pin"
-  data-sc-span="3.6"
-  data-sc-pin-min="620"
-  [class.is-pinned]="pinned()"
->
-  <div class="ciclo-stage" data-sc-stage>
-    <div class="container ciclo">
-      <div class="ciclo__copy">
-        <h2 class="section-title" id="ciclo-title">Cada simulado vira o seu próximo treino.</h2>
-        <p class="section-lead">
-          Treine no formato da prova, revise o que errou e acompanhe a nota subir. Tudo no mesmo lugar.
-        </p>
+<section class="sec" id="ciclo">
+  <div class="wrap">
+    <div class="tq-top">
+      <h2 class="t2">Termine cada treino sabendo o que revisar.</h2>
+      <p class="l2">O BoraMed mostra onde você errou e monta o próximo treino com isso.</p>
+    </div>
 
-        <div class="ciclo__tabs" role="tablist" aria-label="Etapas do ciclo de estudo">
-          @for (etapa of etapas; track etapa.id; let i = $index) {
-            <button
-              type="button"
-              role="tab"
-              class="ciclo-tab"
-              [class.is-active]="ativa() === etapa.id"
-              [id]="'ciclo-tab-' + etapa.id"
-              [attr.aria-selected]="ativa() === etapa.id"
-              aria-controls="ciclo-painel"
-              [attr.tabindex]="ativa() === etapa.id ? 0 : -1"
-              (click)="selecionar(etapa)"
-              (keydown)="onKeydown($event, i)"
+    <div class="cc">
+      <article class="cc-c" data-r (pointerenter)="repete($event, treinar)">
+        <div #tela #treinar class="cc-ui" aria-hidden="true">
+          <div class="cc-top">
+            <strong>Treino nacional</strong>
+            <span class="timer"
+              ><svg class="i" viewBox="0 0 24 24">
+                <circle cx="12" cy="13" r="8" />
+                <path d="M12 9v4l2.5 2M9 2h6" /></svg
+              ><b style="font-weight: 600">{{ relogio() }}</b></span
             >
-              <span class="bubble ciclo-tab__num">{{ i + 1 }}</span>
-              <span class="ciclo-tab__body">
-                <span class="ciclo-tab__title">{{ etapa.titulo }}</span>
-                <span class="ciclo-tab__resumo">{{ etapa.resumo }}</span>
-              </span>
-            </button>
-          }
-        </div>
-      </div>
-
-      <div
-        class="ciclo__panel"
-        role="tabpanel"
-        id="ciclo-painel"
-        tabindex="0"
-        [attr.aria-labelledby]="'ciclo-tab-' + ativa()"
-      >
-        <p class="ciclo__resumo">{{ etapaAtiva().resumo }}</p>
-
-        <!-- As mesmas 20 células atravessam as três etapas: cartão-resposta,
-             segmentos das barras por tema e, no fim, o ponto do gráfico. O
-             estado inicial (HTML do servidor) é a prova respondida. -->
-        <div #cena class="scene" role="img" [attr.aria-label]="descricaoCena">
-          <div class="scene__bar">
-            <span #titulo class="scene__head">
-              <span class="scene__title">Treino nacional do 4º período</span>
-              <span class="scene__meta">
-                <app-ui-icon [icon]="timerIcon" [size]="14" />
-                <span #contador>Questão {{ total }} de {{ total }}</span>
-              </span>
-            </span>
-            <span #titulo class="scene__head is-off">
-              <span class="scene__title">Resultado</span>
-              <span class="scene__meta">
-                <strong>{{ acertos }} de {{ total }}</strong>
-                <span class="scene__chip">{{ nota }}%</span>
-              </span>
-            </span>
-            <span #titulo class="scene__head is-off">
-              <span class="scene__title">Sua evolução</span>
-              <span class="scene__meta scene__meta--good">
-                <app-ui-icon [icon]="trendIcon" [size]="14" />
-                +{{ ganho }} pontos
-              </span>
-            </span>
           </div>
-          <div class="scene__progress"><i #barra></i></div>
-
-          <div class="scene__body">
-            <ul #diagnostico class="themes is-off">
-              @for (tema of temas; track tema.nome) {
-                <li class="theme" [class.is-critical]="tema.pct < 50">
-                  <span class="theme__name">{{ tema.nome }}</span>
-                  <span class="theme__pct">{{ tema.pct }}%</span>
-                  <span class="theme__track">
-                    @for (questao of tema.vagas; track questao) {
-                      <i #vaga class="theme__slot"></i>
-                    }
-                  </span>
-                </li>
-              }
-              <li #caderno class="caderno is-off">
-                <app-ui-icon [icon]="cadernoIcon" [size]="16" />
-                {{ erros }} questões no Caderno de Erros, agrupadas por tema
+          <div class="segs">
+            @for (n of questoes; track n) {
+              <i [class.d]="n < 7" [class.c]="n === 7"></i>
+            }
+          </div>
+          <div class="meta"><span class="chip">Ciclo cardíaco</span><em>8 de 20</em></div>
+          <p class="stmt">
+            Na <mark>contração isovolumétrica</mark>, como estão as válvulas cardíacas?
+          </p>
+          <ol class="opts">
+            @for (texto of alternativas; track texto; let i = $index) {
+              <li [class.on]="i === marcada()" (click)="marca(i)">
+                <span class="bub">{{ letras[i] }}</span
+                >{{ texto }}
               </li>
-            </ul>
+            }
+          </ol>
+        </div>
+        <h3>Treinar</h3>
+        <p>Cronometrado, como na prova. Ou no modo estudo, com gabarito a cada questão.</p>
+      </article>
 
-            <div #evolucao class="evo is-off">
-              <svg #grafico class="chart" [attr.viewBox]="viewBox">
-                <defs>
-                  <linearGradient id="ciclo-linha" x1="0" x2="1" y1="0" y2="0">
-                    <stop offset="0" stop-color="#7aa2ff" />
-                    <stop offset="1" stop-color="#b79bff" />
-                  </linearGradient>
-                  <linearGradient id="ciclo-area" x1="0" x2="0" y1="0" y2="1">
-                    <stop offset="0" stop-color="#b79bff" stop-opacity="0.28" />
-                    <stop offset="1" stop-color="#7aa2ff" stop-opacity="0" />
-                  </linearGradient>
-                </defs>
-                @for (y of gradeY; track y) {
-                  <line class="chart__grid" [attr.x1]="gradeX1" [attr.x2]="gradeX2" [attr.y1]="y" [attr.y2]="y" />
+      <article class="cc-c" data-r style="--i: 1" (pointerenter)="repete($event, revisar)">
+        <div #tela #revisar class="cc-ui" aria-hidden="true">
+          <div class="cc-top">
+            <strong>Resultado</strong><span class="chip">14 de 20 · 70%</span>
+          </div>
+          <div class="bar bad" style="--p: 43%; --i: 0">
+            <span>Eletrofisiologia</span><span>43%</span><u></u>
+          </div>
+          <div class="bar" style="--p: 83%; --i: 1">
+            <span>Ciclo cardíaco</span><span>83%</span><u></u>
+          </div>
+          <div class="bar" style="--p: 86%; --i: 2">
+            <span>Hemostasia</span><span>86%</span><u></u>
+          </div>
+          <div class="cc-sub">Caderno de Erros<b>6 questões</b></div>
+          <ul class="cc-er">
+            @for (e of erros; track e.tema) {
+              <li>
+                <i
+                  ><svg
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                  >
+                    <path d="M4.5 4.5l7 7M11.5 4.5l-7 7" /></svg
+                ></i>
+                <div>
+                  {{ e.tema }}<small>{{ e.onde }}</small>
+                </div>
+              </li>
+            }
+          </ul>
+        </div>
+        <h3>Revisar</h3>
+        <p>Nota e temas críticos na hora. Cada erro vai para o Caderno de Erros.</p>
+      </article>
+
+      <article class="cc-c" data-r style="--i: 2" (pointerenter)="repete($event, acompanhar)">
+        <div #tela #acompanhar class="cc-ui" aria-hidden="true">
+          <div class="cc-top">
+            <strong>Sua evolução</strong><span class="chip bom">+22 pontos</span>
+          </div>
+          <div class="cc-graf">
+            <svg class="ci-graf" viewBox="0 0 320 120">
+              <defs>
+                <linearGradient id="ci-linha">
+                  <stop stop-color="#2554DC" />
+                  <stop offset="1" stop-color="#6427D9" />
+                </linearGradient>
+                <linearGradient id="ci-area" x2="0" y2="1">
+                  <stop stop-color="#6427D9" stop-opacity="0.2" />
+                  <stop offset="1" stop-color="#2554DC" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <line x1="10" x2="310" y1="30" y2="30" />
+              <line x1="10" x2="310" y1="60" y2="60" />
+              <line x1="10" x2="310" y1="90" y2="90" />
+              <polygon [attr.points]="area" />
+              <polyline pathLength="1" [attr.points]="linha" />
+              <circle r="5" [attr.cx]="ultimo[0]" [attr.cy]="ultimo[1]" />
+            </svg>
+          </div>
+          <div class="cc-st">
+            <div><small>Última nota</small><strong>70%</strong></div>
+            <div>
+              <small>Sequência</small><strong>5 dias</strong>
+              <div class="cc-sem">
+                @for (dia of semana; track $index) {
+                  <i [class.s]="dia"></i>
                 }
-                <polygon #area class="chart__area" [attr.points]="areaEvolucao" />
-                <polyline #linha class="chart__line" pathLength="1" [attr.points]="linhaEvolucao" />
-                <circle #ponto class="chart__dot" r="5" [attr.cx]="ultimoPonto.x" [attr.cy]="ultimoPonto.y" />
-              </svg>
-
-              <div #resumoEvolucao class="evo__stats">
-                <span class="evo__stat">
-                  <span class="evo__label">Última nota</span>
-                  <strong>{{ nota }}%</strong>
-                  <span class="evo__hint">nas últimas {{ tentativas }} tentativas</span>
-                </span>
-                <span class="evo__stat">
-                  <span class="evo__label">Sequência atual</span>
-                  <strong>{{ sequenciaAtual }} dias</strong>
-                  <span class="streak">
-                    @for (estudou of diasEstudados; track $index) {
-                      <i [class.is-on]="estudou"></i>
-                    }
-                  </span>
-                </span>
               </div>
             </div>
-
-            <ol class="cells">
-              @for (questao of questoes; track $index) {
-                <li #celula class="cell" data-s="marked">
-                  <small>{{ $index + 1 }}</small>
-                  <b>{{ questao.letra }}</b>
-                </li>
-              }
-            </ol>
           </div>
+          <ul class="cc-er cc-hist">
+            <li>
+              <div>Treino nacional · 1º período<small>hoje</small></div>
+              <b>70%</b>
+            </li>
+            <li>
+              <div>Simulado por tema<small>há 3 dias</small></div>
+              <b>66%</b>
+            </li>
+            <li>
+              <div>Treino nacional · 1º período<small>há 6 dias</small></div>
+              <b>62%</b>
+            </li>
+          </ul>
         </div>
-
-        <p class="scene__nota">Exemplo: um treino de {{ total }} questões, do cartão-resposta à evolução.</p>
-      </div>
+        <h3>Acompanhar</h3>
+        <p>Sua nota subindo, tentativa por tentativa.</p>
+      </article>
     </div>
   </div>
 </section>

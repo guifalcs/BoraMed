@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-17 | Feature | Landing 2027.1
+
+- **Página nova de ponta a ponta:** fundo contínuo em azul e violeta, gravuras, a Aurora como personagem (a Bolha) e movimento em todas as seções. Fontes Gabarito e Hanken Grotesk, só na landing.
+- **Funil refeito:** promessa → números → "para quem é" (o aluno escolhe o período e vê o que já está pronto) → dores ("Se você sofre com…") → banco de questões por tipo → Aurora → gabaritos → ciclo → relatos → planos → dúvidas.
+- **Números atualizados:** mais de 7.000 questões autorais (4.100+ nacionais, 1.700+ por tema, 1.100+ de laboratório, 1.200+ discursivas).
+- **Planos em tabela comparativa** (no celular, um plano por vez); dúvidas com 13 perguntas, incluindo as de 1º e 2º período.
+- **Saíram:** teste de 3 questões, ato preso "Como funciona", bento "quatro formas", seção "quem fez". Âncoras `#faq`, `#demo` e `#como-funciona` não existem mais.
+- Fonte Bricolage removida do carregamento (ninguém mais usa).
+- **Fluidez:** entrada das seções e rolagem sem travar (pixel do topo redesenhado de forma barata, luz das gravuras e parallax em camada própria, animações pausadas fora da tela).
+- **Questões de verdade nas prévias:** hero, cartão de treino e demo da Aurora usam questões do acervo de SOI I (1º período), com temas reais no diagnóstico.
+- **Celular:** a landing nova segue as regras da rodada "cara de nativo" (hover só com mouse, cabeçalho abaixo do notch, barra do navegador azul como o topo).
+- Marca da Afya (vetor oficial, em branco) no título de "Para quem é", com o aviso de plataforma independente logo abaixo.
+- Docs: `docs/ui/landing.md`, `docs/design-system.md` (Landing), `docs/ui/layout-shift.md` (Fontes).
 ## 2026-12-17 | Correção | Prova, revisão e flashcards aguentam conteúdo longo
 
 - **Tabela no enunciado:** rola de lado no celular; antes a última coluna (às vezes a resposta) ficava cortada.

@@ -48,7 +48,7 @@ borda, sempre com fallback: `calc(1rem + env(safe-area-inset-bottom, 0px))`.
 
 `theme-color` (e `theme_color` do manifest) era o índigo da marca, mas o topo
 de todas as telas é branco: no Chrome do Android a barra de endereço ficava
-roxa em cima de um cabeçalho branco. Agora é `#ffffff`. Não há modo escuro no
+roxa em cima de um cabeçalho branco. Agora é `#ffffff`. A landing é a exceção: o topo dela é azul, então o `LandingComponent` troca a `theme-color` para `#2b4be0` enquanto está na tela e devolve o branco ao sair. Não há modo escuro no
 app, então uma cor só basta. A barra de status do app instalado no iPhone
 continua `default` (texto escuro sobre o branco).
 
