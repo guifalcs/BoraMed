@@ -22,6 +22,11 @@
   --ft: 'Hanken Grotesk', 'Hanken Fallback', 'Hanken Fallback R', sans-serif;
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
 }
+/* O body é Inter no resto do app. Aqui nenhum texto usa Inter, mas a caixa de linha vazia do app-root bastava para o navegador baixá-la (48 kB).
+   A classe vem do servidor (landing.component.ts): `body:has(.lp)` só casaria depois de o navegador já ter pedido a fonte. */
+body.na-landing {
+  font-family: 'Hanken Grotesk', 'Hanken Fallback', 'Hanken Fallback R', sans-serif;
+}
 .lp * {
   box-sizing: border-box;
   margin: 0;

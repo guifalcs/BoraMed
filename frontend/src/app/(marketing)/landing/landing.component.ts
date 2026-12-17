@@ -1,4 +1,4 @@
-import { NgTemplateOutlet } from '@angular/common';
+import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -15,6 +15,7 @@ import { Router, RouterLink } from '@angular/router';
 
 import { SeoService } from '../../core/seo/seo.service';
 import { HOME_DESCRIPTION, HOME_TITLE, SITE_URL } from '../../core/seo/seo.config';
+import { temSessaoGuardada } from '../../core/utils/sessao-guardada.util';
 import { LandingAuroraComponent } from './landing-aurora.component';
 import { LandingCicloComponent } from './landing-ciclo.component';
 import { LANDING_DUVIDAS } from './landing-dados';
@@ -74,7 +75,13 @@ export class LandingComponent {
     // A barra do navegador no celular acompanha o topo da tela: azul aqui, branca no resto do app.
     const meta = inject(Meta);
     meta.updateTag({ name: 'theme-color', content: '#2b4be0' });
-    inject(DestroyRef).onDestroy(() => meta.updateTag({ name: 'theme-color', content: '#ffffff' }));
+    // A fonte do body também muda só aqui (landing-hero.css): sem isso o navegador baixava a Inter à toa.
+    const corpo = inject(DOCUMENT).body.classList;
+    corpo.add('na-landing');
+    inject(DestroyRef).onDestroy(() => {
+      meta.updateTag({ name: 'theme-color', content: '#ffffff' });
+      corpo.remove('na-landing');
+    });
     afterNextRender(() => {
       void this.redirectAuthenticatedRoot();
       this.vida.liga(this.pagina().nativeElement);
@@ -91,6 +98,8 @@ export class LandingComponent {
     const destino = id ? this.pagina().nativeElement.querySelector(`#${CSS.escape(id)}`) : null;
     if (!id || !destino) return;
     evento.preventDefault();
+    // monta as seções ainda adiadas: com as alturas de palpite a rolagem cairia fora do destino
+    this.pagina().nativeElement.classList.add('inteira');
     destino.scrollIntoView({ behavior: this.vida.anima ? 'smooth' : 'auto' });
     history.replaceState(history.state, '', `${location.pathname}${location.search}#${id}`);
   }
@@ -103,6 +112,7 @@ export class LandingComponent {
    */
   private async redirectAuthenticatedRoot(): Promise<void> {
     if (this.router.url !== '/' || window.location.search) return;
+    if (!temSessaoGuardada(document.cookie)) return;
 
     const { AuthService } = await import('../../core/services/auth.service');
     const auth = this.injector.get(AuthService);

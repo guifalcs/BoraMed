@@ -269,6 +269,11 @@
 }
 /* seletor */
 @media (max-width: 820px) {
+  /* seção ainda não montada: em uma coluna elas ficam mais altas (landing-pagina.css) */
+  .lp main > section,
+  .lp main > * > section {
+    contain-intrinsic-size: auto 1000px;
+  }
   .lp .nav a:not(.ent, .btn) {
     display: none;
   }
