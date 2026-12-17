@@ -6,14 +6,23 @@
  * consistentes e fáceis de auditar.
  */
 
-/** Origem canônica usada em URLs absolutas, canonical, OG e sitemap. */
-export const SITE_URL = 'https://boramedoficial.com.br';
+/**
+ * Origem canônica usada em URLs absolutas, canonical, OG e sitemap.
+ * É o host que a Vercel serve de fato: `boramedoficial.com.br` (sem www) só
+ * redireciona para cá, e canonical apontando para URL que redireciona confunde o Google.
+ */
+export const SITE_URL = 'https://www.boramedoficial.com.br';
 
 /** Nome curto da marca, usado em títulos e structured data. */
 export const SITE_NAME = 'BoraMed';
 
 /** Imagem social padrão (Open Graph / Twitter). */
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-boramed-2027.jpg`;
+
+/** Título e descrição da home. O `index.html` repete os dois (é o que sai se o SSR falhar). */
+export const HOME_TITLE = `Simulados de medicina no modelo das provas da Afya | ${SITE_NAME}`;
+export const HOME_DESCRIPTION =
+  'Mais de 7.000 questões autorais de medicina no modelo das provas da Afya. Simulados por tema, discursivas corrigidas por IA e gabaritos. Comece grátis.';
 
 /** Sufixo de título aplicado quando a página não traz o nome da marca. */
 export const TITLE_SUFFIX = ` | ${SITE_NAME}`;

@@ -151,7 +151,7 @@
   background: #f6f7fb;
   border-left: 1px solid var(--line);
 }
-.lp .ad-dir h5 {
+.lp .ad-dir h3 {
   font: 700 15px var(--fd);
   display: flex;
   align-items: center;
