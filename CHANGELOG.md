@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-17 | Melhoria | Barra de carregamento do topo não pisca à toa
+
+- A barra só aparece quando o carregamento passa de 200ms. As navegações rápidas não piscam mais; nas lentas ela continua aparecendo.
+- Docs: `docs/ui/remove-animations.md`.
+
 ## 2026-12-17 | Melhoria | Menos animação decorativa na área do aluno
 
 - O gradiente do topo do início e o brilho dos cards de números não correm mais em laço.

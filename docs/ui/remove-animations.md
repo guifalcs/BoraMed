@@ -21,3 +21,12 @@ Ficaram (com propósito):
 - Brilho da conquista lendária no perfil: recompensa rara.
 - Prova e alternativas: só cor e afundar no toque; nada a tirar.
 - Esqueletos e giradores de carregamento.
+
+## Passo 2: barra de carregamento do topo
+
+`app.component.css` `.nav-progress` aparecia em toda navegação e ficava 6–50ms
+na rede local: um lampejo de 1–3 quadros que lê como falha (a skill corta
+indicador de carregamento em operação de menos de 300ms). Agora ela nasce
+invisível (`@starting-style`) e só esmaece para visível depois de 200ms
+(`transition-delay`); se o carregamento acabar antes, nunca aparece. Na rede
+lenta ela continua aparecendo. Só CSS, sem timer.
