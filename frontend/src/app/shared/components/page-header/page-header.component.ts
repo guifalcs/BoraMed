@@ -13,7 +13,7 @@ export interface Breadcrumb {
   standalone: true,
   imports: [RouterLink, UiIconComponent],
   template: `
-    <div class="page-header">
+    <div class="page-header" [class.page-header--raiz]="breadcrumbs().length <= 2">
       @if (breadcrumbs().length > 0) {
         <nav class="breadcrumbs" aria-label="Navegação de contexto">
           @for (crumb of breadcrumbs(); track crumb.label; let last = $last) {
@@ -83,6 +83,15 @@ export interface Breadcrumb {
     /* No mobile o título + breadcrumb já dão o contexto: o subtítulo só empurra
        o conteúdo para baixo. Sai do fluxo visual, mas segue no leitor de tela. */
     @media (max-width: 639px) {
+      /* Título grande do iOS, o mesmo de Flashcards e Competitivo, só nas telas
+         principais (Início › X). Tela aberta a partir delas (deck, categoria,
+         questão) fica no tamanho normal, como no iOS: um nome longo de deck
+         ocupava 7 linhas e empurrava o card para fora da tela. */
+      .page-header--raiz .page-title {
+        font-size: 1.75rem;
+        font-weight: 800;
+        line-height: 1.2;
+      }
       .page-subtitle {
         position: absolute;
         width: 1px;

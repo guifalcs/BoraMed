@@ -1,12 +1,13 @@
 @if (visivel()) {
   <div
-    class="bm-modal fixed inset-0 z-[9998] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
+    class="bm-modal fixed inset-0 z-[9998] flex items-end justify-center bg-black/50 p-0 backdrop-blur-sm sm:items-center sm:p-4"
     animate.leave="bm-modal-sai"
     role="dialog"
     aria-modal="true"
     aria-label="Pesquisa rápida"
   >
-    <div class="bm-modal-card flex max-h-[88dvh] w-full max-w-lg flex-col overflow-hidden rounded-2xl bg-[var(--color-surface)] shadow-xl">
+    <div class="bm-sheet-card relative flex max-h-[92dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl bg-[var(--color-surface)] pb-[env(safe-area-inset-bottom,0px)] shadow-xl sm:max-h-[88dvh] sm:rounded-2xl sm:pb-0">
+      <div class="bm-puxador" appPuxadorSheet (puxou)="dispensar()"></div>
 
       @if (enviado()) {
         <div class="flex flex-col items-center gap-2 px-6 py-12 text-center">

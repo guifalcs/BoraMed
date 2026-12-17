@@ -58,7 +58,13 @@
     >
       <span [style.width.%]="progressoPct()"></span>
     </div>
-    <div class="exec-card" [class.exec-card--alto]="cardAlto()">
+    <div
+      class="exec-card"
+      [class.exec-card--alto]="cardAlto()"
+      [appArrastarCard]="virado()"
+      (direita)="responder('acertou')"
+      (esquerda)="responder('errou')"
+    >
       @for (card of cardAtual() ? [cardAtual()!] : []; track card.id) {
         <app-flashcard-flip
           [frente]="card.frente"

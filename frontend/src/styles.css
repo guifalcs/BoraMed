@@ -119,6 +119,58 @@ a,
    Substitui `transition-colors`/`transition-all` no elemento: a lista de
    propriedades é explícita para a cor e a escala andarem juntas.
    Superfícies largas (cards, linhas) passam `[--press-scale:0.985]`. */
+/* Títulos da área logada: Inter grande fica "aberta" demais; aperta como o
+   SF Display do iOS. `balance` evita uma palavra sozinha na segunda linha.
+   `:where` mantém a especificidade de elemento: classe do componente vence. */
+:where(.shell) :is(h1, h2, h3) {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Alça de arrastar dos sheets (diretiva `appPuxadorSheet`). Só no celular, onde
+   o modal vira sheet. Área de toque larga, longe do X do canto. */
+.bm-puxador {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .bm-puxador {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 25%;
+    right: 25%;
+    height: 28px;
+    z-index: 2;
+    touch-action: none;
+    cursor: grab;
+  }
+
+  .bm-puxador::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 36px;
+    height: 5px;
+    margin-left: -18px;
+    border-radius: 999px;
+    background: rgb(15 23 42 / 0.18);
+  }
+
+  .bm-puxador--claro::before {
+    background: rgb(255 255 255 / 0.7);
+    box-shadow: 0 0 4px rgb(0 0 0 / 0.25);
+  }
+}
+
+/* Card arrastável para o lado (diretiva `appArrastarCard`): o navegador fica
+   só com a rolagem vertical, inclusive dentro do verso que rola. */
+[data-arrastavel],
+[data-arrastavel] * {
+  touch-action: pan-y;
+}
+
 .bm-press {
   transition-property: color, background-color, border-color, box-shadow, opacity, transform;
   transition-duration: 160ms;

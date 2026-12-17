@@ -352,8 +352,8 @@
     justify-content: space-between;
     padding: env(safe-area-inset-top, 0px) max(1rem, env(safe-area-inset-right, 0px)) 0
       max(1rem, env(safe-area-inset-left, 0px));
-    background: var(--color-surface);
-    border-bottom: 1px solid var(--color-border);
+    background: transparent;
+    border-bottom: 0.5px solid var(--bm-barra-linha);
     /* Acima da barra inferior (50): o menu do perfil mora dentro deste
        stacking context e era coberto por ela em telas baixas. */
     z-index: 60;
@@ -505,10 +505,46 @@
     height: calc(64px + env(safe-area-inset-bottom, 0px));
     padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px)
       env(safe-area-inset-left, 0px);
-    background: var(--color-surface);
-    border-top: 1px solid var(--color-border);
+    background: transparent;
+    border-top: 0.5px solid var(--bm-barra-linha);
     align-items: center;
     z-index: 50;
+  }
+
+  /* Barras de vidro (iOS): o conteúdo passa borrado por baixo. O desfoque mora
+     numa camada própria, não na barra: `backdrop-filter` na barra prenderia o
+     fundo fixo do menu do perfil (toque fora fecha) ao tamanho do cabeçalho. */
+  .mobile-header,
+  .bottom-nav {
+    --bm-barra-linha: rgb(15 23 42 / 0.12);
+  }
+  .mobile-header::before,
+  .bottom-nav::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgb(255 255 255 / 0.72);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .mobile-header::before,
+    .bottom-nav::before {
+      background: var(--color-surface);
+    }
+  }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .mobile-header,
+    .bottom-nav {
+      --bm-barra-linha: var(--color-border);
+    }
+    .mobile-header::before,
+    .bottom-nav::before {
+      background: var(--color-surface);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
   }
 
   .bottom-nav-item {

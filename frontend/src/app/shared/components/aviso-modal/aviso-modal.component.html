@@ -1,6 +1,7 @@
 @if (visivel() && aviso(); as a) {
   <div class="backdrop bm-modal" animate.leave="bm-modal-sai" (click)="fechar()" role="dialog" aria-modal="true" aria-label="Aviso">
-    <div class="modal bm-modal-card" (click)="$event.stopPropagation()">
+    <div class="modal bm-sheet-card" (click)="$event.stopPropagation()">
+      <div class="bm-puxador bm-puxador--claro" appPuxadorSheet (puxou)="fechar()"></div>
       <button class="close-btn" type="button" (click)="fechar()" aria-label="Fechar aviso">
         <app-ui-icon [icon]="iconX" [size]="20" />
       </button>
