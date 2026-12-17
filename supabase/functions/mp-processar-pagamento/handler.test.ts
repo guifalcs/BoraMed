@@ -157,12 +157,67 @@ Deno.test('processar-pagamento: plano inexistente → 404', async () => {
   assertEquals(res.status, 404);
 });
 
-Deno.test('processar-pagamento: plano recorrente → 400', async () => {
+Deno.test('processar-pagamento: plano recorrente com CARTÃO → 400 (cartão assina, não paga avulso)', async () => {
+  const { fn, calls } = captureFetch({ body: {} });
   const res = await handleProcessarPagamento(
     request(cardBody({ plano_slug: 'recorrente-legado' })),
+    makeDeps({ db: baseDb(), fetch: fn, caller: { id: 'user-1', email: 'aluno@boramed.com' } }),
+  );
+  assertEquals(res.status, 400);
+  assertEquals(calls.length, 0);
+});
+
+Deno.test('processar-pagamento: plano recorrente com BOLETO → 400', async () => {
+  const res = await handleProcessarPagamento(
+    request({
+      attempt_id: ATTEMPT,
+      plano_slug: 'recorrente-legado',
+      form_data: { payment_method_id: 'bolbradesco', payer: { email: 'aluno@boramed.com' } },
+    }),
     makeDeps({ db: baseDb(), caller: { id: 'user-1', email: 'aluno@boramed.com' } }),
   );
   assertEquals(res.status, 400);
+});
+
+Deno.test('processar-pagamento: plano recorrente com PIX → cria pagamento avulso de 1 mês', async () => {
+  const db = baseDb();
+  const { fn, calls } = captureFetch({
+    body: {
+      id: 777,
+      status: 'pending',
+      status_detail: 'pending_waiting_transfer',
+      payment_method_id: 'pix',
+      transaction_amount: 49.9,
+      date_of_expiration: '2026-06-24T09:30:00.000-03:00',
+      point_of_interaction: { transaction_data: { qr_code: 'PIXCODE', qr_code_base64: 'QkFTRTY0' } },
+      metadata: {
+        tipo: 'acesso_unico',
+        plano_slug: 'recorrente-legado',
+        user_id: 'user-1',
+        acesso_meses: 1,
+        intencao_id: 'pagamento_intencao-fake-1',
+      },
+    },
+  });
+  const res = await handleProcessarPagamento(
+    request({
+      attempt_id: ATTEMPT,
+      plano_slug: 'recorrente-legado',
+      form_data: { payment_method_id: 'pix', payer: { email: 'aluno@boramed.com' } },
+    }),
+    makeDeps({ db, fetch: fn, now: NOW, caller: { id: 'user-1', email: 'aluno@boramed.com' } }),
+  );
+  assertEquals(res.status, 200);
+  assertEquals(calls.length, 1);
+  assertEquals(calls[0].url, 'https://api.mercadopago.com/v1/payments');
+  const sent = JSON.parse(String(calls[0].init?.body));
+  assertEquals(sent.transaction_amount, 49.9);
+  assertEquals(sent.payment_method_id, 'pix');
+  assertEquals(sent.metadata.acesso_meses, 1);
+  const intencao = find(db, 'pagamento_intencao', (r) => r.idempotency_key === ATTEMPT);
+  assertEquals(intencao?.tipo, 'acesso_unico');
+  // Pix avulso não cria assinatura recorrente.
+  assertEquals(db.rows('assinatura').filter((a: { mp_preapproval_id?: string }) => a.mp_preapproval_id).length, 0);
 });
 
 Deno.test('processar-pagamento: acesso ativo → 409 e não chama o MP', async () => {

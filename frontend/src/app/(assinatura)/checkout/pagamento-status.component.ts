@@ -412,12 +412,12 @@ export class PagamentoStatusComponent implements OnInit, OnDestroy {
     return this.agora() - new Date(i.criado_em).getTime() > ANALISE_DEMORADA_MS;
   }
 
-  /** Recusa/expiração de CARTÃO num plano de pagamento único: oferece o Pix (estorno não). */
+  /** Recusa/expiração de CARTÃO: oferece o Pix (estorno não). No mensal, o Pix vale 1 mês avulso. */
   ofertaPix(): boolean {
     const p = this.plano();
     const i = this.intencao();
     return (
-      !!this.planoSlug && !!p && !p.recorrente && i?.status !== 'cancelada' && ehMetodoCartao(i?.metodo)
+      !!this.planoSlug && !!p && i?.status !== 'cancelada' && ehMetodoCartao(i?.metodo)
     );
   }
 

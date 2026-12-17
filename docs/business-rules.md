@@ -459,9 +459,8 @@ dela e mantém o contrato antigo (NULL para quem não paga).
   Brick + Checkout API, ver ADR-029). O aluno paga sem sair do BoraMed; os
   dados de cartão são digitados em campos seguros (iframes) do Mercado Pago —
   o BoraMed segue fora do escopo PCI.
-* **Pagamento único (mensal e semestral)**: ambos os planos são à vista, sem
-  renovação automática — cartão (parcelas conforme o plano: mensal só 1x,
-  semestral em até 6x), Pix (expira em 30min) ou boleto (3 dias) via edge
+* **Pagamento único (semestral, e o Pix do mensal)**: à vista, sem
+  renovação automática — cartão (só no semestral, em até 6x), Pix (expira em 30min) ou boleto (3 dias) via edge
   `mp-processar-pagamento` → `POST /v1/payments`. O acesso é concedido por
   `frequency` meses (`proxima_cobranca = now + N meses`). Preço sempre do
   banco (nunca do cliente), idempotência por `attempt_id`/`X-Idempotency-Key`,
@@ -492,13 +491,26 @@ dela e mantém o contrato antigo (NULL para quem não paga).
   - A tela de status em análise pede para manter a página aberta (~1 min),
     reconsulta ao voltar para a aba e, depois de 2 min, libera o aluno para
     fechar. A última intenção recusada vira banner no próximo checkout.
-* **Recorrente (LEGADO)**: o mensal foi assinatura recorrente até 07/2026
-  (preapproval via `mp-processar-assinatura`; a edge segue deployada mas
-  rejeita planos com `recorrente=false`). Assinantes antigos com preapproval
-  vivo continuam cobrados e geridos normalmente (cancelar/pausar/reativar/
-  trocar cartão via `mp-gerenciar-assinatura`), no valor contratado à época. A
-  UI identifica esses casos pelo `assinatura.mp_preapproval_id`, não pelo
-  `plano.recorrente`.
+* **Mensal = assinatura no cartão + Pix avulso** (desde 17/12/2026; foi
+  pagamento único de 07/2026 a 12/2026). Os dois planos mensais têm
+  `plano.recorrente = true`:
+  - **Cartão** assina: `mp-processar-assinatura` cria um preapproval **sem
+    plano associado**, `status: authorized`, com o card token do Brick, o
+    Device ID no header `X-meli-session-id` e `external_reference` único. O
+    Mercado Pago cobra todo mês; o aluno cancela, pausa, reativa ou troca o
+    cartão em Minha assinatura (`mp-gerenciar-assinatura`, que também envia o
+    Device ID na troca).
+  - **Pix** paga 1 mês avulso, sem renovação: `mp-processar-pagamento` aceita
+    plano recorrente só com `payment_method_id = pix` (cartão e boleto dão 400).
+    É a saída de quem não tem cartão ou teve o cartão recusado: a recusa da
+    assinatura oferece "Pagar 1 mês com Pix" em 1 clique.
+  - **Cupom não vale na assinatura** (o preapproval cobra sempre o preço
+    cheio). Com cupom aplicado num plano mensal, o Brick mostra só o Pix. Logo,
+    comissão de cupom no mensal só existe em pagamento por Pix.
+  - A UI identifica a recorrência pelo `assinatura.mp_preapproval_id`, não
+    pelo `plano.recorrente` (o mesmo plano pode ter sido pago por Pix).
+  - Preapprovals anteriores a 17/12/2026 pertencem à conta antiga do Mercado
+    Pago e estão todos cancelados ou pendentes; não há assinante legado ativo.
 * **Planos**: definidos na tabela `plano`, com `tier` (`essencial`/`avancado`),
   preço e frequência por linha, ajustáveis sem deploy — ou seja, o preço muda
   por `UPDATE` direto em produção, sem passar por migration. Catálogo em

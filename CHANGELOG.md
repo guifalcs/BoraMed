@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-17 | Mudança | Plano mensal volta a ser assinatura
+
+- **Cartão assina:** Essencial Mensal e Avançado Mensal voltam a renovar todo mês no cartão, com cancelamento a qualquer momento em Minha assinatura.
+- **Pix continua no mensal:** paga 1 mês avulso, sem renovação. Quem tem o cartão recusado na assinatura recebe a opção "Pagar 1 mês com Pix" na mesma tela.
+- **Cupom:** vale no Pix do mensal; a assinatura no cartão cobra sempre o preço cheio.
+- **Quem já tem mensal avulso** segue com acesso até o fim do período; na renovação já entra no modelo novo.
+- **Semestral** não muda.
+- **Mercado Pago:** a assinatura é criada sem plano associado (os planos antigos eram da conta anterior) e a troca de cartão passa a enviar o Device ID, como o Mercado Pago recomenda.
+
+
 ## 2026-12-17 | Melhoria | Celular com cara de iOS: barras de vidro, títulos grandes e gestos de arrastar
 
 - **Cabeçalho e barra de baixo** ficaram translúcidos, como no iPhone: o conteúdo passa borrado por trás ao rolar.
