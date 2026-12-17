@@ -42,38 +42,14 @@
 }
 
 /* Visitas seguintes na mesma sessão: tudo já no lugar. */
-:host(.sem-entrada) .bento,
-:host(.sem-entrada) .gauge-arc,
-:host(.sem-entrada) .bar-grow {
+:host(.sem-entrada) .bento {
   animation: none;
 }
 
-/* ── Desenho do anel (gauge) ──────────────────────────── */
+/* ── Anel (gauge) ─────────────────────────────────────── */
+/* Não redesenha do zero a cada visita (é dado, não decoração); a transição
+   só mostra uma mudança real de valor. */
 .gauge-arc {
   transition: stroke-dashoffset 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
-  animation: gauge-draw 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-@keyframes gauge-draw {
-  from {
-    stroke-dashoffset: 251.327;
-  }
-  to {
-    stroke-dashoffset: var(--target-offset);
-  }
-}
-
-/* ── Crescimento das barras de evolução ───────────────── */
-.bar-grow {
-  transform-origin: bottom;
-  animation: bar-grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-@keyframes bar-grow {
-  from {
-    transform: scaleY(0);
-  }
-  to {
-    transform: scaleY(1);
-  }
-}

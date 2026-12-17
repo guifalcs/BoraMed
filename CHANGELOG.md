@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-17 | Melhoria | Menos animação decorativa na área do aluno
+
+- O gradiente do topo do início e o brilho dos cards de números não correm mais em laço.
+- O anel de nível e as barras de evolução das notas aparecem prontos, sem se redesenhar do zero.
+- Removidas animações sem uso do CSS global.
+- Docs: `docs/ui/remove-animations.md`.
 ## 2026-12-17 | Melhoria | Landing carrega mais rápido no celular
 
 Medido em build de produção local, com celular lento simulado (CPU 4× mais lenta, 4G lento), mediana de rodadas intercaladas antes e depois:

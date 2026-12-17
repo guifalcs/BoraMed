@@ -92,7 +92,6 @@
               class="gauge-arc"
               [attr.stroke-dasharray]="GAUGE_CIRC"
               [attr.stroke-dashoffset]="gaugeOffset(nivelInfo().pct)"
-              [style.--target-offset]="gaugeOffset(nivelInfo().pct)"
             />
           </svg>
           <div class="absolute inset-0 flex flex-col items-center justify-center">
@@ -149,10 +148,9 @@
               <span class="text-[11px] font-bold" [class]="corVariante(b.variante)">{{ b.nota }}</span>
               <div class="flex w-full flex-1 items-end justify-center">
                 <div
-                  class="w-full max-w-[2.75rem] rounded-t-lg bar-grow shadow-sm"
+                  class="w-full max-w-[2.75rem] rounded-t-lg shadow-sm"
                   [class]="barBg(b.variante)"
                   [style.height.%]="b.altura"
-                  [style.animation-delay.ms]="$index * 70"
                 ></div>
               </div>
             </div>
@@ -243,7 +241,6 @@
             [attr.stroke]="'url(#' + gradId(varianteNota(kpisData()?.taxa_acerto ?? null)) + ')'"
             [attr.stroke-dasharray]="GAUGE_CIRC"
             [attr.stroke-dashoffset]="gaugeOffset(kpisData()?.taxa_acerto ?? 0)"
-            [style.--target-offset]="gaugeOffset(kpisData()?.taxa_acerto ?? 0)"
           />
         </svg>
         <div class="absolute inset-0 flex items-center justify-center">
@@ -266,7 +263,6 @@
             [attr.stroke]="'url(#' + gradId(varianteNota(kpisData()?.ultima_nota ?? null)) + ')'"
             [attr.stroke-dasharray]="GAUGE_CIRC"
             [attr.stroke-dashoffset]="gaugeOffset(kpisData()?.ultima_nota ?? 0)"
-            [style.--target-offset]="gaugeOffset(kpisData()?.ultima_nota ?? 0)"
           />
         </svg>
         <div class="absolute inset-0 flex items-center justify-center">
