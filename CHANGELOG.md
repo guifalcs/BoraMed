@@ -14,6 +14,7 @@
 - **Dados estruturados:** saiu a caixa de busca (descontinuada pelo Google), o e-mail de um domínio que não existe e o preço que não era cobrado; entrou o nome do site.
 - **Landing mais legível para o robô:** o mock do topo não tem mais links sem destino nem títulos soltos, "Afya" no título de "Para quem é" virou texto, a ordem dos títulos foi corrigida. Lighthouse SEO de 92 para 100.
 - **robots.txt:** `/dashboard` e `/admin` sem a barra final também ficam fora.
+- **Sitemap:** o script que o gera a cada build tinha o endereço antigo fixo e sobrescrevia o arquivo; agora lê o mesmo `SITE_URL` das páginas.
 - Documentação nova em `docs/seo.md`.
 
 ## 2026-12-17 | Correção | Arte dos gabaritos na landing aparece no iPhone

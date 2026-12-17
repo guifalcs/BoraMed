@@ -10,7 +10,7 @@ Aluno de medicina da rede Afya procurando simulado, questões ou gabarito da pro
 
 O site é servido em `https://www.boramedoficial.com.br`. O endereço sem `www` só redireciona (308) para ele. Canonical, `og:url`, sitemap e JSON-LD usam o `www` (`SITE_URL` em `frontend/src/app/core/seo/seo.config.ts`). Até 17/12/2026 apontavam para o endereço sem `www`: toda página declarava como oficial uma URL que redirecionava.
 
-Se o domínio principal mudar na Vercel, mudar `SITE_URL`, `frontend/src/index.html`, `frontend/public/robots.txt` e `frontend/public/sitemap.xml` juntos.
+Se o domínio principal mudar na Vercel, mudar `SITE_URL`, `frontend/src/index.html` e `frontend/public/robots.txt` juntos. O sitemap lê o `SITE_URL` sozinho.
 
 ## Onde fica cada texto
 
@@ -21,7 +21,7 @@ Se o domínio principal mudar na Vercel, mudar `SITE_URL`, `frontend/src/index.h
 | Imagem do link compartilhado | `frontend/public/og-boramed-2027.jpg` (1200×630), `DEFAULT_OG_IMAGE` |
 | Dados estruturados | `SeoService` (WebSite, Organization, BreadcrumbList) e `LandingComponent` (SoftwareApplication, FAQPage) |
 | O que o robô não deve ler | `frontend/public/robots.txt` |
-| Lista de páginas | `frontend/public/sitemap.xml` (arquivo fixo: página pública nova entra à mão, com `lastmod` do dia) |
+| Lista de páginas | `frontend/scripts/generate-sitemap.mjs` gera o `sitemap.xml` antes de cada build (`npm run build`). Guia novo entra sozinho; rota pública nova entra na lista `staticRoutes` do script. Não editar o XML à mão: o build sobrescreve |
 
 Limites: título até 60 caracteres, descrição até 155 (o Google corta o resto).
 
