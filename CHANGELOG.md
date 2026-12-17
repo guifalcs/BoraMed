@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-17 | Infra | Mercado Pago passa para a conta do BoraMed
+
+- Os pagamentos saem da conta pessoal do Guilherme e passam a cair na conta aberta para o BoraMed (aplicação "BoraMed Pagamentos", `7920726988897770`).
+- **O que mudou:** public key de produção no frontend, secrets `MP_ACCESS_TOKEN` e `MP_WEBHOOK_SECRET` das edge functions e o webhook cadastrado na aplicação nova. Nenhuma mudança de código.
+- **Pagamentos anteriores a esta data** ficam na conta antiga: reembolso e contestação deles só pelo painel dela.
+
 ## 2026-12-17 | Melhoria | SEO: endereço oficial, textos e 7 mil questões
 
 - **Endereço oficial corrigido:** canonical, sitemap, `og:url` e dados estruturados apontavam para `boramedoficial.com.br`, que só redireciona para o `www`. Agora apontam para o endereço que o site serve.

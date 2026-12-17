@@ -6,5 +6,5 @@ export const environment = {
   sentryDsn: 'https://52153d44379bda28bed8d9a2868f260b@o4511458808561664.ingest.us.sentry.io/4511458868920320',
   // Public key do Mercado Pago (frontend-safe, produção). Usada pelo SDK v2
   // para montar o Payment Brick do checkout embutido.
-  mercadoPagoPublicKey: 'APP_USR-3550a65c-abb1-432d-b87e-50082a4b449f',
+  mercadoPagoPublicKey: 'APP_USR-3e1aeaf2-1669-41a2-ac11-1a81c9ed9f7e',
 };
