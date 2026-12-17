@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, PLATFORM_ID, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnDestroy,
+  PLATFORM_ID,
+  inject,
+  signal,
+} from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { destinoPermitido, salvarDestinoPosLogin } from '../../core/utils/destino-pos-login.util';
@@ -9,7 +16,10 @@ import { BrandPanelComponent } from '../../shared/components/brand-panel/brand-p
 import { AuthService } from '../../core/services/auth.service';
 import { NotificationService } from '../../core/services/notification.service';
 import { signupSchema } from '../../core/models/auth.schemas';
-import { FACULDADE_UNIDADE_OPTIONS, type FaculdadeUnidade } from '../../core/models/faculdade-unidade';
+import {
+  FACULDADE_UNIDADE_OPTIONS,
+  type FaculdadeUnidade,
+} from '../../core/models/faculdade-unidade';
 import { PERIODO_OPTIONS } from '../../core/models/periodo';
 import { SeoService } from '../../core/seo/seo.service';
 
@@ -20,7 +30,13 @@ const RESEND_COOLDOWN_SECONDS = 60;
 
 @Component({
   selector: 'app-cadastro',
-  imports: [RouterLink, UiButtonComponent, UiInputComponent, UiSelectComponent, BrandPanelComponent],
+  imports: [
+    RouterLink,
+    UiButtonComponent,
+    UiInputComponent,
+    UiSelectComponent,
+    BrandPanelComponent,
+  ],
   templateUrl: './cadastro.component.html',
   styleUrls: ['../auth-layout.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -51,7 +67,7 @@ export class CadastroComponent implements OnDestroy {
     this.seo.update({
       title: 'Criar conta grátis',
       description:
-        'Crie sua conta grátis no BoraMed e treine para provas de medicina com simulados autorais, questões comentadas e revisão por desempenho.',
+        'Crie sua conta grátis no BoraMed: 3 simulados sem cartão, com questões autorais de medicina no modelo das provas da Afya e diagnóstico por tema.',
       path: '/cadastro',
     });
   }

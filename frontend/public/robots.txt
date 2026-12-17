@@ -1,14 +1,16 @@
 User-agent: *
 Allow: /
 
-Disallow: /dashboard/
-Disallow: /admin/
+# Área logada e telas transacionais. Sem barra no fim: `/dashboard/` deixava `/dashboard` de fora.
+Disallow: /dashboard
+Disallow: /admin
 Disallow: /auth/
 Disallow: /planos
-Disallow: /assinatura/
-Disallow: /imprimir/
+Disallow: /assinatura
+Disallow: /imprimir
 Disallow: /conta-suspensa
 Disallow: /redefinir-senha
 Disallow: /recuperar-senha
+Disallow: /descadastrar
 
-Sitemap: https://boramedoficial.com.br/sitemap.xml
+Sitemap: https://www.boramedoficial.com.br/sitemap.xml

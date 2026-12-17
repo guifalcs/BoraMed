@@ -6,6 +6,16 @@
 - **O que mudou:** public key de produção no frontend, secrets `MP_ACCESS_TOKEN` e `MP_WEBHOOK_SECRET` das edge functions e o webhook cadastrado na aplicação nova. Nenhuma mudança de código.
 - **Pagamentos anteriores a esta data** ficam na conta antiga: reembolso e contestação deles só pelo painel dela.
 
+## 2026-12-17 | Melhoria | SEO: endereço oficial, textos e 7 mil questões
+
+- **Endereço oficial corrigido:** canonical, sitemap, `og:url` e dados estruturados apontavam para `boramedoficial.com.br`, que só redireciona para o `www`. Agora apontam para o endereço que o site serve.
+- **Textos do Google:** título e descrição novos na home (descrição cabia 216 caracteres, o Google cortava em 155), no login e no cadastro. Login e painel lateral diziam "5 mil questões"; agora 7 mil.
+- **Imagem do link compartilhado** refeita com a cara da landing nova.
+- **Dados estruturados:** saiu a caixa de busca (descontinuada pelo Google), o e-mail de um domínio que não existe e o preço que não era cobrado; entrou o nome do site.
+- **Landing mais legível para o robô:** o mock do topo não tem mais links sem destino nem títulos soltos, "Afya" no título de "Para quem é" virou texto, a ordem dos títulos foi corrigida. Lighthouse SEO de 92 para 100.
+- **robots.txt:** `/dashboard` e `/admin` sem a barra final também ficam fora.
+- Documentação nova em `docs/seo.md`.
+
 ## 2026-12-17 | Correção | Arte dos gabaritos na landing aparece no iPhone
 
 - **Sintoma:** no Safari do iPhone, a gravura da seção de gabaritos não aparecia; no lugar ficava um quadrado na cor de fundo dela.

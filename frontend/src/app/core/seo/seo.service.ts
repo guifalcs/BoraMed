@@ -2,12 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import { Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 
-import {
-  DEFAULT_OG_IMAGE,
-  SITE_NAME,
-  SITE_URL,
-  TITLE_SUFFIX,
-} from './seo.config';
+import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL, TITLE_SUFFIX } from './seo.config';
 
 export interface SeoData {
   /** Título da aba/SERP. Mantenha < 60 caracteres. */
@@ -107,24 +102,18 @@ export class SeoService {
   }
 
   /**
-   * Schema WebSite + SearchAction (sitelinks search box). Identifica o site
-   * como entidade e habilita a caixa de busca nos resultados do Google.
+   * Schema WebSite: é de onde o Google tira o nome do site que aparece acima do
+   * título no resultado ("BoraMed", e não o domínio). Sem SearchAction: a caixa
+   * de busca nos resultados foi descontinuada pelo Google em 2024.
    */
   setWebSiteSchema(): void {
     this.setJsonLd('website', {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       name: SITE_NAME,
+      alternateName: ['Bora Med', 'BoraMed Oficial'],
       url: `${SITE_URL}/`,
       inLanguage: 'pt-BR',
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: {
-          '@type': 'EntryPoint',
-          urlTemplate: `${SITE_URL}/guias?busca={search_term_string}`,
-        },
-        'query-input': 'required name=search_term_string',
-      },
     });
   }
 
@@ -136,8 +125,8 @@ export class SeoService {
       name: SITE_NAME,
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/brand/logo.webp`,
-      description: 'Plataforma independente de simulados médicos com questões autorais.',
-      email: 'contato@boramed.com.br',
+      description:
+        'Plataforma independente de simulados de medicina com questões autorais no modelo das provas da Afya. Sem vínculo com a Afya.',
       inLanguage: 'pt-BR',
     });
   }
