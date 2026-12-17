@@ -543,7 +543,6 @@
   inset: 14%;
   background: #fff;
   mask: var(--g) center / contain no-repeat;
-  mask-mode: luminance;
   opacity: 0.86;
   transition: opacity 300ms ease;
 }

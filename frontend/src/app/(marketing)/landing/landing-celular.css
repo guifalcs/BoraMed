@@ -337,9 +337,10 @@
   }
 }
 
-/* As gravuras são máscaras de luminância (arquivo bem menor que com transparência).
-   Navegador sem `mask-mode` mostraria um quadrado branco no lugar: melhor não mostrar. */
-@supports not (mask-mode: luminance) {
+/* As gravuras são máscaras alfa (`mascara-*.webp`). Nunca `mask-mode: luminance`: no Safari do iPhone
+   a máscara some acima de 512×512 px de tela e sobra o quadrado da cor (bug 282530 do WebKit).
+   Navegador sem `mask` mostraria esse mesmo quadrado: melhor não mostrar. */
+@supports not (mask: none) {
   .lp .gravura,
   .lp .cz-n .d::after,
   .lp .fim-nuvem {
