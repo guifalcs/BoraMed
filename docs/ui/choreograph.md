@@ -22,3 +22,20 @@ Intervalos encurtando (90 → 60 → 40ms) e deslocamento diminuindo por
 importância. Tudo assenta em ~700ms (antes ~950ms). Botões clicáveis desde o
 primeiro quadro. Movimento reduzido: sem atrasos, tudo junto
 (`styles.css`, `.animate-rise-in` com `--atraso`/`--sobe`/`--dur`).
+
+## Passo 2: entrada dos blocos do início
+
+Antes: 13 blocos subiam iguais (8px, 320ms), um a cada 30ms até 290ms,
+inclusive os que estão abaixo da dobra no celular. Só na 1ª visita da sessão
+(continua assim).
+
+| Elemento | Papel | Começa | Duração | Movimento | Relação |
+| --- | --- | --- | --- | --- | --- |
+| Saudação | Protagonista | 0ms | 380ms | esmaece + sobe 12px | — |
+| Aviso "continuar simulado" | Apoio | 0ms | 300ms | só esmaece | Junto com a saudação |
+| Seu progresso | Apoio | 70ms | 340ms | esmaece + sobe 6px | Sobrepõe |
+| Evolução das notas | Apoio | 120ms | 300ms | esmaece + sobe 4px | Sobrepõe |
+| Demais blocos | Decoração | 150ms | 300ms | só esmaece | Todos juntos |
+
+Tudo assenta em 450ms (antes 610ms). Movimento reduzido: sem atrasos
+(`inicio.component.css`, `--d`/`--sobe`/`--dur` por bloco).

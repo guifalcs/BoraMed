@@ -63,7 +63,7 @@
     <!-- Hero -->
     <app-greeting-hero
       class="bento col-span-2 h-full lg:col-span-8"
-      style="--d:40ms"
+      style="--d:0ms; --sobe:12px; --dur:380ms"
       data-onboarding-target="inicio-hero"
       [nomeCompleto]="profile()?.nome_completo ?? null"
       [periodo]="profile()?.periodo ?? null"
@@ -73,7 +73,7 @@
     />
 
     <!-- Nível & XP -->
-    <article class="bento card relative flex h-full flex-col overflow-hidden col-span-2 lg:col-span-4" style="--d:100ms">
+    <article class="bento card relative flex h-full flex-col overflow-hidden col-span-2 lg:col-span-4" style="--d:70ms; --sobe:6px; --dur:340ms">
       <span class="accent-strip" style="background: linear-gradient(90deg,#1e40af,#7c3aed)"></span>
       <div class="mb-4 flex items-center justify-between">
         <p class="text-xs font-bold uppercase tracking-wide text-[var(--color-text-muted)]">Seu progresso</p>
@@ -119,7 +119,7 @@
     </article>
 
     <!-- Evolução (gráfico de barras) -->
-    <section class="bento card relative flex flex-col overflow-hidden col-span-2 lg:col-span-8" style="--d:160ms">
+    <section class="bento card relative flex flex-col overflow-hidden col-span-2 lg:col-span-8" style="--d:120ms; --sobe:4px">
       <span class="accent-strip" style="background: linear-gradient(90deg,#2554dc,#3b82f6)"></span>
       <div class="mb-5 flex items-center justify-between">
         <div>
@@ -173,7 +173,7 @@
         <a
           routerLink="/dashboard/competitivo"
           class="bento group relative flex flex-col justify-between overflow-hidden rounded-2xl p-6 text-white shadow-lg bm-press [--press-scale:0.985] hover:-translate-y-0.5 hover:shadow-xl col-span-2 lg:col-span-4"
-          style="--d:220ms; background: linear-gradient(150deg,#4f1d96 0%,#5b21b6 45%,#1e40af 100%)"
+          style="--d:150ms; background: linear-gradient(150deg,#4f1d96 0%,#5b21b6 45%,#1e40af 100%)"
         >
           <div class="pointer-events-none absolute -right-6 -top-8 h-28 w-28 rounded-full bg-white/10"></div>
           <div class="relative flex items-center justify-between">
@@ -191,7 +191,7 @@
           </div>
         </a>
       } @else if (d.minha_resposta; as resp) {
-        <article class="bento card relative flex flex-col justify-between overflow-hidden col-span-2 lg:col-span-4" style="--d:220ms">
+        <article class="bento card relative flex flex-col justify-between overflow-hidden col-span-2 lg:col-span-4" style="--d:150ms">
           <span class="accent-strip" style="background: linear-gradient(90deg,#059669,#34d399)"></span>
           <div class="flex items-center justify-between">
             <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
@@ -213,7 +213,7 @@
           </div>
         </article>
       } @else {
-        <article class="bento card relative flex flex-col justify-center overflow-hidden text-center col-span-2 lg:col-span-4" style="--d:220ms">
+        <article class="bento card relative flex flex-col justify-center overflow-hidden text-center col-span-2 lg:col-span-4" style="--d:150ms">
           <span class="flex h-11 w-11 mx-auto items-center justify-center rounded-xl bg-[var(--color-surface-2)] text-[var(--color-text-muted)]">
             <app-ui-icon [icon]="desafioPendenteIcon" [size]="22" />
           </span>
@@ -224,7 +224,7 @@
     } @else if (!carregado()) {
       <!-- Lugar do desafio guardado enquanto os dados chegam: sem ele, o card
            entrava depois e empurrava os cards seguintes uma coluna para o lado. -->
-      <div class="bento card col-span-2 min-h-[188px] lg:col-span-4 lg:min-h-0" style="--d:220ms" role="status" aria-label="Carregando desafio do dia">
+      <div class="bento card col-span-2 min-h-[188px] lg:col-span-4 lg:min-h-0" style="--d:150ms" role="status" aria-label="Carregando desafio do dia">
         <div class="h-11 w-11 animate-pulse rounded-xl bg-[var(--color-surface-2)]"></div>
         <div class="mt-4 h-5 w-36 animate-pulse rounded bg-[var(--color-surface-2)]"></div>
         <div class="mt-2 h-4 w-52 max-w-full animate-pulse rounded bg-[var(--color-surface-2)]"></div>
@@ -232,7 +232,7 @@
     }
 
     <!-- % Acerto geral (anel) -->
-    <article class="bento card flex flex-col items-center text-center lg:col-span-3" style="--d:280ms">
+    <article class="bento card flex flex-col items-center text-center lg:col-span-3" style="--d:150ms">
       <div class="relative h-24 w-24">
         <svg viewBox="0 0 100 100" class="h-full w-full -rotate-90">
           <circle cx="50" cy="50" r="40" fill="none" stroke="var(--color-surface-2)" stroke-width="9" />
@@ -254,7 +254,7 @@
     </article>
 
     <!-- Última nota (anel) -->
-    <article class="bento card flex flex-col items-center text-center lg:col-span-3" style="--d:340ms">
+    <article class="bento card flex flex-col items-center text-center lg:col-span-3" style="--d:150ms">
       <div class="relative h-24 w-24">
         <svg viewBox="0 0 100 100" class="h-full w-full -rotate-90">
           <circle cx="50" cy="50" r="40" fill="none" stroke="var(--color-surface-2)" stroke-width="9" />
@@ -276,7 +276,7 @@
     </article>
 
     <!-- Questões respondidas + Simulados concluídos -->
-    <article class="bento card relative flex flex-col justify-between overflow-hidden lg:col-span-3" style="--d:400ms">
+    <article class="bento card relative flex flex-col justify-between overflow-hidden lg:col-span-3" style="--d:150ms">
       <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-[var(--color-primary)]">
         <app-ui-icon [icon]="concluidosIcon" [size]="22" />
       </span>
@@ -291,7 +291,7 @@
     <a
       routerLink="/dashboard/competitivo"
       class="bento card group relative flex flex-col justify-between overflow-hidden bm-press [--press-scale:0.985] hover:-translate-y-0.5 hover:shadow-lg lg:col-span-3"
-      style="--d:460ms"
+      style="--d:150ms"
     >
       <div class="flex items-center justify-between">
         <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-500">
@@ -312,7 +312,7 @@
     </a>
 
     <!-- Trajetória recente -->
-    <section class="bento card flex flex-col col-span-2 lg:col-span-8" style="--d:520ms">
+    <section class="bento card flex flex-col col-span-2 lg:col-span-8" style="--d:150ms">
       <div class="mb-3 flex items-center justify-between">
         <h2 class="text-base font-bold text-[var(--color-text)]">Trajetória recente</h2>
         <a routerLink="/dashboard/historico" class="text-xs font-bold text-[var(--color-primary)] transition-colors hover:text-[var(--color-primary-dark)]">
@@ -343,7 +343,7 @@
     </section>
 
     <!-- Aside: reforçar tema + streak -->
-    <aside class="bento flex flex-col gap-4 col-span-2 lg:col-span-4" style="--d:580ms">
+    <aside class="bento flex flex-col gap-4 col-span-2 lg:col-span-4" style="--d:150ms">
       @if (temaRecomendado(); as tema) {
         <a
           routerLink="/dashboard/simulados/montar"

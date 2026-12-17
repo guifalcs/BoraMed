@@ -26,18 +26,27 @@
   height: 4px;
 }
 
-/* ── Entrada escalonada dos blocos ────────────────────── */
-/* Anima `translate` (não `transform`) e só preenche para trás: depois da
-   entrada o card fica livre para o hover levantar e o toque afundar. */
+/* ── Entrada dos blocos ────────────────────────────────── */
+/* A saudação é a protagonista (sobe mais, primeiro); progresso e evolução das
+   notas vêm em seguida com cada vez menos movimento; o resto (quase todo
+   abaixo da dobra no celular) chega junto, só esmaecendo. Cada bloco define
+   `--d` (atraso), `--sobe` e `--dur`. Anima `translate` (não `transform`) e só
+   preenche para trás: depois da entrada o card fica livre para o hover
+   levantar e o toque afundar. */
 .bento {
-  animation: bento-rise 320ms var(--ease-out) backwards;
-  animation-delay: calc(var(--d, 0ms) * 0.5);
+  animation: bento-rise var(--dur, 300ms) var(--ease-out) backwards;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bento {
+    animation-delay: var(--d, 150ms);
+  }
 }
 
 @keyframes bento-rise {
   from {
     opacity: 0;
-    translate: 0 8px;
+    translate: 0 var(--sobe, 0px);
   }
 }
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-17 | Melhoria | Início entra com hierarquia
+
+- Na primeira visita da sessão, a saudação entra primeiro e com mais destaque; progresso e evolução das notas vêm logo depois; o resto chega junto, só esmaecendo. Tudo assenta em 0,45s (antes 0,6s).
+- Docs: `docs/ui/choreograph.md`.
+
 ## 2026-12-17 | Melhoria | Resultado do simulado entra como uma onda
 
 - A nota entra primeiro e com mais destaque; a barra enche logo que o card assenta; os blocos seguintes chegam com cada vez menos movimento. Tudo assenta em ~0,7s (antes ~1s).
