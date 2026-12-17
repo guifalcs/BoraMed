@@ -253,15 +253,16 @@ const METODO_PAGAMENTO_LABEL: Record<string, string> = {
           passam pelos servidores do BoraMed.
         </p>
         <p>
-          Os planos são <span class="font-medium text-gray-500">pagamentos únicos</span>: seu plano
-          libera acesso por {{ periodoAcessoTexto() }} (parcelável em até 6x sem juros). Nenhum
-          renova automaticamente — quando expirar, você renova só se quiser.
-        </p>
         @if (recorrente()) {
           <p>
-            Sua assinatura é do modelo <span class="font-medium text-gray-500">recorrente</span> antigo:
-            a cobrança se repete todo mês e você pode cancelar quando quiser — o acesso continua até o
-            fim do período já pago.
+            Sua assinatura é <span class="font-medium text-gray-500">mensal no cartão</span>: a cobrança
+            se repete todo mês e você pode cancelar quando quiser. O acesso continua até o fim do
+            período já pago.
+          </p>
+        } @else {
+          <p>
+            Seu plano é um <span class="font-medium text-gray-500">pagamento único</span>: libera acesso
+            por {{ periodoAcessoTexto() }} e não renova sozinho. Quando expirar, você renova só se quiser.
           </p>
         }
         <p>Dúvidas sobre cobrança? Fale com o suporte pelo app.</p>
@@ -386,9 +387,9 @@ export class MinhaAssinaturaComponent implements OnInit {
   }
 
   /**
-   * Assinatura recorrente LEGADA (preapproval vivo no MP). Não usa
-   * `plano.recorrente`: o plano mensal virou pagamento único, mas assinantes
-   * antigos seguem com cobrança recorrente — o vínculo real é o preapproval.
+   * Assinatura recorrente (preapproval vivo no MP). Não usa `plano.recorrente`:
+   * o mesmo plano mensal pode ter sido pago por Pix avulso — o vínculo real da
+   * recorrência é o preapproval.
    */
   recorrente(): boolean {
     return this.gerenciavelNoMp();

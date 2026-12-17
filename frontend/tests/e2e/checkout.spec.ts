@@ -12,18 +12,17 @@ const planoMocks = [
     id: 'plano-mensal-1',
     slug: 'mensal',
     nome: 'Mensal',
-    descricao: 'Acesso completo por 1 mês, sem renovação automática',
+    descricao: 'Acesso completo. Assinatura mensal no cartão, cancele quando quiser.',
     preco_centavos: 6990,
     moeda: 'BRL',
     frequency: 1,
     frequency_type: 'months',
-    recorrente: false,
+    recorrente: true,
     ativo: true,
     ordem: 1,
     tier: 'avancado',
   },
-  // Plano recorrente como o mensal era antes de virar pagamento à vista —
-  // cobre o fluxo de assinatura (preapproval) que segue vivo para legados.
+  // Segundo plano recorrente (slug antigo dos testes de assinatura).
   {
     id: 'plano-legado-1',
     slug: 'recorrente-legado',
@@ -443,7 +442,7 @@ test.describe('Checkout embutido (/checkout/:plano)', () => {
     await expect(banner).toContainText(/Pix/);
     // Saídas: Pix em 1 clique e, por ser falta de limite no semestral, os mensais.
     await expect(page.getByTestId('pagar-com-pix')).toBeVisible();
-    await expect(page.getByTestId('ver-planos-mensais')).toContainText('R$ 69,90');
+    await expect(page.getByTestId('ver-planos-mensais')).toContainText('R$ 49,90');
     // Permanece no checkout, com o Brick disponível para nova tentativa.
     await expect(page).toHaveURL(/\/checkout\/semestral/);
     await expect(page.getByTestId('stub-pagar')).toBeVisible();
@@ -813,63 +812,231 @@ test.describe('Checkout embutido (/checkout/:plano)', () => {
     await expect(page.getByText(/em análise/i).first()).toBeVisible();
   });
 
-  test('mensal (à vista): Brick limita a 1x e submit vai para mp-processar-pagamento', async ({ page }) => {
-    let bodyEnviado: Record<string, unknown> | null = null;
+  test('mensal: Brick com cartão (1x) + Pix, e o cartão ASSINA via mp-processar-assinatura', async ({ page }) => {
+    let bodyAssinatura: Record<string, unknown> | null = null;
+    let chamouPagamento = false;
     await setupCheckout(page, '/checkout/mensal', {
       intencao: () => ({
         ...intencaoBase,
+        tipo: 'assinatura',
         plano_id: 'plano-mensal-1',
         valor_centavos: 6990,
+        metodo: 'credit_card',
         parcelas: 1,
         status: 'aprovada',
-        status_detail: 'accredited',
       }),
       extraRoutes: async (p) => {
-        await p.route('**/functions/v1/mp-processar-pagamento**', (route) => {
-          bodyEnviado = route.request().postDataJSON() as Record<string, unknown>;
+        await p.route('**/functions/v1/mp-processar-assinatura**', (route) => {
+          bodyAssinatura = route.request().postDataJSON() as Record<string, unknown>;
           void route.fulfill({
             status: 200,
             contentType: 'application/json',
-            body: JSON.stringify({
-              intencao_id: 'int-e2e-1',
-              payment_id: '999',
-              status: 'approved',
-              status_detail: 'accredited',
-            }),
+            body: JSON.stringify({ intencao_id: 'int-e2e-1', status: 'authorized', status_detail: null }),
           });
+        });
+        await p.route('**/functions/v1/mp-processar-pagamento**', (route) => {
+          chamouPagamento = true;
+          void route.fulfill({ status: 500, contentType: 'application/json', body: '{}' });
         });
       },
     });
 
     await expect(page.getByRole('heading', { name: 'Plano Mensal' })).toBeVisible({ timeout: 10_000 });
-    await expect(page.getByText('pagamento único')).toBeVisible();
+    await expect(page.getByText('Assinatura mensal — cancele quando quiser')).toBeVisible();
+    await expect(page.getByTestId('nota-mensal')).toContainText('renova todo mês');
+    await expect(page.getByTestId('nota-mensal')).toContainText('No Pix, você paga 1 mês');
     await expect(page.getByTestId('stub-pagar')).toBeVisible({ timeout: 10_000 });
 
-    // O Brick do mensal aceita Pix/boleto mas não parcela (maxInstallments 1).
+    // Cartão em 1x + Pix; boleto fica fora do mensal.
     const brickPayment = await page.evaluate(
       () =>
         (window as unknown as Record<string, Record<string, { customization?: { paymentMethods?: Record<string, unknown> } }>>)
           ['__brickSettings']['payment']?.customization?.paymentMethods,
     );
+    expect(brickPayment?.['creditCard']).toBe('all');
     expect(brickPayment?.['maxInstallments']).toBe(1);
     expect(brickPayment?.['bankTransfer']).toBe('all');
+    expect(brickPayment?.['ticket']).toBeUndefined();
 
     await page.getByTestId('stub-pagar').click();
 
     await expect(page).toHaveURL(/\/checkout\/status\/int-e2e-1/, { timeout: 10_000 });
     await expect(page.getByTestId('status-aprovado')).toBeVisible({ timeout: 10_000 });
 
-    expect(bodyEnviado).not.toBeNull();
-    const enviado = bodyEnviado as unknown as Record<string, unknown>;
+    expect(chamouPagamento).toBe(false);
+    expect(bodyAssinatura).not.toBeNull();
+    const enviado = bodyAssinatura as unknown as Record<string, unknown>;
     expect(enviado['plano_slug']).toBe('mensal');
-    const formData = enviado['form_data'] as Record<string, unknown>;
-    expect(formData['token']).toBe('tok-stub');
+    expect(enviado['card_token_id']).toBe('tok-stub');
     // Nenhum valor/preço sai do cliente.
     expect(enviado['amount']).toBeUndefined();
     expect(enviado['preco_centavos']).toBeUndefined();
   });
 
-  test('recorrente legado: submit envia card_token e assinatura autorizada → status aprovado', async ({ page }) => {
+  test('mensal: Pix escolhido no Brick paga 1 mês avulso (mp-processar-pagamento, sem assinatura)', async ({ page }) => {
+    const expiraEm = new Date(Date.now() + 30 * 60 * 1000).toISOString();
+    let bodyPagamento: Record<string, unknown> | null = null;
+    let chamouAssinatura = false;
+    await setupCheckout(page, '/checkout/mensal', {
+      intencao: () => ({
+        ...intencaoBase,
+        id: 'int-pix-m',
+        plano_id: 'plano-mensal-1',
+        valor_centavos: 6990,
+        metodo: 'pix',
+        parcelas: null,
+        status: 'pendente',
+        status_detail: 'pending_waiting_transfer',
+        expira_em: expiraEm,
+      }),
+      extraRoutes: async (p) => {
+        await p.route('**/functions/v1/mp-processar-assinatura**', (route) => {
+          chamouAssinatura = true;
+          void route.fulfill({ status: 500, contentType: 'application/json', body: '{}' });
+        });
+        await p.route('**/functions/v1/mp-processar-pagamento**', (route) => {
+          bodyPagamento = route.request().postDataJSON() as Record<string, unknown>;
+          void route.fulfill({
+            status: 200,
+            contentType: 'application/json',
+            body: JSON.stringify({
+              intencao_id: 'int-pix-m',
+              payment_id: '2001',
+              status: 'pending',
+              status_detail: 'pending_waiting_transfer',
+              pix: {
+                qr_code: 'PIX-MENSAL',
+                qr_code_base64: Buffer.from('fake-png').toString('base64'),
+                ticket_url: null,
+                expira_em: expiraEm,
+              },
+            }),
+          });
+        });
+      },
+    });
+
+    await expect(page.getByTestId('stub-pagar')).toBeVisible({ timeout: 10_000 });
+    await setStubFormData(page, {
+      selectedPaymentMethod: 'bank_transfer',
+      formData: { payment_method_id: 'pix', payer: { email: 'checkout@boramed.com' } },
+    });
+    await page.getByTestId('stub-pagar').click();
+
+    await expect(page).toHaveURL(/\/checkout\/status\/int-pix-m/, { timeout: 10_000 });
+    await expect(page.getByTestId('pix-qr')).toBeVisible({ timeout: 10_000 });
+    expect(chamouAssinatura).toBe(false);
+    const enviado = bodyPagamento as unknown as Record<string, unknown>;
+    expect(enviado['plano_slug']).toBe('mensal');
+    expect((enviado['form_data'] as Record<string, unknown>)['payment_method_id']).toBe('pix');
+  });
+
+  test('mensal: cartão recusado na assinatura → "Pagar 1 mês com Pix" gera o Pix em 1 clique', async ({ page }) => {
+    const expiraEm = new Date(Date.now() + 30 * 60 * 1000).toISOString();
+    let bodyPagamento: Record<string, unknown> | null = null;
+    await setupCheckout(page, '/checkout/mensal', {
+      intencao: () => ({
+        ...intencaoBase,
+        id: 'int-pix-m2',
+        plano_id: 'plano-mensal-1',
+        valor_centavos: 6990,
+        metodo: 'pix',
+        parcelas: null,
+        status: 'pendente',
+        status_detail: 'pending_waiting_transfer',
+        expira_em: expiraEm,
+      }),
+      extraRoutes: async (p) => {
+        await p.route('**/functions/v1/mp-processar-assinatura**', (route) => {
+          void route.fulfill({
+            status: 200,
+            contentType: 'application/json',
+            body: JSON.stringify({
+              intencao_id: 'int-rec-1',
+              status: 'rejected',
+              status_detail: 'card_rejected:cc_val_433_credit_card_validation_has_failed',
+            }),
+          });
+        });
+        await p.route('**/functions/v1/mp-processar-pagamento**', (route) => {
+          bodyPagamento = route.request().postDataJSON() as Record<string, unknown>;
+          void route.fulfill({
+            status: 200,
+            contentType: 'application/json',
+            body: JSON.stringify({
+              intencao_id: 'int-pix-m2',
+              payment_id: '2002',
+              status: 'pending',
+              status_detail: 'pending_waiting_transfer',
+              pix: {
+                qr_code: 'PIX-MENSAL-2',
+                qr_code_base64: Buffer.from('fake-png').toString('base64'),
+                ticket_url: null,
+                expira_em: expiraEm,
+              },
+            }),
+          });
+        });
+      },
+    });
+
+    await expect(page.getByTestId('stub-pagar')).toBeVisible({ timeout: 10_000 });
+    await page.getByTestId('stub-pagar').click();
+
+    await expect(page.getByTestId('checkout-recusa')).toBeVisible({ timeout: 10_000 });
+    const pix = page.getByTestId('pagar-com-pix');
+    await expect(pix).toContainText('Pagar 1 mês com Pix');
+    await pix.click();
+
+    await expect(page).toHaveURL(/\/checkout\/status\/int-pix-m2/, { timeout: 10_000 });
+    await expect(page.getByTestId('pix-qr')).toBeVisible({ timeout: 10_000 });
+    const fd = (bodyPagamento as unknown as Record<string, unknown>)['form_data'] as Record<string, unknown>;
+    expect(fd['payment_method_id']).toBe('pix');
+    expect(fd['token']).toBeUndefined();
+  });
+
+  test('mensal com cupom: o Brick fica só com Pix e a nota explica que o cupom não vale na assinatura', async ({ page }) => {
+    await setupCheckout(page, '/checkout/mensal', {
+      extraRoutes: async (p) => {
+        await p.route('**/rest/v1/rpc/validar_cupom**', (route) => {
+          void route.fulfill({
+            status: 200,
+            contentType: 'application/json',
+            body: JSON.stringify([
+              {
+                valido: true,
+                motivo: 'ok',
+                cupom_id: 'cup-yas',
+                valor_original_centavos: 6990,
+                desconto_centavos: 1398,
+                valor_final_centavos: 5592,
+              },
+            ]),
+          });
+        });
+      },
+    });
+
+    await expect(page.getByTestId('stub-pagar')).toBeVisible({ timeout: 10_000 });
+    await page.getByTestId('cupom-input').fill('yas20');
+    await page.getByTestId('cupom-aplicar').click();
+    await expect(page.getByText('Cupom YAS20 aplicado')).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByText('R$ 55,92')).toBeVisible();
+    await expect(page.getByText('1 mês no Pix, sem renovação')).toBeVisible();
+    await expect(page.getByTestId('nota-mensal')).toContainText('O cupom vale no Pix');
+
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            (window as unknown as Record<string, Record<string, { customization?: { paymentMethods?: Record<string, unknown> } }>>)
+              ['__brickSettings']['payment']?.customization?.paymentMethods,
+        ),
+      )
+      .toEqual({ bankTransfer: 'all' });
+  });
+
+  test('recorrente (segundo plano): submit envia card_token e assinatura autorizada → status aprovado', async ({ page }) => {
     let bodyEnviado: Record<string, unknown> | null = null;
     await setupCheckout(page, '/checkout/recorrente-legado', {
       intencao: () => ({

@@ -239,7 +239,7 @@ function calcularPercentualEconomia(mensal: Plano, semestral: Plano): number {
                         <span class="text-4xl font-extrabold text-gray-900">{{ preco(pe) }}</span>
                         <span class="text-sm text-gray-500">{{ periodo(pe) }}</span>
                       </div>
-                      <p class="mt-1 text-xs text-gray-500">pagamento único — não renova automaticamente</p>
+                      <p class="mt-1 text-xs text-gray-500">{{ notaCiclo(pe) }}</p>
                     }
 
                     <ul class="mt-6 space-y-2.5 border-t border-gray-100 pt-6">
@@ -330,7 +330,7 @@ function calcularPercentualEconomia(mensal: Plano, semestral: Plano): number {
                           </span>
                         }
                       </div>
-                      <p class="mt-1 text-xs text-white/80">pagamento único — não renova automaticamente</p>
+                      <p class="mt-1 text-xs text-white/80">{{ notaCiclo(pa) }}</p>
                     }
 
                     <ul class="mt-6 space-y-2.5 border-t border-white/20 pt-6">
@@ -545,6 +545,13 @@ export class PlanosComponent implements OnInit {
     const original = plano.preco_original_centavos;
     if (original == null || original <= plano.preco_centavos) return null;
     return this.brl(original, plano.moeda);
+  }
+
+  /** Linha sob o preço no ciclo mensal: assinatura (recorrente) ou pagamento único. */
+  notaCiclo(plano: Plano): string {
+    return plano.recorrente
+      ? 'assinatura no cartão, cancele quando quiser · ou 1 mês no Pix'
+      : 'pagamento único — não renova automaticamente';
   }
 
   periodo(plano: Plano): string {

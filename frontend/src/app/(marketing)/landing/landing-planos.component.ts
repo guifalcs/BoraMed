@@ -25,7 +25,7 @@ interface Preco {
   readonly de?: string;
 }
 
-const UNICO = 'Pagamento único. Não renova sozinho.';
+const MENSAL = 'Assinatura no cartão: cancele quando quiser. No Pix, 1 mês avulso.';
 const GRATIS: Preco = { valor: '0', obs: 'Sem cartão. Sem prazo para usar.' };
 
 /**
@@ -35,8 +35,8 @@ const GRATIS: Preco = { valor: '0', obs: 'Sem cartão. Sem prazo para usar.' };
 export const PRECOS_LANDING: Record<CicloLanding, Record<PlanoLanding, Preco>> = {
   mensal: {
     gratis: GRATIS,
-    essencial: { valor: '23,90', obs: UNICO },
-    avancado: { valor: '69,90', obs: UNICO },
+    essencial: { valor: '23,90', obs: MENSAL },
+    avancado: { valor: '69,90', obs: MENSAL },
   },
   semestral: {
     gratis: GRATIS,

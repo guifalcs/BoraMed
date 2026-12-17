@@ -31,7 +31,7 @@ export const LANDING_DUVIDAS: readonly LandingDuvida[] = [
   {
     pergunta: 'Preciso cancelar para não ser cobrado de novo?',
     resposta:
-      'Não. O Essencial e o Avançado são pagamentos únicos, sem renovação automática, nos ciclos mensal (1 mês de acesso) ou semestral (6 meses). Quando expirar, você renova só se quiser.',
+      'Só no plano mensal pago com cartão: ele é uma assinatura que renova todo mês, e você cancela quando quiser em Minha assinatura, mantendo o acesso até o fim do período já pago. O mensal pago por Pix (1 mês) e o semestral (6 meses) são pagamentos únicos e não renovam sozinhos.',
   },
   {
     pergunta: 'Como funciona a garantia de 7 dias?',
