@@ -11,7 +11,7 @@ import { GUIAS } from './guias.data';
   imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <main class="min-h-screen bg-white">
+    <main class="min-h-svh bg-white">
       <header class="border-b border-gray-100 bg-white sticky top-0 z-10">
         <div class="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
           <a routerLink="/" aria-label="BoraMed - início">

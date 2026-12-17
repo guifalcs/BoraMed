@@ -28,8 +28,10 @@
   text-decoration: none;
 }
 
-.ui-field__label-action:hover {
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .ui-field__label-action:hover {
+    text-decoration: underline;
+  }
 }
 
 .ui-field__control {

@@ -54,9 +54,11 @@ export interface Breadcrumb {
       font-weight: 500;
       transition: color 0.13s;
     }
-    .breadcrumb-link:hover {
-      color: var(--color-primary-dark);
-      text-decoration: underline;
+    @media (hover: hover) and (pointer: fine) {
+      .breadcrumb-link:hover {
+        color: var(--color-primary-dark);
+        text-decoration: underline;
+      }
     }
     .breadcrumb-current {
       color: var(--color-text-muted);

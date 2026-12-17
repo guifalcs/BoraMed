@@ -15,7 +15,7 @@ type ConsentDetails = {
   selector: 'app-oauth-consent',
   standalone: true,
   template: `
-    <main class="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-10">
+    <main class="flex min-h-svh items-center justify-center bg-slate-50 px-4 py-10">
       <section class="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-7 shadow-sm sm:p-9">
         <img src="brand/logo.webp" alt="BoraMed" class="mb-8 h-8 w-auto" width="400" height="128" />
         @if (loading()) {

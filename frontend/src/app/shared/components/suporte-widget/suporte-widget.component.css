@@ -102,8 +102,10 @@
   transition: background 0.15s;
 }
 
-.drawer-close:hover {
-  background: #f3f4f6;
+@media (hover: hover) and (pointer: fine) {
+  .drawer-close:hover {
+    background: #f3f4f6;
+  }
 }
 
 /* Tabs */
@@ -127,8 +129,10 @@
   white-space: nowrap;
 }
 
-.drawer-tab:hover {
-  color: #111827;
+@media (hover: hover) and (pointer: fine) {
+  .drawer-tab:hover {
+    color: #111827;
+  }
 }
 
 .drawer-tab--active {
@@ -141,6 +145,7 @@
 .drawer-body {
   flex: 1;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 1.25rem;
 }
 
@@ -241,11 +246,13 @@
   border-radius: 0.5rem;
 }
 
-.upload-trigger:hover,
-.attach-icon-btn:hover {
-  background: #f9fafb;
-  border-color: #9ca3af;
-  color: #111827;
+@media (hover: hover) and (pointer: fine) {
+  .upload-trigger:hover,
+  .attach-icon-btn:hover {
+    background: #f9fafb;
+    border-color: #9ca3af;
+    color: #111827;
+  }
 }
 
 .upload-trigger--disabled,
@@ -314,9 +321,11 @@
   flex-shrink: 0;
 }
 
-.selected-file-remove:hover {
-  background: #e5e7eb;
-  color: #111827;
+@media (hover: hover) and (pointer: fine) {
+  .selected-file-remove:hover {
+    background: #e5e7eb;
+    color: #111827;
+  }
 }
 
 .file-spinner {
@@ -373,8 +382,10 @@
   transition: background 0.15s;
 }
 
-.btn-primary:hover:not(:disabled) {
-  background: #1d4ed8;
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover:not(:disabled) {
+    background: #1d4ed8;
+  }
 }
 
 .btn-primary:disabled {
@@ -401,8 +412,10 @@
   transition: background 0.15s;
 }
 
-.btn-ghost:hover {
-  background: #f9fafb;
+@media (hover: hover) and (pointer: fine) {
+  .btn-ghost:hover {
+    background: #f9fafb;
+  }
 }
 
 /* Success state */
@@ -480,8 +493,10 @@
   transition: background 0.15s;
 }
 
-.ticket-header:hover {
-  background: #f3f4f6;
+@media (hover: hover) and (pointer: fine) {
+  .ticket-header:hover {
+    background: #f3f4f6;
+  }
 }
 
 .ticket-info {
@@ -702,8 +717,10 @@
   flex-shrink: 0;
 }
 
-.reply-btn:hover:not(:disabled) {
-  background: #15803d;
+@media (hover: hover) and (pointer: fine) {
+  .reply-btn:hover:not(:disabled) {
+    background: #15803d;
+  }
 }
 
 .reply-btn--loading {
@@ -763,8 +780,10 @@
   transition: background 0.15s;
 }
 
-.faq-question:hover {
-  background: #f3f4f6;
+@media (hover: hover) and (pointer: fine) {
+  .faq-question:hover {
+    background: #f3f4f6;
+  }
 }
 
 .faq-answer {
@@ -809,18 +828,25 @@
   transition: color 0.2s, border-color 0.2s;
 }
 
-.drawer-footer-whatsapp:hover {
-  color: #25d366;
-  border-color: #25d366;
+@media (hover: hover) and (pointer: fine) {
+  .drawer-footer-whatsapp:hover {
+    color: #25d366;
+    border-color: #25d366;
+  }
 }
 
 /* Mobile */
 @media (max-width: 480px) {
   .widget-btn {
-    bottom: 5.5rem;
+    bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
   }
 
   .widget-drawer {
     width: 100vw;
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .drawer-footer {
+    padding-bottom: calc(0.625rem + env(safe-area-inset-bottom, 0px));
   }
 }

@@ -103,7 +103,7 @@ function calcularPercentualEconomia(mensal: Plano, semestral: Plano): number {
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="flex min-h-screen flex-col bg-gray-50">
+    <div class="flex min-h-svh flex-col bg-gray-50">
       <!-- Barra de topo -->
       <header class="flex items-center justify-between border-b border-gray-200 bg-white px-4 py-3 sm:px-6">
         <a routerLink="/" aria-label="Ir para a página inicial">

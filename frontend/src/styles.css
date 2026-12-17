@@ -74,6 +74,14 @@ a,
   touch-action: manipulation;
 }
 
+/* Segurar o dedo num controle não seleciona o rótulo. Texto de conteúdo segue
+   selecionável, e dentro de `.select-text` (alternativa com o marca-texto na
+   mão: o texto grifável mora dentro de um <button>) a seleção volta. */
+:is(button, [role='button'], [role='tab']):not(.select-text *) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 /* O Safari do iOS dá zoom na página ao focar um campo com fonte menor que 16px
    e não volta no blur. `!important` porque os campos usam `text-sm` do Tailwind. */
 @media (pointer: coarse) {

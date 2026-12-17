@@ -85,7 +85,7 @@ const TENTATIVAS_CARREGAR = 3;
   imports: [CommonModule, RouterLink, UiIconComponent, PixPanelComponent, TresDsChallengeComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="min-h-screen bg-gray-50 px-4 py-10">
+    <div class="min-h-svh bg-gray-50 px-4 py-10">
       <div class="mx-auto max-w-lg">
         <div class="rounded-2xl border border-gray-200 bg-white p-6 sm:p-8">
           @switch (estado()) {

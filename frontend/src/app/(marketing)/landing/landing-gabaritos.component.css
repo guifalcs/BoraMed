@@ -159,7 +159,9 @@
   font-weight: 700;
   font-size: 0.875rem;
 }
-.lg-recentes a:hover { background: var(--lp-blue-wash); }
+@media (hover: hover) and (pointer: fine) {
+  .lg-recentes a:hover { background: var(--lp-blue-wash); }
+}
 .lg-recentes__tipo { padding: 0.15rem 0.45rem; border-radius: 6px; background: var(--lp-blue-wash); color: var(--lp-blue-deep); font-size: 0.75rem; font-weight: 800; }
 .lg-recentes__nome { flex: 1; }
 .lg-recentes__nome small { color: var(--lp-muted); font-weight: 600; }

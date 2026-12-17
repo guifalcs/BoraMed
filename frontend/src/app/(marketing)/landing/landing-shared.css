@@ -88,8 +88,10 @@
   box-shadow: 0 10px 20px rgba(37, 84, 220, 0.18);
 }
 
-.btn--primary:hover {
-  background: var(--lp-blue-dark);
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:hover {
+    background: var(--lp-blue-dark);
+  }
 }
 
 .btn--ghost {
@@ -98,9 +100,11 @@
   background: #fff;
 }
 
-.btn--ghost:hover {
-  border-color: var(--lp-blue);
-  color: var(--lp-blue-deep);
+@media (hover: hover) and (pointer: fine) {
+  .btn--ghost:hover {
+    border-color: var(--lp-blue);
+    color: var(--lp-blue-deep);
+  }
 }
 
 /* Sobre o gradiente de marca ou o navy. */
@@ -110,8 +114,10 @@
   box-shadow: 0 10px 24px rgba(10, 16, 51, 0.18);
 }
 
-.btn--light:hover {
-  background: var(--lp-blue-wash);
+@media (hover: hover) and (pointer: fine) {
+  .btn--light:hover {
+    background: var(--lp-blue-wash);
+  }
 }
 
 .btn--ghost-light {
@@ -119,8 +125,10 @@
   color: #fff;
 }
 
-.btn--ghost-light:hover {
-  border-color: #fff;
+@media (hover: hover) and (pointer: fine) {
+  .btn--ghost-light:hover {
+    border-color: #fff;
+  }
 }
 
 .btn:focus-visible,

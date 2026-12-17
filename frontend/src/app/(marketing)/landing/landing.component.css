@@ -60,6 +60,7 @@
   position: sticky;
   top: 0;
   z-index: 50;
+  padding-top: env(safe-area-inset-top, 0px);
   border-bottom: 1px solid transparent;
   background: rgba(255, 255, 255, 0.86);
   backdrop-filter: saturate(180%) blur(14px);
@@ -111,9 +112,11 @@
   transition: color 0.15s ease;
 }
 
-.nav__links a:hover,
-.nav__login:hover {
-  color: var(--lp-ink);
+@media (hover: hover) and (pointer: fine) {
+  .nav__links a:hover,
+  .nav__login:hover {
+    color: var(--lp-ink);
+  }
 }
 
 .nav__login {
@@ -215,8 +218,10 @@
   transition: border-color 0.15s;
 }
 
-.hero__pill:hover {
-  border-color: var(--lp-blue);
+@media (hover: hover) and (pointer: fine) {
+  .hero__pill:hover {
+    border-color: var(--lp-blue);
+  }
 }
 
 .hero__pill .hero__pill-extra {
@@ -906,8 +911,10 @@
   text-decoration: none;
 }
 
-.footer__nav a:hover {
-  color: #fff;
+@media (hover: hover) and (pointer: fine) {
+  .footer__nav a:hover {
+    color: #fff;
+  }
 }
 
 .footer__legal {

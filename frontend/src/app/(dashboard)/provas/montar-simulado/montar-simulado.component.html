@@ -194,7 +194,7 @@
           Nenhum tema com questões cadastradas para este formato.
         </div>
       } @else {
-        <div class="max-h-64 overflow-y-auto rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)]">
+        <div class="max-h-64 overflow-y-auto overscroll-contain rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)]">
           @if (temasFiltrados().length === 0) {
             <p class="px-4 py-3 text-sm text-[var(--color-text-muted)]">Nenhum tema encontrado.</p>
           }

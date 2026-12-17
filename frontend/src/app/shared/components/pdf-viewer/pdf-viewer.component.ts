@@ -145,7 +145,7 @@ const DPR_MAX = 2;
 
       .pdf-viewer--fullscreen {
         border-radius: 0;
-        min-height: 100vh;
+        min-height: 100svh;
       }
 
       .pdf-toolbar {

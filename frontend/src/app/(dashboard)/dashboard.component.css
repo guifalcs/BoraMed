@@ -1,7 +1,7 @@
 .shell {
   display: grid;
   grid-template-columns: 240px 1fr;
-  min-height: 100vh;
+  min-height: 100svh;
   background: #f4f5f7;
 }
 
@@ -11,7 +11,7 @@
   position: sticky;
   top: 0;
   z-index: 80;
-  height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   padding: 1.5rem 0.875rem;
@@ -265,7 +265,7 @@
 /* ── Main content ────────────────────────────────────── */
 
 .main-content {
-  min-height: 100vh;
+  min-height: 100svh;
   /* `clip`, não `auto`: com `auto` o main virava contêiner de rolagem sem nunca
      rolar (quem rola é a página), e todo `position: sticky` aqui dentro grudava
      nele em vez da viewport — o cabeçalho da prova sumia ao rolar a questão. */
@@ -333,10 +333,12 @@
     display: none;
   }
 
+  /* `viewport-fit=cover`: a página vai até as bordas do iPhone; cabeçalho e
+     barra de baixo crescem pelas áreas seguras (notch, barra de gestos). */
   .main-content {
-    padding-top: 60px;
-    padding-bottom: 64px;
-    --bm-topbar: 60px;
+    --bm-topbar: calc(60px + env(safe-area-inset-top, 0px));
+    padding-top: var(--bm-topbar);
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
   }
 
   .mobile-header {
@@ -345,10 +347,11 @@
     top: 0;
     left: 0;
     right: 0;
-    height: 60px;
+    height: calc(60px + env(safe-area-inset-top, 0px));
     align-items: center;
     justify-content: space-between;
-    padding: 0 1rem;
+    padding: env(safe-area-inset-top, 0px) max(1rem, env(safe-area-inset-right, 0px)) 0
+      max(1rem, env(safe-area-inset-left, 0px));
     background: var(--color-surface);
     border-bottom: 1px solid var(--color-border);
     /* Acima da barra inferior (50): o menu do perfil mora dentro deste
@@ -373,8 +376,8 @@
   .mobile-notif-float {
     display: block;
     position: fixed;
-    top: 11px;
-    right: 56px; /* deixa espaço para o avatar à direita */
+    top: calc(11px + env(safe-area-inset-top, 0px));
+    right: calc(56px + env(safe-area-inset-right, 0px)); /* deixa espaço para o avatar à direita */
     z-index: 200;
   }
 
@@ -404,7 +407,7 @@
     right: 0;
     min-width: 10rem;
     /* Em tela baixa o menu rola, em vez de cortar os últimos itens. */
-    max-height: calc(100dvh - 60px - 1rem);
+    max-height: calc(100dvh - var(--bm-topbar, 60px) - 1rem);
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: 0.625rem;
@@ -499,7 +502,9 @@
     bottom: 0;
     left: 0;
     right: 0;
-    height: 64px;
+    height: calc(64px + env(safe-area-inset-bottom, 0px));
+    padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px)
+      env(safe-area-inset-left, 0px);
     background: var(--color-surface);
     border-top: 1px solid var(--color-border);
     align-items: center;
@@ -516,6 +521,10 @@
     font-size: 0.625rem;
     white-space: nowrap;
     font-weight: 600;
+    /* Aba, não link: sem seleção nem menu de "abrir link" no toque longo. */
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
     text-decoration: none;
     transition: color 0.13s;
     /* Reset para o item bloqueado, que é <button> e não <a>. */

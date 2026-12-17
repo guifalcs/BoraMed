@@ -219,10 +219,12 @@
   cursor: pointer;
 }
 
-.aurora__replay:hover {
-  color: #fff;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+@media (hover: hover) and (pointer: fine) {
+  .aurora__replay:hover {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }
 
 @keyframes ac-fade {

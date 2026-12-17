@@ -384,10 +384,12 @@
   background: linear-gradient(145deg, #92400e 0%, #b45309 50%, #d97706 100%);
 }
 
-.perfil-conquista-card[data-tier="bronze"]:hover {
-  box-shadow:
-    0 4px 14px rgba(180, 83, 9, 0.3),
-    0 0 0 1px rgba(217, 119, 6, 0.3);
+@media (hover: hover) and (pointer: fine) {
+  .perfil-conquista-card[data-tier="bronze"]:hover {
+    box-shadow:
+      0 4px 14px rgba(180, 83, 9, 0.3),
+      0 0 0 1px rgba(217, 119, 6, 0.3);
+  }
 }
 
 /* ── Tier: Prata (100–200 XP) ──────────────────────── */
@@ -396,10 +398,12 @@
   background: linear-gradient(145deg, #475569 0%, #64748b 50%, #94a3b8 100%);
 }
 
-.perfil-conquista-card[data-tier="silver"]:hover {
-  box-shadow:
-    0 4px 14px rgba(71, 85, 105, 0.3),
-    0 0 0 1px rgba(148, 163, 184, 0.35);
+@media (hover: hover) and (pointer: fine) {
+  .perfil-conquista-card[data-tier="silver"]:hover {
+    box-shadow:
+      0 4px 14px rgba(71, 85, 105, 0.3),
+      0 0 0 1px rgba(148, 163, 184, 0.35);
+  }
 }
 
 /* ── Tier: Ouro (300–400 XP) ───────────────────────── */
@@ -408,10 +412,12 @@
   background: linear-gradient(145deg, #92400e 0%, #ca8a04 40%, #eab308 100%);
 }
 
-.perfil-conquista-card[data-tier="gold"]:hover {
-  box-shadow:
-    0 4px 16px rgba(202, 138, 4, 0.35),
-    0 0 0 1px rgba(234, 179, 8, 0.35);
+@media (hover: hover) and (pointer: fine) {
+  .perfil-conquista-card[data-tier="gold"]:hover {
+    box-shadow:
+      0 4px 16px rgba(202, 138, 4, 0.35),
+      0 0 0 1px rgba(234, 179, 8, 0.35);
+  }
 }
 
 .perfil-conquista-card[data-tier="gold"] .perfil-conquista-icon {
@@ -424,10 +430,12 @@
   background: linear-gradient(145deg, #1e40af 0%, #4f46e5 50%, #7c3aed 100%);
 }
 
-.perfil-conquista-card[data-tier="legendary"]:hover {
-  box-shadow:
-    0 4px 18px rgba(30, 64, 175, 0.3),
-    0 0 0 1px rgba(124, 58, 237, 0.35);
+@media (hover: hover) and (pointer: fine) {
+  .perfil-conquista-card[data-tier="legendary"]:hover {
+    box-shadow:
+      0 4px 18px rgba(30, 64, 175, 0.3),
+      0 0 0 1px rgba(124, 58, 237, 0.35);
+  }
 }
 
 @keyframes legendary-shimmer {
@@ -465,10 +473,12 @@
   display: none;
 }
 
-.perfil-conquista-card--locked:hover {
-  transform: none;
-  box-shadow: none;
-  opacity: 0.85;
+@media (hover: hover) and (pointer: fine) {
+  .perfil-conquista-card--locked:hover {
+    transform: none;
+    box-shadow: none;
+    opacity: 0.85;
+  }
 }
 
 .perfil-conquista-card--locked .perfil-conquista-icon {
@@ -563,8 +573,10 @@
   color: #fff;
 }
 
-.perfil-avatar-btn--upload:hover {
-  filter: brightness(0.9);
+@media (hover: hover) and (pointer: fine) {
+  .perfil-avatar-btn--upload:hover {
+    filter: brightness(0.9);
+  }
 }
 
 .perfil-avatar-btn--remove {
@@ -572,8 +584,10 @@
   color: #fff;
 }
 
-.perfil-avatar-btn--remove:hover {
-  filter: brightness(0.9);
+@media (hover: hover) and (pointer: fine) {
+  .perfil-avatar-btn--remove:hover {
+    filter: brightness(0.9);
+  }
 }
 
 /* ── Form elements ───────────────────────────────────── */
@@ -795,7 +809,9 @@
   transition: color 0.13s;
 }
 
-.perfil-suporte-anchor:hover {
-  color: var(--color-primary-dark);
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .perfil-suporte-anchor:hover {
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+  }
 }

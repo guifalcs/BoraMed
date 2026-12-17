@@ -1,5 +1,5 @@
 .auth-page {
-  min-height: 100vh;
+  min-height: 100svh;
   display: grid;
   background: var(--color-surface);
 }
@@ -99,8 +99,10 @@
   text-decoration: none;
 }
 
-.link:hover {
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .link:hover {
+    text-decoration: underline;
+  }
 }
 
 button.link {
@@ -183,9 +185,11 @@ button.link:disabled {
   transform: scale(0.97);
 }
 
-.btn-google:hover:not(:disabled) {
-  background: var(--color-surface-2);
-  border-color: #cbd5e1;
+@media (hover: hover) and (pointer: fine) {
+  .btn-google:hover:not(:disabled) {
+    background: var(--color-surface-2);
+    border-color: #cbd5e1;
+  }
 }
 
 .btn-google:disabled {
@@ -215,7 +219,7 @@ button.link:disabled {
   }
 
   .form-panel {
-    min-height: 100vh;
+    min-height: 100svh;
     padding: 3rem;
     background: #fbfbfc;
   }

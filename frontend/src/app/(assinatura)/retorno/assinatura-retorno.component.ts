@@ -15,7 +15,7 @@ import { PENDING_PREAPPROVAL_KEY, SubscriptionService } from '../../core/service
   imports: [CommonModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="flex min-h-screen items-center justify-center bg-gray-50 px-4">
+    <div class="flex min-h-svh items-center justify-center bg-gray-50 px-4">
       <div class="max-w-md text-center">
         @if (estado() === 'processando') {
           <div class="mx-auto mb-6 h-12 w-12 animate-spin rounded-full border-4 border-blue-200 border-t-blue-600"></div>
