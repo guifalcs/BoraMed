@@ -14,7 +14,7 @@ Medido em build de produção local, com celular lento simulado (CPU 4× mais le
 | Trabalho do navegador nos primeiros 9 s | 4,1 s | 2,3 s |
 
 - **Seção longe da tela não é montada** (`content-visibility`): o navegador deixava de recalcular a página inteira a cada fonte que chegava, e as gravuras das seções de baixo (260 kB) só baixam quando a pessoa rola até perto.
-- **Visitante sem sessão não baixa o cliente do Supabase** para descobrir que não está logado: a hero ganhava vida só depois desse download (5,0 s no celular lento; agora 2,5 s). Quem tem sessão segue sendo levado ao painel como antes.
+- **Visitante sem sessão não baixa o cliente do Supabase** para descobrir que não está logado: a hero ganhava vida só depois desse download (entre 4,2 e 5,0 s no celular lento; agora entre 2,1 e 2,5 s). Quem tem sessão segue sendo levado ao painel como antes.
 - **O painel não é mais pré-carregado para visitante** (uns 160 kB): só para quem tem sessão ou está no login ou no cadastro.
 - **Sentry liga depois da carga**, com o navegador ocioso. Erro que aconteça antes liga na hora e é reportado.
 - **A fonte Inter não baixa mais na landing** (48 kB que nenhum texto usava).
