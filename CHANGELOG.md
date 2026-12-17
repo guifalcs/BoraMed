@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-17 | Correção | Arte dos gabaritos na landing aparece no iPhone
+
+- **Sintoma:** no Safari do iPhone, a gravura da seção de gabaritos não aparecia; no lugar ficava um quadrado na cor de fundo dela.
+- **Causa:** as gravuras eram máscaras de luminância (`mask-mode: luminance`). No iOS essa máscara deixa de valer quando a imagem passa de 512×512 px de tela (bug 282530 do WebKit, aberto); a dos gabaritos é a única grande.
+- **Correção:** as sete gravuras usadas em CSS viraram máscaras alfa (`mascara-*.webp`), o caminho que todo navegador trata igual. Mesmo desenho, mesmo peso.
+
 ## 2026-12-17 | Correção | Renderização no servidor volta a funcionar na Vercel
 
 - **Causa:** o servidor Angular recebia o cabeçalho `x-forwarded-for` da Vercel sem confiar nele e, por segurança, entregava a página vazia. Em produção, planos e gabaritos nunca saíam prontos do servidor.

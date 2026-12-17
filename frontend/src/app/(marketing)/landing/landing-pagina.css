@@ -182,7 +182,6 @@
   inset: 0;
   background: rgb(214 205 255 / 0.74);
   mask: var(--g) center / contain no-repeat;
-  mask-mode: luminance;
   animation: lp-boia 9s ease-in-out infinite alternate;
 }
 /* A luz é um filho que só se desloca (--mx/--my de 0 a 100, escritos a cada quadro).

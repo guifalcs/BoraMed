@@ -551,7 +551,7 @@ Movimento:
 
 * Formato padrão: **WebP** para todas as imagens estáticas e uploads.
 * Ilustrações de estado (erro, onboarding): max 600px de largura.
-* Imagens de landing page: max 800px de largura (exceção: `gravura-provas.webp`, 1000px, fundo da seção de gabaritos). Gravuras em tons de cinza, usadas como máscara.
+* Imagens de landing page: max 800px de largura (exceção: `mascara-provas.webp`, 1000px, arte da seção de gabaritos). Gravuras são máscaras alfa (`mascara-*.webp`); nunca `mask-mode: luminance`, que falha no Safari do iPhone.
 * Logo: max 400px, servida em WebP (`brand/logo.webp`, `brand/logo-branca.webp`).
 * Logo para email: PNG separado (`brand/logo-branca-email.png`) por compatibilidade.
 * Uploads do usuário/admin: comprimidos automaticamente no cliente para WebP (max 1200px, qualidade 82%) via `core/utils/image-compress.util.ts`.
