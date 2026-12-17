@@ -1,7 +1,7 @@
 import type { Deps } from "../_shared/deps.ts";
 import { hasActiveAccess } from "../_shared/access.ts";
 import { corsHeaders, json } from "../_shared/cors.ts";
-import { mpPost } from "../_shared/mp-api.ts";
+import { mpGet, mpPost } from "../_shared/mp-api.ts";
 import { ehMetodoSemCartao } from "../mp-processar-pagamento/handler.ts";
 
 // Cria a assinatura MENSAL recorrente a partir do card token gerado pelo
@@ -273,7 +273,9 @@ export async function handleProcessarAssinatura(
   if (!res.ok) {
     const detail = (res.body["message"] as string | undefined) ??
       "erro no processamento";
-    console.error("MP /preapproval error:", res.status, detail);
+    console.error("MP /preapproval error:", res.status, detail, {
+      device_id: !!deviceId,
+    });
     if (res.status >= 500) {
       await admin
         .from("pagamento_intencao")
@@ -292,7 +294,24 @@ export async function handleProcessarAssinatura(
       .replace(/[^a-z0-9]+/g, "_")
       .replace(/^_+|_+$/g, "")
       .slice(0, 80);
-    const statusDetail = slug ? `card_rejected:${slug}` : "card_rejected";
+    // O /preapproval só devolve o genérico CC_VAL_433; o motivo de verdade
+    // (cc_rejected_high_risk, insufficient_amount…) fica no pagamento de
+    // validação que o MP cria com o nosso external_reference. Se a busca ainda
+    // não o indexou, o webhook de payment completa depois.
+    const busca = await mpGet(
+      { fetch: deps.fetch, token: mpToken },
+      `/v1/payments/search?external_reference=${intencaoId}&sort=date_created&criteria=desc&limit=1`,
+    );
+    const validacao = (busca?.["results"] as
+      | Array<{ status?: string; status_detail?: string }>
+      | undefined)?.[0];
+    const motivoReal = validacao?.status === "rejected" &&
+        /^[a-z0-9_]{3,60}$/.test(validacao.status_detail ?? "")
+      ? validacao.status_detail!
+      : null;
+    if (motivoReal) console.error("MP validação da assinatura:", motivoReal);
+    const statusDetail = motivoReal ??
+      (slug ? `card_rejected:${slug}` : "card_rejected");
     await admin
       .from("pagamento_intencao")
       .update({ status: "recusada", status_detail: statusDetail })

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-17 | Correção | Assinatura recusada agora guarda o motivo real do Mercado Pago
+
+- **Antes:** toda recusa na assinatura ficava como "validação do cartão falhou", sem dizer se era antifraude, limite ou dado errado.
+- **Agora:** o sistema busca o pagamento de validação que o Mercado Pago cria e grava o motivo de verdade (por exemplo, recusa do antifraude). O aluno vê a mensagem específica e o financeiro vê o motivo sem precisar abrir os logs.
+- **Rede de segurança:** se a busca ainda não tiver o pagamento, o aviso que o Mercado Pago manda em seguida completa o registro.
+
 ## 2026-12-17 | Melhoria | Início entra com hierarquia
 
 - Na primeira visita da sessão, a saudação entra primeiro e com mais destaque; progresso e evolução das notas vêm logo depois; o resto chega junto, só esmaecendo. Tudo assenta em 0,45s (antes 0,6s).

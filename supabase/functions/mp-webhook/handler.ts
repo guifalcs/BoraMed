@@ -376,6 +376,30 @@ export async function handleWebhook(
         // original; `cancelled` (Pix/boleto expirado) marca a intenção como
         // expirada quando ela existe. O id vem do dataId (o recurso do MP traz
         // o mesmo valor em pay.id).
+        // Cobrança de validação de uma ASSINATURA recusada: o /preapproval só
+        // devolveu o genérico CC_VAL_433; o motivo real chega aqui. Completa a
+        // intenção (external_reference = id dela) quando ainda está no genérico.
+        const motivo = String(pay["status_detail"] ?? "");
+        const ref = String(pay["external_reference"] ?? "");
+        if (
+          pay["status"] === "rejected" && /^[a-z0-9_]{3,60}$/.test(motivo) &&
+          /^[0-9a-f-]{36}$/.test(ref)
+        ) {
+          console.error("payment rejeitado", { dataId, motivo });
+          const { data: int } = await admin
+            .from("pagamento_intencao")
+            .select("id, status_detail")
+            .eq("id", ref)
+            .eq("tipo", "assinatura")
+            .eq("status", "recusada")
+            .maybeSingle();
+          if (String(int?.status_detail ?? "").startsWith("card_rejected")) {
+            await admin
+              .from("pagamento_intencao")
+              .update({ status_detail: motivo })
+              .eq("id", ref);
+          }
+        }
         const r = await syncAcessoUnicoPayment(
           admin,
           { id: dataId, ...pay },
