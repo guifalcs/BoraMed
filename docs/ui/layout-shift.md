@@ -121,6 +121,8 @@ renderizado fazem tudo abaixo (ou ao lado) pular quando os dados chegam.
 - **Planos (`/planos`):** "Carregando planos…" (~200px) virou esqueleto do
   toggle + dois cards nas alturas medidas (Avançado 611/539px, Essencial
   743/651px abaixo/acima de `lg`). O rodapé descia ~1.400px no celular.
+  Desde 17/12/2026 a tela é SSR com os planos no HTML (ver
+  `docs/ui/planos-ssr.md`); o esqueleto só aparece em navegação dentro do app.
 - **Início:** o card do desafio só existia depois dos dados e, no desktop,
   empurrava os 4 cards seguintes uma coluna. Agora há um card reservado
   (`carregado()` falso) na mesma posição da grade. A "Evolução das notas"

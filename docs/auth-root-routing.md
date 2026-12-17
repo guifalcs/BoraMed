@@ -38,8 +38,9 @@ O desvio usa `location.replace`, não o `Router`. São dois motivos: a âncora s
 rola até a seção num carregamento de página (o router não está com
 `anchorScrolling` ligado) e o `replace` mantém `/planos` fora do histórico, senão
 o botão "voltar" cairia no mesmo desvio. Fora do browser (SSR) o guard devolve um
-`UrlTree` para a landing; hoje `/planos` é `RenderMode.Client`, então esse
-caminho é só rede de segurança.
+`UrlTree` para `/#planos`: como `/planos` é `RenderMode.Server` (desde 17/12/2026),
+o deslogado recebe um `302` para a landing com a âncora, e o browser rola até a
+seção.
 
 ## Performance
 

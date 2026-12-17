@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-17 | Melhoria | Tela de planos abre em 1 segundo no 4G
+
+- **/planos renderizada no servidor:** a página chega já com os preços. No 4G lento, os preços apareciam em ~8 s (tela em branco até o JavaScript baixar); agora em ~1 s.
+- Quem abre `/planos` sem login é redirecionado direto pelo servidor para a seção de planos da landing.
+- Docs: `docs/ui/planos-ssr.md`.
+
 ## 2026-12-17 | Feature | Landing 2027.1
 
 - **Página nova de ponta a ponta:** fundo contínuo em azul e violeta, gravuras, a Aurora como personagem (a Bolha) e movimento em todas as seções. Fontes Gabarito e Hanken Grotesk, só na landing.

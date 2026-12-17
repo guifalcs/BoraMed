@@ -39,9 +39,8 @@ export const planosPublicoGuard: CanActivateFn = async () => {
 
   const janela = isBrowser ? doc.defaultView : null;
   if (!janela) {
-    // Sem browser (SSR/prerender) não há como rolar até a âncora; o UrlTree ao
-    // menos leva à landing. Hoje `/planos` é RenderMode.Client, então este
-    // caminho só existe como rede de segurança.
+    // No SSR (/planos é RenderMode.Server) o UrlTree vira um redirect HTTP para
+    // a landing com a âncora, e o browser rola até a seção de planos.
     return router.createUrlTree(['/'], { fragment: 'planos' });
   }
 

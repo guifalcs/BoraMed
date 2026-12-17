@@ -26,13 +26,11 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'erro', renderMode: RenderMode.Prerender },
   { path: 'admin/**', renderMode: RenderMode.Client },
   { path: 'admin', renderMode: RenderMode.Client },
-  // Depende da sessão (authGuard) e dos planos vindos do Supabase no browser.
-  // Sem esta entrada caía no `**` = Prerender: o HTML era gerado em build, SEM
-  // usuário, então o carregamento frio (link direto, F5, e-mail) passava pelo
-  // /login e terminava no /dashboard — nunca em /planos. Passava batido porque
-  // o paywall do /dashboard devolvia o não-assinante para /planos; com o plano
-  // gratuito esse desvio deixou de existir e o destino de upsell quebrou.
-  { path: 'planos', renderMode: RenderMode.Client },
+  // SSR por requisição (como o dashboard): o servidor tem a sessão pelo cookie
+  // e devolve a tela já com os preços. Era Client e ficava ~8s em branco no 4G.
+  // Nunca Prerender: o HTML de build não tem usuário, e o carregamento frio
+  // (link direto, F5, e-mail) caía no /login e terminava no /dashboard.
+  { path: 'planos', renderMode: RenderMode.Server },
   // Checkout embutido: 100% client-side (Bricks do MP + sessão do usuário).
   { path: 'checkout/status/:intencaoId', renderMode: RenderMode.Client },
   { path: 'checkout/:plano', renderMode: RenderMode.Client },

@@ -1,5 +1,16 @@
-import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
-import { Location } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  PLATFORM_ID,
+  PendingTasks,
+  TransferState,
+  computed,
+  inject,
+  makeStateKey,
+  signal,
+} from '@angular/core';
+import { Location, isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ArrowLeft, Check, LogOut, ShieldCheck, Sparkles, X, type LucideIconData } from 'lucide-angular';
 import { AuthService } from '../../core/services/auth.service';
@@ -15,6 +26,9 @@ import {
 import type { Plano, PlanoTier } from '../../core/models/subscription.types';
 
 type Ciclo = 'mensal' | 'semestral';
+
+/** O que o SSR já buscou, para a hidratação não piscar o esqueleto nem refazer a busca. */
+const TELA_PLANOS = makeStateKey<{ planos: Plano[]; pausada: boolean }>('planos:tela');
 
 /**
  * Copy de chegada por contexto (`?origem=`), preenchida pelos guards, pelo
@@ -381,6 +395,10 @@ export class PlanosComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly location = inject(Location);
+  private readonly pendingTasks = inject(PendingTasks);
+  private readonly transferState = inject(TransferState);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly pausada = signal(false);
 
   readonly profile = this.profileService.profile;
 
@@ -435,26 +453,52 @@ export class PlanosComponent implements OnInit {
     const ciclo = this.route.snapshot.queryParamMap.get('ciclo');
     if (ciclo === 'mensal' || ciclo === 'semestral') this.ciclo.set(ciclo);
     if (!this.profile()) void this.profileService.loadProfile();
-    try {
-      await this.subscription.carregarAssinatura();
-    } catch {
-      // Falha ao carregar a assinatura não deve bloquear a exibição dos planos.
+
+    // A tela sai do servidor já com os preços (RenderMode.Server): no 4G ela
+    // levava ~8s em branco esperando o JavaScript. Na hidratação, usa o que o
+    // servidor buscou e só atualiza a assinatura por trás.
+    const doServidor = this.isBrowser ? this.transferState.get(TELA_PLANOS, null) : null;
+    if (doServidor) {
+      this.transferState.remove(TELA_PLANOS);
+      this.planos.set(doServidor.planos);
+      this.pausada.set(doServidor.pausada);
+      this.loading.set(false);
+      void this.subscription.carregarAssinatura().then(
+        () => this.pausada.set(this.subscription.assinatura()?.status === 'paused'),
+        () => undefined,
+      );
+      return;
     }
+
+    // Sem isto o SSR zoneless serializa a página antes do Supabase responder.
+    const concluir = this.pendingTasks.add();
     try {
-      const planos = await this.subscription.listarPlanos();
-      this.planos.set(planos);
-      if (planos.length === 0) {
+      try {
+        await this.subscription.carregarAssinatura();
+      } catch {
+        // Falha ao carregar a assinatura não deve bloquear a exibição dos planos.
+      }
+      this.pausada.set(this.subscription.assinatura()?.status === 'paused');
+      try {
+        const planos = await this.subscription.listarPlanos();
+        this.planos.set(planos);
+        if (planos.length === 0) {
+          this.erro.set('Não foi possível carregar os planos no momento. Tente novamente em instantes.');
+        } else if (!this.isBrowser) {
+          this.transferState.set(TELA_PLANOS, { planos, pausada: this.pausada() });
+        }
+      } catch {
         this.erro.set('Não foi possível carregar os planos no momento. Tente novamente em instantes.');
       }
-    } catch {
-      this.erro.set('Não foi possível carregar os planos no momento. Tente novamente em instantes.');
+      this.loading.set(false);
+    } finally {
+      concluir();
     }
-    this.loading.set(false);
   }
 
   /** Usuário chega aqui pausado (paywall) — oferece atalho para reativar. */
   assinaturaPausada(): boolean {
-    return this.subscription.assinatura()?.status === 'paused';
+    return this.pausada();
   }
 
   nomeExibicao(): string {
