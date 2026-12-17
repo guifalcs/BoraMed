@@ -23,7 +23,7 @@ const TIPOS_VALIDOS: readonly EmailOtpType[] = [
   standalone: true,
   imports: [RouterLink],
   template: `
-    <div class="flex min-h-screen flex-col items-center justify-center gap-6 bg-gray-50 px-4">
+    <div class="flex min-h-svh flex-col items-center justify-center gap-6 bg-gray-50 px-4">
       <img src="brand/logo.webp" alt="BoraMed" class="h-9 w-auto" width="400" height="128" />
       @if (falhou()) {
         <div class="flex max-w-sm flex-col items-center gap-3 text-center">

@@ -37,8 +37,10 @@
   transition: background 0.15s;
 }
 
-.close-btn:hover {
-  background: rgba(0, 0, 0, 0.75);
+@media (hover: hover) and (pointer: fine) {
+  .close-btn:hover {
+    background: rgba(0, 0, 0, 0.75);
+  }
 }
 
 .aviso-img {

@@ -34,6 +34,7 @@ export class UiInputComponent {
   showPasswordToggle = input(false);
   showStrength = input(false);
   required = input(false);
+  maxlength = input<number | null>(null);
 
   valueChange = output<string>();
 

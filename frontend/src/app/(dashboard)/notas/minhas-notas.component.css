@@ -20,7 +20,9 @@
 }
 .mn-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .mn-btn--primary { background: var(--color-action); color: #fff; }
-.mn-btn--primary:hover:not(:disabled) { background: var(--color-primary); }
+@media (hover: hover) and (pointer: fine) {
+  .mn-btn--primary:hover:not(:disabled) { background: var(--color-primary); }
+}
 .mn-btn--block { width: 100%; }
 
 /* ── Estados vazios ─────────────────────────────────── */
@@ -50,7 +52,9 @@
 .mn-espera h1 { margin: 0; font-size: 1.5rem; font-weight: 800; line-height: 1.2; color: var(--color-text); }
 .mn-espera p { margin: 0.5rem 0 0; font-size: 0.95rem; line-height: 1.55; color: var(--color-text-muted); }
 .mn-espera-link { margin-top: 1.25rem; font-size: 0.9rem; font-weight: 700; color: var(--color-action); text-decoration: none; }
-.mn-espera-link:hover { text-decoration: underline; }
+@media (hover: hover) and (pointer: fine) {
+  .mn-espera-link:hover { text-decoration: underline; }
+}
 
 /* Cabeçalho e contexto: a ação continua sendo lançar notas. */
 .mn-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; margin-bottom: 1.5rem; }
@@ -112,7 +116,9 @@
 .mn-regras { margin-bottom: 1rem; }
 .mn-regras summary { min-height: 2.75rem; display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.875rem; font-weight: 600; color: var(--color-text-muted); cursor: pointer; list-style: none; }
 .mn-regras summary::-webkit-details-marker { display: none; }
-.mn-regras summary:hover { color: var(--color-text); }
+@media (hover: hover) and (pointer: fine) {
+  .mn-regras summary:hover { color: var(--color-text); }
+}
 .mn-regras-chevron { transition: transform 160ms var(--ease-out); }
 .mn-regras[open] .mn-regras-chevron { transform: rotate(180deg); }
 .mn-regras ul { display: grid; gap: 0.4rem; margin: 0.6rem 0 0; padding-left: 1.1rem; font-size: 0.875rem; line-height: 1.5; color: #334155; }
@@ -122,7 +128,9 @@
 .mn-rodape p { margin: 0; font-size: 0.8125rem; color: var(--color-text-muted); }
 .mn-link { min-height: 2.75rem; padding: 0; border: 0; background: none; font: inherit; font-size: 0.8125rem; font-weight: 600; color: var(--color-text-muted); cursor: pointer; }
 .mn-link:disabled { opacity: 0.5; cursor: wait; }
-.mn-link:hover:not(:disabled) { color: var(--color-danger); text-decoration: underline; }
+@media (hover: hover) and (pointer: fine) {
+  .mn-link:hover:not(:disabled) { color: var(--color-danger); text-decoration: underline; }
+}
 
 /* Skeleton */
 .mn-skel { display: grid; gap: 1.25rem; }

@@ -14,8 +14,8 @@
 
   <div>
     <p
-      class="truncate text-2xl font-extrabold leading-none tracking-tight md:text-3xl"
-      [class]="valorClass()"
+      class="font-extrabold tracking-tight"
+      [class]="valorClass() + ' ' + valorTamanhoClass()"
     >
       {{ valor() }}
     </p>

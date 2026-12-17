@@ -72,7 +72,7 @@ const JANELA_CARTAO_EM_ANALISE_MS = 15 * 60 * 1000;
   imports: [CommonModule, RouterLink, UiIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="min-h-screen bg-gray-50 px-4 py-8">
+    <div class="min-h-svh bg-gray-50 px-4 py-8">
       <div class="mx-auto max-w-lg">
         <a
           routerLink="/planos"

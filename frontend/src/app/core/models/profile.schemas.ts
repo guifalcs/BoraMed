@@ -18,7 +18,7 @@ const strongPassword = z
 
 export const updateProfileSchema = z
   .object({
-    nome_completo: z.string().min(2, 'Nome muito curto').trim(),
+    nome_completo: z.string().trim().min(2, 'Nome muito curto').max(80, 'Nome muito longo (máx. 80 caracteres)'),
     tipo_usuario: z.enum(TIPO_USUARIO_VALUES, { message: 'Selecione seu perfil' }),
     periodo: periodoField.nullable().optional(),
     faculdade_unidade: z.enum(FACULDADE_UNIDADE_VALUES).nullable().optional(),

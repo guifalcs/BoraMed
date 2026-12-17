@@ -20,7 +20,8 @@
 
     <!-- Título + progresso -->
     <div class="flex flex-col gap-1 flex-1 min-w-0">
-      <span class="truncate text-sm font-semibold text-[var(--color-text)]">{{ titulo() }}</span>
+      <!-- Celular pequeno: o nome virava "Integ…"; fica só para leitor de tela. -->
+      <span class="truncate text-sm font-semibold text-[var(--color-text)] max-[379px]:sr-only">{{ titulo() }}</span>
       <div class="flex items-center gap-2">
         <div class="h-1.5 w-16 overflow-hidden sm:w-24 rounded-full bg-[var(--color-surface-2)]" role="progressbar" [attr.aria-valuenow]="totalRespondidas()" [attr.aria-valuemin]="0" [attr.aria-valuemax]="totalQuestoes()" [attr.aria-label]="'Progresso: ' + totalRespondidas() + ' de ' + totalQuestoes() + ' questões respondidas'">
           <div

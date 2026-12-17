@@ -33,6 +33,14 @@ describe('updateProfileSchema', () => {
     expect(result.error?.issues[0].message).toBe('Nome muito curto');
   });
 
+  it('aceita nome real longo (61) e rejeita acima de 80 caracteres', () => {
+    const longo = 'Maria Eduarda Albuquerque de Vasconcellos Cavalcanti Sampaio';
+    expect(updateProfileSchema.safeParse({ ...base, nome_completo: longo }).success).toBe(true);
+    const result = updateProfileSchema.safeParse({ ...base, nome_completo: 'A'.repeat(81) });
+    expect(result.success).toBe(false);
+    expect(result.error?.issues[0].message).toBe('Nome muito longo (máx. 80 caracteres)');
+  });
+
   it('rejeita quando tipo_usuario está ausente', () => {
     const result = updateProfileSchema.safeParse({ nome_completo: 'João Silva' });
     expect(result.success).toBe(false);

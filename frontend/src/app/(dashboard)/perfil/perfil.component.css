@@ -195,7 +195,7 @@
 
 .perfil-competitivo-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
   margin-top: 0.75rem;
 }
@@ -310,7 +310,7 @@
 
 .perfil-conquistas-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0.75rem;
   margin-top: 1rem;
 }
@@ -361,6 +361,8 @@
 }
 
 .perfil-conquista-nome {
+  /* Card estreito: "Multidisciplinar" quebra com hífen, não no meio a seco. */
+  hyphens: auto;
   font-size: 0.75rem;
   font-weight: 700;
   line-height: 1.3;
@@ -384,10 +386,12 @@
   background: linear-gradient(145deg, #92400e 0%, #b45309 50%, #d97706 100%);
 }
 
-.perfil-conquista-card[data-tier="bronze"]:hover {
-  box-shadow:
-    0 4px 14px rgba(180, 83, 9, 0.3),
-    0 0 0 1px rgba(217, 119, 6, 0.3);
+@media (hover: hover) and (pointer: fine) {
+  .perfil-conquista-card[data-tier="bronze"]:hover {
+    box-shadow:
+      0 4px 14px rgba(180, 83, 9, 0.3),
+      0 0 0 1px rgba(217, 119, 6, 0.3);
+  }
 }
 
 /* ── Tier: Prata (100–200 XP) ──────────────────────── */
@@ -396,10 +400,12 @@
   background: linear-gradient(145deg, #475569 0%, #64748b 50%, #94a3b8 100%);
 }
 
-.perfil-conquista-card[data-tier="silver"]:hover {
-  box-shadow:
-    0 4px 14px rgba(71, 85, 105, 0.3),
-    0 0 0 1px rgba(148, 163, 184, 0.35);
+@media (hover: hover) and (pointer: fine) {
+  .perfil-conquista-card[data-tier="silver"]:hover {
+    box-shadow:
+      0 4px 14px rgba(71, 85, 105, 0.3),
+      0 0 0 1px rgba(148, 163, 184, 0.35);
+  }
 }
 
 /* ── Tier: Ouro (300–400 XP) ───────────────────────── */
@@ -408,10 +414,12 @@
   background: linear-gradient(145deg, #92400e 0%, #ca8a04 40%, #eab308 100%);
 }
 
-.perfil-conquista-card[data-tier="gold"]:hover {
-  box-shadow:
-    0 4px 16px rgba(202, 138, 4, 0.35),
-    0 0 0 1px rgba(234, 179, 8, 0.35);
+@media (hover: hover) and (pointer: fine) {
+  .perfil-conquista-card[data-tier="gold"]:hover {
+    box-shadow:
+      0 4px 16px rgba(202, 138, 4, 0.35),
+      0 0 0 1px rgba(234, 179, 8, 0.35);
+  }
 }
 
 .perfil-conquista-card[data-tier="gold"] .perfil-conquista-icon {
@@ -424,10 +432,12 @@
   background: linear-gradient(145deg, #1e40af 0%, #4f46e5 50%, #7c3aed 100%);
 }
 
-.perfil-conquista-card[data-tier="legendary"]:hover {
-  box-shadow:
-    0 4px 18px rgba(30, 64, 175, 0.3),
-    0 0 0 1px rgba(124, 58, 237, 0.35);
+@media (hover: hover) and (pointer: fine) {
+  .perfil-conquista-card[data-tier="legendary"]:hover {
+    box-shadow:
+      0 4px 18px rgba(30, 64, 175, 0.3),
+      0 0 0 1px rgba(124, 58, 237, 0.35);
+  }
 }
 
 @keyframes legendary-shimmer {
@@ -465,10 +475,12 @@
   display: none;
 }
 
-.perfil-conquista-card--locked:hover {
-  transform: none;
-  box-shadow: none;
-  opacity: 0.85;
+@media (hover: hover) and (pointer: fine) {
+  .perfil-conquista-card--locked:hover {
+    transform: none;
+    box-shadow: none;
+    opacity: 0.85;
+  }
 }
 
 .perfil-conquista-card--locked .perfil-conquista-icon {
@@ -515,7 +527,7 @@
 
 .dados-fields-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
 }
 
@@ -527,7 +539,7 @@
 
 .senha-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
 }
 
@@ -563,8 +575,10 @@
   color: #fff;
 }
 
-.perfil-avatar-btn--upload:hover {
-  filter: brightness(0.9);
+@media (hover: hover) and (pointer: fine) {
+  .perfil-avatar-btn--upload:hover {
+    filter: brightness(0.9);
+  }
 }
 
 .perfil-avatar-btn--remove {
@@ -572,8 +586,10 @@
   color: #fff;
 }
 
-.perfil-avatar-btn--remove:hover {
-  filter: brightness(0.9);
+@media (hover: hover) and (pointer: fine) {
+  .perfil-avatar-btn--remove:hover {
+    filter: brightness(0.9);
+  }
 }
 
 /* ── Form elements ───────────────────────────────────── */
@@ -599,8 +615,11 @@
   align-items: center;
 }
 
+/* E-mail institucional não tem onde quebrar: sem isso alargava a coluna e
+   empurrava todos os campos para fora do card. */
 .perfil-email-readonly {
   margin: 0;
+  overflow-wrap: anywhere;
   min-height: 3rem;
   display: flex;
   align-items: center;
@@ -728,7 +747,7 @@
   }
 
   .dados-fields-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .dados-email-field {
@@ -736,7 +755,7 @@
   }
 
   .senha-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .perfil-nivel-card,
@@ -756,7 +775,7 @@
 
   .perfil-competitivo-grid,
   .perfil-conquistas-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   /* Terceira linha dos cards, parágrafo de privacidade e helper do e-mail:
@@ -795,7 +814,9 @@
   transition: color 0.13s;
 }
 
-.perfil-suporte-anchor:hover {
-  color: var(--color-primary-dark);
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .perfil-suporte-anchor:hover {
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+  }
 }

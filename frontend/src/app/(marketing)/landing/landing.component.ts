@@ -2,6 +2,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
   EnvironmentInjector,
   ViewEncapsulation,
@@ -9,6 +10,7 @@ import {
   inject,
   viewChild,
 } from '@angular/core';
+import { Meta } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
 
 import { SeoService } from '../../core/seo/seo.service';
@@ -69,6 +71,10 @@ export class LandingComponent {
 
   constructor() {
     this.configureSeo();
+    // A barra do navegador no celular acompanha o topo da tela: azul aqui, branca no resto do app.
+    const meta = inject(Meta);
+    meta.updateTag({ name: 'theme-color', content: '#2b4be0' });
+    inject(DestroyRef).onDestroy(() => meta.updateTag({ name: 'theme-color', content: '#ffffff' }));
     afterNextRender(() => {
       void this.redirectAuthenticatedRoot();
       this.vida.liga(this.pagina().nativeElement);

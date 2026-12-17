@@ -125,8 +125,10 @@
   transition: color 0.15s;
 }
 
-.btn-marcar-todas:hover {
-  color: #4f46e5;
+@media (hover: hover) and (pointer: fine) {
+  .btn-marcar-todas:hover {
+    color: #4f46e5;
+  }
 }
 
 .lista {
@@ -136,6 +138,7 @@
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .vazio {
@@ -159,8 +162,10 @@
   border-bottom: none;
 }
 
-.item:hover {
-  background: #f9fafb;
+@media (hover: hover) and (pointer: fine) {
+  .item:hover {
+    background: #f9fafb;
+  }
 }
 
 .item--nao-lida {
@@ -280,9 +285,14 @@
   border-radius: 3px 0 0 0;
 }
 
-.resize-handle:hover::after,
 .resize-handle:active::after {
   border-color: #6366f1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .resize-handle:hover::after {
+    border-color: #6366f1;
+  }
 }
 
 /* Telas muito pequenas: ocupa a largura do viewport sem vazar em nenhum lado */
@@ -294,7 +304,7 @@
     top: 68px; /* header (60px) + gap (8px) */
     width: auto;
     max-width: none;
-    max-height: 70vh;
+    max-height: 70dvh;
   }
 
   /* Em mobile o botão fica no topo — sempre abre pra baixo, ignora --open-up */

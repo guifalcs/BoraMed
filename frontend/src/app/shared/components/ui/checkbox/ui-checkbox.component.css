@@ -104,9 +104,11 @@
     box-shadow 0.15s ease;
 }
 
-.ui-checkbox--card:hover {
-  border-color: #bfdbfe;
-  background: #eff6ff;
+@media (hover: hover) and (pointer: fine) {
+  .ui-checkbox--card:hover {
+    border-color: #bfdbfe;
+    background: #eff6ff;
+  }
 }
 
 .ui-checkbox--card.ui-checkbox--checked {

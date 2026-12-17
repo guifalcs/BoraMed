@@ -8,7 +8,7 @@ import { ErrorStateAcao, ErrorStateComponent } from '../../shared/components/err
   standalone: true,
   imports: [ErrorStateComponent],
   template: `
-    <div class="min-h-screen flex items-center justify-center px-4">
+    <div class="min-h-svh flex items-center justify-center px-4">
       <app-error-state
         codigo="403"
         titulo="Acesso restrito"

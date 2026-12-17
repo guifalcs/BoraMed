@@ -35,7 +35,7 @@ import { UiToastComponent } from './ui-toast.component';
     }
     @media (max-width: 640px) {
       .toasts-container {
-        top: 0.75rem;
+        top: calc(0.75rem + env(safe-area-inset-top, 0px));
         left: 0.75rem;
         right: 0.75rem;
       }

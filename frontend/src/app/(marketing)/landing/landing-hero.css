@@ -49,6 +49,8 @@
   align-items: center;
   gap: 30px;
   padding: 22px clamp(20px, 4vw, 56px);
+  /* iPhone com notch (viewport-fit=cover): a barra desce o que a área segura pedir */
+  padding-top: calc(22px + env(safe-area-inset-top, 0px));
   font-weight: 500;
   font-size: 15px;
 }

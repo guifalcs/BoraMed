@@ -10,8 +10,38 @@
 - Fonte Bricolage removida do carregamento (ninguém mais usa).
 - **Fluidez:** entrada das seções e rolagem sem travar (pixel do topo redesenhado de forma barata, luz das gravuras e parallax em camada própria, animações pausadas fora da tela).
 - **Questões de verdade nas prévias:** hero, cartão de treino e demo da Aurora usam questões do acervo de SOI I (1º período), com temas reais no diagnóstico.
+- **Celular:** a landing nova segue as regras da rodada "cara de nativo" (hover só com mouse, cabeçalho abaixo do notch, barra do navegador azul como o topo).
 - Marca da Afya (vetor oficial, em branco) no título de "Para quem é", com o aviso de plataforma independente logo abaixo.
 - Docs: `docs/ui/landing.md`, `docs/design-system.md` (Landing), `docs/ui/layout-shift.md` (Fontes).
+## 2026-12-17 | Correção | Prova, revisão e flashcards aguentam conteúdo longo
+
+- **Tabela no enunciado:** rola de lado no celular; antes a última coluna (às vezes a resposta) ficava cortada.
+- **Verso do flashcard:** resposta longa não passa mais por cima da dica; o card rola.
+- **Caderno de erros:** o tema do "Foco sugerido" aparece em até 2 linhas, em vez de "Distúr…".
+- **Revisão:** nome longo da prova não fica espremido pelo botão "Imprimir".
+- **Prova em celular pequeno:** o cabeçalho mostra só progresso e tempo (o nome virava "Integ…").
+- **Flashcards:** as três abas cabem inteiras em 320px.
+- Dados de teste: `frontend/tests/break-ui/pior-caso-prova.sql`.
+
+## 2026-12-17 | Correção | Telas que aguentam nome longo, XP alto e muitos avisos
+
+- **Perfil:** e-mail longo não empurra mais os campos para fora do card; o card competitivo cabe em celular pequeno.
+- **Sino:** mostra o total real de avisos não lidos ("99+"), não mais no máximo 20.
+- **Início:** XP alto cabe no cartão de progresso em celular pequeno.
+- **Ranking:** nome longo em até 2 linhas, com o nome inteiro ao tocar.
+- **Conquistas:** palavra longa quebra com hífen.
+- **Nome completo:** limite de 80 caracteres no cadastro e no perfil.
+- Docs: `docs/ui/break-ui.md`; dados de teste em `frontend/tests/break-ui/pior-caso.sql`.
+
+## 2026-12-17 | Melhoria | Celular com cara de app: toque e bordas do iPhone
+
+- **Hover só com mouse:** cards, botões, abas e perguntas do suporte não ficam mais com a cor/sombra de hover presa depois de tocados no celular (66 regras em 22 componentes).
+- **Barra de gestos do iPhone:** a barra de baixo, o botão e a gaveta do suporte, os avisos e o sheet de trocar cartão não ficam mais embaixo da "pílula" do iPhone (Safari com a barra recolhida e app instalado).
+- **Cor da barra do navegador:** branca, como o topo das telas (era o roxo da marca, no Chrome do Android).
+- **Rolagem de dentro não arrasta a página:** listas, selects, notificações, suporte e modais param no fim da própria rolagem, sem levar a página atrás junto.
+- **Altura da tela no celular:** telas de altura cheia e modais acompanham a barra do navegador (`svh`/`dvh`), sem sobra de rolagem.
+- **Toque longo em botão:** não seleciona mais o rótulo nem abre o menu de link na barra de baixo; o grifo nas alternativas continua funcionando.
+- Docs: `docs/ui/mobile-native.md`.
 
 ## 2026-12-16 | Melhoria | Campos do perfil na largura toda no celular
 

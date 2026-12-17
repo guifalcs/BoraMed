@@ -27,6 +27,7 @@
           name="fullName"
           autocomplete="name"
           placeholder="Nome Sobrenome"
+          [maxlength]="80"
           [required]="true"
           [value]="fullName()"
           [error]="fieldErrors()['fullName'] ?? null"

@@ -26,7 +26,9 @@
 .gv-cadernos { margin-top: 1rem; }
 .gv-login { font-size: 0.9375rem; color: var(--color-text-muted); text-decoration: none; }
 .gv-login strong { color: var(--color-action); }
-.gv-login:hover strong { text-decoration: underline; }
+@media (hover: hover) and (pointer: fine) {
+  .gv-login:hover strong { text-decoration: underline; }
+}
 .gv-note { margin: 0.75rem 0 0; font-size: 0.8125rem; color: var(--color-text-muted); }
 
 .gv-proof {

@@ -420,13 +420,14 @@
                   </div>
                 </div>
                 <div class="rank-person">
-                  <p>
-                    {{ row.item.nome_display }}
+                  <!-- Nome longo: 2 linhas e "…"; o toque (foco) mostra inteiro. -->
+                  <p class="rank-nome" tabindex="0" [attr.title]="row.item.nome_display">{{ row.item.nome_display }}</p>
+                  <span
+                    >Nível {{ formatNumber(row.item.nivel) }}
                     @if (row.item.is_me) {
                       <span class="you-badge">Você</span>
                     }
-                  </p>
-                  <span>Nível {{ formatNumber(row.item.nivel) }}</span>
+                  </span>
                 </div>
                 <strong class="rank-xp">{{ rankingXp(row.item) }}</strong>
               </li>

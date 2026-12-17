@@ -107,8 +107,10 @@
 .lp .pt tbody tr {
   border-top: 1px solid var(--line);
 }
-.lp .pt tbody tr:hover :is(th, td:not(.av)) {
-  background: #f6f8fd;
+@media (hover: hover) and (pointer: fine) {
+  .lp .pt tbody tr:hover :is(th, td:not(.av)) {
+    background: #f6f8fd;
+  }
 }
 .lp .pt thead th {
   padding: 22px 12px 20px;
@@ -392,8 +394,10 @@
   cursor: pointer;
   transition: color 160ms ease;
 }
-.lp .rod a:hover {
-  color: #fff;
+@media (hover: hover) and (pointer: fine) {
+  .lp .rod a:hover {
+    color: #fff;
+  }
 }
 .lp .rod p {
   flex-basis: 100%;
@@ -660,8 +664,10 @@
   width: 16px;
   transition: translate 200ms var(--ease);
 }
-.lp a.dor:hover span svg {
-  translate: 5px 0;
+@media (hover: hover) and (pointer: fine) {
+  .lp a.dor:hover span svg {
+    translate: 5px 0;
+  }
 }
 .lp .dr-fim {
   grid-column: 1 / -1;

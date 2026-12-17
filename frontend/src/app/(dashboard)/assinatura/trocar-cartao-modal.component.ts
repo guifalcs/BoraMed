@@ -30,7 +30,7 @@ const CONTAINER_ID = 'trocar-cartao-brick-container';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="bm-modal fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-0 sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label="Trocar cartão da assinatura">
-      <div class="bm-sheet-card max-h-[92vh] w-full max-w-md overflow-y-auto rounded-t-2xl bg-white p-5 sm:rounded-2xl">
+      <div class="bm-sheet-card max-h-[92dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-t-2xl bg-white p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:rounded-2xl sm:pb-5">
         <div class="flex items-center justify-between">
           <h2 class="text-lg font-bold text-gray-900">Trocar cartão</h2>
           <button
