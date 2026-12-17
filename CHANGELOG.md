@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-17 | Correção | Gestos e janelas que podem ser interrompidos no meio
+
+- **Segurar e soltar não conta mais como arremesso:** arrastar a janela ou o flashcard até perto da metade, parar o dedo e soltar faz ela voltar. Antes, a janela fechava e o card se respondia sozinho.
+- **Pegar no meio do movimento:** a janela que ainda sobe ou o card que ainda volta param embaixo do dedo, sem pular.
+- **Flashcard arremessado:** a resposta vale no instante em que o dedo solta e o próximo card já aparece por baixo.
+- **Reabrir no meio do fechamento:** o sino, o menu do perfil, a gaveta de suporte e as janelas continuam de onde estavam. Antes piscavam ou voltavam do começo.
+- **Escape** fecha o menu do perfil e o sino.
+- Docs: `docs/ui/interrupt-ui.md`.
 ## 2026-12-17 | Mudança | Plano mensal volta a ser assinatura
 
 - **Cartão assina:** Essencial Mensal e Avançado Mensal voltam a renovar todo mês no cartão, com cancelamento a qualquer momento em Minha assinatura.

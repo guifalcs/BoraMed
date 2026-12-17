@@ -1,6 +1,6 @@
 import { Directive, ElementRef, PLATFORM_ID, inject, input, output } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { projetar } from './puxador-sheet.directive';
+import { projetar, velocidadeFinal } from './puxador-sheet.directive';
 
 /** Movimento mínimo antes de decidir o eixo: abaixo disto ainda é toque. */
 const FOLGA = 10;
@@ -39,10 +39,12 @@ export class ArrastarCardDirective {
   private x0 = 0;
   private y0 = 0;
   private dx = 0;
+  /** Onde o card estava quando o dedo assumiu (no meio de uma volta, ≠ 0). */
+  private base = 0;
   private id: number | null = null;
   private arrastando = false;
   private engolir = false;
-  private amostras: { x: number; t: number }[] = [];
+  private amostras: { pos: number; t: number }[] = [];
 
   constructor() {
     // Captura: o botão do flip (dentro do card) recebe o clique antes de quem
@@ -58,26 +60,30 @@ export class ArrastarCardDirective {
     this.y0 = e.clientY;
     this.dx = 0;
     this.arrastando = false;
-    this.amostras = [{ x: e.clientX, t: e.timeStamp }];
+    this.amostras = [{ pos: e.clientX, t: e.timeStamp }];
   }
 
   protected mover(e: PointerEvent): void {
     if (e.pointerId !== this.id) return;
-    const dx = e.clientX - this.x0;
+    const dedo = e.clientX - this.x0;
     if (!this.arrastando) {
-      if (Math.abs(dx) < FOLGA || Math.abs(dx) < Math.abs(e.clientY - this.y0)) return;
-      // Decidido: é arrasto lateral. A partir daqui o card é do dedo.
+      if (Math.abs(dedo) < FOLGA || Math.abs(dedo) < Math.abs(e.clientY - this.y0)) return;
+      // Decidido: é arrasto lateral. A partir daqui o card é do dedo, a partir
+      // de onde ele está agora (pode estar no meio da volta).
       this.arrastando = true;
       this.el.setPointerCapture(e.pointerId);
+      this.base = new DOMMatrixReadOnly(getComputedStyle(this.el).transform).m41;
+      this.x0 = e.clientX;
       this.el.style.transition = 'none';
       this.el.style.transformOrigin = '50% 100%';
     }
+    const dx = this.base + e.clientX - this.x0;
     this.dx = dx;
     const largura = this.el.offsetWidth || 1;
     this.el.style.transform = `translateX(${dx}px) rotate(${(dx / largura) * 8}deg)`;
     this.el.dataset['rumo'] = dx > 0 ? 'direita' : 'esquerda';
     this.el.style.setProperty('--forca', String(Math.min(1, Math.abs(dx) / (largura * 0.5))));
-    this.amostras.push({ x: e.clientX, t: e.timeStamp });
+    this.amostras.push({ pos: e.clientX, t: e.timeStamp });
     if (this.amostras.length > 6) this.amostras.shift();
   }
 
@@ -87,24 +93,18 @@ export class ArrastarCardDirective {
     if (!this.arrastando) return;
     this.engolir = true; // o pointerup ainda vira "click", que viraria o card
 
-    const recentes = this.amostras.filter((a) => e.timeStamp - a.t < 100);
-    const a = recentes[0] ?? this.amostras[0];
-    const dt = e.timeStamp - a.t;
-    const velocidade = dt > 0 ? ((e.clientX - a.x) / dt) * 1000 : 0;
+    const velocidade = velocidadeFinal(this.amostras, e.clientX, e.timeStamp);
     const largura = this.el.offsetWidth || 1;
     const destino = this.dx + projetar(velocidade);
 
     if (Math.abs(destino) > largura / 2 && Math.sign(destino) === Math.sign(this.dx)) {
       const lado = this.dx > 0 ? 1 : -1;
-      this.el.style.transition = 'transform 220ms var(--ease-out), opacity 220ms var(--ease-out)';
-      this.el.style.transform = `translateX(${lado * (innerWidth + largura)}px) rotate(${lado * 16}deg)`;
-      this.el.style.opacity = '0';
-      // Timer, não `transitionend`: com movimento reduzido não há transição.
-      setTimeout(() => {
-        this.limpar();
-        if (lado > 0) this.direita.emit();
-        else this.esquerda.emit();
-      }, 220);
+      this.voar(lado, largura);
+      // A resposta vale agora, no soltar: o próximo card já aparece por baixo
+      // da cópia que voa, e pode ser tocado sem esperar a animação.
+      this.limpar();
+      if (lado > 0) this.direita.emit();
+      else this.esquerda.emit();
       return;
     }
     this.voltar();
@@ -128,6 +128,30 @@ export class ArrastarCardDirective {
     this.engolir = false;
     e.stopPropagation();
     e.preventDefault();
+  }
+
+  /** Cópia estática do card na mesma posição, que sai voando e some. */
+  private voar(lado: number, largura: number): void {
+    const copia = this.el.cloneNode(true) as HTMLElement;
+    copia.setAttribute('aria-hidden', 'true');
+    copia.inert = true;
+    Object.assign(copia.style, {
+      position: 'absolute',
+      left: `${this.el.offsetLeft}px`,
+      top: `${this.el.offsetTop}px`,
+      width: `${this.el.offsetWidth}px`,
+      height: `${this.el.offsetHeight}px`,
+      margin: '0',
+      zIndex: '5',
+      pointerEvents: 'none',
+    });
+    this.el.after(copia);
+    copia.getBoundingClientRect(); // fixa o ponto de partida antes da transição
+    copia.style.transition = 'transform 220ms var(--ease-out), opacity 220ms var(--ease-out)';
+    copia.style.transform = `translateX(${lado * (innerWidth + largura)}px) rotate(${lado * 16}deg)`;
+    copia.style.opacity = '0';
+    // Timer, não `transitionend`: com movimento reduzido não há transição.
+    setTimeout(() => copia.remove(), 240);
   }
 
   private limpar(): void {

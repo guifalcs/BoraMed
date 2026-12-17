@@ -9,11 +9,12 @@ import { X } from 'lucide-angular';
 import { AvisoService } from '../../../core/services/aviso.service';
 import { UiIconComponent } from '../ui/icon/ui-icon.component';
 import { PuxadorSheetDirective } from '../../directives/puxador-sheet.directive';
+import { RetomaSaidaDirective } from '../../directives/retoma-saida.directive';
 
 @Component({
   selector: 'app-aviso-modal',
   standalone: true,
-  imports: [UiIconComponent, PuxadorSheetDirective],
+  imports: [RetomaSaidaDirective, UiIconComponent, PuxadorSheetDirective],
   templateUrl: './aviso-modal.component.html',
   styleUrl: './aviso-modal.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
