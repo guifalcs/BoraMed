@@ -33,7 +33,7 @@ describe('traduzirErroEdge', () => {
       'invalid form_data',
       'invalid attempt_id',
       'attempt_id em uso',
-      'installments deve ser entre 1 e 6',
+      'installments deve ser entre 1 e 3',
       'missing token',
     ]) {
       expect(traduzirErroEdge(400, tecnico), tecnico).toBe(ERRO_REQUISICAO);

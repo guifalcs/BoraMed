@@ -167,8 +167,8 @@ export async function handleCriarAssinatura(
           failure: retornoUrl,
         },
         auto_return: "approved",
-        // Parcelamento em até 6x no cartão.
-        payment_methods: { installments: 6 },
+        // Parcelamento em até 3x no cartão.
+        payment_methods: { installments: 3 },
         notification_url: `${supabaseUrl}/functions/v1/mp-webhook`,
       }),
     },

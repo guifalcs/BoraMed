@@ -41,7 +41,7 @@ export const LANDING_DUVIDAS: readonly LandingDuvida[] = [
   {
     pergunta: 'Quais formas de pagamento posso usar?',
     resposta:
-      'Tudo acontece sem sair da plataforma, em campos seguros do Mercado Pago. Você paga com cartão, Pix ou boleto. No semestral, pode parcelar no cartão em até 6x sem juros.',
+      'Tudo acontece sem sair da plataforma, em campos seguros do Mercado Pago. Você paga com cartão, Pix ou boleto. No semestral, pode parcelar no cartão em até 3x sem juros.',
   },
   {
     pergunta: 'A nota da Aurora é a correção oficial da prova?',

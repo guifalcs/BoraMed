@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-17 | Mudança | Parcelamento sem juros passa a ser em até 3x
+
+- **Semestral no cartão:** o parcelamento máximo cai de 6x para 3x, no checkout e na validação do servidor.
+- **Textos:** página de planos, landing, FAQ e descrição dos planos passam a dizer "em até 3x sem juros" (com o valor da parcela em 3x).
+- **Mensal** segue à vista (assinatura no cartão ou Pix de 1 mês).
+
 ## 2026-12-17 | Correção | Checkout: saídas claras em todos os erros de pagamento
 
 Resultado da bateria de testes no sandbox do Mercado Pago (cartão avulso, assinatura, Pix, boleto e 3DS, no computador e no celular).

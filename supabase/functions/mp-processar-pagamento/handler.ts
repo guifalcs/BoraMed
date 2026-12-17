@@ -256,9 +256,9 @@ export async function handleProcessarPagamento(req: Request, deps: Deps): Promis
 
   // 7. Método e parcelas (whitelist estrita — nada além disto vai ao MP).
   //    O teto de parcelas espelha o período de acesso do plano: semestral
-  //    (frequency=6) em até 6x; mensal (frequency=1) só à vista.
+  //    (frequency=6) em até 3x; mensal (frequency=1) só à vista.
   const isPix = metodo === 'pix';
-  const maxParcelas = Math.min(6, Math.max(1, Number(plano.frequency) || 1));
+  const maxParcelas = Math.min(3, Math.max(1, Number(plano.frequency) || 1));
   let installments = 1;
   if (isCard) {
     installments = Number(fd.installments ?? 1);

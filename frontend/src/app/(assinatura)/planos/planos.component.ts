@@ -233,7 +233,7 @@ function calcularPercentualEconomia(mensal: Plano, semestral: Plano): number {
                       <p class="mt-1 text-sm text-gray-500">
                         {{ preco(pe) }} {{ periodoExtenso(pe) }}
                       </p>
-                      <p class="mt-1 text-xs text-gray-500">em até 6x sem juros de {{ porMes(pe) }}</p>
+                      <p class="mt-1 text-xs text-gray-500">em até 3x sem juros de {{ parcela(pe) }}</p>
                     } @else {
                       <div class="mt-6 flex items-baseline gap-1">
                         <span class="text-4xl font-extrabold text-gray-900">{{ preco(pe) }}</span>
@@ -303,7 +303,7 @@ function calcularPercentualEconomia(mensal: Plano, semestral: Plano): number {
                       <p class="mt-1 text-sm text-white/80">
                         {{ preco(pa) }} {{ periodoExtenso(pa) }}
                       </p>
-                      <p class="mt-1 text-xs text-white/80">em até 6x sem juros de {{ porMes(pa) }}</p>
+                      <p class="mt-1 text-xs text-white/80">em até 3x sem juros de {{ parcela(pa) }}</p>
                     } @else {
                       @if (precoOriginal(pa); as original) {
                         <p class="mt-4 text-xs text-white/60">
@@ -518,6 +518,11 @@ export class PlanosComponent implements OnInit {
       return this.brl(Math.round(plano.preco_centavos / plano.frequency), plano.moeda);
     }
     return null;
+  }
+
+  /** Valor de cada parcela no teto de 3x sem juros. */
+  parcela(plano: Plano): string {
+    return this.brl(Math.round(plano.preco_centavos / 3), plano.moeda);
   }
 
   economia(plano: Plano): string | null {

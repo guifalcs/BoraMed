@@ -460,7 +460,7 @@ dela e mantém o contrato antigo (NULL para quem não paga).
   dados de cartão são digitados em campos seguros (iframes) do Mercado Pago —
   o BoraMed segue fora do escopo PCI.
 * **Pagamento único (semestral, e o Pix do mensal)**: à vista, sem
-  renovação automática — cartão (só no semestral, em até 6x), Pix (expira em 30min) ou boleto (3 dias) via edge
+  renovação automática — cartão (só no semestral, em até 3x sem juros; teto no front e na edge, e o "sem juros" é configurado na conta do Mercado Pago), Pix (expira em 30min) ou boleto (3 dias) via edge
   `mp-processar-pagamento` → `POST /v1/payments`. O acesso é concedido por
   `frequency` meses (`proxima_cobranca = now + N meses`). Preço sempre do
   banco (nunca do cliente), idempotência por `attempt_id`/`X-Idempotency-Key`,

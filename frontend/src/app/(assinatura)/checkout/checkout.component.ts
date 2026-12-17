@@ -503,10 +503,10 @@ export class CheckoutComponent implements OnInit, OnDestroy {
     return max > 1 ? `em até ${max}x sem juros` : 'pagamento único';
   }
 
-  /** Parcelamento espelha o período de acesso (6 meses → 6x; 1 mês → à vista). */
+  /** Até 3x sem juros nos planos de vários meses; mensal só à vista. Espelha o teto da edge. */
   private maxParcelas(p: Plano): number {
     if (p.recorrente || p.frequency_type !== 'months') return 1;
-    return Math.min(6, Math.max(1, p.frequency));
+    return Math.min(3, Math.max(1, p.frequency));
   }
 
   /** Valor exibido/cobrado: com desconto se houver cupom aplicado. */
@@ -637,7 +637,7 @@ export class CheckoutComponent implements OnInit, OnDestroy {
     this.montandoBrick.set(true);
     // Mensal (recorrente): cartão assina em 1x e o Pix paga 1 mês avulso. Com
     // cupom só o Pix aparece — a assinatura cobra sempre o preço cheio.
-    // Semestral: cartão + Pix + boleto, em até 6x.
+    // Semestral: cartão + Pix + boleto, em até 3x.
     const paymentMethods = plano.recorrente
       ? this.cupomAplicado()
         ? { bankTransfer: 'all' }

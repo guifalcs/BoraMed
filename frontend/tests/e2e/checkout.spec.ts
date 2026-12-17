@@ -251,7 +251,7 @@ const intencaoBase = {
   mp_payment_id: '999',
   valor_centavos: 29940,
   metodo: 'master',
-  parcelas: 6,
+  parcelas: 3,
   status: 'pendente',
   status_detail: null,
   expira_em: null,
