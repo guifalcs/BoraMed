@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-17 | Correção | Prova, revisão e flashcards aguentam conteúdo longo
+
+- **Tabela no enunciado:** rola de lado no celular; antes a última coluna (às vezes a resposta) ficava cortada.
+- **Verso do flashcard:** resposta longa não passa mais por cima da dica; o card rola.
+- **Caderno de erros:** o tema do "Foco sugerido" aparece em até 2 linhas, em vez de "Distúr…".
+- **Revisão:** nome longo da prova não fica espremido pelo botão "Imprimir".
+- **Prova em celular pequeno:** o cabeçalho mostra só progresso e tempo (o nome virava "Integ…").
+- **Flashcards:** as três abas cabem inteiras em 320px.
+- Dados de teste: `frontend/tests/break-ui/pior-caso-prova.sql`.
+
 ## 2026-12-17 | Correção | Telas que aguentam nome longo, XP alto e muitos avisos
 
 - **Perfil:** e-mail longo não empurra mais os campos para fora do card; o card competitivo cabe em celular pequeno.

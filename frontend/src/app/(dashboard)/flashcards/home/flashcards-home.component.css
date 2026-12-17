@@ -69,6 +69,13 @@
   color: var(--color-text-muted);
   cursor: pointer;
 }
+/* 320px: "Comunidade" passava 25px da borda e aparecia cortada; com menos
+   respiro as três abas cabem inteiras. */
+@media (max-width: 359px) {
+  .fc-tabs button {
+    padding-inline: 0.55rem;
+  }
+}
 .fc-tabs button[aria-selected='true'] {
   border-bottom-color: var(--color-action);
   color: var(--color-action);

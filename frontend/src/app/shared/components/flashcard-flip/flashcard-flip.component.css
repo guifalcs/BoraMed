@@ -194,6 +194,12 @@
   gap: clamp(0.5rem, 1.5vh, 0.9rem);
 }
 
+/* Só texto: o miolo não encolhe. Encolhido (min-height: 0 acima), um verso
+   longo vazava por cima da dica em vez de fazer o card rolar. */
+.flip-card__face:not(.flip-card__face--com-imagem) .flip-card__conteudo {
+  flex-shrink: 0;
+}
+
 /* Ocupa toda a altura livre do card; min-height:0 permite encolher dentro do flex.
    position:relative ancora o botão de ampliar. */
 .flip-card__imagem-wrap {

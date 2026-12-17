@@ -8,7 +8,9 @@
   </a>
 
   @if (tituloPagina()) {
-    <div class="mb-2 flex items-start justify-between gap-3">
+    <!-- Celular: "Imprimir" desce para baixo do título, senão nome longo de prova
+         vira uma coluna estreita de 7 linhas. -->
+    <div class="mb-2 flex flex-col items-start gap-2 sm:flex-row sm:justify-between sm:gap-3">
       <h1 class="text-xl font-extrabold text-[var(--color-text)]">{{ tituloPagina() }}</h1>
       @if (gratuito()) {
         <!-- Recurso de assinante: fica visível e apagado, com o selo PRO, e o

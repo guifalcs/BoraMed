@@ -30,6 +30,27 @@ markdown li {
 markdown li > p {
   margin: 0;
 }
+/* Tabela de exames no enunciado: mais larga que o celular, rola de lado só
+   ela (o <main> corta o que vaza, e a coluna da resposta sumia). */
+markdown table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  margin: 0.5rem 0 0.75rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+markdown th,
+markdown td {
+  padding: 0.375rem 0.625rem;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+markdown td {
+  white-space: nowrap;
+}
 
 :root {
   --color-primary: #1e40af;

@@ -65,6 +65,14 @@ export class KpiCardComponent {
     }
   });
 
+  // Número cabe grande numa linha; texto (nome de tema) cortado em "Distúr…"
+  // não dizia nada: vai menor, em até 2 linhas.
+  protected readonly valorTamanhoClass = computed(() =>
+    this.valor().length > 12
+      ? 'line-clamp-2 break-words text-base leading-snug md:text-lg'
+      : 'truncate text-2xl leading-none md:text-3xl',
+  );
+
   protected readonly valorClass = computed(() => {
     switch (this.variante()) {
       case 'success': return 'text-emerald-600';
