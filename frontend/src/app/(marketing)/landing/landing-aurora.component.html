@@ -1,81 +1,121 @@
-<section class="aurora" id="aurora" aria-labelledby="aurora-title" data-sc-act="flow">
-  <!-- O gradiente da marca abre em círculo a partir do card, sobre o navy da
-       seção anterior: a página muda de estado quando a Aurora entra. -->
-  <div
-    class="aurora__ground"
-    aria-hidden="true"
-    data-sc-reveal="iris"
-    data-sc-reveal-at="0.06 0.42"
-    data-sc-reveal-origin="62% 60%"
-  ></div>
-  <div class="container aurora__grid">
-    <div class="aurora__copy">
-      <h2 class="aurora__title" id="aurora-title">Sua discursiva, corrigida na hora.</h2>
-      <p class="aurora__lead">
-        A Aurora, IA corretora do BoraMed, grifa o que valeu ponto na sua resposta, mostra o que
-        faltou e dá a nota de 0 a 100. No modo estudo e no simulado.
+<section class="sec" id="aurora">
+  <div class="wrap">
+    <div class="tq-top">
+      <h2 class="t2">Sua discursiva, corrigida na hora.</h2>
+      <p class="l2">
+        A Aurora grifa o que valeu ponto, mostra o que faltou e dá a nota de 0 a 100.
       </p>
-      <a class="btn btn--light btn--lg" routerLink="/cadastro">Criar conta e testar a Aurora</a>
-      <p class="aurora__disclaimer">{{ disclaimer }}</p>
     </div>
 
-    <div class="aurora__demo">
-      <div class="ac-card" role="group" aria-label="Exemplo de correção da Aurora">
-        <p class="ac-question">{{ pergunta }}</p>
-
-        <!-- Sem espaço entre os nós: os espaços da frase moram nos próprios trechos. -->
-        <p class="ac-answer">
-          @for (trecho of resposta; track $index) {
-            @if (trecho.ponto) {
-              <mark class="ac-hl" [class.is-on]="passo() >= trecho.ponto">{{ trecho.texto }}</mark>
-            } @else {
-              <span>{{ trecho.texto }}</span>
-            }
-          }
-          @if (passo() >= passoFaltou) {
-            &ngsp;<span class="ac-missing">
-              <app-ui-icon [icon]="plusIcon" [size]="13" />
-              faltou a {{ faltou }}
-            </span>
-          }
-        </p>
-
-        <div class="ac-foot" aria-live="polite">
-          @switch (estado()) {
-            @case ('aguardando') {
-              <button type="button" class="btn btn--primary ac-run" (click)="corrigir()">
-                <app-ui-icon [icon]="sparklesIcon" [size]="16" />
-                Corrigir com a Aurora
-              </button>
-            }
-            @case ('corrigindo') {
-              <span class="ac-avatar" aria-hidden="true">
-                <app-ui-icon [icon]="sparklesIcon" [size]="16" />
-              </span>
-              <span class="ac-status">A Aurora está lendo sua resposta…</span>
-              <span class="ac-spinner animate-spin" aria-hidden="true"></span>
-            }
-            @case ('corrigida') {
-              <span class="ac-avatar" aria-hidden="true">
-                <app-ui-icon [icon]="sparklesIcon" [size]="16" />
-              </span>
-              <span class="ac-status">Nota da Aurora</span>
-              <span class="ac-score">
-                <b aria-hidden="true">{{ notaExibida() }}</b>
-                <span aria-hidden="true">/100</span>
-                <span class="sr-only">{{ nota }} de 100</span>
-              </span>
-            }
-          }
+    <div #demo class="ad" data-r [attr.data-f]="fase()">
+      <div class="ad-fala" aria-hidden="true">{{ fala() }}</div>
+      <div class="ad-aur" data-d="-10" aria-hidden="true">
+        <app-landing-bolha [estado]="estado()" />
+      </div>
+      <div
+        #janela
+        class="ad-jan"
+        role="img"
+        aria-label="Demonstração: uma resposta discursiva sobre hiperventilação e alcalose respiratória é enviada e a Aurora devolve nota 90 de 100, grifando os quatro pontos que valeram e apontando que faltou dizer que o pH volta ao normal."
+      >
+        <div class="app-bar">
+          <b></b><b></b><b></b><span>boramed.com.br/treino/discursiva</span>
+        </div>
+        <div class="ad-corpo">
+          <div class="ad-esq">
+            <div class="meta">
+              <span class="chip">SOI I</span><span class="chip">Discursiva</span
+              ><em>Questão 3 de 5</em>
+            </div>
+            <p class="stmt">
+              Por que respirar dentro de um saco pode aliviar os sintomas de uma crise de
+              hiperventilação por ansiedade e qual distúrbio ácido-base foi provocado por essa
+              ansiedade?
+            </p>
+            <div class="ad-resp">
+              <p>
+                @for (t of trechos(); track $index; let i = $index) {
+                  @if (t.grifo) {
+                    <mark [class.on]="i / 2 < grifados()">{{ t.texto }}</mark>
+                  } @else {
+                    <span>{{ t.texto }}</span>
+                  }
+                }
+                <span class="ad-falta" [hidden]="!faltou()">+ faltou: o pH volta ao normal</span>
+              </p>
+            </div>
+            <div class="ad-pe">
+              <span>{{ palavras() }} palavras</span>
+              <span #enviar class="btn sm ad-env" [class.aperta]="apertando()"
+                >Enviar resposta</span
+              >
+            </div>
+          </div>
+          <div class="ad-dir">
+            <h5><app-landing-bolha />Correção da Aurora</h5>
+            <div class="ad-nota">
+              <strong #placar>{{ nota() }}</strong
+              ><small>/100</small>
+            </div>
+            <ul class="ad-crit">
+              @for (c of criterios; track c.nome; let i = $index) {
+                <li [class.ok]="i < grifados()" [class.er]="$last && faltou()">
+                  <i>
+                    <span class="sim"
+                      ><svg
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.4"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M3.5 8.5l3 3 6-7" /></svg
+                    ></span>
+                    <span class="nao"
+                      ><svg
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.4"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M4.5 4.5l7 7M11.5 4.5l-7 7" /></svg
+                    ></span>
+                  </i>
+                  {{ c.nome }}<b>{{ c.valor }}</b>
+                </li>
+              }
+            </ul>
+          </div>
+        </div>
+        <div #cursor class="ad-cursor">
+          <svg viewBox="0 0 22 26">
+            <path
+              d="M2 2l17 9.5-7.4 2.1L8 21z"
+              fill="#0A1033"
+              stroke="#fff"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>Marina</span>
         </div>
       </div>
+    </div>
 
-      @if (estado() === 'corrigida') {
-        <button type="button" class="aurora__replay" (click)="corrigir()">
-          <app-ui-icon [icon]="replayIcon" [size]="14" />
-          Ver a correção de novo
-        </button>
-      }
+    <div class="ad-sob">
+      <div class="acts">
+        <a class="btn w" routerLink="/cadastro">Criar conta e testar a Aurora</a>
+        @if (roda()) {
+          <button type="button" class="btn o" (click)="denovo()">Ver de novo</button>
+        }
+      </div>
+      <p class="nota-pe">
+        A Aurora é apoio ao estudo: aponta os pontos esperados e a direção da resposta. Não
+        substitui a correção oficial.
+      </p>
     </div>
   </div>
 </section>

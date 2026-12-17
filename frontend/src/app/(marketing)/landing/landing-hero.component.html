@@ -1,0 +1,222 @@
+<!-- "on": as barras e o anel do diagnóstico nascem preenchidos (nos cartões do ciclo a mesma classe entra depois, animando). -->
+<section class="hero on">
+  <canvas
+    class="viva"
+    data-peca="/landing-page/gravura-coracao.webp"
+    data-d="-18"
+    aria-hidden="true"
+  ></canvas>
+  <canvas
+    class="viva esq"
+    data-peca="/landing-page/gravura-cerebro.webp"
+    data-d="12"
+    aria-hidden="true"
+  ></canvas>
+
+  <nav class="nav" aria-label="Navegação principal">
+    <img class="logo" src="/landing-page/logo-branca.webp" alt="BoraMed" />
+    <a href="#gabaritos">Gabaritos</a>
+    <a href="#ciclo">Como funciona</a>
+    <a href="#planos">Planos</a>
+    <a class="ent" routerLink="/login">Entrar</a>
+    <a class="btn sm w" routerLink="/cadastro">Começar grátis</a>
+  </nav>
+
+  <div class="centro">
+    <h1 class="h">
+      <span data-in style="--i: 0">Saiba onde você</span>
+      <span data-in style="--i: 1">perde pontos</span>
+      <span data-in style="--i: 2">antes da prova.</span>
+    </h1>
+    <div class="acts" data-in style="--i: 4">
+      <a class="btn w" routerLink="/cadastro">Começar grátis</a>
+      <a class="btn o" href="#para-quem">Ver se é pra mim</a>
+    </div>
+    <p class="fine" data-in style="--i: 5">
+      3 simulados grátis, sem cartão. Plataforma independente, sem vínculo com a Afya.
+    </p>
+  </div>
+
+  <div class="palco" aria-hidden="true">
+    <div #moldura class="fit" data-in="pousa" style="--i: 5">
+      <!-- Sem a medida ainda (SSR), a janela fica invisível em vez de aparecer grande e encolher. -->
+      <div data-app [style.zoom]="zoom()" [style.visibility]="zoom() ? null : 'hidden'">
+        <div class="app">
+          <div class="app-bar"><b></b><b></b><b></b><span>boramed.com.br/treino</span></div>
+          <div class="app-body">
+            <div class="side">
+              <div class="brand"><img src="/landing-page/logo.webp" alt="" /></div>
+              <a
+                ><svg class="i" viewBox="0 0 24 24">
+                  <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg
+                >Início</a
+              >
+              <a class="on"
+                ><svg class="i" viewBox="0 0 24 24">
+                  <rect x="5" y="4" width="14" height="17" rx="2" />
+                  <path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3" /></svg
+                >Treinos nacionais</a
+              >
+              <a
+                ><svg class="i" viewBox="0 0 24 24">
+                  <path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3" /></svg
+                >Laboratório</a
+              >
+              <a
+                ><svg class="i" viewBox="0 0 24 24">
+                  <path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" />
+                  <path d="M5 17a3 3 0 0 1 3-3h11" /></svg
+                >Caderno de Erros</a
+              >
+              <a
+                ><svg class="i" viewBox="0 0 24 24">
+                  <path d="m12 3 9 5-9 5-9-5z" />
+                  <path d="m3 13 9 5 9-5" /></svg
+                >Flashcards</a
+              >
+              <a
+                ><svg class="i" viewBox="0 0 24 24">
+                  <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg
+                >Histórico</a
+              >
+              <div class="me">
+                <i>MC</i>
+                <div>Marina C.<small>Plano Avançado</small></div>
+              </div>
+            </div>
+            <div class="exam">
+              <div class="exam-top">
+                <h4>Treino nacional<small>1º período · 20 questões</small></h4>
+                <span class="timer"
+                  ><svg class="i" viewBox="0 0 24 24">
+                    <circle cx="12" cy="13" r="8" />
+                    <path d="M12 9v4l2.5 2M9 2h6" /></svg
+                  >12:45</span
+                >
+                <a class="btn sm">Finalizar</a>
+              </div>
+              <div class="segs">
+                @for (n of questoes; track n) {
+                  <i [class.d]="n < 7" [class.c]="n === 7"></i>
+                }
+              </div>
+              <div class="meta">
+                <span class="chip">Questão 8</span><span class="chip">SOI I</span
+                ><span class="chip">Hemostasia</span><em>8 de 20</em>
+              </div>
+              <p class="stmt">
+                Homem, 35 anos, sofreu um acidente de moto e
+                <mark>lesionou uma artéria</mark>, resultando no extravasamento de sangue. Qual dos
+                seguintes mecanismos é imediatamente responsável por reduzir a perda de sangue nesse
+                tipo de vaso?
+              </p>
+              <ol class="opts">
+                @for (texto of alternativas; track texto; let i = $index) {
+                  <li [class.on]="i === marcadaJanela()" (click)="marca('janela', i)">
+                    <span class="bub">{{ letras[i] }}</span
+                    >{{ texto }}
+                  </li>
+                }
+              </ol>
+              <div class="exam-foot">
+                <a class="btn sm o" style="color: var(--body)">Anterior</a>
+                <a class="btn sm"
+                  >Próxima
+                  <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg
+                ></a>
+              </div>
+            </div>
+            <div class="sheet">
+              <h5>Cartão-resposta <small>8 de 20</small></h5>
+              <div class="grid20">
+                @for (n of questoes; track n) {
+                  <i [class.d]="n < 8" [class.c]="n === 7">{{ n + 1 }}</i>
+                }
+              </div>
+              <div class="tools"><b></b><b></b><b></b>Marca-texto</div>
+              <div class="mini"><strong>1:32</strong>tempo médio por questão</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="aur-w" data-d="26">
+      <div data-in style="--i: 10">
+        <div class="card aur">
+          <app-landing-bolha />
+          <div><small>Aurora corrigiu sua discursiva</small><strong>Nota 78 de 100</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="diag-w" data-d="34">
+      <div data-in style="--i: 9">
+        <div class="card">
+          <h6>Onde você perdeu pontos</h6>
+          <div class="diag-top">
+            <svg class="aro" viewBox="0 0 36 36">
+              <circle cx="18" cy="18" r="15" pathLength="100" />
+              <circle cx="18" cy="18" r="15" pathLength="100" />
+            </svg>
+            <div><strong>14 de 20</strong><small>acertos neste treino</small></div>
+          </div>
+          <div class="bar bad" style="--p: 43%; --i: 0">
+            <span>Eletrofisiologia</span><span>43%</span><u></u>
+          </div>
+          <div class="bar" style="--p: 83%; --i: 1">
+            <span>Ciclo cardíaco</span><span>83%</span><u></u>
+          </div>
+          <div class="bar" style="--p: 86%; --i: 2">
+            <span>Hemostasia</span><span>86%</span><u></u>
+          </div>
+          <div class="go">
+            Revisar Eletrofisiologia
+            <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phone-w" data-d="44">
+      <div data-in="pousa" style="--i: 8">
+        <div class="phone">
+          <div class="phone-in">
+            <div class="ph-status"><span>9:41</span><span>5G</span></div>
+            <div class="ph-head">
+              Treino nacional<span class="timer"
+                ><svg class="i" viewBox="0 0 24 24">
+                  <circle cx="12" cy="13" r="8" />
+                  <path d="M12 9v4l2.5 2M9 2h6" /></svg
+                >12:45</span
+              >
+            </div>
+            <div class="ph-body">
+              <div class="segs">
+                @for (n of questoes; track n) {
+                  <i [class.d]="n < 7" [class.c]="n === 7"></i>
+                }
+              </div>
+              <div class="meta"><span class="chip">Hemostasia</span><em>8 de 20</em></div>
+              <p class="stmt">
+                Homem, 35 anos, sofreu um acidente de moto e
+                <mark>lesionou uma artéria</mark>, resultando no extravasamento de sangue. Qual dos
+                seguintes mecanismos é imediatamente responsável por reduzir a perda de sangue nesse
+                tipo de vaso?
+              </p>
+              <ol class="opts">
+                @for (texto of alternativas; track texto; let i = $index) {
+                  <li [class.on]="i === marcadaCelular()" (click)="marca('celular', i)">
+                    <span class="bub">{{ letras[i] }}</span
+                    >{{ texto }}
+                  </li>
+                }
+              </ol>
+              <a class="btn">Próxima</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

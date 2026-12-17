@@ -1,106 +1,106 @@
-# Landing: rolagem, profundidade e o pico
+# Landing 2027.1
 
-Escopo: `frontend/src/app/(marketing)/landing/`. Implementado em 11/11/2026 com o método da skill `scroll-craft` (pacote `scrollcraft.zip`, revisão `0b81622`): brief, gramática, curva de sensação, um pico, um movimento-assinatura, piso de gosto e verificação por rolagem. Conteúdo, preços, FAQ, SEO e checkout não mudaram.
+Escopo: `frontend/src/app/(marketing)/landing/`. Reescrita em dezembro de 2026 a partir de um protótipo aprovado seção por seção. Substitui a versão de 11/11/2026 (ato preso "Como funciona", demo de 3 questões, bento, foto do fundador), que saiu inteira.
 
-## Brief
+## Para quem e o que deve acontecer
 
-**Autoral, sob delegação criativa explícita.** O pedido foi "melhorar a landing com o que a skill tiver de melhor em design, cores e principalmente animações"; não houve entrevista. As decisões abaixo são do autor da mudança, apoiadas no que a página e os docs já diziam.
+Estudante de medicina da rede Afya, em boa parte no celular. A página precisa, nesta ordem: dizer o que é, deixar claro para quem é, criar identificação com as dores e só então mostrar o produto. Ação única: **criar conta grátis**.
 
-| Tópico | Decisão | Base |
-| --- | --- | --- |
-| Clima | Preciso, calmo, de produto; prova de verdade, sem ilustração | `docs/design-system.md` (Landing) e direção Apple/iOS do app |
-| Jornada | Reconhecer o problema → usar grátis → testar → entender o ciclo → Aurora → modos → quem fez → planos → dúvidas → agir | Ordem que a página já tinha, com o ciclo antes da Aurora |
-| Energia | Calma na leitura; um único trecho intenso (o ciclo) | Página de conversão, público sob pressão de prova |
-| Sensação e momento | "Vi a prova virar o meu diagnóstico" | Promessa do H1 |
-| O que só este site faz | As 20 respostas de um treino viram, na rolagem, as barras por tema e o ponto da curva de evolução | Tese do produto: cada simulado vira o próximo treino |
-| Distância do minimal | Fica perto: cores da marca, uma seção navy | Marca existente |
-| Mundo contínuo ou cenas | Cenas distintas | É uma página de produto com âncoras |
-| Assets | Só o que já existia: prévias em HTML com conteúdo do acervo, lâmina e foto do fundador. Nada gerado | Regra "mostrar o produto, não ilustrá-lo" |
+Posicionamento que não muda: plataforma independente, questões autorais no modelo das avaliações, sem vínculo com a Afya.
 
-Quem é: estudante de medicina da rede Afya, em boa parte no iPhone. O que deve acreditar ao fim: "o BoraMed me mostra onde perco pontos antes da prova". Ação única: **Começar grátis**.
+## Ordem das seções
 
-Frase de contar para alguém: *é o site em que você vai rolando e vê uma prova de 20 questões ser respondida, corrigida e virar o seu diagnóstico por tema.*
-
-## Gramática
-
-**Demonstração guiada** (gramática nova, não uma das oito da skill). Cada seção é uma superfície do produto num estado, operável pelo visitante ou pela rolagem; a ordem segue o ciclo de uso; a barra de navegação é convencional porque a página precisa de âncoras e CTA; o fechamento devolve ao visitante o que ele fez na demo.
-
-Proibições: vídeo ou fotografia de fundo (`scrub`), atos presos de texto cruzando, trilho lateral (`pan`), mais de um ato preso, número que não exista no produto, superfície que não use conteúdo do acervo ou exemplo rotulado, ilustração decorativa.
-
-Por que não as oito: *filmic*, *continuous world* e *cutlist* pedem footage e um mundo que a marca não tem; *editorial* e *poster* tirariam as prévias operáveis, que são o argumento; *gallery* não tem tese; *split stage* só cobriria um trecho; *live surface* é a mais próxima, mas proíbe barra, título e CTA, e a página é de conversão com planos e FAQ.
-
-## Curva de sensação e pico
-
-| # | Seção | Sensação | O que causa |
+| # | Seção (âncora) | Papel no funil | Componente |
 | --- | --- | --- | --- |
-| 1 | Hero | Reconhecimento | A alternativa é marcada, o grifo passa em "antes da prova." e o diagnóstico sobe sobre a questão |
-| 2 | Fatos | Segurança | Quatro fatos verificáveis; os números sobem ao aparecer |
-| 3 | Gabaritos | Utilidade | O gabarito se preenche; painel e card em planos diferentes |
-| 4 | Demo | Desafio | Três questões reais, respondíveis. Seção parada de propósito: é o silêncio antes do pico |
-| 5 | Como funciona | **Clareza (pico)** | A página escurece e fica presa; as 20 células viram barras e depois o ponto do gráfico |
-| 6 | Aurora | Encanto | O gradiente da marca abre em círculo sobre o navy; a correção se escreve |
-| 7 | Quatro formas | Amplitude | Quatro pedaços do produto entram em sequência |
-| 8 | Quem fez | Confiança | Foto real, história curta, duas falas |
-| 9 | Planos | Cálculo | Informação, sem enfeite |
-| 10 | Dúvidas | Tranquilidade | Informação, sem enfeite |
-| 11 | Fechamento | Resolução | O mini-diagnóstico da demo reaparece; a frase muda se o visitante respondeu |
+| 1 | Hero | Promessa: "Saiba onde você perde pontos antes da prova." | `landing-hero` |
+| 2 | Números | Prova rápida: 7.000+ questões, 1º ao 8º, nota 0 a 100 | shell |
+| 3 | Para quem é (`#para-quem`) | Qualifica: o aluno escolhe o período e vê o que já está pronto para ele | `landing-para-quem` |
+| 4 | Dores (`#dores`) | "Se você sofre com…": seis dores, cada uma leva à seção que resolve | shell |
+| 5 | Questões (`#questoes`) | O principal: quantas questões e de que tipos | `landing-questoes` |
+| 6 | Aurora (`#aurora`) | Correção de discursiva na hora, demonstrada | `landing-aurora` |
+| 7 | Gabaritos (`#gabaritos`) | Gabarito extraoficial grátis no dia da prova | shell |
+| 8 | Ciclo (`#ciclo`) | Treino → diagnóstico → próximo treino | `landing-ciclo` |
+| 9 | Relatos (`#relatos`) | Faixa curta com duas falas de alunos | shell |
+| 10 | Planos (`#planos`) | Tabela comparando Grátis, Essencial e Avançado | `landing-planos` |
+| 11 | Dúvidas (`#duvidas`) | 13 perguntas, 7 à vista | `landing-duvidas` |
+| 12 | Fechamento (`#final`) + rodapé | Última chamada | `landing-final`, shell |
 
-O pico é a seção 5: é o único ato preso (3,6 viewports), a maior mudança visual da página e a única seção navy além do fechamento.
+Âncoras antigas que deixaram de existir: `#faq`, `#demo`, `#como-funciona`.
 
-## Partitura
+## Números e textos que dependem do produto
 
-| Seção | Dispositivo | Por quê |
-| --- | --- | --- |
-| Hero | Planos (`parallax`) + ponteiro | Profundidade por diferença de movimento, sem prender a rolagem logo na chegada |
-| Fatos | Contador de entrada | Só números reais: 5.000+, 8º, 100 |
-| Gabaritos | Entrada + planos | Painel mais lento que o card |
-| Demo | Fluxo | É uma ferramenta; não se anima |
-| Como funciona | `pin` + movimento-assinatura | O argumento precisa de tempo e de um quadro parado |
-| Aurora | `reveal` em íris | Mudança de estado: do navy para a cor da marca |
-| Quatro formas, Quem fez | Entrada escalonada | Seções comuns, bem feitas |
-| Planos, Dúvidas | Entrada curta | Parte administrativa, comprimida |
-| Fechamento | Fluxo com estado do visitante | Termina num quadro parado, com conteúdo |
+Mudou o acervo, o preço ou a cobertura por período? Estes são os lugares:
 
-Famílias: planos, contador, íris, ato preso, entrada, ponteiro. Planos e Dúvidas ficam juntas no mesmo dispositivo por serem as duas seções administrativas.
-
-**Movimento-assinatura: as respostas viram diagnóstico.** São sempre as mesmas 20 células. No cartão-resposta elas são marcadas e corrigidas; depois voam para as barras por tema, em que cada célula é um segmento (verdes na frente, vermelhas no fim); por último convergem no ponto final da curva de evolução, que se desenha. O exemplo fecha as contas: 14 de 20, Anatomia 3 de 7, Cardiovascular 5 de 6, Farmacologia 6 de 7, 6 questões no Caderno de Erros. A hero usa os mesmos percentuais.
-
-Registro de impressão digital (primeira linha do projeto, nada a comparar):
-
-| Gramática | Navegação | Hero | Sequência | Fechamento | Assinatura |
-| --- | --- | --- | --- | --- | --- |
-| Demonstração guiada | Barra fixa com âncoras e CTA | Cena em planos, sem prender | 11 seções, 1 ato preso, 14 viewports no desktop | Mini-diagnóstico do visitante ao lado do CTA | Células da prova viram barras e ponto do gráfico |
+- **Contagens de questões** (`landing-questoes.component.ts`, faixa de números e SEO no shell): 7.000+ no total; 4.100+ nacionais, 1.700+ por tema, 1.100+ de laboratório, 1.200+ discursivas. Conferido em produção em 16/12/2026 (`questao.status = 'ativa'`): 7.041 / 4.126 / 1.784 / 1.131 / 1.274. As discursivas estão contadas dentro dos três tipos.
+- **O que existe por período** (`RECURSOS_POR_PERIODO` em `landing-para-quem.component.ts`): treinos nacionais e Aurora do 1º ao 8º; simulados por tema e de laboratório no 1º e 2º; gabarito extraoficial do 1º ao 12º. Tem teste (`landing-para-quem.component.spec.ts`).
+- **Preços** (`PRECOS_LANDING` em `landing-planos.component.ts`): a landing é prerenderizada e não lê a tabela `plano`. Ver "Planos" em `docs/business-rules.md`.
+- **Dúvidas** (`landing-dados.ts`): a mesma lista alimenta a seção e o JSON-LD de FAQ.
+- **Questões das prévias são do acervo**, todas de SOI I (1º período), para o aluno reconhecer o que estuda. Trocar por outra é editar o componente; o id está no comentário de cada uma:
+  - Hero: treino nacional, tema Hemostasia e Coagulação (`0c2d069b`), enunciado e alternativas A–D como no app.
+  - Ciclo, cartão "Treinar": tema Ciclo Cardíaco (`e3200e25`), encurtada para caber.
+  - Aurora: discursiva de treino nacional sobre hiperventilação e alcalose respiratória (`d2f2dcfa`); os critérios são os cinco pontos-chave do gabarito, encurtados. A resposta digitada e os pontos por critério (+25, +20…) são ilustrativos: o gabarito não tem peso por ponto.
+  - A alternativa E do hero e do ciclo foi escrita para a página: no acervo, 3.657 das questões nacionais de múltipla escolha têm quatro alternativas e 121 têm cinco.
+  - Temas do diagnóstico e do Caderno de Erros são temas reais de SOI I, com o nome encurtado.
+- As duas falas de alunos são relatos reais, os mesmos da landing anterior.
 
 ## Como foi construído
 
-- **Runtime** (`landing-scroll.service.ts`): o contrato `data-sc-*` da skill reescrito para Angular. O motor original é um script global sem desmontagem e esconde conteúdo por CSS incondicional; a landing é rota de SPA com SSR, então o runtime monta depois do primeiro render, roda fora da zona, mede de novo quando a altura da página muda e devolve tudo no destroy. Só o que está abaixo da dobra recebe o estado escondido, aplicado pelo próprio runtime: sem JS a página fica completa.
-- **Pico** (`landing-ciclo.component.*`): uma função `render(p)` desenha a cena para qualquer ponto da história. Preso, `p` vem da rolagem; solto, vem do clique nas abas.
-- **Fechamento**: `LandingDemoResult` leva o andamento da demo até o fim da página.
-- **Hero**: o destaque do H1 deixou de ser texto em degradê e passou a ser texto no azul da marca com grifo de marca-texto.
+- **Shell + seções.** `LandingComponent` monta a página; cada seção com estado é um componente filho. Todos usam `ViewEncapsulation.None` e `display: contents`, então o CSS é um só, sempre debaixo da classe raiz `.lp`.
+- **CSS em cinco arquivos**, nesta ordem no `styleUrls` do shell (a ordem importa, o último é o de celular): `landing-hero.css`, `landing-pagina.css`, `landing-aurora-questoes.css`, `landing-secoes.css`, `landing-celular.css`. Cada um fica abaixo de 20 kB (orçamento do build). Animações têm prefixo `lp-`. Em dev, se depois de editar um desses arquivos o topo aparecer encolhido no celular, reinicie o `ng serve`: o navegador ficou com a folha antiga, reaplicada por cima da de celular.
+- **Estado em signals**: período, ciclo de preço, plano no celular, dúvidas abertas, tipo ativo na constelação, etapas da demo da Aurora, humor das Bolhas.
+- **Movimento por quadro em `LandingVida`** (`landing-vida.service.ts`), fora do Angular: paralaxe de ponteiro (`data-d`) e de rolagem (`data-p`), luzes do fundo, entrada das seções (`.vis`), contador (`data-n`), luz sobre as gravuras, olhos da Bolha e as peças de pixel do hero.
+- **Fundo contínuo**: um gradiente único atrás da página inteira (`.lp::before`) mais três luzes que andam com a rolagem. Nenhuma seção tem fundo próprio com borda.
+- **Aurora** é a Bolha (`landing-bolha.component.ts`): `parada`, `lendo` e `nota`.
 
-### Movimento reduzido e telas baixas
+## Fluidez
 
-Com "reduzir movimento" o runtime não monta: nada fica preso, nada entra animado, a hero chega pronta e "Como funciona" funciona por abas com troca imediata. O mesmo modo de abas vale para viewport com menos de 620px de altura, em que a cena não caberia presa.
+Regras que saíram da medição de 17/12/2026 (rolagem completa com CPU 4× mais lenta: de 5 para 22 quadros por segundo no desktop, build de produção). Quebrar uma delas trava a entrada das seções:
 
-Para revisar o movimento numa máquina que reporta "reduzir movimento" (o caso do ambiente de dev): `http://localhost:4200/?motion=full`. Só existe em modo de desenvolvimento.
+- **Só `transform`, `translate`, `scale` e `opacity` se animam.** Cor de texto grande, fundo e gradiente repintam a cada quadro. As dores acendem por opacidade; a onda dos botões de período é um véu (`::before`) que muda de opacidade.
+- **A luz das gravuras é um filho que se desloca** (`.gravura::after`, `--mx`/`--my` de 0 a 100). Como gradiente no fundo da própria gravura, cada quadro repintava a máscara inteira.
+- **As peças de pixel do hero** acendem as células num bitmap de 1 pixel por célula e carimbam os pontos com um padrão: duas chamadas de desenho por quadro, não uma por ponto (eram ~10 mil).
+- **Quem o JS move a cada quadro tem camada própria** (`will-change` em `[data-p]`, `[data-d]`, luzes); quem espera para entrar em cena também, só até entrar.
+- **Seção fora da tela não anima:** `LandingVida` põe a classe `fora`, que pausa as animações em laço.
+- **Medir antes de escrever** no mesmo quadro (`rola` e `lanterna` leem todas as caixas e só depois mexem no estilo).
+- O nome gigante do rodapé repinta quando a luz muda: só acompanha o cursor, não passeia sozinho.
+
+Cuidado com nome de classe: o Tailwind do app também vale aqui. `ring` desenhava um contorno quadrado no anel do diagnóstico (hoje `aro`).
+
+## Imagens
+
+Em `frontend/public/landing-page/`. As gravuras (`gravura-*.webp`) são **máscaras de luminância**: imagem em tons de cinza onde branco é tinta, pintada com a cor do CSS (`mask-mode: luminance`). É o que deixa a pasta com cerca de 320 kB. Navegador sem `mask-mode` não mostra as gravuras (regra `@supports` no fim de `landing-celular.css`).
+
+Pixel só no coração e no cérebro do hero (`canvas[data-peca]`), que leem a mesma máscara.
+
+A marca da Afya no título de "Para quem é" é o vetor oficial (só a palavra "Afya"), embutido no template em branco: o magenta original (`#d31c5b`) não tem contraste no fundo roxo. A frase "Plataforma independente, sem vínculo com a Afya" fica logo abaixo e não pode sair dali.
+
+## Fontes
+
+Gabarito (títulos) e Hanken Grotesk (texto), só na landing; o app continua em Inter. As duas têm fontes de reserva calibradas no `index.html` para o texto não pular quando a web font chega: ver "Fontes" em [layout-shift.md](layout-shift.md).
+
+## Movimento reduzido
+
+Com "reduzir movimento" a página chega pronta: sem paralaxe, sem entradas, constelação parada no primeiro tipo, demo da Aurora já no resultado (sem "Ver de novo"), cartões do ciclo preenchidos, relógio parado.
+
+A máquina de dev reporta "reduzir movimento" (animações do GNOME desligadas). Para ver o movimento: `http://localhost:4200/?motion=full`. Só existe em modo de desenvolvimento.
 
 ## Evidência e reprodução
 
 ```bash
 cd frontend
 ng serve
-node tests/screenshots/landing-rolagem.mjs
+node tests/screenshots/landing-rolagem.mjs   # vídeo da rolagem + um quadro por seção
 ```
 
-Saída local, ignorada pelo Git: `frontend/tests/screenshots/out/landing/` com `landing-desktop.webm`, `landing-celular.webm`, seis quadros do pico por dispositivo e, em `antes/`, a página inteira antes da mudança.
+Saída local, ignorada pelo Git: `frontend/tests/screenshots/out/landing/`.
 
-Verificado em 11/11/2026:
+Verificado em 17/12/2026, em Chromium headless a 1440×900 e 390×844:
 
-- Harness da skill (`shoot.mjs`, Chrome instalado) em 1440×900 e 390×844: atos `flow > flow > pin > flow`, sem rolagem morta, sem erro de console, sem requisição falha. No modo de movimento reduzido o harness não se aplica (espera um runtime que, por decisão, não monta); esse modo foi conferido à parte.
-- Ato preso cabendo na tela em 390×664, 375×629, 360×640, 820×1180, 1280×620, 1440×900 e 1920×1080; em 360×560 cai para abas. Sem rolagem horizontal em nenhum.
-- Demo respondida muda o fechamento ("Seu diagnóstico já começou.", 2 de 3, tema a revisar). Abas presas rolam até a etapa. Âncoras do menu. Sair para `/login` e voltar remonta sem resíduo.
-- Build de produção com prerender, 1.004 testes unitários e os dois testes E2E da seção de planos.
+- Altura de cada seção igual à do protótipo aprovado, sem rolagem horizontal e sem erro de console.
+- Interações: seletor de período (e a escolha lembrada ao recarregar), dores levando às seções, constelação (troca sozinha, para quando o visitante escolhe), demo da Aurora até a nota e "Ver de novo", relógio e alternativas do ciclo, ciclo de preço, abas de plano no celular, dúvidas (abrir, "ver mais", foco), Bolhas do fechamento.
+- Movimento reduzido: página completa e parada.
+- HTML do servidor já traz título, preços, as 13 dúvidas e o JSON-LD.
+- Troca de fonte com as web fonts atrasadas 1,5 s: CLS 0,001 no desktop e no celular (build de produção com SSR).
+- Build de produção servido com SSR: mesmas alturas, folhas de estilo na ordem certa. 1.016 testes unitários e os dois E2E da seção de planos.
 
-Leitura a frio das folhas de contato contra a curva: bateu, com três correções no caminho. A faixa de fatos mostrava um bloco cinza enquanto esperava (o fundo da lista aparecia sem os itens); as etapas do desktop se sobrepunham no modo preso; o título do fechamento quebrava em quatro linhas ao lado do mini-diagnóstico.
-
-Não verificado: Safari em iPhone real (sticky, `svh` e barra de endereço só foram emulados), fluidez em aparelho modesto, LCP e CLS medidos em produção.
+Não verificado: fluidez com placa de vídeo de verdade (o Chromium de teste desenha por software; o que foi medido é o trabalho por quadro), Safari em iPhone real, Android real (a reserva em Roboto saiu de métricas, não de medição), fluidez em aparelho modesto, LCP e CLS em produção.

@@ -1,0 +1,854 @@
+/* planos: uma tabela só, com a regra de acesso real. A coluna do Avançado é um painel da marca que sai do cartão; no celular vira uma coluna por vez. */
+.lp .seg {
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.14);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
+}
+.lp .seg::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / var(--n, 2));
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(5 10 40 / 0.22);
+  translate: calc(var(--em, 0) * 100%) 0;
+  transition: translate 380ms var(--ease);
+}
+.lp .seg button {
+  position: relative;
+  height: 40px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: 600 14.5px var(--ft);
+  color: rgb(255 255 255 / 0.86);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 200ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.lp .seg button[aria-pressed='true'] {
+  color: var(--blue-deep);
+}
+.lp .seg small {
+  margin-left: 7px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--good);
+  color: #fff;
+  font: 700 11.5px var(--ft);
+}
+.lp .pt {
+  position: relative;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 6px 14px 12px;
+  border-radius: 28px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.05),
+    0 2px 6px rgb(5 10 40 / 0.08),
+    0 40px 70px -28px rgb(5 10 40 / 0.6);
+}
+.lp .pt-dest {
+  position: absolute;
+  top: -16px;
+  bottom: -16px;
+  left: calc(14px + (100% - 28px) * 0.78);
+  width: calc((100% - 28px) * 0.22);
+  border-radius: 24px;
+  background:
+    radial-gradient(130% 60% at 100% 100%, #6a25db, rgb(106 37 219 / 0) 70%),
+    linear-gradient(165deg, #1e40af, #2b4be0 45%, #5b2dda);
+  box-shadow: 0 30px 50px -20px rgb(40 20 140 / 0.75);
+}
+.lp .pt-planos {
+  display: none;
+}
+.lp .pt table {
+  position: relative;
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.lp .pt col:first-child {
+  width: 34%;
+}
+.lp .pt :is(th, td) {
+  padding: 14px 14px;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 14.5px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+.lp .pt tbody th {
+  text-align: left;
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--ink);
+}
+.lp .pt tbody th small {
+  display: block;
+  margin-top: 1px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.lp .pt tbody tr {
+  border-top: 1px solid var(--line);
+}
+.lp .pt tbody tr:hover :is(th, td:not(.av)) {
+  background: #f6f8fd;
+}
+.lp .pt thead th {
+  padding: 22px 12px 20px;
+  vertical-align: top;
+  font-weight: 400;
+}
+.lp .pt thead th:first-child {
+  vertical-align: bottom;
+  text-align: left;
+  font: 700 15px var(--fd);
+  color: var(--muted);
+  padding-left: 14px;
+}
+.lp .pt-nome {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font: 700 21px/1.2 var(--fd);
+}
+.lp .pt-tag {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--violet);
+  font: 700 11.5px var(--ft);
+}
+.lp .pt-sub {
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.lp .pt-preco {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 4px;
+  font: 800 34px/1 var(--fd);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.lp .pt-preco :is(small, s) {
+  font: 500 14px var(--ft);
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.lp .pt-preco s {
+  margin-right: 3px;
+}
+.lp .pt-obs {
+  min-height: 34px;
+  margin: 8px auto 14px;
+  max-width: 23ch;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--muted);
+  text-wrap: balance;
+}
+.lp .pt .btn {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  justify-content: center;
+  font-size: 14.5px;
+}
+.lp .pt .btn.c {
+  background: #eef1fa;
+  color: var(--blue-deep);
+}
+.lp .ck {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgb(14 159 110 / 0.14);
+  color: var(--good);
+  vertical-align: middle;
+  transition: scale 520ms var(--ease) calc(var(--k, 0) * 55ms + 350ms);
+}
+.lp .ck svg {
+  width: 13px;
+}
+.lp .sec:not(.vis) .ck {
+  scale: 0;
+}
+.lp .pt .nao {
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgb(10 16 51 / 0.2);
+  vertical-align: middle;
+}
+@media (min-width: 901px) {
+  .lp .pt .av {
+    color: #fff;
+    border-top-color: rgb(255 255 255 / 0.16);
+  }
+  .lp .pt .av :is(.pt-sub, .pt-obs, .pt-preco small, .pt-preco s) {
+    color: rgb(255 255 255 / 0.78);
+  }
+  .lp .pt .av .ck {
+    background: #fff;
+    color: var(--violet);
+  }
+}
+.lp .gar {
+  list-style: none;
+  padding: 0;
+  max-width: 1080px;
+  margin: 72px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 44px;
+}
+.lp .gar b {
+  font: 700 19px/1.25 var(--fd);
+}
+.lp .gar p {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.76);
+  text-wrap: pretty;
+}
+/* final: amanhecer. O céu clareia até o horizonte, o sol sobe com a rolagem e as Bolhas espiam por trás do morro. --h é a altura do chão. */
+.lp .fim {
+  --h: 130px;
+  min-height: 860px;
+  padding-bottom: 0;
+  overflow-y: clip;
+}
+.lp a.btn {
+  text-decoration: none;
+}
+.lp .fim::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    rgb(124 70 235 / 0) 0,
+    rgb(138 66 226 / 0.55) 32%,
+    #b35ddc 52%,
+    #e986bc 70%,
+    #ffb993 86%,
+    #ffddac calc(100% - var(--h))
+  );
+}
+.lp .fim .t2 {
+  font-size: clamp(36px, 5vw, 72px);
+}
+.lp .fim .nota-pe {
+  color: rgb(255 255 255 / 0.92);
+}
+.lp .fim-sol {
+  position: absolute;
+  left: 50%;
+  bottom: var(--h);
+  width: 0;
+  height: 0;
+}
+.lp .fim-sol i {
+  position: absolute;
+  left: -170px;
+  top: -170px;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0, #fff6dc 52%, #ffdda6 100%);
+}
+.lp .fim-sol::before {
+  content: '';
+  position: absolute;
+  left: -620px;
+  top: -620px;
+  width: 1240px;
+  height: 1240px;
+  background: radial-gradient(
+    closest-side,
+    rgb(255 232 190 / 0.85) 26%,
+    rgb(255 196 160 / 0.38) 48%,
+    rgb(255 190 160 / 0)
+  );
+  animation: lp-fim-sol 5s ease-in-out infinite alternate;
+}
+/* brilho em gradiente: sombra borrada grande apareceu recortada */
+@keyframes lp-fim-sol {
+  from {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+.lp .fim-nuvem {
+  position: absolute;
+  left: var(--x);
+  bottom: calc(var(--h) + var(--y));
+  width: var(--w);
+  aspect-ratio: 2.143;
+  background: linear-gradient(#fff 30%, #ffdceb);
+  mask: url(/landing-page/gravura-nuvem.webp) center / contain no-repeat;
+  mask-mode: luminance;
+  opacity: var(--o, 0.95);
+  pointer-events: none;
+  animation: lp-fim-vaga var(--t, 28s) ease-in-out infinite alternate;
+}
+@keyframes lp-fim-vaga {
+  from {
+    transform: translateX(-36px);
+  }
+  to {
+    transform: translateX(54px);
+  }
+}
+.lp .fim-b {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--h) + 24px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 16px;
+}
+.lp .fim-b .b {
+  line-height: 0;
+  cursor: pointer;
+  translate: 0 var(--dy, 0px);
+  transition: translate 900ms var(--ease) calc(var(--i) * 110ms + 250ms);
+  animation: lp-cz-boia 3.6s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.8s);
+  -webkit-tap-highlight-color: transparent;
+}
+.lp .fim:not(.vis) .fim-b .b {
+  translate: 0 190px;
+}
+.lp .fim-chao {
+  position: absolute;
+  left: -12%;
+  right: -12%;
+  bottom: 0;
+  height: calc(var(--h) + 40px);
+  border-radius: 50% 50% 0 0 / 90px 90px 0 0;
+  background: linear-gradient(#211873, #0e0b3d 80%);
+  pointer-events: none;
+}
+/* rodapé: o nome gigante, quase apagado, acende onde o cursor passa */
+.lp .rod {
+  position: relative;
+  overflow: hidden;
+  padding-top: 4px;
+  background: #0e0b3d;
+  color: rgb(255 255 255 / 0.8);
+}
+.lp .rod .wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 32px;
+  font-size: 14.5px;
+}
+.lp .rod img {
+  height: 28px;
+  margin-right: auto;
+}
+.lp .rod nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+}
+.lp .rod a {
+  color: inherit;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+.lp .rod a:hover {
+  color: #fff;
+}
+.lp .rod p {
+  flex-basis: 100%;
+  font-size: 13px;
+  color: rgb(255 255 255 / 0.56);
+}
+.lp .rod-nome {
+  position: relative;
+  margin: 30px 0 -0.19em;
+  text-align: center;
+  white-space: nowrap;
+  font: 800 min(24.5vw, 380px) / 0.8 var(--fd);
+  letter-spacing: -0.045em;
+  color: transparent;
+  user-select: none;
+  background:
+    radial-gradient(
+      30% 85% at calc(var(--mx, 50) * 1%) calc(var(--my, 30) * 1%),
+      rgb(255 255 255 / 0.6),
+      rgb(255 255 255 / 0) 100%
+    ),
+    linear-gradient(rgb(255 255 255 / 0.17), rgb(255 255 255 / 0.03));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+/* para quem é: qualifica direto (rede Afya) e indireto (as siglas que só o aluno de lá reconhece). O período escolhido fica guardado para o cadastro. */
+/* marca da Afya no título: um pouco maior que as maiúsculas do texto (o traço dela é fino), apoiada na linha de base (a perna do "y" desce) */
+.lp .pq-rede {
+  white-space: nowrap;
+}
+.lp .afya {
+  display: inline-block;
+  height: 0.98em;
+  width: auto;
+  vertical-align: -0.162em;
+  fill: currentColor;
+}
+.lp .pq {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: center;
+}
+.lp .pq-sig {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lp .pq-sig span {
+  padding: 5px 12px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.32);
+  font: 600 13px var(--ft);
+  color: rgb(255 255 255 / 0.92);
+}
+.lp .pq-c {
+  padding: 28px;
+  border-radius: 28px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.05),
+    0 2px 6px rgb(5 10 40 / 0.08),
+    0 40px 70px -28px rgb(5 10 40 / 0.6);
+}
+.lp .pq-c h3 {
+  font: 700 21px/1.2 var(--fd);
+  letter-spacing: -0.01em;
+}
+.lp .pq-per {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin: 16px 0 24px;
+}
+.lp .pq-per button {
+  position: relative;
+  isolation: isolate;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: #f1f3f9;
+  font: 700 16px var(--fd);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    scale 160ms var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.lp .pq-per button:active {
+  scale: 0.94;
+}
+.lp .pq-per button[aria-pressed='true'] {
+  background: var(--blue);
+  color: #fff;
+  box-shadow: 0 8px 16px -8px rgb(37 84 220 / 0.8);
+}
+/* uma onda passa pelos botões até alguém escolher: um véu que só muda de opacidade (animar o fundo repintava os 12 botões) */
+.lp .pq-per:not(.ok) button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: #d5defa;
+  opacity: 0;
+  animation: lp-pq-dica 4.2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 110ms);
+}
+@keyframes lp-pq-dica {
+  7% {
+    opacity: 1;
+  }
+  14% {
+    opacity: 0;
+  }
+}
+.lp .pq-sub {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font: 600 13.5px var(--ft);
+  color: var(--muted);
+}
+.lp .pq-sub b {
+  font: 700 16px var(--fd);
+  color: var(--ink);
+}
+.lp .pq-l {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 22px;
+}
+.lp .pq-l li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+  transition: color 200ms ease;
+}
+.lp .pq-l i {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #e4e8f2;
+  color: #fff;
+  transition:
+    background-color 200ms ease,
+    scale 380ms var(--ease);
+}
+.lp .pq-l i svg {
+  width: 13px;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+.lp .pq-l em {
+  margin-left: auto;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #f1f3f9;
+  font: 600 12.5px var(--ft);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.lp .pq-l .tem i {
+  background: var(--good);
+  scale: 1.08;
+}
+.lp .pq-l .tem i svg {
+  opacity: 1;
+}
+.lp .pq-l .tem em {
+  background: rgb(14 159 110 / 0.12);
+  color: #0a7a54;
+}
+.lp .pq-l .nao {
+  color: var(--muted);
+}
+.lp .pq-c .btn {
+  width: 100%;
+  justify-content: center;
+}
+/* dores: só texto, na voz do aluno, direto no fundo. Cada frase acende ao chegar na tela: o marca-texto risca o ponto da dor e a saída aparece embaixo. */
+.lp .dr {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(40px, 7vw, 110px);
+  max-width: 1060px;
+  margin: 0 auto;
+}
+.lp .dr-col {
+  display: grid;
+  gap: 60px;
+  align-content: start;
+}
+.lp .dr-col + .dr-col {
+  padding-top: 104px;
+}
+.lp .dor {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+}
+.lp .dor p {
+  font: 700 clamp(26px, 2.7vw, 38px) / 1.16 var(--fd);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  /* acende por opacidade (compositor); trocar a cor repintava o texto grande a cada quadro */
+  color: #fff;
+  opacity: 0.4;
+  transition: opacity 600ms ease;
+}
+.lp .dor.g p {
+  font-size: clamp(30px, 3.3vw, 46px);
+}
+.lp .dor mark {
+  color: inherit;
+  border-radius: 6px;
+  padding: 0 0.12em;
+  margin: 0 -0.12em;
+  background: linear-gradient(#ffe27a, #ffe27a) left / 0% 100% no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition:
+    background-size 700ms var(--ease) 250ms,
+    color 300ms ease 420ms;
+}
+.lp .dor.on p {
+  opacity: 1;
+}
+.lp .dor.on mark {
+  background-size: 100% 100%;
+  color: var(--ink);
+}
+.lp .dor span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font: 600 15.5px var(--ft);
+  color: rgb(255 255 255 / 0.9);
+  opacity: 0;
+  translate: 0 8px;
+  transition:
+    opacity 500ms ease 750ms,
+    translate 600ms var(--ease) 750ms;
+}
+.lp .dor.on span {
+  opacity: 1;
+  translate: 0 0;
+}
+.lp .dor span svg {
+  width: 16px;
+  transition: translate 200ms var(--ease);
+}
+.lp a.dor:hover span svg {
+  translate: 5px 0;
+}
+.lp .dr-fim {
+  grid-column: 1 / -1;
+  margin-top: 64px;
+  text-align: center;
+}
+.lp .dr-fim p {
+  font-size: clamp(32px, 3.6vw, 52px);
+  font-weight: 800;
+}
+.lp .dr-img {
+  position: relative;
+  width: 250px;
+  margin: -24px 0 0 auto;
+  opacity: 0.9;
+}
+/* relatos: faixa do tamanho da de números, só texto. Os dois relatos são os da landing atual, sem retoque. */
+.lp .rel {
+  padding: 40px 0 56px;
+}
+.lp .rel ul {
+  list-style: none;
+  padding: 0;
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.lp .rel li {
+  padding: 4px 44px;
+  border-left: 1px solid rgb(255 255 255 / 0.22);
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  transition:
+    opacity 600ms ease,
+    translate 700ms var(--ease);
+}
+.lp .rel li:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+.lp .rel li + li {
+  transition-delay: 100ms;
+}
+.lp .rel blockquote {
+  margin: 0;
+  font: 600 21px/1.36 var(--fd);
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.lp .rel cite {
+  font: 500 14px var(--ft);
+  font-style: normal;
+  color: rgb(255 255 255 / 0.78);
+}
+/* dúvidas: título fixo à esquerda com a Aurora, que "lê" quando uma pergunta abre; à direita, a lista direto no fundo */
+.lp .fq {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+.lp .fq-t {
+  position: sticky;
+  top: 96px;
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+.lp .fq-au {
+  --s: 76px;
+  --m: #fff;
+  --o: #3a1fa8;
+  line-height: 0;
+}
+.lp .fq-i {
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+}
+.lp .fq-x {
+  display: none;
+}
+.lp .fq.todas .fq-x {
+  display: block;
+}
+.lp .fq-i > button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: 600 19px/1.3 var(--fd);
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.lp .fq-i > button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.lp .fq-i i {
+  flex: none;
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.4);
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    rotate 420ms var(--ease);
+}
+.lp .fq-i i::before,
+.lp .fq-i i::after {
+  content: '';
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  top: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.lp .fq-i i::after {
+  rotate: 90deg;
+  transition:
+    rotate 420ms var(--ease),
+    opacity 200ms ease;
+}
+.lp .fq-i.on i {
+  background: #fff;
+  color: var(--blue-deep);
+  rotate: 180deg;
+}
+.lp .fq-i.on i::after {
+  rotate: 0deg;
+  opacity: 0;
+}
+.lp .fq-r {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 420ms var(--ease);
+}
+.lp .fq-i.on .fq-r {
+  grid-template-rows: 1fr;
+}
+.lp .fq-r > div {
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0s 420ms;
+}
+.lp .fq-i.on .fq-r > div {
+  visibility: visible;
+  transition-delay: 0s;
+}
+/* fechada, a resposta some também para leitor de tela */
+.lp .fq-r p {
+  max-width: 62ch;
+  padding: 0 44px 24px 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.84);
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+.lp .fq-i.on .fq-r p {
+  opacity: 1;
+  transition-delay: 120ms;
+}
+.lp .fq-mais {
+  padding-top: 22px;
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+}
+
+/* para quem é: trocar de período recria as linhas (ver o template) e cada uma sobe em sequência */
+.lp .pq-l li {
+  animation: lp-pq-entra 360ms var(--ease) backwards;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+@keyframes lp-pq-entra {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}

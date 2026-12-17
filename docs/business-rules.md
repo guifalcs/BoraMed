@@ -518,7 +518,7 @@ dela e mantém o contrato antigo (NULL para quem não paga).
   Quando o mensal de um tier custa por mês o mesmo que o semestral, o
   semestral some com a âncora e o "Economize" (seria falso contra o mensal).
   O badge do toggle usa o maior desconto entre os tiers. A landing não lê a
-  coluna: promoção nela é `promoLabel`/`anchorPrice` em `pricingPlans` + JSON-LD.
+  coluna: promoção nela é o campo `de` de `PRECOS_LANDING` + JSON-LD.
   Histórico: reta final de 2026.2, Avançado Mensal a R$ 49,90 de 25/11 a
   02/12/2026 (migrations 20261125120000 e 20261202120000). Sem promoção ativa.
 
@@ -526,10 +526,10 @@ dela e mantém o contrato antigo (NULL para quem não paga).
   As colunas `mp_preapproval_plan_id`/`mp_init_point` são legadas (redirect) e
   não são usadas em compras novas.
 
-  > A landing (`(marketing)/landing/landing.component.ts`) ainda repete esses
-  > preços em constantes, com `TODO(integração)` para passar a ler
-  > `listarPlanos()`. Ao mexer em preço, alterar os dois lugares até o TODO ser
-  > resolvido — e checar produção primeiro: preço muda por `UPDATE`, sem
+  > A landing repete esses preços em constantes (`PRECOS_LANDING` em
+  > `(marketing)/landing/landing-planos.component.ts`, mais o JSON-LD em
+  > `landing.component.ts`), porque é prerenderizada e não lê `listarPlanos()`.
+  > Ao mexer em preço, alterar os dois lugares — e checar produção primeiro: preço muda por `UPDATE`, sem
   > migration, então o histórico de commits não é fonte confiável do valor
   > atual.
 * **Estados da assinatura** (espelham o Mercado Pago): `pending` →

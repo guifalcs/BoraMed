@@ -1,0 +1,136 @@
+<section class="sec" id="planos">
+  <div class="wrap">
+    <div class="tq-top">
+      <h2 class="t2">Comece grátis. Assine quando fizer sentido.</h2>
+      <p class="l2" style="max-width: 48ch">
+        Três simulados sem pagar e sem cartão. Os planos são pagamento único: não renovam sozinhos.
+      </p>
+      <div
+        class="seg"
+        role="group"
+        aria-label="Ciclo de pagamento"
+        [style.--em]="ciclo() === 'mensal' ? 0 : 1"
+      >
+        <button
+          type="button"
+          [attr.aria-pressed]="ciclo() === 'mensal'"
+          (click)="mudaCiclo('mensal')"
+        >
+          Mensal
+        </button>
+        <button
+          type="button"
+          [attr.aria-pressed]="ciclo() === 'semestral'"
+          (click)="mudaCiclo('semestral')"
+        >
+          Semestral<small>até −42%</small>
+        </button>
+      </div>
+    </div>
+
+    <div class="pt" data-r [attr.data-plano]="plano()">
+      <div class="pt-dest"></div>
+      <div class="seg pt-planos" role="group" aria-label="Plano" [style.--em]="indicePlano()">
+        @for (c of colunas; track c.id) {
+          <button type="button" [attr.aria-pressed]="c.id === plano()" (click)="mudaPlano(c.id)">
+            {{ c.nome }}
+          </button>
+        }
+      </div>
+      <table>
+        <colgroup>
+          <col />
+          <col />
+          <col />
+          <col />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>O que cada plano inclui</th>
+            @for (c of colunas; track c.id) {
+              @let preco = precos()[c.id];
+              <th scope="col" [attr.data-c]="c.id" [class.av]="c.id === 'avancado'">
+                <div class="pt-nome">
+                  {{ c.nome }}
+                  @if (c.id === 'avancado') {
+                    <span class="pt-tag">Recomendado</span>
+                  }
+                </div>
+                <p class="pt-sub">{{ c.sub }}</p>
+                <div>
+                  <div #valor class="pt-preco">
+                    @if (preco.de) {
+                      <s><span class="so-leitor">de </span>{{ preco.de }}</s>
+                    }
+                    R$ {{ preco.valor }}
+                    @if (preco.valor !== '0') {
+                      <small>/mês</small>
+                    }
+                  </div>
+                  <p class="pt-obs">{{ preco.obs }}</p>
+                </div>
+                <a
+                  class="btn"
+                  [class.c]="c.id === 'gratis'"
+                  [class.w]="c.id === 'avancado'"
+                  routerLink="/cadastro"
+                  >{{ c.cta }}</a
+                >
+              </th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (l of linhas; track l.nome; let k = $index) {
+            <tr [style.--k]="k">
+              <th scope="row">
+                {{ l.nome }}
+                @if (l.detalhe) {
+                  <small>{{ l.detalhe }}</small>
+                }
+              </th>
+              @for (c of colunas; track c.id) {
+                @let celula = l[c.id];
+                <td [attr.data-c]="c.id" [class.av]="c.id === 'avancado'">
+                  @if (celula === true) {
+                    <span class="ck"
+                      ><svg
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.4"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M3.5 8.5l3 3 6-7" /></svg
+                      ><span class="so-leitor">Incluído</span></span
+                    >
+                  } @else if (celula === false) {
+                    <span class="nao"></span><span class="so-leitor">Não incluído</span>
+                  } @else {
+                    {{ celula }}
+                  }
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <ul class="gar">
+      <li data-r>
+        <b>Garantia de 7 dias</b>
+        <p>Não gostou? Devolvemos 100% do valor, sem perguntas.</p>
+      </li>
+      <li data-r style="--i: 1">
+        <b>Pix, boleto ou cartão em até 6x</b>
+        <p>Você paga dentro da plataforma, em campos seguros do Mercado Pago.</p>
+      </li>
+      <li data-r style="--i: 2">
+        <b>Comunidade no WhatsApp</b>
+        <p>Toda assinatura dá acesso ao grupo do BoraMed: dúvidas, materiais e networking.</p>
+      </li>
+    </ul>
+  </div>
+</section>

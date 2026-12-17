@@ -169,9 +169,9 @@ publicado**.
 * Colagem: com numeração no texto ("1-A 2-B"), o número define a posição e palavras
   soltas ("da", "e") são ignoradas; sem numeração, vale a sequência corrida. Teto de
   200 questões.
-* Landing: seção `#gabaritos` (`landing-gabaritos.component`), selo no hero,
-  item no menu, no plano Grátis, no FAQ e no rodapé. Os gabaritos recentes carregam
-  só no browser, porque a landing é prerenderizada.
+* Landing: seção `#gabaritos` (no template do shell, `landing.component.html`),
+  item no menu, linha na tabela de planos, dor "esperar dias pelo gabarito", dúvida
+  e rodapé. A seção é uma prévia estática; a lista real fica em `/gabaritos`.
 * E-mail: modo `gabarito` da edge function `enviar-campanha-email`. O texto fixo
   está em `_shared/gabarito-email.ts` e o público vem de
   `email_publico_gabarito(id, 50)`, só `service_role`. A trava é de uma campanha

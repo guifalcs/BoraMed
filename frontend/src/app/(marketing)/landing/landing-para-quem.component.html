@@ -1,0 +1,76 @@
+<section class="sec" id="para-quem">
+  <div class="wrap pq">
+    <div class="gcopy">
+      <h2 class="t2">
+        Feito para quem faz medicina na
+        <!-- a marca no lugar da palavra, em branco: o magenta original some no fundo roxo -->
+        <span class="pq-rede"
+          >rede
+          <svg class="afya" viewBox="44.76 44.43 1056.77 443.59" role="img" aria-label="Afya">
+            <path
+              d="M346.05 44.43c-16.88 0-27.38 6.94-37.24 20.01-66.08 87.61-264.05 350.2-264.05 350.2h51.85c30.28 0 50.79-11.4 87.56-37.49 30.53-21.66 66.57-49.62 97.08-68.74 40.36-25.3 67.97-31.32 83-8.54 42.19 63.93 46.87 76.96 72.96 76.96h38.91l-95.61-332.4zm15.89 225.9c-24.85-13.47-56.13-5.95-93.63 12.61-37.73 18.68-81.79 48.57-131.9 79.53L346.05 85.01l68.11 239.48c-20.7-23.49-38.85-46.91-52.22-54.16M645.67 149.49h-65.04s2.49-17.09 3.34-22.79c2.2-14.82 6.76-25.75 13.62-32.8 6.85-7.04 17.88-10.56 33.08-10.56h24.46l19.56-38.91h-41.24c-29.65 0-51.89 6.39-66.71 19.18-14.83 12.79-24.09 34.03-28.35 63.65-.8 5.56-3.34 22.24-3.34 22.24h-38.91l-5.56 36.13h40.02l-26.68 191.22h45.03l26.68-191.22h65.04l5-36.13ZM872.47 149.49c-11.1 0-21.51 6.67-26.68 17.79l-85.05 175.1-46.14-192.89h-45.58l57.26 225.69c1.48 5.56 2.22 11.3 2.22 17.23 0 9.63-1.76 18.8-7.5 27.52-5.75 8.7-13.81 16.3-24.18 21.68-10.38 5.37-23.35 7.5-36.69 7.5h-20.82l-20.06 38.91h41.99c22.24 0 39.65-2.88 52.25-8.62 12.59-5.75 22.97-14.27 31.13-25.57 8.15-11.31 18.31-29.02 30.57-53.09 32.02-62.86 128.41-251.26 128.41-251.26h-31.13ZM1018.7 149.49h-77.27l-17.23 36.13h87.27c15.56 0 26.96 2.88 34.19 8.62 7.23 5.75 10.84 15.48 10.84 29.18 0 2.22-.75 11.03-1.26 14.45h-80.58c-23.72 0-43.27 5-58.65 15.01s-24.55 26.13-27.52 48.36c-.75 5.93-1.11 10.01-1.11 12.23 0 20.39 6.85 37.06 20.57 50.03 13.71 12.98 31.31 19.46 52.81 19.46 29.27 0 58.31-13.71 82.4-41.14 0 0 .01-.02.02-.02l1.65 35.04h36.13s13.32-95.91 17.79-128.08c1.12-8.09 2.78-19.9 2.78-30.35 0-45.95-27.61-68.93-82.83-68.93Zm-13.47 185.94c-12.98 6.11-24.83 9.17-35.58 9.17s-19.37-2.87-26.96-8.62q-11.4-8.61-11.4-24.18c0-13.34 3.98-22.97 11.95-28.91 7.96-5.92 18.25-8.89 30.85-8.89h76.29l-5 36.13c-12.23 10.75-27.19 19.18-40.15 25.29Z"
+            />
+          </svg>
+        </span>
+      </h2>
+      <p class="l2">
+        Questões autorais no formato e no nível das provas que você faz, da N1 à avaliação nacional,
+        organizadas por período.
+      </p>
+      <div class="pq-sig" role="group" aria-label="Eixos e provas que o BoraMed cobre">
+        <span>SOI</span><span>HAM</span><span>IESC</span><span>MCM</span><span>N1</span
+        ><span>N2</span><span>Avaliação nacional</span>
+      </div>
+      <p class="nota-pe">Plataforma independente, sem vínculo com a Afya.</p>
+    </div>
+
+    <div class="pq-c" data-r>
+      <h3>Em que período você está?</h3>
+      <div class="pq-per" [class.ok]="periodo() !== null" role="group" aria-label="Seu período">
+        @for (p of periodos; track p) {
+          <button
+            type="button"
+            [style.--i]="p - 1"
+            [attr.aria-pressed]="p === periodo()"
+            (click)="escolhe(p)"
+          >
+            {{ p }}º
+          </button>
+        }
+      </div>
+      <div class="pq-sub" aria-live="polite">
+        @if (periodo(); as p) {
+          <b>No {{ p }}º período</b><span>{{ prontos() }} de {{ linhas().length }} prontos</span>
+        } @else {
+          <b>O que já está pronto</b><span>por período</span>
+        }
+      </div>
+      <ul class="pq-l">
+        <!-- A chave leva o período: trocar de período recria as linhas e a entrada (CSS) toca de novo. -->
+        @for (l of linhas(); track l.nome + periodo(); let i = $index) {
+          <li [class.tem]="l.tem === true" [class.nao]="l.tem === false" [style.--i]="i">
+            <i
+              ><svg
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3.5 8.5l3 3 6-7" /></svg
+            ></i>
+            {{ l.nome }}<em>{{ l.rotulo }}</em>
+          </li>
+        }
+      </ul>
+      <a class="btn" routerLink="/cadastro">
+        @if (periodo(); as p) {
+          Criar conta grátis no {{ p }}º período
+        } @else {
+          Criar conta grátis
+        }
+      </a>
+    </div>
+  </div>
+</section>

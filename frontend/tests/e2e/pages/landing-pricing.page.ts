@@ -1,26 +1,35 @@
 import { type Page, type Locator } from '@playwright/test';
 
+type Plano = 'gratis' | 'essencial' | 'avancado';
+
 /** Page object da seção #planos da landing (marketing, sem autenticação). */
 export class LandingPricingPage {
   readonly section: Locator;
   readonly toggleMensal: Locator;
   readonly toggleSemestral: Locator;
-  readonly cards: Locator;
-  readonly headingGratis: Locator;
-  readonly headingEssencial: Locator;
-  readonly headingAvancado: Locator;
+  /** Cabeçalhos das colunas da tabela: um por plano (Grátis, Essencial, Avançado). */
+  readonly colunas: Locator;
   readonly featuredFlag: Locator;
 
   constructor(private readonly page: Page) {
     this.section = page.locator('#planos');
-    this.toggleMensal = this.section.getByRole('radio', { name: 'Mensal' });
-    this.toggleSemestral = this.section.getByRole('radio', { name: /Semestral/ });
-    this.cards = this.section.locator('.pricing-card');
-    // `exact` + level 3: o <h2> da seção ("Comece grátis…") também casaria.
-    this.headingGratis = this.section.getByRole('heading', { name: 'Grátis', exact: true, level: 3 });
-    this.headingEssencial = this.section.getByRole('heading', { name: 'Essencial' });
-    this.headingAvancado = this.section.getByRole('heading', { name: 'Avançado' });
+    const ciclo = this.section.getByRole('group', { name: 'Ciclo de pagamento' });
+    this.toggleMensal = ciclo.getByRole('button', { name: 'Mensal' });
+    this.toggleSemestral = ciclo.getByRole('button', { name: /Semestral/ });
+    this.colunas = this.section.locator('thead th[data-c]');
     this.featuredFlag = this.section.getByText('Recomendado');
+  }
+
+  coluna(plano: Plano): Locator {
+    return this.section.locator(`thead th[data-c="${plano}"]`);
+  }
+
+  /** Célula de um plano na linha cujo título começa com `linha`. */
+  celula(linha: string, plano: Plano): Locator {
+    return this.section
+      .locator('tbody tr')
+      .filter({ has: this.page.locator('th', { hasText: linha }) })
+      .locator(`td[data-c="${plano}"]`);
   }
 
   async goto(): Promise<void> {

@@ -1,8 +1,7 @@
 // Grava a landing rolando do topo ao fim, com movimento completo, em desktop e
-// celular, e salva quadros-chave do ato preso ("Como funciona").
+// celular, e salva um quadro de cada seção.
 //
-// Existe porque o movimento da landing é dirigido por rolagem e não aparece em
-// print estático, e porque máquina com as animações do sistema desligadas
+// Existe porque o movimento da landing não aparece em print estático, e porque máquina com as animações do sistema desligadas
 // reporta "reduzir movimento": o headless daqui força `no-preference`.
 //
 //   ng serve                                     # em outro terminal
@@ -23,9 +22,6 @@ const viewports = [
   { nome: 'celular', width: 390, height: 844, mobile: true },
 ];
 
-/** Pontos do ato preso (0 a 1) que valem um quadro: prova, correção, voo, diagnóstico, evolução. */
-const QUADROS_DO_PICO = [0.12, 0.3, 0.47, 0.6, 0.73, 0.97];
-
 const browser = await chromium.launch();
 
 for (const viewport of viewports) {
@@ -43,8 +39,7 @@ for (const viewport of viewports) {
   });
   const page = await context.newPage();
   await page.goto(baseURL, { waitUntil: 'networkidle' });
-  await page.waitForSelector('html.sc-ready');
-  // Entrada da hero: grifo, alternativa marcada, diagnóstico e barras.
+  // Entrada da hero: janela, cartões e gravuras.
   await page.waitForTimeout(3000);
 
   // Rolagem contínua, um passo por quadro, para o vídeo mostrar o que a mão faz.
@@ -62,16 +57,17 @@ for (const viewport of viewports) {
   );
   await page.waitForTimeout(1500);
 
-  // Quadros-chave do pico, fora do vídeo de rolagem contínua.
-  for (const [indice, progresso] of QUADROS_DO_PICO.entries()) {
-    await page.evaluate((p) => {
-      const ato = document.querySelector('#como-funciona');
-      if (!ato) return;
-      const topo = ato.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({ top: topo + (ato.offsetHeight - window.innerHeight) * p, behavior: 'instant' });
-    }, progresso);
-    await page.waitForTimeout(500);
-    await page.screenshot({ path: `${pasta}pico-${indice + 1}.png` });
+  // Um quadro por seção, fora do vídeo de rolagem contínua.
+  const secoes = await page.evaluate(() =>
+    [...document.querySelectorAll('.lp section[id], .lp footer')].map((s) => s.id || 'rodape'),
+  );
+  for (const id of secoes) {
+    await page.evaluate((id) => {
+      const alvo = document.querySelector(id === 'rodape' ? '.lp footer' : `#${id}`);
+      window.scrollTo({ top: alvo.getBoundingClientRect().top + window.scrollY, behavior: 'instant' });
+    }, id);
+    await page.waitForTimeout(900);
+    await page.screenshot({ path: `${pasta}${id}.png` });
   }
 
   await context.close();

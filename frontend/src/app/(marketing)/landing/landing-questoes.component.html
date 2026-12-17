@@ -1,0 +1,84 @@
+<section class="sec cz-sec" id="questoes">
+  <div class="cz-ceu a" data-p="0.05" data-d="6"></div>
+  <div class="cz-ceu b" data-p="-0.07" data-d="-12"></div>
+  <i class="cz-cadente"></i>
+  <div class="wrap">
+    <div class="tq-top">
+      <h2 class="t2">Mais de 7.000 questões autorais.</h2>
+      <p class="l2">No formato e no nível das provas que você faz.</p>
+    </div>
+
+    <div #palco class="cz">
+      <svg class="cz-l" aria-hidden="true">
+        @for (l of linhas(); track l.d) {
+          <path [class.raio]="l.raio" [class.on]="l.tipo === ativo()" [attr.d]="l.d" />
+        }
+      </svg>
+      <i #pulso class="cz-pulso"></i>
+      <div #centro class="cz-c" aria-hidden="true">
+        <i></i><i></i>
+        <svg viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="cz-seta" x1="0" y1="1" x2="1" y2="0">
+              <stop stop-color="#2554DC" />
+              <stop offset="1" stop-color="#6427D9" />
+            </linearGradient>
+            <clipPath id="cz-cruz">
+              <rect x="31" y="3" width="38" height="94" rx="14" />
+              <rect x="3" y="31" width="94" height="38" rx="14" />
+            </clipPath>
+          </defs>
+          <rect width="100" height="100" fill="#fff" clip-path="url(#cz-cruz)" />
+          <path
+            d="M35,67 L63,39 M63,39 L63,53 M63,39 L49,39"
+            stroke="url(#cz-seta)"
+            stroke-width="9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          />
+        </svg>
+      </div>
+
+      @for (t of tipos; track t.id; let i = $index) {
+        <button
+          type="button"
+          class="cz-n"
+          [class.on]="t.id === ativo()"
+          [attr.data-m]="t.id"
+          [attr.aria-pressed]="t.id === ativo()"
+          [style.--i]="i"
+          [style.--x]="t.x + '%'"
+          [style.--y]="t.y + '%'"
+          [style.--xm]="t.xm + '%'"
+          [style.--ym]="t.ym + '%'"
+          [style.--g]="'url(/landing-page/gravura-' + t.gravura + '.webp)'"
+          (click)="clica(t.id)"
+          (pointerenter)="passa($event, t.id)"
+          (focus)="foca($event, t.id)"
+        >
+          <span class="d"></span><b>{{ t.numero }}</b
+          ><small>{{ t.nome }}</small>
+          <span class="so-leitor">{{ t.titulo }}. {{ t.texto }}</span>
+        </button>
+        @for (c of t.chips; track c.texto; let k = $index) {
+          <span
+            class="cz-s"
+            [class.on]="t.id === ativo()"
+            [attr.data-m]="t.id"
+            aria-hidden="true"
+            [style.--i]="i * 3 + k"
+            [style.--x]="c.x + '%'"
+            [style.--y]="c.y + '%'"
+            >{{ c.texto }}</span
+          >
+        }
+      }
+    </div>
+
+    <div #legenda class="cz-txt" aria-hidden="true">
+      <h3>{{ atual().titulo }}</h3>
+      <p>{{ atual().texto }}</p>
+    </div>
+  </div>
+</section>

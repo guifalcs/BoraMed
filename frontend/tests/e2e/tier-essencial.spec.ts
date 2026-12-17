@@ -149,25 +149,31 @@ test.describe('Landing — seção de planos (sem autenticação)', () => {
     const pricing = new LandingPricingPage(page);
     await pricing.goto();
 
-    await expect(pricing.toggleSemestral).toHaveAttribute('aria-checked', 'true', { timeout: 10_000 });
-    await expect(pricing.headingGratis).toBeVisible();
-    await expect(pricing.headingEssencial).toBeVisible();
-    await expect(pricing.headingAvancado).toBeVisible();
+    await expect(pricing.toggleSemestral).toHaveAttribute('aria-pressed', 'true', { timeout: 10_000 });
+    await expect(pricing.colunas).toHaveCount(3);
+    await expect(pricing.coluna('gratis')).toContainText('Grátis');
+    await expect(pricing.coluna('essencial')).toContainText('Essencial');
+    await expect(pricing.coluna('avancado')).toContainText('Avançado');
     await expect(pricing.featuredFlag).toBeVisible();
-    // O card gratuito fica fora do toggle (não tem ciclo), daí 3 e não 2.
-    await expect(pricing.cards).toHaveCount(3);
+    await expect(pricing.coluna('avancado')).toContainText('49,90');
+
+    // O ciclo troca o preço anunciado; o Grátis não tem ciclo.
+    await pricing.toggleMensal.click();
+    await expect(pricing.coluna('avancado')).toContainText('69,90');
+    await expect(pricing.coluna('essencial')).toContainText('23,90');
+    await expect(pricing.coluna('gratis')).toContainText('R$ 0');
   });
 
-  test('o card gratuito anuncia o teto e o que fica de fora', async ({ page }) => {
+  test('a coluna do plano grátis anuncia o teto e o que fica de fora', async ({ page }) => {
     const pricing = new LandingPricingPage(page);
     await pricing.goto();
 
-    await expect(pricing.headingGratis).toBeVisible({ timeout: 10_000 });
-    const cardGratis = pricing.cards.filter({ hasText: 'Grátis' }).first();
+    await expect(pricing.coluna('gratis')).toContainText('Sem cartão', { timeout: 10_000 });
     // Desde 20260908120000 o teto de 3 é anunciado quebrado: 2 prontos + 1 montado.
-    await expect(cardGratis).toContainText('2 treinos no modelo das avaliações nacionais');
-    await expect(cardGratis).toContainText('1 simulado montado por você');
-    await expect(cardGratis).toContainText('Sem cartão de crédito');
+    await expect(pricing.celula('Treinos nacionais', 'gratis')).toHaveText('2 treinos');
+    await expect(pricing.celula('Montar simulados', 'gratis')).toHaveText('1 simulado');
+    await expect(pricing.celula('Caderno de Erros', 'gratis')).toContainText('Não incluído');
+    await expect(pricing.celula('Montar simulados', 'essencial')).toContainText('Não incluído');
   });
 });
 

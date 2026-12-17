@@ -1,0 +1,658 @@
+/* aurora: uma demo que roda sozinha, como um vídeo. A resposta é digitada, enviada, e a Aurora (a Bolha, espiando por cima da janela) lê, grifa e dá a nota. */
+.lp .ad {
+  position: relative;
+  max-width: 1000px;
+  margin: 96px auto 0;
+}
+.lp .ad-aur {
+  position: absolute;
+  z-index: 0;
+  right: 64px;
+  top: -88px;
+  --s: 132px;
+  --m: #fff;
+  --o: #3a1fa8;
+  animation: lp-ad-espia 4.6s ease-in-out infinite alternate;
+}
+@keyframes lp-ad-espia {
+  from {
+    transform: translateY(8px) rotate(-3deg);
+  }
+  to {
+    transform: translateY(-4px) rotate(3deg);
+  }
+}
+.lp .ad-fala {
+  position: absolute;
+  z-index: 2;
+  right: 214px;
+  top: -58px;
+  padding: 9px 16px;
+  border-radius: 14px 14px 4px 14px;
+  background: #fff;
+  color: var(--ink);
+  font: 600 14.5px var(--ft);
+  white-space: nowrap;
+  box-shadow: 0 10px 24px -8px rgb(5 10 40 / 0.5);
+  transition:
+    opacity 200ms ease,
+    scale 300ms var(--ease);
+  transform-origin: right bottom;
+}
+.lp .ad-fala:empty {
+  opacity: 0;
+  scale: 0.9;
+}
+.lp .ad-jan {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #fff;
+  color: var(--ink);
+  text-align: left;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.06),
+    0 2px 6px rgb(5 10 40 / 0.1),
+    0 44px 80px -28px rgb(5 10 40 / 0.65);
+}
+.lp .ad-jan .app-bar span {
+  transform: none;
+}
+.lp .ad-corpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  min-height: 420px;
+}
+.lp .ad-esq {
+  padding: 26px 30px 24px;
+  display: flex;
+  flex-direction: column;
+}
+.lp .ad-esq .stmt {
+  font: 600 19px/1.4 var(--fd);
+}
+.lp .ad-resp {
+  flex: 1;
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  font-size: 16px;
+  line-height: 1.75;
+  box-shadow: inset 0 0 0 1.5px rgb(10 16 51 / 0.14);
+  transition: box-shadow 200ms ease;
+}
+.lp .ad[data-f='digita'] .ad-resp {
+  box-shadow:
+    inset 0 0 0 2px var(--blue),
+    0 0 0 4px rgb(37 84 220 / 0.12);
+}
+.lp .ad[data-f='digita'] .ad-resp p::after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 1px;
+  vertical-align: -0.18em;
+  background: var(--blue);
+  animation: lp-ad-pisca 900ms steps(2) infinite;
+}
+@keyframes lp-ad-pisca {
+  to {
+    opacity: 0;
+  }
+}
+.lp .ad-resp mark {
+  color: inherit;
+  border-radius: 3px;
+  padding: 2px 0;
+  background: linear-gradient(#ffe27a, #ffe27a) left / 0% 100% no-repeat;
+  transition: background-size 560ms var(--ease);
+}
+.lp .ad-resp mark.on {
+  background-size: 100% 100%;
+}
+.lp .ad-falta {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: rgb(229 72 77 / 0.11);
+  color: var(--bad);
+  font: 600 13.5px/1.7 var(--ft);
+  animation: lp-tq-in 300ms var(--ease) both;
+}
+.lp .ad-falta[hidden] {
+  display: none;
+}
+.lp .ad-pe {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.lp .ad-env {
+  transition:
+    transform 140ms var(--ease),
+    background-color 200ms ease;
+}
+.lp .ad-env.aperta {
+  transform: scale(0.95);
+}
+.lp .ad:not([data-f='digita'], [data-f='envia']) .ad-env {
+  background: #c9cfe3;
+}
+.lp .ad-dir {
+  padding: 24px 22px;
+  background: #f6f7fb;
+  border-left: 1px solid var(--line);
+}
+.lp .ad-dir h5 {
+  font: 700 15px var(--fd);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  --s: 24px;
+}
+.lp .ad-nota {
+  margin: 14px 0 8px;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.lp .ad-nota strong {
+  font: 800 68px/1 var(--fd);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.lp .ad-nota small {
+  font: 600 16px var(--ft);
+  color: var(--muted);
+}
+.lp .ad-crit {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.lp .ad-crit li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--muted);
+  transition: color 200ms ease;
+}
+.lp .ad-crit li i {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  box-shadow: inset 0 0 0 1.5px rgb(10 16 51 / 0.18);
+  transition:
+    background-color 200ms ease,
+    box-shadow 200ms ease,
+    scale 320ms var(--ease);
+}
+.lp .ad-crit li i svg {
+  width: 12px;
+  opacity: 0;
+}
+.lp .ad-crit li b {
+  margin-left: auto;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.lp .ad-crit li:is(.ok, .er) {
+  color: var(--ink);
+}
+.lp .ad-crit li:is(.ok, .er) :is(b, svg) {
+  opacity: 1;
+}
+.lp .ad-crit li:is(.ok, .er) i {
+  box-shadow: none;
+  scale: 1.08;
+}
+.lp .ad-crit li.ok i {
+  background: var(--good);
+}
+.lp .ad-crit li.ok b {
+  color: #0a7a54;
+}
+.lp .ad-crit li.er i {
+  background: var(--bad);
+}
+.lp .ad-crit li.er b {
+  color: var(--bad);
+}
+.lp .ad-crit li .nao {
+  display: none;
+}
+.lp .ad-crit li.er .nao {
+  display: block;
+}
+.lp .ad-crit li.er .sim {
+  display: none;
+}
+.lp .ad-cursor {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    translate 850ms cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 220ms ease;
+}
+.lp .ad-cursor svg {
+  display: block;
+  width: 22px;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.3));
+}
+.lp .ad-cursor span {
+  position: absolute;
+  left: 16px;
+  top: 20px;
+  padding: 3px 10px;
+  border-radius: 8px;
+  background: var(--violet);
+  color: #fff;
+  font: 600 12.5px var(--ft);
+  white-space: nowrap;
+}
+.lp .ad-sob {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 40px;
+  text-align: center;
+}
+/* modos: constelação. A noite é uma camada da própria seção (não depende da altura da página); as estrelas só existem onde ela já está escura. */
+.lp .cz-sec::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    rgb(10 8 46 / 0),
+    rgb(10 8 46 / 0.88) 300px,
+    rgb(10 8 46 / 0.88) calc(100% - 260px),
+    rgb(10 8 46 / 0)
+  );
+}
+.lp .cz-ceu {
+  position: absolute;
+  inset: 230px 0 200px;
+  pointer-events: none;
+  animation: lp-cz-cintila 3.4s ease-in-out infinite alternate;
+}
+.lp .cz-ceu.a {
+  background-image:
+    radial-gradient(1.2px 1.2px at 161px 290px, rgb(255 255 255 / 0.93) 50%, transparent 100%),
+    radial-gradient(1.1px 1.1px at 96px 56px, rgb(255 255 255 / 0.83) 50%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 331px 100px, rgb(255 255 255 / 0.75) 50%, transparent 100%),
+    radial-gradient(1px 1px at 284px 368px, rgb(255 255 255 / 0.63) 50%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 34px 320px, rgb(255 255 255 / 0.68) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 352px 276px, rgb(255 255 255 / 0.77) 50%, transparent 100%),
+    radial-gradient(1px 1px at 164px 242px, rgb(255 255 255 / 0.83) 50%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 236px 189px, rgb(255 255 255 / 0.72) 50%, transparent 100%),
+    radial-gradient(1px 1px at 96px 361px, rgb(255 255 255 / 0.91) 50%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 45px 298px, rgb(255 255 255 / 0.72) 50%, transparent 100%),
+    radial-gradient(1px 1px at 257px 179px, rgb(255 255 255 / 0.89) 50%, transparent 100%),
+    radial-gradient(1.1px 1.1px at 151px 315px, rgb(255 255 255 / 0.99) 50%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 64px 266px, rgb(255 255 255 / 0.77) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 179px 81px, rgb(255 255 255 / 0.97) 50%, transparent 100%),
+    radial-gradient(1.1px 1.1px at 219px 24px, rgb(255 255 255 / 0.98) 50%, transparent 100%),
+    radial-gradient(1.1px 1.1px at 43px 289px, rgb(255 255 255 / 0.83) 50%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 164px 178px, rgb(255 255 255 / 0.88) 50%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 308px 258px, rgb(255 255 255 / 0.83) 50%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 237px 39px, rgb(255 255 255 / 0.94) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 142px 246px, rgb(255 255 255 / 0.88) 50%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 37px 35px, rgb(255 255 255 / 0.89) 50%, transparent 100%),
+    radial-gradient(1px 1px at 162px 335px, rgb(255 255 255 / 0.83) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 352px 232px, rgb(255 255 255 / 0.71) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 201px 346px, rgb(255 255 255 / 0.74) 50%, transparent 100%),
+    radial-gradient(1.1px 1.1px at 240px 185px, rgb(255 255 255 / 0.67) 50%, transparent 100%),
+    radial-gradient(1.1px 1.1px at 63px 256px, rgb(255 255 255 / 0.62) 50%, transparent 100%);
+  background-size: 380px 380px;
+}
+.lp .cz-ceu.b {
+  background-image:
+    radial-gradient(2px 2px at 409px 467px, rgb(255 255 255 / 0.86) 50%, transparent 100%),
+    radial-gradient(2.1px 2.1px at 165px 19px, rgb(255 255 255 / 0.93) 50%, transparent 100%),
+    radial-gradient(2.4px 2.4px at 68px 64px, rgb(255 255 255 / 0.61) 50%, transparent 100%),
+    radial-gradient(2px 2px at 251px 34px, rgb(255 255 255 / 0.91) 50%, transparent 100%),
+    radial-gradient(2.1px 2.1px at 338px 455px, rgb(255 255 255 / 0.84) 50%, transparent 100%),
+    radial-gradient(2.1px 2.1px at 204px 535px, rgb(255 255 255 / 0.69) 50%, transparent 100%),
+    radial-gradient(1.8px 1.8px at 305px 515px, rgb(255 255 255 / 0.6) 50%, transparent 100%),
+    radial-gradient(2.1px 2.1px at 91px 472px, rgb(255 255 255 / 0.86) 50%, transparent 100%),
+    radial-gradient(2.2px 2.2px at 420px 89px, rgb(255 255 255 / 0.88) 50%, transparent 100%),
+    radial-gradient(2.3px 2.3px at 326px 239px, rgb(255 255 255 / 0.81) 50%, transparent 100%),
+    radial-gradient(1.7px 1.7px at 34px 75px, rgb(255 255 255 / 0.83) 50%, transparent 100%),
+    radial-gradient(1.9px 1.9px at 114px 414px, rgb(255 255 255 / 0.64) 50%, transparent 100%),
+    radial-gradient(1.7px 1.7px at 301px 399px, rgb(255 255 255 / 0.63) 50%, transparent 100%),
+    radial-gradient(2.3px 2.3px at 21px 4px, rgb(255 255 255 / 0.69) 50%, transparent 100%),
+    radial-gradient(2.2px 2.2px at 57px 485px, rgb(255 255 255 / 0.75) 50%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 410px 433px, rgb(255 255 255 / 0.63) 50%, transparent 100%);
+  background-size: 560px 560px;
+  animation-duration: 5.2s;
+  animation-delay: -2s;
+}
+@keyframes lp-cz-cintila {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.lp .cz-cadente {
+  position: absolute;
+  left: 56%;
+  top: 250px;
+  width: 130px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #fff);
+  rotate: 16deg;
+  opacity: 0;
+  pointer-events: none;
+  animation: lp-cz-cadente 11s ease-in 3s infinite;
+}
+@keyframes lp-cz-cadente {
+  0%,
+  91% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  93% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(560px);
+  }
+}
+.lp .cz {
+  position: relative;
+  height: 620px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.lp .cz-l {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  transition: opacity 900ms ease 500ms;
+}
+.lp .cz-l path {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.2);
+  stroke-width: 1.4;
+  stroke-dasharray: 1 7;
+  stroke-linecap: round;
+  transition: stroke 300ms ease;
+}
+.lp .cz-l .raio {
+  stroke: rgb(255 255 255 / 0.34);
+  stroke-width: 1.8;
+  stroke-dasharray: 1 8;
+  animation: lp-cz-flui 1.5s linear infinite;
+}
+.lp .cz-l path.on {
+  stroke: rgb(255 255 255 / 0.6);
+}
+.lp .cz-l .raio.on {
+  stroke: #fff;
+  stroke-width: 2.4;
+  animation-duration: 0.7s;
+}
+@keyframes lp-cz-flui {
+  to {
+    stroke-dashoffset: -9;
+  }
+}
+/* os pontos correm do modo para a marca */
+.lp .cz-pulso {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 16px 5px rgb(130 160 255 / 0.9);
+  offset-rotate: 0deg;
+  opacity: 0;
+  pointer-events: none;
+}
+.lp .cz-c {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 38%;
+  width: 128px;
+  height: 128px;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+}
+.lp .cz-c::before {
+  content: '';
+  position: absolute;
+  inset: -110px;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(96 120 255 / 0.6),
+    rgb(100 39 217 / 0.28) 46%,
+    rgb(100 39 217 / 0)
+  );
+  animation: lp-cz-halo 3.2s ease-in-out infinite alternate;
+}
+@keyframes lp-cz-halo {
+  from {
+    transform: scale(0.86);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+.lp .cz-c i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.5);
+  animation: lp-cz-onda 3.6s ease-out infinite;
+}
+.lp .cz-c i + i {
+  animation-delay: -1.8s;
+}
+@keyframes lp-cz-onda {
+  from {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+.lp .cz-c svg {
+  position: relative;
+  width: 78%;
+  filter: drop-shadow(0 0 18px rgb(150 170 255 / 0.95));
+}
+.lp .cz-n {
+  position: absolute;
+  z-index: 1;
+  left: var(--x);
+  top: var(--y);
+  translate: -50% -50%;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  animation: lp-cz-boia 7s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -1.7s);
+  transition:
+    opacity 500ms ease calc(var(--i) * 110ms + 150ms),
+    scale 700ms var(--ease) calc(var(--i) * 110ms + 150ms);
+}
+.lp .cz-n .d {
+  position: relative;
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  background: #18135a;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.22),
+    0 16px 30px -12px rgb(0 0 0 / 0.7);
+  transition:
+    scale 420ms var(--ease),
+    background-color 300ms ease,
+    box-shadow 300ms ease;
+}
+.lp .cz-n .d::after {
+  content: '';
+  position: absolute;
+  inset: 14%;
+  background: #fff;
+  mask: var(--g) center / contain no-repeat;
+  mask-mode: luminance;
+  opacity: 0.86;
+  transition: opacity 300ms ease;
+}
+.lp .cz-n b {
+  font: 800 26px/1 var(--fd);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: rgb(255 255 255 / 0.86);
+  transition: color 300ms ease;
+}
+.lp .cz-n small {
+  margin-top: -6px;
+  font: 600 14px var(--ft);
+  color: rgb(255 255 255 / 0.7);
+}
+.lp .cz-n[aria-pressed='true'] .d {
+  scale: 1.12;
+  background: #2a2194;
+  box-shadow:
+    inset 0 0 0 1.5px #fff,
+    0 0 0 7px rgb(255 255 255 / 0.08),
+    0 0 46px rgb(110 135 255 / 0.75);
+}
+.lp .cz-n[aria-pressed='true'] .d::after {
+  opacity: 1;
+}
+.lp .cz-n[aria-pressed='true'] b {
+  color: #fff;
+}
+.lp .cz-n:focus-visible {
+  outline: none;
+}
+.lp .cz-n:focus-visible .d {
+  outline: 2px solid #fff;
+  outline-offset: 5px;
+}
+.lp .cz-n:active .d {
+  scale: 1.04;
+}
+.lp .cz-s {
+  position: absolute;
+  z-index: 1;
+  left: var(--x);
+  top: var(--y);
+  translate: -50% -50%;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: #17125a;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
+  font: 500 13px var(--ft);
+  color: rgb(255 255 255 / 0.66);
+  white-space: nowrap;
+  animation: lp-cz-boia 6s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.9s);
+  transition:
+    opacity 500ms ease calc(var(--i) * 50ms + 500ms),
+    scale 600ms var(--ease) calc(var(--i) * 50ms + 500ms),
+    color 300ms ease,
+    box-shadow 300ms ease;
+}
+.lp .cz-s.on {
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.55);
+}
+@keyframes lp-cz-boia {
+  from {
+    transform: translateY(-3px);
+  }
+  to {
+    transform: translateY(3px);
+  }
+}
+.lp .cz-sec:not(.vis) :is(.cz-n, .cz-s) {
+  opacity: 0;
+  scale: 0.6;
+}
+.lp .cz-sec:not(.vis) .cz-l {
+  opacity: 0;
+}
+.lp .cz-txt {
+  position: relative;
+  z-index: 1;
+  width: min(330px, 100%);
+  min-height: 272px;
+  margin: -272px auto 0;
+  text-align: center;
+  pointer-events: none;
+}
+.lp .cz-txt h3 {
+  font: 700 24px/1.2 var(--fd);
+  letter-spacing: -0.01em;
+}
+.lp .cz-txt p {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.8);
+  text-wrap: pretty;
+}
+.lp .so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 1040px) {
+  .lp .cz-s {
+    display: none;
+  }
+}
