@@ -30,115 +30,28 @@
 
       <section class="bm-cartao animate-rise-in p-6" style="--i: 2" aria-labelledby="como-titulo">
         <h2 id="como-titulo" class="text-xl font-bold text-[var(--color-text)]">Como conectar</h2>
+        <p class="mt-1 text-sm text-[var(--color-text-muted)]">Copie o pedido abaixo e cole no chat da sua IA. Ela mesma te guia até o fim.</p>
 
-        <div class="mt-4">
-          <p class="text-sm font-semibold text-[var(--color-text-muted)]">Endereço do servidor</p>
-          <div class="mt-2 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <code class="min-w-0 flex-1 break-all rounded-2xl bg-[var(--color-surface-2)] px-4 py-3 font-mono text-xs leading-5 text-[var(--color-text)]">{{ urlServidor }}</code>
-            <button
-              type="button"
-              class="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 self-start rounded-full bg-[var(--color-action)] px-5 text-sm font-semibold text-white shadow-[0_8px_16px_-8px_rgba(37,84,220,0.7)] transition-transform active:scale-95 sm:self-auto"
-              (click)="copiarUrl()"
-            >
-              <app-ui-icon [icon]="copiado() ? iconeOk : iconeCopiar" [size]="18" />
-              <span aria-live="polite">{{ copiado() ? 'Copiado' : 'Copiar URL' }}</span>
-            </button>
-          </div>
-        </div>
+        <pre class="mt-4 whitespace-pre-wrap break-words rounded-2xl bg-[var(--color-surface-2)] px-4 py-3 font-sans text-sm leading-6 text-[var(--color-text)]">{{ pedidoIa }}</pre>
 
-        <div class="mt-6 grid gap-3 sm:grid-cols-2">
-          <app-ui-segmented-toggle [options]="opcoesIa" [value]="ia()" ariaLabel="Escolha a IA" (valueChange)="escolherIa($event)" />
-          <app-ui-segmented-toggle [options]="opcoesAparelho" [value]="aparelho()" ariaLabel="Escolha o aparelho" (valueChange)="escolherAparelho($event)" />
-        </div>
-
-        <!-- Carrossel com scroll-snap nativo: o gesto de arrastar é do navegador. -->
-        <div class="mt-5" role="group" aria-roledescription="carrossel" aria-label="Passo a passo para conectar">
-          <div
-            #trilho
-            class="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-2xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            tabindex="0"
-            aria-label="Passos, role para o lado para avançar"
-            (scroll)="aoRolar()"
+        <div class="mt-4 flex flex-wrap gap-3">
+          <button
+            type="button"
+            class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--color-action)] px-5 text-sm font-semibold text-white shadow-[0_8px_16px_-8px_rgba(37,84,220,0.7)] transition-transform active:scale-95"
+            (click)="copiar('pedido')"
           >
-            @for (passo of passos(); track passo.imagem; let i = $index) {
-              <div
-                class="flex w-full flex-none snap-center snap-always justify-center"
-                role="group"
-                aria-roledescription="slide"
-                [attr.aria-label]="'Passo ' + (i + 1) + ' de ' + passos().length"
-              >
-                <div
-                  class="relative overflow-hidden rounded-2xl bg-[var(--color-surface-2)]"
-                  [class]="aparelho() === 'computador' ? 'aspect-[16/10] w-full max-w-3xl mx-auto' : 'aspect-[9/19.5] h-[26rem] max-h-[70svh]'"
-                >
-                  @if (imagensAusentes().has(passo.imagem)) {
-                    <div class="flex h-full w-full flex-col items-center justify-center gap-2 p-6 text-center">
-                      @if (ia() === 'claude') {
-                        <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true" class="text-[#D97757]"><path [attr.d]="logo('Claude')" /></svg>
-                      } @else {
-                        <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true" class="text-[var(--color-text)]"><path [attr.d]="logo('ChatGPT')" /></svg>
-                      }
-                      <p class="font-display text-3xl font-extrabold text-[var(--color-text)]">Passo {{ i + 1 }}</p>
-                    </div>
-                  } @else {
-                    <img
-                      class="h-full w-full object-cover"
-                      [src]="passo.imagem"
-                      [alt]="passo.alt"
-                      [attr.loading]="i === 0 ? 'eager' : 'lazy'"
-                      decoding="async"
-                      (error)="marcarImagemAusente(passo.imagem)"
-                    />
-                  }
-                </div>
-              </div>
-            }
-          </div>
-
-          <p class="mt-4 text-center" aria-live="polite" aria-atomic="true">
-            <span class="block text-sm font-semibold text-[var(--color-text-muted)]">Passo {{ passoAtual() + 1 }} de {{ passos().length }}</span>
-            <span class="mt-0.5 block text-base font-semibold leading-snug text-[var(--color-text)]">{{ passos()[passoAtual()].legenda }}</span>
-          </p>
-
-          <div class="mt-3 flex items-center justify-center gap-2 md:justify-between">
-            <button
-              type="button"
-              class="hidden min-h-11 items-center gap-1.5 rounded-full bg-[var(--color-surface-2)] pl-3 pr-5 text-sm font-semibold text-[var(--color-text)] transition-transform active:scale-95 disabled:opacity-40 md:inline-flex"
-              [disabled]="passoAtual() === 0"
-              (click)="irPara(passoAtual() - 1)"
-            >
-              <app-ui-icon [icon]="iconeAnterior" [size]="18" />
-              Anterior
-            </button>
-            <div class="flex items-center">
-              @for (passo of passos(); track passo.imagem; let i = $index) {
-                <button
-                  type="button"
-                  class="flex h-6 w-5 items-center justify-center"
-                  [attr.aria-label]="'Ir para o passo ' + (i + 1)"
-                  [attr.aria-current]="i === passoAtual() ? 'step' : null"
-                  (click)="irPara(i)"
-                >
-                  <span
-                    class="h-2 rounded-full transition-all duration-200"
-                    [class]="i === passoAtual() ? 'w-5 bg-blue-600' : 'w-2 bg-gray-300'"
-                  ></span>
-                </button>
-              }
-            </div>
-            <button
-              type="button"
-              class="hidden min-h-11 items-center gap-1.5 rounded-full bg-[var(--color-surface-2)] pl-5 pr-3 text-sm font-semibold text-[var(--color-text)] transition-transform active:scale-95 disabled:opacity-40 md:inline-flex"
-              [disabled]="passoAtual() === passos().length - 1"
-              (click)="irPara(passoAtual() + 1)"
-            >
-              Próximo
-              <app-ui-icon [icon]="iconeProximo" [size]="18" />
-            </button>
-          </div>
+            <app-ui-icon [icon]="copiado() === 'pedido' ? iconeOk : iconeCopiar" [size]="18" />
+            <span aria-live="polite">{{ copiado() === 'pedido' ? 'Copiado' : 'Copiar pedido' }}</span>
+          </button>
+          <button
+            type="button"
+            class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--color-surface-2)] px-5 text-sm font-semibold text-[var(--color-text)] transition-transform active:scale-95"
+            (click)="copiar('url')"
+          >
+            <app-ui-icon [icon]="copiado() === 'url' ? iconeOk : iconeCopiar" [size]="18" />
+            <span aria-live="polite">{{ copiado() === 'url' ? 'Copiado' : 'Copiar só o endereço' }}</span>
+          </button>
         </div>
-
-        <p class="mt-4 text-sm text-[var(--color-text-muted)]">Os menus podem mudar de nome; procure por Conectores.</p>
       </section>
 
       <div class="animate-rise-in grid gap-4 sm:grid-cols-2 md:gap-5" style="--i: 3">
