@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Layers, LucideIconData, Plus } from 'lucide-angular';
+import { LucideIconData } from 'lucide-angular';
+import { BmFlashcards as Layers, Plus } from '../../../shared/icons/bm-icons';
 import { FlashcardService } from '../../../core/services/flashcard.service';
 import type { FlashcardDeck, OrdenacaoFeedFlashcards } from '../../../core/models/flashcard';
 import { DeckCardComponent } from '../../../shared/components/deck-card/deck-card.component';

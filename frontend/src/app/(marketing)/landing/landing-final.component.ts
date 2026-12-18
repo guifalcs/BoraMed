@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { EstadoBolha, LandingBolhaComponent } from './landing-bolha.component';
+import { EstadoBolha, AuroraBolhaComponent } from '../../shared/components/aurora-bolha/aurora-bolha.component';
 import { LandingVida } from './landing-vida.service';
 
 /** As Bolhas no horizonte: tamanho (px), cor e quanto cada uma afunda atrás do morro. */
@@ -30,7 +30,7 @@ const BOLHAS = [
 @Component({
   selector: 'app-landing-final',
   standalone: true,
-  imports: [RouterLink, LandingBolhaComponent],
+  imports: [RouterLink, AuroraBolhaComponent],
   templateUrl: './landing-final.component.html',
   host: { style: 'display: contents' },
   encapsulation: ViewEncapsulation.None,

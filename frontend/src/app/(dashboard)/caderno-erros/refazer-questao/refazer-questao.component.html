@@ -1,9 +1,12 @@
 <div class="refazer-page">
-  <app-page-header
-    titulo="Refazer questão"
-    subtitulo="Pratique com calma. Esta revisão não altera suas notas nos simulados."
-    [breadcrumbs]="breadcrumbs"
-  />
+  <header class="rf-topo">
+    <button type="button" class="rf-voltar bm-press" [disabled]="enviando()" (click)="onVoltar()">← Caderno de Erros</button>
+    @if (questao() && !isLoading() && !loadError()) {
+      <span class="rf-contador">
+        @if (totalFila() > 0) { Questão <strong>{{ numeroQuestao() }}</strong> de {{ totalFila() }} } @else { Questão avulsa }
+      </span>
+    }
+  </header>
 
   @if (isLoading()) {
     <div
@@ -28,18 +31,6 @@
     </button>
   } @else if (questao(); as q) {
     <section class="revisao-progresso" aria-label="Sua sessão de revisão">
-      <div class="revisao-progresso__cabecalho">
-        <span class="revisao-progresso__rotulo"
-          ><app-ui-icon [icon]="bookIcon" [size]="16" aria-hidden="true" /> Revisão guiada</span
-        >
-        @if (totalFila() > 0) {
-          <span class="revisao-progresso__contador"
-            >Questão <strong>{{ numeroQuestao() }}</strong> de {{ totalFila() }}</span
-          >
-        } @else {
-          <span class="revisao-progresso__contador">Questão avulsa</span>
-        }
-      </div>
       @if (totalFila() > 0) {
         <div
           class="revisao-progresso__trilho"
@@ -110,18 +101,10 @@
     }
 
     <div class="refazer-acoes">
-      <button
-        type="button"
-        class="refazer-voltar bm-press"
-        [disabled]="enviando()"
-        (click)="onVoltar()"
-      >
-        <app-ui-icon [icon]="voltarIcon" [size]="16" aria-hidden="true" /> Voltar ao caderno
-      </button>
       @if (respondida()) {
         <button type="button" class="refazer-proxima bm-press" (click)="onProximaErrada()">
           {{ temProxima() ? 'Próxima questão' : 'Concluir revisão'
-          }}<app-ui-icon [icon]="proximaIcon" [size]="17" aria-hidden="true" />
+           }} →
         </button>
       }
     </div>

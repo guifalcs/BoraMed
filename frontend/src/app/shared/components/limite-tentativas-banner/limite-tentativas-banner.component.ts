@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AlertTriangle, Sparkles, Zap } from 'lucide-angular';
+import { AlertTriangle, LockOpen as Sparkles, Zap } from '../../icons/bm-icons';
 import { UiIconComponent } from '../ui/icon/ui-icon.component';
 
 type Tom = 'neutro' | 'atencao' | 'critico';
@@ -112,26 +112,26 @@ export class LimiteTentativasBannerComponent {
 
   protected readonly classes = computed(() => {
     const base =
-      'flex flex-wrap items-center gap-3 rounded-xl border px-4 py-3 sm:flex-nowrap';
+      'flex flex-wrap items-center gap-3 rounded-3xl px-5 py-4 sm:flex-nowrap';
     switch (this.tom()) {
       case 'critico':
-        return `${base} border-red-200 bg-red-50 text-red-900`;
+        return `${base} border border-red-200 bg-red-50 text-red-900`;
       case 'atencao':
-        return `${base} border-amber-200 bg-amber-50 text-amber-900`;
+        return `${base} border border-amber-200 bg-amber-50 text-amber-900`;
       default:
-        return `${base} border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)]`;
+        return `${base} bm-cartao text-[var(--color-text)]`;
     }
   });
 
   protected readonly classesIcone = computed(() => {
-    const base = 'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg';
+    const base = 'flex shrink-0 items-center justify-center';
     switch (this.tom()) {
       case 'critico':
-        return `${base} bg-white text-red-600`;
+        return `${base} text-red-600`;
       case 'atencao':
-        return `${base} bg-white text-amber-600`;
+        return `${base} text-amber-600`;
       default:
-        return `${base} bg-[var(--color-surface-2)] text-[var(--color-action)]`;
+        return `${base} text-[var(--color-primary)]`;
     }
   });
 
@@ -142,20 +142,20 @@ export class LimiteTentativasBannerComponent {
       case 'atencao':
         return 'h-full rounded-full bg-amber-500 transition-all';
       default:
-        return 'h-full rounded-full bg-[var(--color-action)] transition-all';
+        return 'h-full rounded-full bg-[var(--color-primary)] transition-all';
     }
   });
 
   protected readonly classesCta = computed(() => {
     const base =
-      'shrink-0 whitespace-nowrap rounded-lg px-3 py-2 text-xs font-bold transition-colors';
+      'shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition-colors';
     switch (this.tom()) {
       case 'critico':
         return `${base} bg-red-600 text-white hover:bg-red-700`;
       case 'atencao':
         return `${base} bg-amber-600 text-white hover:bg-amber-700`;
       default:
-        return `${base} bg-[var(--color-action)] text-white hover:brightness-110`;
+        return `${base} bg-[var(--color-primary)] text-white hover:brightness-110`;
     }
   });
 

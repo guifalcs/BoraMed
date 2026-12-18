@@ -1,23 +1,33 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
+import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { ArrowRight, BookOpen, ClipboardList, Lock, PlayCircle, Shuffle, Target } from 'lucide-angular';
+import { ClipboardList } from 'lucide-angular';
+import { Acerto as Target, ArrowRight, BmSimulados as BookOpen, Lock, PlayCircle, Shuffle } from '../../../shared/icons/bm-icons';
 import { TentativaService } from '../../../core/services/tentativa.service';
 import { SubscriptionService } from '../../../core/services/subscription.service';
 import { UiIconComponent } from '../../../shared/components/ui/icon/ui-icon.component';
 import { PageHeaderComponent, type Breadcrumb } from '../../../shared/components/page-header/page-header.component';
 import { LimiteTentativasBannerComponent } from '../../../shared/components/limite-tentativas-banner/limite-tentativas-banner.component';
+import { HistoricoService } from '../../../core/services/historico.service';
+import { AnelNotaComponent } from '../../../shared/components/anel-nota/anel-nota.component';
+import type { TentativaHistoricoItem } from '../../../core/models/historico';
 import type { NivelAcesso } from '../../../core/models/subscription.types';
 
 @Component({
   selector: 'app-provas-home',
   standalone: true,
-  imports: [RouterLink, UiIconComponent, PageHeaderComponent, LimiteTentativasBannerComponent],
+  imports: [RouterLink, UiIconComponent, PageHeaderComponent, LimiteTentativasBannerComponent, AnelNotaComponent, DatePipe],
   templateUrl: './provas-home.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProvasHomeComponent implements OnInit {
   private readonly tentativaService = inject(TentativaService);
   private readonly subscription = inject(SubscriptionService);
+  private readonly historico = inject(HistoricoService);
+
+  /** Os três simulados mais recentes, para o espaço abaixo dos dois caminhos. */
+  protected readonly ultimos = signal<TentativaHistoricoItem[]>([]);
+  protected readonly tipoLabel: Partial<Record<string, string>> = { nacional: 'Nacional', processual: 'Processual', laboratorio: 'Laboratório' };
 
   protected readonly breadcrumbs: Breadcrumb[] = [
     { label: 'Início', route: '/dashboard' },
@@ -70,6 +80,8 @@ export class ProvasHomeComponent implements OnInit {
   });
 
   async ngOnInit(): Promise<void> {
+    // Sem esperar: é um extra da tela; se falhar, a seção só não aparece.
+    void this.historico.listarTentativas(3).then((r) => this.ultimos.set(r.ok ? r.data : []));
     const status = await this.subscription.statusAcessoServidor();
     this.nivel.set(status.nivel);
     this.restantes.set(status.tentativasRestantes);
@@ -79,18 +91,15 @@ export class ProvasHomeComponent implements OnInit {
 
   protected readonly montarSimuladoCardClass = computed(() => {
     const base =
-      'group flex flex-col items-start gap-4 rounded-xl border border-l-4 bg-[var(--color-surface)] p-6 shadow-sm bm-press [--press-scale:0.985] hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 sm:flex-row sm:items-center sm:gap-6 sm:p-7 lg:p-9';
-    if (this.bloqueado() || this.montadoEsgotado()) {
-      return `${base} opacity-70 border-[var(--color-border)] border-l-gray-300 hover:border-l-gray-400 focus-visible:ring-gray-400`;
-    }
-    return `${base} border-[var(--color-border)] border-l-emerald-500 hover:border-emerald-200 hover:border-l-emerald-500 focus-visible:ring-emerald-500`;
+      'bm-cartao group flex flex-col items-start gap-4 p-6 bm-press [--press-scale:0.985] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 sm:flex-row sm:items-center sm:gap-6 sm:p-8';
+    return this.bloqueado() || this.montadoEsgotado()
+      ? `${base} opacity-70 focus-visible:ring-gray-400`
+      : `${base} focus-visible:ring-emerald-500`;
   });
 
   protected readonly montarSimuladoIconWrapperClass = computed(() => {
-    const base = 'flex h-14 w-14 shrink-0 items-center justify-center rounded-xl';
-    return this.bloqueado() || this.montadoEsgotado()
-      ? `${base} bg-gray-100 text-gray-500`
-      : `${base} bg-emerald-50 text-emerald-700`;
+    const base = 'flex shrink-0 items-center justify-center';
+    return this.bloqueado() || this.montadoEsgotado() ? `${base} text-gray-500` : `${base} text-emerald-600`;
   });
 
   protected readonly rotaTentativaAtiva = computed(() => {

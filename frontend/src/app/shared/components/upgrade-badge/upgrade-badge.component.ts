@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { Lock } from 'lucide-angular';
+import { Lock } from '../../icons/bm-icons';
 import { UiIconComponent } from '../ui/icon/ui-icon.component';
 
 export type UpgradeBadgeVariante = 'solido' | 'suave' | 'contorno';

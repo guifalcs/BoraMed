@@ -1,57 +1,57 @@
-@if (isVisible() && activeStep(); as step) {
-  <div class="onboarding-layer" role="dialog" aria-modal="true" [attr.aria-label]="step.titulo">
-    <button class="onboarding-scrim" type="button" aria-label="Pular onboarding" (click)="pular.emit()"></button>
-
-    @if (hasTarget()) {
-      <div class="onboarding-spotlight" [ngStyle]="spotlightStyle()" aria-hidden="true"></div>
-    }
-
-    <section
-      class="onboarding-card"
-      [class.onboarding-card--center]="isCenterStep() || !hasTarget()"
-      [class.onboarding-card--mobile]="isMobile()"
-      [ngStyle]="cardStyle()"
-    >
-      <header class="onboarding-card__header">
-        <div class="onboarding-card__badge" aria-hidden="true">
-          <app-ui-icon [icon]="step.id === 'final' ? doneIcon : sparklesIcon" [size]="18" />
+@if (isVisible() && conteudo(); as c) {
+  <div class="ob bm-modal" animate.leave="bm-modal-sai" role="dialog" aria-modal="true" [attr.aria-label]="flow().titulo">
+    <section class="ob-cartao bm-sheet-card" tabindex="-1">
+      <header class="ob-topo">
+        <div class="ob-passos" role="img" [attr.aria-label]="progressLabel()">
+          @for (s of flow().steps; track s.id) {
+            <span class="ob-passo" [class.ob-passo--feito]="$index <= indice()"></span>
+          }
         </div>
-        <div class="onboarding-card__meta">
-          <span>{{ flow().titulo }}</span>
-          <strong>{{ progressLabel() }}</strong>
-        </div>
-        <button class="onboarding-card__close" type="button" aria-label="Pular onboarding" (click)="pular.emit()">
-          <app-ui-icon [icon]="closeIcon" [size]="18" />
-        </button>
+        <button class="ob-pular" type="button" (click)="pular.emit()">Pular</button>
       </header>
 
-      <div class="onboarding-card__body">
-        @if (isCenterStep()) {
-          <img
-            class="onboarding-card__mascot"
-            [src]="step.id === 'final' ? 'illustrations/celebracao.webp' : 'illustrations/funny.webp'"
-            [alt]="step.id === 'final' ? 'Celebração' : 'Poloca'"
-          />
-        }
-        <h2>{{ step.titulo }}</h2>
-        <p>{{ step.descricao }}</p>
-      </div>
-
-      <footer class="onboarding-card__footer">
-        <button class="onboarding-link" type="button" (click)="pular.emit()">Pular por enquanto</button>
-
-        <div class="onboarding-actions">
-          @if (canGoBack()) {
-            <button class="onboarding-icon-button" type="button" aria-label="Voltar" (click)="voltar.emit()">
-              <app-ui-icon [icon]="backIcon" [size]="18" />
-            </button>
-          }
-
-          <button class="onboarding-primary" type="button" (click)="handlePrimaryAction()">
-            <span>{{ primaryLabel() }}</span>
-            <app-ui-icon [icon]="step.id === 'final' ? doneIcon : nextIcon" [size]="18" />
-          </button>
+      <!-- @for com track no id: o bloco é recriado a cada passo e a entrada toca de novo. -->
+      @for (passo of [c]; track passo.id) {
+        <div class="ob-etapa">
+          <div class="ob-palco bm-campo">
+            @if (passo.rotulo) {
+              <p class="ob-rotulo">{{ passo.rotulo }}</p>
+            }
+            <h2 class="font-display" [class]="indice() === 0 ? 'ob-saudacao' : 'ob-titulo'">
+              {{ indice() === 0 ? 'Oi, ' + (nome() || 'bem-vindo') + '.' : passo.titulo }}
+            </h2>
+            <!-- shortcut: o "3" é fixo aqui; se o limite gratuito mudar no servidor (tentativas_limite), trocar por ele. -->
+            <p class="ob-lead">{{ indice() === 0 && gratuito() ? 'Você começa com 3 simulados grátis. Veja o que tem aqui.' : passo.descricao }}</p>
+          </div>
+          <ul class="ob-itens">
+            @for (item of passo.itens; track item.titulo) {
+              <li>
+                <app-ui-icon [icon]="item.icon" [size]="24" />
+                <span class="ob-item-texto">
+                  <strong>
+                    {{ item.titulo }}
+                    @if (item.selo) {
+                      <span class="ob-selo" [class.ob-selo--gratis]="item.selo !== 'PRO'">{{ item.selo }}</span>
+                    }
+                  </strong>
+                  <span>{{ item.descricao }}</span>
+                </span>
+              </li>
+            }
+          </ul>
         </div>
+      }
+
+      <footer class="ob-rodape">
+        @if (canGoBack()) {
+          <button class="ob-voltar bm-press" type="button" aria-label="Voltar" (click)="voltar.emit()">
+            <app-ui-icon [icon]="backIcon" [size]="18" />
+          </button>
+        }
+        <button class="ob-primario bm-press" type="button" (click)="acaoPrincipal()">
+          {{ c.cta }}
+          <app-ui-icon [icon]="nextIcon" [size]="18" />
+        </button>
       </footer>
     </section>
   </div>

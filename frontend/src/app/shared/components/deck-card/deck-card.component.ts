@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { Heart, Layers, LucideIconData, Lock, Users } from 'lucide-angular';
+import { LucideIconData } from 'lucide-angular';
+import { BmFlashcards as Layers, Heart, Lock, Users } from '../../icons/bm-icons';
 import type { FeedDeck, FlashcardDeck } from '../../../core/models/flashcard';
 import { UiIconComponent } from '../ui/icon/ui-icon.component';
 import { TimeAgoPipe } from '../../pipes/time-ago.pipe';

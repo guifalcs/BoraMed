@@ -28,7 +28,7 @@
     <div class="flex flex-wrap items-center gap-1.5 text-xs">
       <span class="font-semibold text-[var(--color-text)]">{{ c.nome_display }}</span>
       <span class="text-[var(--color-text-muted)]">·</span>
-      <span class="text-[var(--color-text-muted)]">{{ c.criado_em | timeAgo }}</span>
+      <span class="inline-block text-[var(--color-text-muted)] first-letter:uppercase">{{ c.criado_em | timeAgo }}</span>
       @if (c.editado) {
         <span class="text-[var(--color-text-muted)]">· editado</span>
       }

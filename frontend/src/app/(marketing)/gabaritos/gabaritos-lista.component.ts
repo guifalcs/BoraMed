@@ -1,8 +1,10 @@
+import { arteTipoProva } from '../../core/models/gabarito-prova';
 import { ChangeDetectionStrategy, Component, PLATFORM_ID, computed, effect, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { AuthService } from '../../core/services/auth.service';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { ArrowRight, BadgeCheck, Eye, FileCheck2, Lock, Sparkles } from 'lucide-angular';
+import { BadgeCheck } from 'lucide-angular';
+import { ArrowRight, BmGabaritos as FileCheck2, Eye, Lock } from '../../shared/icons/bm-icons';
 import { salvarDestinoPosLogin } from '../../core/utils/destino-pos-login.util';
 import { GabaritoProvaService } from '../../core/services/gabarito-prova.service';
 import { ProfileService } from '../../core/services/profile.service';
@@ -36,6 +38,7 @@ interface GrupoSemestre {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GabaritosListaComponent {
+  protected readonly arteTipo = arteTipoProva;
   private readonly service = inject(GabaritoProvaService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -76,7 +79,6 @@ export class GabaritosListaComponent {
   protected readonly iconCheck = BadgeCheck;
   protected readonly iconEye = Eye;
   protected readonly iconVazio = FileCheck2;
-  protected readonly iconNovo = Sparkles;
   protected readonly iconLock = Lock;
 
   constructor() {

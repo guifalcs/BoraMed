@@ -24,7 +24,7 @@
     <!-- ── Cabeçalho ──────────────────────────────────────────────────── -->
     <section class="gb-det-hero" aria-labelledby="gb-det-title">
       <div class="gb-det-hero__main">
-        <span class="gb-tipo gb-tipo--lg">{{ g.tipo_prova }}</span>
+        @if (arteTipo(g.tipo_prova); as arte) { <img class="gb-tipo gb-tipo--arte gb-tipo--lg" [src]="arte" alt="" width="68" height="68" /> } @else { <span class="gb-tipo gb-tipo--lg">{{ g.tipo_prova }}</span> }
         <div>
           <div class="gb-card__badges gb-card__badges--start">
             @if (g.conferido_oficial) {

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { ShieldAlert } from 'lucide-angular';
+import { ShieldAlert } from '../../icons/bm-icons';
 import { UiIconComponent } from '../ui/icon/ui-icon.component';
 
 @Component({

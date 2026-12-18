@@ -22,13 +22,13 @@ Direção visual: plataforma educacional médica com aparência institucional, l
 --color-warning: #D97706;
 
 /* Neutros */
---color-bg: #F8FAFC;
---color-bg-soft: #FBFBFC;
+--color-bg: #F4F5FB;
+--color-bg-soft: #F8F9FD;
 --color-surface: #FFFFFF;
---color-surface-2: #F1F5F9;
---color-border: #E2E8F0;
---color-text: #0F172A;
---color-text-muted: #64748B;
+--color-surface-2: #EFF1F9;
+--color-border: #E4E7F2;
+--color-text: #0A1033;
+--color-text-muted: #6A7290;
 --color-text-inverse: #FFFFFF;
 ```
 
@@ -40,30 +40,62 @@ Uso:
 * `--color-surface` para formulários, cards e áreas de leitura.
 * Evitar telas inteiras em roxo. O violeta só entra como fim do gradiente institucional.
 
+Redesign 2027.1 (área logada no mesmo sistema da landing):
+
+* Os neutros `gray` e `slate` do Tailwind foram remapeados em `tailwind.config.js` para a tinta azul-marinho da marca (do papel `#F6F7FC` ao texto `#0A1033`), e o `blue` para o azul da logo (600 = `#2554DC`, 800 = `#1E40AF`). Usar as classes normais do Tailwind já dá a cor certa; não escrever hex de cinza.
+* **Campo da logo**: azul subindo para roxo, com grão (`--grao`, sempre com `background-blend-mode: overlay`). É o fundo do menu lateral e da saudação do Início. Não repetir imagens da landing dentro do app.
+
+## Vidro (Liquid Glass do sistema)
+
+Classe `.bm-vidro` em `styles.css`, para o que pousa sobre o campo da logo: fichas, botões soltos e o item atual do menu.
+
+* Tinta branca leve (`--vidro-fundo`, 0,13 → 0,05), luz na borda de cima e aro fino (`--vidro-borda`), desfoque de 16px do que estiver atrás. É o meio-termo escolhido em 17/12/2026: com o dobro de tinta fica claro demais numa ficha grande; em tinta escura fica pesado.
+* Texto sobre vidro: branco, peso 500 ou mais. Botão sobre vidro: sólido branco com texto azul. Nunca vidro sobre vidro.
+* O vidro precisa de algo atrás para parecer vidro: sobre cor chapada, pôr luzes suaves no fundo (ver `.hero-luzes` do `app-greeting-hero`).
+* Com "reduzir transparência" ou "mais contraste" ligados, vira azul sólido.
+* Não há a lente que entorta o fundo na borda: o recurso só existe no Chromium, e o Safari ignora.
+
+## Superfícies e padrão de cartão (redesign 2027.1)
+
+Duas superfícies, como classes globais em `styles.css`:
+
+- **`.bm-cartao`**: superfície branca padrão. Raio 1.5rem, sombra macia, **sem borda e sem faixa colorida** no topo ou na lateral.
+- **`.bm-campo`**: o campo da logo (azul → roxo, com grão). É o destaque da tela: um por tela, no máximo dois. Texto branco; fichas e selos em `.bm-vidro`; botão sólido branco.
+
+Regras de conteúdo dentro do cartão:
+
+- **Número:** rótulo pequeno cinza em cima, número grande em Gabarito (`font-display`) embaixo. Percentual sempre com `%` e vírgula decimal (`formatNumber`).
+- **Ícone:** solto, na cor dele, sem ficha colorida de fundo.
+- **Rótulo:** sem caixa alta colorida. Cinza (`--color-text-muted`), peso 600.
+- **Cor de nota:** chapada, sem degradê: verde (≥ 70), âmbar (≥ 50), vermelho (< 50). Nota em lista é número colorido, sem pílula de fundo.
+- **Botão:** primário azul em pílula; secundário neutro em pílula (`--color-surface-2`). Vermelho e verde cheios só para ação destrutiva ou confirmação.
+- **Texto:** toda linha começa com inicial maiúscula, inclusive legendas e datas relativas ("Ontem", "Há 2 dias"). Em texto dinâmico, `first-letter:uppercase`.
+
+Telas com CSS próprio (Histórico, Competitivo, Caderno de Erros, Perfil, Minhas notas, cartão de deck) recebem essas regras num bloco "Redesign 2027.1" **no fim do arquivo CSS**, que vence as regras de base sem reescrevê-las.
+
 ## Tipografia
 
-Fontes:
+Fontes (as mesmas da landing, no app inteiro desde o redesign 2027.1):
 
-* **Texto e UI**: Inter.
-* **Display institucional**: Inter em peso 800, reutilizando a mesma familia externa do produto.
-* **Enunciados e alternativas**: Inter, peso 400–500 para leitura longa.
+* **Texto e UI**: Hanken Grotesk (`font-sans` do Tailwind).
+* **Títulos** (`h1` a `h4`, e `font-display`): Gabarito, com `letter-spacing: -0.015em`.
+* **Leitura longa** (enunciado, alternativas, explicação): Hanken com `font-size-adjust: 0.54` e `letter-spacing: 0.01em`. A Hanken tem altura-x de 0,50 contra 0,55 da Inter, então no mesmo tamanho parecia menor e mais apertada; o ajuste devolve o tamanho aparente sem trocar de fonte.
 
 Hierarquia:
 
 ```text
-Display brand: 2.875rem / 800 / Inter / line-height 1.02
-Título de página: 2rem / 800 / Inter
-Título de seção: 1.25rem / 700 / Inter
-Texto de apoio: 1rem / 400 / Inter
-Label: 0.8125rem / 700 / Inter
-Texto auxiliar: 0.8125rem / 400-600 / Inter
+Saudação do Início: clamp(2.25rem, 9vw, 3.25rem) / 700 / Gabarito / line-height 1
+Título de página: 2rem / 800 / Gabarito
+Título de seção: 1.25rem / 700 / Gabarito
+Texto de apoio: 1rem / 400 / Hanken Grotesk
+Label: 0.8125rem / 700 / Hanken Grotesk
+Texto auxiliar: 0.8125rem / 400-600 / Hanken Grotesk
 ```
 
 Regras:
 
-* Não usar letter spacing negativo.
 * Em telas operacionais, priorizar densidade e leitura. Em telas institucionais, permitir títulos maiores e mais expressivos.
-* Textos longos de prova devem permanecer em Inter.
+* Botões em pílula (`border-radius: 999px`).
 
 ## Layout
 
@@ -435,21 +467,32 @@ Usar Lucide quando biblioteca de ícones estiver instalada. Tamanho padrão: `20
 
 Enquanto a biblioteca não estiver instalada, ícones simples podem ser CSS-only ou texto, desde que mantenham o mesmo espaço visual e acessibilidade com `aria-label`.
 
+### Biblioteca de ícones BoraMed (2027.1)
+
+- `shared/icons/bm-icons.ts` é a fonte dos ícones da área do aluno. Além dos `Bm*` da navegação, exporta cerca de 70 desenhos próprios com o mesmo nome do ícone Lucide que substituem (`X`, `Check`, `Trash2`...), então trocar é só mudar o import.
+- Importar de `bm-icons` primeiro; só vem do `lucide-angular` o que não existe lá (desenhos complexos mantidos: cérebro, microscópio, engrenagem, espadas...).
+- `app-ui-icon` desenha tudo com traço 1,6.
+- O alvo (`Target`) não é usado em lugar nenhum: taxa de acerto usa `Acerto` (porcentagem) e tema usa `Tag`.
+- Variações da mesma ideia (`CheckCircle2`, `Loader2`, `AlertTriangle`...) apontam para um desenho só.
+
+### Ícones próprios da navegação (2027.1)
+
+- Os nove itens do menu usam um conjunto próprio em `shared/icons/bm-icons.ts` (`BmInicio`, `BmSimulados`, `BmMateriais`, `BmFlashcards`, `BmCompetitivo`, `BmNotas`, `BmGabaritos`, `BmHistorico`, `BmCadernoErros`). Mesmo formato dos ícones Lucide, entram direto no `app-ui-icon`.
+- Regra de desenho: só contorno, traço fino (1,6), poucos detalhes. Nada preenchido nem em dois tons.
+- Item ativo: o mesmo desenho com traço 2,3 (CSS no `dashboard.component.css`).
+- O onboarding usa os mesmos ícones do menu.
+- Sem ícone de brilho (sparkles) na área do aluno: o "Novo" de Gabaritos é uma pílula de vidro com um brilho que atravessa; convites de upgrade usam o cadeado abrindo (`LockOpen`).
+- Aurora: sempre o bot `app-aurora-bolha` (`shared/components/aurora-bolha`), o mesmo da landing. Estados `parada`, `lendo`, `nota`; `[segue]="true"` faz os olhos acompanharem o ponteiro fora da landing.
+
 ## Onboarding
 
 O onboarding usa uma camada curta de ativação, não uma tela de marketing.
 
 Padrões:
 
-* Welcome e final podem usar Poloca com o gradiente institucional.
-* Coachmarks desktop usam spotlight sobre alvos com `data-onboarding-target` e card de até `392px`.
-* Mobile usa bottom sheet; não usar popover pequeno preso ao bottom nav.
-* Fallback central obrigatório quando o alvo não existe na rota atual.
-* Card com `border-radius: 8px`, borda `--color-border`, superfície branca e sombra forte o bastante para separar do scrim.
-* Header usa `--gradient-brand-highlight` + `--gradient-brand`.
-* Texto deve ser curto: título de uma linha quando possível, descrição de até duas linhas em desktop.
-* Sempre oferecer ação secundária para pular.
-* Respeitar `prefers-reduced-motion`; animações devem ser sutis e removíveis.
+* Sem mascote nem ilustração: o destaque é o campo da logo (`.bm-campo`). Detalhes em `docs/onboarding.md`.
+* Folha que sobe da base no celular e modal centralizado do `sm` para cima (`.bm-modal` / `.bm-sheet-card`), raio 2rem, sem borda.
+* Cada passo tem a altura do próprio conteúdo, sem painel esticado; só `transform`, `opacity` e cor animam.
 
 ## Admin Analytics
 
@@ -478,36 +521,35 @@ Padrões:
 * Telas administrativas com padrão master-detail, como Suporte, colapsam antes do mobile quando a área útil fica estreita; abaixo desse ponto, lista e detalhe alternam entre si com ação explícita de voltar.
 * Drawers de criação/edição ocupam a viewport no mobile, com footer de ações empilhado.
 
-## Dashboard Inicial (Bento)
+## Dashboard Inicial
 
-A tela inicial do usuário logado (`InicioComponent`) usa um layout *bento*: blocos grandes e chamativos numa grade de 12 colunas no desktop (`lg:grid-cols-12`) e empilhados em coluna única no mobile.
+Redesenho de 17/12/2026. A saudação (`app-greeting-hero`) não mudou. Abaixo e ao lado dela:
 
-Composição desktop:
+1. **Sua semana:** questões de simulados por dia (segunda a domingo), valor em cima de cada barra, dias seguidos e diferença contra a semana anterior.
+2. **Evolução das suas notas:** média dos simulados mais recentes, variação em p.p. e a linha dos últimos 8 simulados, com eixo de 0 a 100%, valor e data em cada ponto.
+3. **Onde focar:** quatro temas de pior aproveitamento, do mais fraco ao mais forte, com "Treinar <tema>" no pior.
+4. **Última linha, quatro cartões iguais:** acerto geral (anel), nível (anel), ranking e desafio do dia (campo roxo enquanto pendente).
 
-```text
-linha 1: hero (col-span-8)            | nível & XP (col-span-4)
-linha 2: evolução das notas (col-8)   | desafio do dia (col-4)
-linha 3: acerto geral | última nota | simulados | ranking  (4× col-3)
-linha 4: trajetória recente (col-8)   | reforçar tema + streak (col-4)
-```
+- As contas ficam em `(dashboard)/inicio/inicio-insights.ts` (com teste).
+- Cor: linha e barras da semana em degradê azul para roxo; pontos, barras de tema e anel de acerto na cor da nota (`corDaNota`: 70 ou mais verde, 50 a 69 laranja, abaixo de 50 vermelho). Fundo dos gráficos sempre claro.
+- O gráfico tem dois quadros (computador e celular) para o texto não encolher. Porcentagens aparecem inteiras.
+- Os cartões de cada linha fecham na mesma altura; nenhum fica com sobra.
+- Limite conhecido: "Sua semana" conta só questões de simulados finalizados entre as 30 últimas tentativas.
 
-Padrões visuais:
+## Números e gráficos (padrão 2027.1)
 
-* **Card base**: `border-radius: 1rem`, borda `--color-border`, superfície branca, sombra suave; hover com leve elevação (`-translate-y-0.5` + sombra maior) nos cards clicáveis.
-* **Faixa de acento** (`.accent-strip`): barra de `4px` no topo do card, com gradiente por contexto (marca, sucesso, atenção, perigo).
-* **Anéis (gauges)**: SVG `viewBox 0 0 100 100`, círculo `r=40`, `stroke-width 9`, `stroke-linecap round`, girados `-90deg` para começar no topo. Trilho em `--color-surface-2`, arco preenchido com gradiente (`grad-brand`/`grad-success`/`grad-warning`/`grad-danger` definidos uma única vez por página). Valor no centro.
-* **Gráfico de evolução**: barras com gradiente vertical, topo arredondado, altura proporcional à nota (mínimo de 6% para visibilidade), cor pelo desempenho. Sempre rotular honestamente ("últimas N notas").
-* **Hero do desafio pendente**: único bloco, além do hero, que pode usar gradiente cheio (violeta→azul institucional) para chamar a ação; estado concluído volta a card branco com acento verde.
+Vale para Início, Histórico e resultado do simulado.
 
-Cores por desempenho (thresholds centralizados em `varianteNota()`): `≥70` sucesso, `≥50` atenção, `<50` perigo, sem dado = neutro (azul institucional). Os mesmos thresholds valem para anéis, barras e badges.
-
-Progresso de nível: derivado da fórmula do backend `nivel = floor(sqrt(xp/100))`; o nível `N` abrange `(2N+1)·100` de XP. Nunca inventar curva de XP no cliente.
-
-Animações (todas removíveis via `prefers-reduced-motion`):
-
-* `bento-rise`: entrada escalonada dos blocos via `animation-delay: var(--d)`.
-* `gauge-draw`: desenho do arco do anel (com fallback estático no `stroke-dashoffset`).
-* `bar-grow`: crescimento das barras a partir da base.
+- **Cor da nota:** `corDaNota` (`shared/components/evolucao-nota-chart/grafico-notas.ts`): 70 ou mais verde, 50 a 69 laranja, abaixo de 50 vermelho. Usada em pontos do gráfico, barras de tema, anéis e porcentagens de tema.
+- **`app-anel-nota`:** anel de porcentagem (`valor`, `texto`, `tamanho`, `marca` para o degradê azul para roxo quando não é nota). Substitui número colorido solto.
+- **`app-evolucao-nota-chart`:** linha das notas em SVG próprio (sem Chart.js), fundo claro, eixo de 0 a 100%. Desenha no tamanho real da caixa (mede com `ResizeObserver`), então quem usa define a altura por classe (`h-60`, `flex-1`…) e o texto nunca encolhe; com pontos demais para a largura, só parte leva rótulo.
+- **Variação:** selo verde ou vermelho com seta e "p.p.".
+- **Filtros de lista:** botões em pílula, não campo de seleção do navegador (a ordenação das tentativas ainda é um campo de seleção).
+- **Resultado:** o mapa "Questão por questão" leva à revisão com `?questao=<id>`, que rola até a questão.
+- Porcentagens inteiras; `tabular-nums` em números.
+- **Início sem rolagem:** no computador (`lg`) a tela tem a altura da janela (`h-dvh`): saudação e última linha têm altura própria e a linha do meio (gráfico e temas) absorve a diferença. Janela baixa (até 820 px) entra em modo compacto. Cabe de 1366×650 para cima; abaixo de 560 px de altura volta a rolar. No celular a tela rola normalmente.
+- **Resultado:** "Revisar e anotar" e "Imprimir com gabarito" são os dois botões de destaque; as demais ações ficam em cartões de altura natural (nunca esticados) e os temas em duas colunas.
+- **Histórico sem temas** (aluno novo ou plano gratuito): o gráfico ocupa a linha toda, mais baixo, em vez de um cartão vazio ao lado.
 
 ## Landing (marketing)
 
@@ -605,3 +647,29 @@ Apenas feedback de pressão discreto nos controles; respeitar movimento reduzido
 - Erros locais têm recuperação e não substituem dados por zero/vazio. Estado de anonimato e link para Perfil aparecem também no celular.
 - Sem animação de entrada, contagem ou reordenação. Transições apenas de cores/bordas, hover com ponteiro fino e preferência de movimento reduzido respeitada.
 - Auditoria e comparação: [Competitivo — revisão de UI](ui/competitivo.md).
+
+### Arte por tipo de prova (gabaritos)
+
+Cada tipo de prova tem uma arte quadrada em vidro sobre o degradê azul-roxo, em `frontend/public/gabaritos/tipos/<tipo>.webp` (208 px, minúsculas: `n1`, `n2`, `p1`, `p2`, `integradora`, `tpi`, `soi`, `ham`). `arteTipoProva()` (`core/models/gabarito-prova.ts`) devolve o caminho; tipo sem arte cai no selo de texto `.gb-tipo`. Para um tipo novo: gerar a arte no mesmo estilo, salvar o webp e incluir a chave em `TIPOS_COM_ARTE`.
+
+### Minhas notas (padrão 2027.1)
+
+Eixos em cartões com `app-anel-nota` (52 px) no lugar das abas de texto; o anel usa `[cor]` com a cor do nível (`COR_NIVEL`), não a cor da nota, e mostra a dimensão mais urgente do eixo (`dimensaoMaisUrgente`). Cada dimensão: anel de 96 px com os pontos, selo em pílula, "Faltam X pontos para os Y do mínimo", barra com marcador do mínimo e barrinha de aproveitamento por avaliação (escondida no celular).
+
+### Caderno de Erros (padrão 2027.1)
+
+Cartão de topo com o número de pendentes em degradê vermelho para laranja (verde para azul quando zera), selos lado a lado (nunca empilhados) e os dois botões; "Onde você mais erra" lista os três temas com mais erros da página carregada. Filtros são chips de mesma altura (2,5 rem), texto sem quebra. Ações da questão sempre com texto ("Refazer", "Dominei", "Ver no simulado"), nunca ícone solto. Sem borda lateral colorida em cartões ou dados.
+
+### Flashcards: estudo (padrão 2027.1)
+
+- Progresso em tira segmentada (um pedaço por card, cor pela resposta); acima de 40 cards vira barra contínua (`MAX_SEGMENTOS`).
+- Atalhos no `deck-execucao`: Espaço vira, 1 Errei, 2 Acertei. Não interceptam campos, diálogos nem o Espaço de um botão focado (que já clica). A dica `<kbd>` só aparece com `(hover: hover) and (pointer: fine)`.
+- Fim da rodada: placar com `app-anel-nota` + `corDaNota`; com erros, cartão "Vale revisar" ao lado, botões presos no rodapé; sem erros, um cartão só centralizado.
+- A lista de decks (abas Oficiais/Meus decks/Comunidade) ficou como estava, por decisão de produto.
+
+### Materiais (padrão 2027.1)
+
+- Página inicial: um cartão por categoria (`app-material-card`) com o total em número grande, os períodos em pílulas e "Abrir"; uma categoria ocupa a linha toda (`largo`), duas ficam em duas colunas, três ou mais em três. A contagem por período inclui o material geral (sem período), igual ao que o filtro da lista mostra. Abaixo, "Do seu período" com até seis materiais do período do perfil, alternando entre as categorias para nenhuma sumir atrás da maior ("Para começar" sem período cadastrado); com várias categorias, cada cartão ganha o selo da categoria.
+- Lista da categoria: períodos em chips (só os que têm material, mais "Todos"), busca em pílula (título e descrição) e grade de `app-material-arquivo-card`.
+- `app-material-arquivo-card`: quando o título segue `SIGLA N · Título` ("APG 5 · …", "APG 29-30 · …"), a sigla e o número viram destaque e o resto é o título; fora do padrão, mostra o título inteiro (`partesDoTitulo` em `core/utils/material-titulo.util.ts`).
+- Leitura: o PDF ocupa a largura toda, com "← Categoria", contador "N de M" e anterior/próximo dentro da lista filtrada. O arquivo aberto fica na URL (`?arquivo=id`), então o voltar do navegador/celular volta à lista.

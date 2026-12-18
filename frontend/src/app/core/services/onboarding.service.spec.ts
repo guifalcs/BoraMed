@@ -94,10 +94,20 @@ describe('OnboardingService', () => {
     expect(service.state()?.status).toBe('not_started');
   });
 
+  it('recomeca do primeiro passo quando o passo salvo e do tour antigo', async () => {
+    userSignal.set(fakeUser());
+    mockFrom.mockReturnValue(makeSelectBuilder({ data: fakeRow({ status: 'started', current_step: 'simulados' }), error: null }));
+
+    await service.load();
+
+    expect(service.isVisible()).toBe(true);
+    expect(service.activeStep()?.id).toBe('welcome');
+  });
+
   it('nao exibe quando o estado salvo esta completed', async () => {
     userSignal.set(fakeUser());
     mockFrom.mockReturnValue(makeSelectBuilder({
-      data: fakeRow({ status: 'completed', current_step: 'final', completed_at: '2026-05-16T12:10:00.000Z' }),
+      data: fakeRow({ status: 'completed', current_step: 'acompanhar', completed_at: '2026-05-16T12:10:00.000Z' }),
       error: null,
     }));
 
@@ -111,13 +121,13 @@ describe('OnboardingService', () => {
     userSignal.set(fakeUser());
     mockFrom
       .mockReturnValueOnce(makeSelectBuilder({ data: null, error: null }))
-      .mockReturnValueOnce(makeUpsertBuilder({ data: fakeRow({ status: 'started', current_step: 'inicio' }), error: null }));
+      .mockReturnValueOnce(makeUpsertBuilder({ data: fakeRow({ status: 'started', current_step: 'treinar' }), error: null }));
 
     await service.load();
     await service.start();
 
     expect(service.state()?.status).toBe('started');
-    expect(service.activeStep()?.id).toBe('inicio');
+    expect(service.activeStep()?.id).toBe('treinar');
   });
 
   it('skip salva status skipped e oculta o tour', async () => {
@@ -136,9 +146,9 @@ describe('OnboardingService', () => {
   it('next completa o onboarding quando esta no ultimo passo', async () => {
     userSignal.set(fakeUser());
     mockFrom
-      .mockReturnValueOnce(makeSelectBuilder({ data: fakeRow({ status: 'started', current_step: 'final' }), error: null }))
+      .mockReturnValueOnce(makeSelectBuilder({ data: fakeRow({ status: 'started', current_step: 'acompanhar' }), error: null }))
       .mockReturnValueOnce(makeUpsertBuilder({
-        data: fakeRow({ status: 'completed', current_step: 'final', completed_at: '2026-05-16T12:15:00.000Z' }),
+        data: fakeRow({ status: 'completed', current_step: 'acompanhar', completed_at: '2026-05-16T12:15:00.000Z' }),
         error: null,
       }));
 

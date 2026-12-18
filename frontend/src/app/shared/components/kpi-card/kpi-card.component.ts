@@ -47,21 +47,12 @@ export class KpiCardComponent {
     return pts[pts.length - 1] >= pts[0] ? '#10b981' : '#ef4444';
   });
 
-  protected readonly acentoClass = computed(() => {
+  protected readonly iconeClass = computed(() => {
     switch (this.variante()) {
-      case 'success': return 'bg-emerald-400';
-      case 'warning': return 'bg-amber-400';
-      case 'danger':  return 'bg-red-400';
-      default:        return 'bg-[var(--color-primary-light)]';
-    }
-  });
-
-  protected readonly iconeBgClass = computed(() => {
-    switch (this.variante()) {
-      case 'success': return 'bg-emerald-50 text-emerald-600';
-      case 'warning': return 'bg-amber-50 text-amber-600';
-      case 'danger':  return 'bg-red-50 text-red-600';
-      default:        return 'bg-blue-50 text-blue-600';
+      case 'success': return 'text-emerald-600';
+      case 'warning': return 'text-amber-600';
+      case 'danger':  return 'text-red-600';
+      default:        return 'text-[var(--color-primary)]';
     }
   });
 
@@ -70,7 +61,7 @@ export class KpiCardComponent {
   protected readonly valorTamanhoClass = computed(() =>
     this.valor().length > 12
       ? 'line-clamp-2 break-words text-base leading-snug md:text-lg'
-      : 'truncate text-2xl leading-none md:text-3xl',
+      : 'truncate text-3xl leading-none md:text-[2.75rem]',
   );
 
   protected readonly valorClass = computed(() => {

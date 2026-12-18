@@ -11,7 +11,7 @@ import {
   untracked,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { X } from 'lucide-angular';
+import { X } from '../../icons/bm-icons';
 import { AdminService } from '../../../core/services/admin.service';
 import { UiIconComponent } from '../ui/icon/ui-icon.component';
 import type { Profile } from '../../../core/models/auth.types';

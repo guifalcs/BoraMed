@@ -1,28 +1,34 @@
 @let r = resumo();
 @let l = linha();
-<article class="dim" [attr.data-nivel]="l.nivel" [id]="'dimensao-' + r.id" [attr.aria-labelledby]="'titulo-' + r.id" tabindex="-1">
+<article class="dim" [attr.data-nivel]="l.nivel" [style.--tom]="cor()" [id]="'dimensao-' + r.id" [attr.aria-labelledby]="'titulo-' + r.id" tabindex="-1">
   <header class="dim-head">
+    <app-anel-nota
+      class="dim-anel"
+      role="img"
+      [attr.aria-label]="r.lancadas ? fmtPts(r.obtido) + ' de ' + fmtPts(r.total) + ' pontos acumulados' : 'Nenhuma nota lançada'"
+      [valor]="r.lancadas ? barra().obtido : null"
+      [texto]="r.lancadas ? fmtPts(r.obtido) : '—'"
+      [tamanho]="96"
+      [cor]="cor()"
+    />
     <div class="dim-identidade">
       <h3 class="dim-titulo" [id]="'titulo-' + r.id">{{ titulo() }}</h3>
-      <span class="dim-status"><i aria-hidden="true"></i>{{ status() }}</span>
+      <span class="dim-status">{{ status() }}</span>
+      <p class="dim-falta">{{ falta() }}</p>
     </div>
-    <p class="dim-nota" [attr.aria-label]="r.lancadas ? fmtPts(r.obtido) + ' de ' + fmtPts(r.total) + ' pontos acumulados' : 'Nenhuma nota lançada'">
-      <strong>{{ r.lancadas ? fmtPts(r.obtido) : '—' }}</strong><span>/ {{ fmtPts(r.total) }} pts</span>
-    </p>
   </header>
 
   <div class="barra" role="img" [attr.aria-label]="fmtPts(r.obtido) + ' de ' + fmtPts(r.total) + '; mínimo ' + fmtPts(r.meta)">
     <i class="barra-fill" [style.width.%]="barra().obtido"></i>
     <span class="barra-meta" [style.left.%]="barra().meta" title="Mínimo para aprovar"></span>
   </div>
-  <div class="barra-legenda" aria-hidden="true"><span>Pontos acumulados</span><span>Mínimo: <strong>{{ fmtPts(r.meta) }}</strong></span></div>
+  <div class="barra-legenda" aria-hidden="true"><span>{{ fmtPts(r.obtido) }} de {{ fmtPts(r.total) }} pontos</span><span>Mínimo: <strong>{{ fmtPts(r.meta) }}</strong></span></div>
 
   <div class="dim-dica" aria-live="polite">
     <p class="dim-dica-titulo">{{ l.titulo }}</p>
     @if (l.detalhe) { <p class="dim-dica-detalhe">{{ l.detalhe }}</p> }
   </div>
 
-  <div class="itens-head" aria-hidden="true"><span>Avaliação</span><span>Sua nota</span></div>
   <ul class="itens">
     @for (g of linhas(); track g.id) {
       @if (g.folha; as f) {
@@ -41,6 +47,7 @@
   <ng-template #campo let-f let-nome="nome" let-parte="parte">
     <label class="campo" [class.campo--parte]="parte" [class.is-erro]="erros().has(f.id)">
       <span class="campo-nome">{{ nome }}</span>
+      <span class="campo-mini" aria-hidden="true">@if (mini(f); as m) { <i [style.width.%]="m.pct" [style.background]="m.cor"></i> }</span>
       <span class="campo-input">
         <input
           #inp

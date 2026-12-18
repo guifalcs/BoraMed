@@ -12,7 +12,8 @@ import {
 } from '@angular/core';
 import { Location, isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { ArrowLeft, Check, LogOut, ShieldCheck, Sparkles, X, type LucideIconData } from 'lucide-angular';
+import { type LucideIconData } from 'lucide-angular';
+import { ArrowLeft, Check, LockOpen as Sparkles, LogOut, ShieldCheck, X } from '../../shared/icons/bm-icons';
 import { environment } from '../../../environments/environment';
 import { AuthService } from '../../core/services/auth.service';
 import { ProfileService } from '../../core/services/profile.service';

@@ -8,14 +8,8 @@ import {
 } from '@angular/core';
 import { DatePipe, Location } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
-import {
-  Clock,
-  ClipboardList,
-  Flame,
-  Target,
-  Trophy,
-  Zap,
-} from 'lucide-angular';
+import { ClipboardList } from 'lucide-angular';
+import { Acerto as Target, BmCompetitivo as Trophy, Clock, Flame, Zap } from '../../../shared/icons/bm-icons';
 import {
   AdminService,
   AdminMetricasUsuario,

@@ -1,6 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
-import { Undo2, X } from 'lucide-angular';
+import { Undo2, X } from '../../icons/bm-icons';
 import type { Alternativa } from '../../../core/models/alternativa';
 import { ImageViewerService } from '../../../core/services/image-viewer.service';
 import { ImagemProtegidaService } from '../../../core/services/imagem-protegida.service';

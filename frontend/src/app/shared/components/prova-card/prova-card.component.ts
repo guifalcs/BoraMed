@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { CircleCheck } from 'lucide-angular';
+import { CircleCheck } from '../../icons/bm-icons';
 import { periodoLabel, type Prova, type SubtipoProva } from '../../../core/models/prova';
 import { UiIconComponent } from '../ui/icon/ui-icon.component';
 

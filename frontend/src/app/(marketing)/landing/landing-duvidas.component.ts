@@ -11,7 +11,7 @@ import {
   viewChildren,
 } from '@angular/core';
 
-import { LandingBolhaComponent } from './landing-bolha.component';
+import { AuroraBolhaComponent } from '../../shared/components/aurora-bolha/aurora-bolha.component';
 import { DUVIDAS_VISIVEIS, LANDING_DUVIDAS } from './landing-dados';
 import { LandingVida } from './landing-vida.service';
 
@@ -23,7 +23,7 @@ import { LandingVida } from './landing-vida.service';
 @Component({
   selector: 'app-landing-duvidas',
   standalone: true,
-  imports: [LandingBolhaComponent],
+  imports: [AuroraBolhaComponent],
   templateUrl: './landing-duvidas.component.html',
   host: { style: 'display: contents' },
   encapsulation: ViewEncapsulation.None,

@@ -79,11 +79,11 @@ test('p2 — KPIs do início', async ({ page }) => {
   ]);
 });
 
-// ─── 3. Início: faixa "continuar", desafio e card da comunidade ──────────────
+// ─── 3. Início: ficha "continuar", desafio e card da comunidade ──────────────
 test('p3 — cards do início', async ({ page }) => {
   await preparar(page, '/dashboard', 'text=Acerto geral');
   await recortar(page, 'p3a-faixa-continuar', [
-    page.locator('text=Você tem um simulado para continuar').locator('xpath=ancestor::a[1]'),
+    page.getByTestId('hero-continuar'),
   ]);
   await recortar(page, 'p3b-desafio-do-dia', [
     page.locator('text=Desafio do dia').locator('xpath=ancestor::a[1]'),

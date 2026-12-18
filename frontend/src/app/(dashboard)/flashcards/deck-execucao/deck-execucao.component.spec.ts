@@ -97,7 +97,7 @@ describe('DeckExecucaoComponent', () => {
   });
 
   it('carrega o deck e exibe o progresso do primeiro card', () => {
-    expect(el.textContent).toContain('Card 1 de 2');
+    expect(el.textContent).toContain('1 de 2');
     expect(el.textContent).toContain('Pergunta 1');
   });
 
@@ -120,14 +120,14 @@ describe('DeckExecucaoComponent', () => {
     component['responder']('acertou');
     fixture.detectChanges();
     expect(component['indiceAtual']()).toBe(1);
-    expect(component['progresso']()).toBe('Card 2 de 2');
+    expect(component['progresso']()).toBe('2 de 2');
 
     component['flip'](true);
     component['responder']('errou');
     fixture.detectChanges();
 
     expect(component['finalizado']()).toBe(true);
-    expect(el.textContent).toContain('Sessão concluída');
+    expect(el.textContent).toContain('Rodada concluída');
     expect(el.textContent).toContain('1 acerto');
     expect(el.textContent).toContain('1 erro');
     expect(el.textContent).toContain('50%');
@@ -184,7 +184,22 @@ describe('DeckExecucaoComponent', () => {
 
   it('exibe o botão de voltar durante a sessão', () => {
     const botoes = Array.from(el.querySelectorAll('button'));
-    expect(botoes.some((b) => b.textContent?.includes('Voltar'))).toBe(true);
+    expect(botoes.some((b) => b.textContent?.includes('← Flashcards'))).toBe(true);
+  });
+
+  it('atalhos: Espaço vira a carta, 2 marca acerto e a tira de progresso pinta o card', () => {
+    const component = fixture.componentInstance;
+    const tecla = (key: string): void => {
+      document.body.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+      fixture.detectChanges();
+    };
+    tecla('2'); // antes de virar não marca nada
+    expect(component['acertos']()).toBe(0);
+    tecla(' ');
+    expect(component['virado']()).toBe(true);
+    tecla('2');
+    expect(component['acertos']()).toBe(1);
+    expect(component['segmentos']()).toEqual(['ok', 'atual']);
   });
 
   it('nunca chama métodos de escrita do FlashcardService durante a sessão', () => {

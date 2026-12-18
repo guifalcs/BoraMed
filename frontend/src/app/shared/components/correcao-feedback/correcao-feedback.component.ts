@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { Check, CircleAlert, RefreshCw, Sparkles, X } from 'lucide-angular';
+import { AuroraBolhaComponent } from '../aurora-bolha/aurora-bolha.component';
+import { RefreshCw } from 'lucide-angular';
+import { Check, CircleAlert, X } from '../../icons/bm-icons';
 import type { RespostaCorrecao } from '../../../core/models/correcao';
 import { UiIconComponent } from '../ui/icon/ui-icon.component';
 import { UiInfoTooltipComponent } from '../ui/info-tooltip/ui-info-tooltip.component';
@@ -26,7 +28,7 @@ export const AGENTE_IA_DISCLAIMER =
 @Component({
   selector: 'app-correcao-feedback',
   standalone: true,
-  imports: [UiIconComponent, UiInfoTooltipComponent],
+  imports: [AuroraBolhaComponent, UiIconComponent, UiInfoTooltipComponent],
   templateUrl: './correcao-feedback.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -40,7 +42,6 @@ export class CorrecaoFeedbackComponent {
   protected readonly xIcon = X;
   protected readonly alertIcon = CircleAlert;
   protected readonly retryIcon = RefreshCw;
-  protected readonly sparklesIcon = Sparkles;
   protected readonly agenteNome = AGENTE_IA_NOME;
   protected readonly disclaimer = AGENTE_IA_DISCLAIMER;
 

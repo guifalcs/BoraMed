@@ -8,20 +8,7 @@ import {
 } from '@angular/core';
 import { DatePipe, isPlatformBrowser } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
-import {
-  TrendingUp,
-  CheckCircle2,
-  AlertTriangle,
-  Award,
-  Star,
-  ArrowUpRight,
-  ArrowRight,
-  Plus,
-  Search,
-  Target,
-  ChevronLeft,
-  ChevronRight,
-} from 'lucide-angular';
+import { ChevronLeft, ChevronRight, Plus, Search, Star } from '../../shared/icons/bm-icons';
 import type {
   HistoricoKpis,
   DesempenhoTema,
@@ -38,6 +25,9 @@ import {
 import { UiIconComponent } from '../../shared/components/ui/icon/ui-icon.component';
 import { HistoricoService } from '../../core/services/historico.service';
 import { CacheService, CACHE_KEYS } from '../../core/services/cache.service';
+import { AnelNotaComponent } from '../../shared/components/anel-nota/anel-nota.component';
+import { corDaNota } from '../../shared/components/evolucao-nota-chart/grafico-notas';
+import { tendenciaNotas } from '../inicio/inicio-insights';
 import { NavigationProgressService } from '../../core/services/navigation-progress.service';
 
 type SectionResult<T> = { ok: true; data: T } | { ok: false; error: string };
@@ -54,16 +44,6 @@ type FiltroPeriodo = 'todos' | 'semana' | 'mes' | 'semestre';
 type FiltroTipo = 'todos' | 'nacional' | 'processual' | 'laboratorio';
 type FiltroFavorito = 'todos' | 'favoritas';
 type Ordenacao = 'recentes' | 'antigas' | 'maior-nota' | 'menor-nota' | 'nome' | 'modo';
-type KpiTone = 'neutral' | 'success' | 'warning' | 'danger';
-
-interface KpiData {
-  label: string;
-  valor: string;
-  sublabel: string | null;
-  icone: LucideIconData;
-  tone: KpiTone;
-}
-
 @Component({
   selector: 'app-historico',
   standalone: true,
@@ -71,6 +51,7 @@ interface KpiData {
     RouterLink,
     DatePipe,
     EvolucaoNotaChartComponent,
+    AnelNotaComponent,
     EmptyStateComponent,
     PageHeaderComponent,
     UiIconComponent,
@@ -95,7 +76,7 @@ export class HistoricoComponent {
   protected readonly isLoadingTemas = signal(true);
   protected readonly isLoadingTentativas = signal(true);
 
-  protected readonly kpis = signal<KpiData[]>([]);
+  protected readonly kpisRaw = signal<HistoricoKpis | null>(null);
   protected readonly temas = signal<DesempenhoTema[]>([]);
   protected readonly tentativas = signal<TentativaHistoricoItem[]>([]);
   protected readonly kpisError = signal<string | null>(null);
@@ -108,11 +89,8 @@ export class HistoricoComponent {
 
   protected readonly starIcon = Star;
   protected readonly icons = {
-    ArrowUpRight,
-    ArrowRight,
     Plus,
     Search,
-    Target,
     ChevronLeft,
     ChevronRight,
   };
@@ -179,18 +157,29 @@ export class HistoricoComponent {
   protected readonly tentativasPaginadas = computed(() =>
     this.tentativasOrdenadas().slice(this.inicioPagina(), this.fimPagina()),
   );
-  protected readonly resumoEvolucao = computed(() => {
-    const notas = [...this.pontosEvolucao()].sort((a, b) => a.data.localeCompare(b.data));
-    if (notas.length < 2) return null;
-    const diferenca = Math.round((notas[notas.length - 1].nota - notas[0].nota) * 10) / 10;
-    return {
-      diferenca,
-      texto:
-        diferenca === 0
-          ? 'Mesma nota do início do recorte'
-          : `${diferenca > 0 ? '+' : ''}${diferenca.toLocaleString('pt-BR')} p.p. entre a primeira e a última nota`,
-    };
+  private readonly comNota = computed(() =>
+    this.tentativas()
+      .filter((t): t is TentativaHistoricoItem & { nota: number } => t.nota !== null)
+      .sort((a, b) => (b.finalizada_em ?? '').localeCompare(a.finalizada_em ?? '')),
+  );
+  /** Média recente e variação, sobre o recorte dos filtros. */
+  protected readonly tendencia = computed(() =>
+    tendenciaNotas([...this.pontosEvolucao()].sort((a, b) => a.data.localeCompare(b.data)).map((p) => p.nota)),
+  );
+  protected readonly deltaUltima = computed(() => {
+    const [ultima, anterior] = this.comNota();
+    return ultima && anterior ? Math.round((ultima.nota - anterior.nota) * 10) / 10 : null;
   });
+  // shortcut: melhor nota e "nesta semana" saem das 50 tentativas carregadas; levar para a RPC de KPIs se o histórico longo virar comum.
+  protected readonly melhor = computed(() =>
+    this.comNota().reduce<(TentativaHistoricoItem & { nota: number }) | null>((m, t) => (!m || t.nota > m.nota ? t : m), null),
+  );
+  protected readonly naSemana = computed(() => {
+    const corte = Date.now() - 7 * 86_400_000;
+    return this.tentativas().filter((t) => t.finalizada_em && new Date(t.finalizada_em).getTime() >= corte).length;
+  });
+  protected readonly corDaNota = corDaNota;
+  protected readonly inteiro = Math.round;
   protected readonly temasOrdenados = computed(() =>
     [...this.temas()]
       .filter((t) => t.total > 0)
@@ -228,14 +217,14 @@ export class HistoricoComponent {
   protected readonly temTemas = computed(() => this.temas().some((tema) => tema.total > 0));
 
   protected readonly periodosDisponiveis: { valor: FiltroPeriodo; label: string }[] = [
-    { valor: 'todos', label: 'Todos' },
-    { valor: 'semana', label: 'Última semana' },
-    { valor: 'mes', label: 'Último mês' },
-    { valor: 'semestre', label: 'Último semestre' },
+    { valor: 'todos', label: 'Todo o período' },
+    { valor: 'semana', label: '7 dias' },
+    { valor: 'mes', label: '30 dias' },
+    { valor: 'semestre', label: '6 meses' },
   ];
 
   protected readonly tiposDisponiveis: { valor: FiltroTipo; label: string }[] = [
-    { valor: 'todos', label: 'Todos' },
+    { valor: 'todos', label: 'Todos os tipos' },
     { valor: 'nacional', label: 'Nacional' },
     { valor: 'processual', label: 'Processual' },
     { valor: 'laboratorio', label: 'Laboratório' },
@@ -277,7 +266,7 @@ export class HistoricoComponent {
 
   private aplicar(resolved: HistoricoData): void {
     if (resolved.kpisResult.ok) {
-      this.kpis.set(this.buildKpis(resolved.kpisResult.data));
+      this.kpisRaw.set(resolved.kpisResult.data);
       this.totalFinalizadas.set(resolved.kpisResult.data.total_finalizadas);
     } else {
       this.kpisError.set(resolved.kpisResult.error);
@@ -299,55 +288,16 @@ export class HistoricoComponent {
     this.isLoadingTentativas.set(false);
   }
 
-  private buildKpis(k: HistoricoKpis): KpiData[] {
-    return [
-      {
-        label: 'Acerto geral',
-        valor: k.taxa_acerto !== null ? `${k.taxa_acerto.toLocaleString('pt-BR')}%` : '—',
-        sublabel: `${k.total_questoes_respondidas.toLocaleString('pt-BR')} ${k.total_questoes_respondidas === 1 ? 'questão respondida' : 'questões respondidas'}`,
-        icone: TrendingUp,
-        tone: this.getKpiTone(k.taxa_acerto),
-      },
-      {
-        label: 'Simulados concluídos',
-        valor: k.total_finalizadas.toLocaleString('pt-BR'),
-        sublabel: k.total_finalizadas > 0 ? 'ao longo dos seus estudos' : 'nenhum ainda',
-        icone: CheckCircle2,
-        tone: k.total_finalizadas > 0 ? 'success' : 'neutral',
-      },
-      {
-        label: 'Prioridade de revisão',
-        valor: k.taxa_tema_fraco !== null ? `${k.taxa_tema_fraco.toLocaleString('pt-BR')}%` : '—',
-        sublabel: k.tema_mais_fraco ?? 'dados insuficientes',
-        icone: AlertTriangle,
-        tone: k.tema_mais_fraco ? 'danger' : 'neutral',
-      },
-      {
-        label: 'Última nota',
-        valor: k.ultima_nota !== null ? `${k.ultima_nota.toLocaleString('pt-BR')}%` : '—',
-        sublabel: k.ultima_nota_data ? this.dataRelativa(k.ultima_nota_data) : null,
-        icone: Award,
-        tone: this.getKpiTone(k.ultima_nota),
-      },
-    ];
-  }
-
-  private getKpiTone(nota: number | null): KpiTone {
-    if (nota === null) return 'neutral';
-    if (nota >= 70) return 'success';
-    return nota >= 50 ? 'warning' : 'danger';
-  }
-
-  private dataRelativa(isoDate: string): string {
+  protected dataRelativa(isoDate: string): string {
     const d = new Date(isoDate);
     const diffDias = Math.floor((Date.now() - d.getTime()) / 86_400_000);
-    if (diffDias === 0) return 'hoje';
-    if (diffDias === 1) return 'ontem';
-    if (diffDias < 7) return `há ${diffDias} dias`;
+    if (diffDias === 0) return 'Hoje';
+    if (diffDias === 1) return 'Ontem';
+    if (diffDias < 7) return `Há ${diffDias} dias`;
     const semanas = Math.floor(diffDias / 7);
-    if (diffDias < 30) return `há ${semanas} semana${semanas > 1 ? 's' : ''}`;
+    if (diffDias < 30) return `Há ${semanas} semana${semanas > 1 ? 's' : ''}`;
     const meses = Math.floor(diffDias / 30);
-    return `há ${meses} ${meses > 1 ? 'meses' : 'mês'}`;
+    return `Há ${meses} ${meses > 1 ? 'meses' : 'mês'}`;
   }
 
   protected onComecarSimulado(): void {
@@ -450,18 +400,7 @@ export class HistoricoComponent {
     }
   }
 
-  protected getNotaBadgeClass(nota: number | null): string {
-    if (nota === null) return 'bg-[var(--color-surface-2)] text-[var(--color-text-muted)]';
-    if (nota >= 70) return 'bg-emerald-50 text-emerald-700';
-    if (nota >= 50) return 'bg-amber-50 text-amber-700';
-    return 'bg-red-50 text-red-700';
-  }
-
   protected formatNumero(valor: number): string {
     return valor.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
-  }
-
-  protected getNotaLabel(nota: number | null): string {
-    return nota === null ? 'Sem nota' : `${nota.toLocaleString('pt-BR')}%`;
   }
 }

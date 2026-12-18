@@ -22,7 +22,8 @@ import { CorrecaoFeedbackComponent } from '../correcao-feedback/correcao-feedbac
 import { RespostaPadraoComponent } from '../resposta-padrao/resposta-padrao.component';
 import { QuestaoRecursoComponent } from '../questao-recurso/questao-recurso.component';
 import { UiIconComponent } from '../ui/icon/ui-icon.component';
-import { ArrowLeftRight, Ban } from 'lucide-angular';
+import { ArrowLeftRight } from 'lucide-angular';
+import { Ban } from '../../icons/bm-icons';
 import { GrifavelDirective } from '../../directives/grifavel.directive';
 import { FormatarEnunciadoPipe } from '../../pipes/formatar-enunciado.pipe';
 import { ImagemProtegidaPipe } from '../../pipes/imagem-protegida.pipe';

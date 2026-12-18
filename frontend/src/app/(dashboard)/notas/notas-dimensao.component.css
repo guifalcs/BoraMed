@@ -65,3 +65,34 @@
 @media (prefers-reduced-motion: reduce) { .campo-status .girando { animation: none; } }
 
 .campo-input input:disabled { opacity: 0.55; cursor: wait; }
+
+/* ── Redesign 2027.1: mesma linguagem do Início (cartão sem borda, cantos largos) ──
+   Fica no fim do arquivo de propósito: vence as regras de base acima sem reescrevê-las. */
+.dim {
+  border: 0;
+  border-radius: 1.5rem;
+  box-shadow:
+    0 0 0 1px rgb(10 16 51 / 0.05),
+    0 18px 32px -24px rgb(10 16 51 / 0.28);
+}
+.campo-input input {
+  border-radius: 0.75rem;
+}
+
+/* Padrão de números 2027.1: anel com os pontos, selo em pílula, barrinha por avaliação. */
+.dim { padding: 1.25rem; }
+.dim-head { justify-content: flex-start; flex-wrap: nowrap; gap: 1rem; }
+.dim-identidade { min-width: 0; }
+.dim-titulo { font-family: var(--font-display, inherit); font-size: 1.125rem; }
+.dim-status { padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.6875rem; font-weight: 800; }
+.dim-falta { margin: 0.25rem 0 0; font-size: 0.8125rem; line-height: 1.45; color: var(--color-text-muted); }
+.barra { height: 0.625rem; }
+.dim[data-nivel='info'] .barra-fill { background: linear-gradient(90deg, #2f6bff, #9b5cff); }
+.barra-meta { background: var(--color-text); }
+.dim-dica { border-radius: 1rem; padding: 0.75rem 0.9rem; }
+.itens { border-top: 1px solid var(--color-border); }
+.campo-mini { display: none; width: 6.5rem; height: 0.375rem; flex-shrink: 0; overflow: hidden; border-radius: 999px; background: var(--color-surface-2); }
+.campo-mini i { display: block; height: 100%; border-radius: 999px; }
+.campo-input { margin-left: 0; }
+.campo-input input { border-color: transparent; background: var(--color-surface-2); font-family: var(--font-display, inherit); font-weight: 800; text-align: center; }
+@media (min-width: 640px) { .dim { padding: 1.4rem; } .campo-mini { display: block; } }

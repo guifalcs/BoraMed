@@ -1,18 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MarkdownComponent, provideMarkdown } from 'ngx-markdown';
-import {
-  CalendarCheck2,
-  CircleCheck,
-  CircleX,
-  ArrowUpRight,
-  EyeOff,
-  ZoomIn,
-  LucideIconData,
-  Medal,
-  Shield,
-  Trophy,
-} from 'lucide-angular';
+import { ArrowUpRight, BmCompetitivo as Trophy, CalendarCheck2, CircleCheck, CircleX, EyeOff, ZoomIn } from '../../shared/icons/bm-icons';
 import { UiIconComponent } from '../../shared/components/ui/icon/ui-icon.component';
 import { UiCoroaPodioComponent } from '../../shared/components/ui/coroa-podio/ui-coroa-podio.component';
 import { UiMantoReiComponent } from '../../shared/components/ui/coroa-podio/ui-manto-rei.component';
@@ -32,14 +21,9 @@ import type {
   ResponderDesafioResult,
 } from '../../core/models/gamificacao';
 import { currentWeekRange } from '../../shared/utils/current-week-range';
+import { progressoNivel } from '../../core/utils/nivel.util';
+import { AnelNotaComponent } from '../../shared/components/anel-nota/anel-nota.component';
 
-interface CompetirMetric {
-  label: string;
-  value: string;
-  detail: string;
-  icon: LucideIconData;
-  tone: 'blue' | 'emerald' | 'amber';
-}
 
 type RankingTab = 'global' | 'semana';
 
@@ -48,6 +32,7 @@ type RankingTab = 'global' | 'semana';
   standalone: true,
   imports: [
     RouterLink,
+    AnelNotaComponent,
     UiIconComponent,
     UiCoroaPodioComponent,
     UiMantoReiComponent,
@@ -158,32 +143,8 @@ export class CompetirHubComponent {
     return 'pending';
   });
 
-  protected readonly metrics = computed<CompetirMetric[]>(() => {
-    const stats = this.stats();
-    return [
-      {
-        label: 'XP total',
-        value: formatNumber(stats.xp_total),
-        detail: `nível ${stats.nivel}`,
-        icon: Medal,
-        tone: 'blue',
-      },
-      {
-        label: 'XP da semana',
-        value: formatNumber(stats.xp_semana_atual),
-        detail: currentWeekRange(),
-        icon: Trophy,
-        tone: 'emerald',
-      },
-      {
-        label: 'Sequência',
-        value: `${stats.streak_atual} dia${stats.streak_atual === 1 ? '' : 's'}`,
-        detail: `${stats.freezes_disponiveis} protetor${stats.freezes_disponiveis === 1 ? '' : 'es'} disponível${stats.freezes_disponiveis === 1 ? '' : 'eis'}`,
-        icon: Shield,
-        tone: 'amber',
-      },
-    ];
-  });
+  protected readonly nivel = computed(() => progressoNivel(this.stats().xp_total, this.stats().nivel));
+  protected readonly semanaAtualRange = currentWeekRange();
 
   constructor() {
     void this.loadStats();
@@ -264,17 +225,6 @@ export class CompetirHubComponent {
   protected rankingXp(item: RankingItem): string {
     const value = this.rankingTab() === 'global' ? item.xp_total : item.xp_semana_atual;
     return `${formatNumber(value)} XP`;
-  }
-
-  protected metricToneClass(tone: CompetirMetric['tone']): string {
-    switch (tone) {
-      case 'emerald':
-        return 'bg-emerald-50 text-emerald-600';
-      case 'amber':
-        return 'bg-amber-50 text-amber-600';
-      case 'blue':
-        return 'bg-blue-50 text-blue-600';
-    }
   }
 
   /** Os três primeiros ganham coroa, anel metálico e fundo próprio. */
@@ -402,10 +352,10 @@ export class CompetirHubComponent {
       if (alt.id === selecionada) {
         return 'border-blue-400 bg-blue-50 text-blue-700';
       }
-      return 'border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)]';
+      return 'border-transparent bg-[var(--color-surface-2)] text-[var(--color-text)]';
     }
 
-    return 'border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)]';
+    return 'border-transparent bg-[var(--color-surface-2)] text-[var(--color-text)]';
   }
 }
 

@@ -3,7 +3,6 @@ import { describe, it, expect } from 'vitest';
 import { Component } from '@angular/core';
 import { EvolucaoNotaChartComponent } from './evolucao-nota-chart.component';
 
-// Stub Chart.js canvas (JSDOM doesn't support canvas)
 @Component({
   selector: 'app-evolucao-nota-chart-test',
   standalone: true,
@@ -36,13 +35,15 @@ describe('EvolucaoNotaChartComponent', () => {
     expect(el.textContent).toContain('Finalize simulados para ver sua evolução');
   });
 
-  it('deve renderizar canvas quando há pontos', async () => {
+  it('deve desenhar a linha quando há dois pontos ou mais', async () => {
     await setup([
       { data: '2026-05-01T10:00:00Z', nota: 50 },
       { data: '2026-05-08T10:00:00Z', nota: 70 },
     ]);
-    const canvas = fixture.nativeElement.querySelector('canvas');
-    expect(canvas).not.toBeNull();
+    const el = fixture.nativeElement as HTMLElement;
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(el.querySelectorAll('svg circle')).toHaveLength(2);
   });
 
   it('deve ter temDados true com pontos', async () => {

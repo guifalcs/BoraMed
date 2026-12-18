@@ -30,25 +30,17 @@ export class TentativaRecenteItemComponent {
     return `há ${meses} ${meses > 1 ? 'meses' : 'mês'}`;
   });
 
-  protected readonly notaBadgeClass = computed(() => {
+  // nota como número colorido, no mesmo código de cores dos cartões do Início
+  protected readonly notaClass = computed(() => {
     const n = this.nota();
-    if (n === null) return 'bg-[var(--color-surface-2)] text-[var(--color-text-muted)]';
-    if (n >= 70) return 'bg-emerald-50 text-emerald-700';
-    if (n >= 50) return 'bg-amber-50 text-amber-700';
-    return 'bg-red-50 text-red-700';
+    if (n === null) return 'text-xs font-semibold text-[var(--color-text-muted)]';
+    const cor = n >= 70 ? 'text-emerald-600' : n >= 50 ? 'text-amber-600' : 'text-red-600';
+    return `font-display text-xl font-bold leading-none ${cor}`;
   });
 
   protected readonly notaLabel = computed(() => {
     const n = this.nota();
     return n === null ? 'Em andamento' : `${n}%`;
-  });
-
-  protected readonly modoBadgeClass = computed(() => {
-    switch (this.modo()) {
-      case 'estudo':   return 'bg-purple-50 text-purple-700';
-      case 'simulado': return 'bg-blue-50 text-blue-700';
-      default:         return '';
-    }
   });
 
   protected readonly modoLabel = computed(() => {

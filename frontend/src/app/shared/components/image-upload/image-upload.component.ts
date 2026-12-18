@@ -11,7 +11,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { Image, Loader } from 'lucide-angular';
+import { Image, Loader } from '../../icons/bm-icons';
 import { SupabaseService } from '../../../core/services/supabase.service';
 import { compressImage } from '../../../core/utils/image-compress.util';
 import { extrairPathDoBucket } from '../../../core/utils/storage-imagens.util';

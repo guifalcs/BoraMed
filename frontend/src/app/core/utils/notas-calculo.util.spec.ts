@@ -1,6 +1,7 @@
 import {
   calcularDimensao,
   calcularPeriodo,
+  dimensaoMaisUrgente,
   ceil1,
   fmtPts,
   lerNotaDigitada,
@@ -236,5 +237,14 @@ describe('notas-calculo.util', () => {
       expect(linhaDimensao(calcularDimensao(cognitiva, eixo, reg, notas({}))).titulo).toBe('Lance suas notas');
       expect(linhaDimensao(calcularDimensao(cognitiva, eixo, reg, notas({ n1: 20, tpi: 25, n2: 30 }))).titulo).toBe('70 garantido');
     });
+  });
+});
+
+describe('dimensaoMaisUrgente', () => {
+  it('escolhe a parte em pior situação, não a de menor pontuação', () => {
+    const teoria = calcularDimensao(cognitiva, eixo, reg, notas({ n1: 11, tpi: 17 }));
+    const pratica = calcularDimensao(habilidades, eixo, reg, notas({}));
+    expect(dimensaoMaisUrgente([pratica, teoria])?.id).toBe('cog');
+    expect(dimensaoMaisUrgente([])).toBeNull();
   });
 });
