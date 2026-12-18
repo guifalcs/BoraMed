@@ -1,0 +1,169 @@
+<div class="px-4 py-8 md:px-8 lg:px-12 xl:px-16">
+  <div class="mx-auto max-w-3xl">
+    <app-page-header
+      titulo="Conecte sua IA"
+      subtitulo="Use o Claude, o ChatGPT ou qualquer cliente MCP para estudar com os seus dados do BoraMed."
+      [breadcrumbs]="breadcrumbs"
+    />
+
+    <div class="flex flex-col gap-4 md:gap-5">
+      <!-- Único destaque da tela: o endereço que a pessoa precisa colar na IA. -->
+      <section class="bm-campo animate-rise-in p-6" style="--i: 0" aria-labelledby="endereco-titulo">
+        <h2 id="endereco-titulo" class="text-sm font-semibold text-white/80">Endereço do servidor</h2>
+        <p class="bm-vidro mt-3 break-all rounded-2xl px-4 py-3 font-mono text-sm font-medium text-white">{{ urlServidor }}</p>
+        <button
+          type="button"
+          class="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-blue-700 transition-transform active:scale-95"
+          (click)="copiar('url', urlServidor)"
+        >
+          <app-ui-icon [icon]="copiado() === 'url' ? iconeOk : iconeCopiar" [size]="18" />
+          <span aria-live="polite">{{ copiado() === 'url' ? 'Copiado' : 'Copiar URL' }}</span>
+        </button>
+      </section>
+
+      <section class="bm-cartao animate-rise-in p-6" style="--i: 1" aria-labelledby="como-titulo">
+        <h2 id="como-titulo" class="text-xl font-bold text-[var(--color-text)]">Como conectar</h2>
+
+        <div class="mt-5 grid gap-6 md:grid-cols-2">
+          <div>
+            <h3 class="flex items-center gap-2 text-base font-bold text-[var(--color-text)]">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" class="text-[#D97757]"><path [attr.d]="logo('Claude')" /></svg>
+              Claude
+            </h3>
+            <ol class="mt-3 list-decimal space-y-1.5 pl-5 text-sm leading-6 text-[var(--color-text)] marker:text-[var(--color-text-muted)]">
+              <li>Abra o claude.ai.</li>
+              <li>Vá em Configurações e depois em Conectores.</li>
+              <li>Toque em Adicionar conector personalizado.</li>
+              <li>Cole o endereço do servidor.</li>
+              <li>Toque em Conectar.</li>
+              <li>Entre no BoraMed e autorize o acesso.</li>
+            </ol>
+          </div>
+
+          <div>
+            <h3 class="flex items-center gap-2 text-base font-bold text-[var(--color-text)]">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" class="text-[var(--color-text)]"><path [attr.d]="logo('ChatGPT')" /></svg>
+              ChatGPT
+            </h3>
+            <ol class="mt-3 list-decimal space-y-1.5 pl-5 text-sm leading-6 text-[var(--color-text)] marker:text-[var(--color-text-muted)]">
+              <li>Abra Configurações e depois Aplicativos e conectores.</li>
+              <li>Entre em Configurações avançadas.</li>
+              <li>Ative o Modo desenvolvedor.</li>
+              <li>Toque em Criar conector.</li>
+              <li>Cole o endereço do servidor e escolha a autenticação OAuth.</li>
+              <li>Entre no BoraMed e autorize o acesso.</li>
+            </ol>
+          </div>
+        </div>
+
+        <p class="mt-5 text-sm text-[var(--color-text-muted)]">Os menus podem mudar de nome; procure por Conectores.</p>
+
+        <div class="mt-6 border-t border-gray-100 pt-5">
+          <h3 class="text-base font-bold text-[var(--color-text)]">Claude Code</h3>
+          <p class="mt-1 text-sm text-[var(--color-text-muted)]">Rode este comando no terminal.</p>
+          <div class="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <code class="min-w-0 flex-1 break-all rounded-2xl bg-[var(--color-surface-2)] px-4 py-3 font-mono text-xs leading-5 text-[var(--color-text)]">{{ comandoClaudeCode }}</code>
+            <button
+              type="button"
+              class="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 self-start rounded-full bg-[var(--color-surface-2)] px-5 text-sm font-semibold text-[var(--color-text)] transition-transform active:scale-95 sm:self-auto"
+              (click)="copiar('comando', comandoClaudeCode)"
+            >
+              <app-ui-icon [icon]="copiado() === 'comando' ? iconeOk : iconeCopiar" [size]="18" />
+              <span aria-live="polite">{{ copiado() === 'comando' ? 'Copiado' : 'Copiar comando' }}</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="bm-cartao animate-rise-in p-6" style="--i: 2" aria-labelledby="pode-titulo">
+        <h2 id="pode-titulo" class="text-xl font-bold text-[var(--color-text)]">O que a sua IA pode fazer</h2>
+        <ul class="mt-4 space-y-3">
+          @for (item of podeFazer; track item) {
+            <li class="flex items-start gap-3 text-sm leading-6 text-[var(--color-text)]">
+              <app-ui-icon [icon]="iconePode" [size]="20" class="mt-0.5 shrink-0 text-emerald-600" />
+              <span>{{ item }}</span>
+            </li>
+          }
+        </ul>
+
+        <h3 class="mt-6 text-base font-bold text-[var(--color-text)]">O que ela não vê</h3>
+        <ul class="mt-3 space-y-3">
+          @for (item of naoVe; track item) {
+            <li class="flex items-start gap-3 text-sm leading-6 text-[var(--color-text)]">
+              <app-ui-icon [icon]="iconeNaoVe" [size]="20" class="mt-0.5 shrink-0 text-[var(--color-text-muted)]" />
+              <span>{{ item }}</span>
+            </li>
+          }
+        </ul>
+      </section>
+
+      <div class="animate-rise-in grid gap-4 sm:grid-cols-2 md:gap-5" style="--i: 3">
+        <section class="bm-cartao p-6" aria-labelledby="uso-titulo">
+          <h2 id="uso-titulo" class="text-sm font-semibold text-[var(--color-text-muted)]">Uso de hoje</h2>
+          <p class="font-display mt-1 text-4xl font-extrabold leading-none tabular-nums text-[var(--color-text)]">
+            {{ usoHoje() }} <span class="text-xl font-bold text-[var(--color-text-muted)]">de {{ limiteDiario }}</span>
+          </p>
+          <div
+            class="mt-4 h-1.5 overflow-hidden rounded-full bg-[var(--color-surface-2)]"
+            role="progressbar"
+            aria-label="Uso diário"
+            [attr.aria-valuenow]="usoHoje()"
+            aria-valuemin="0"
+            [attr.aria-valuemax]="limiteDiario"
+          >
+            <div class="h-full rounded-full bg-blue-600" [style.width.%]="percentualUso()"></div>
+          </div>
+          <p class="mt-2 text-sm text-[var(--color-text-muted)]">Renova à meia-noite</p>
+        </section>
+
+        <section class="bm-cartao p-6" aria-labelledby="ativas-titulo">
+          <h2 id="ativas-titulo" class="text-sm font-semibold text-[var(--color-text-muted)]">Conexões ativas</h2>
+          <p class="font-display mt-1 text-4xl font-extrabold leading-none tabular-nums text-[var(--color-text)]">{{ conexoes().length }}</p>
+          <p class="mt-2 text-sm text-[var(--color-text-muted)]">Você pode revogar quando quiser</p>
+        </section>
+      </div>
+
+      <section class="bm-cartao animate-rise-in p-6" style="--i: 4" aria-labelledby="conexoes-titulo">
+        <h2 id="conexoes-titulo" class="text-xl font-bold text-[var(--color-text)]">Conexões autorizadas</h2>
+
+        @if (conexoes().length === 0) {
+          <p class="mt-4 text-sm text-[var(--color-text-muted)]">Nenhuma IA conectada ainda</p>
+        } @else {
+          <ul class="mt-2">
+            @for (conexao of conexoes(); track conexao.id) {
+              <li class="flex items-center gap-3 border-gray-100 py-3 [&:not(:first-child)]:border-t">
+                @if (logo(conexao.nome); as d) {
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" class="shrink-0" [class.text-[#D97757]]="conexao.nome.toLowerCase().includes('claude')"><path [attr.d]="d" /></svg>
+                } @else {
+                  <app-ui-icon [icon]="iconeIa" [size]="22" class="shrink-0 text-blue-600" />
+                }
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-sm font-semibold text-[var(--color-text)]">{{ conexao.nome }}</p>
+                  <p class="text-sm text-[var(--color-text-muted)]">Autorizado: {{ conexao.quando.toLowerCase() }}</p>
+                </div>
+                <button
+                  type="button"
+                  class="inline-flex min-h-11 shrink-0 items-center rounded-full bg-[var(--color-surface-2)] px-4 text-sm font-semibold text-[var(--color-text)] transition-transform active:scale-95"
+                  (click)="conexaoParaRevogar.set(conexao)"
+                >
+                  Revogar acesso
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    </div>
+  </div>
+</div>
+
+@if (conexaoParaRevogar(); as alvo) {
+  <app-ui-confirm-dialog
+    titulo="Revogar acesso?"
+    [mensagem]="'O ' + alvo.nome + ' perde o acesso à sua conta no BoraMed. Você pode conectar de novo quando quiser.'"
+    labelConfirmar="Revogar acesso"
+    variante="danger"
+    (confirmar)="confirmarRevogacao()"
+    (cancelar)="conexaoParaRevogar.set(null)"
+  />
+}

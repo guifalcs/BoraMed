@@ -16,7 +16,9 @@
 
     <nav class="sidebar-nav" aria-label="Navegação principal">
       @for (item of navItens(); track item.route) {
-        @if (item.bloqueado) {
+        @if (item.cartaoNaSidebar) {
+          <!-- Vira cartão de vidro logo abaixo do menu (ver app-conectar-ia-card). -->
+        } @else if (item.bloqueado) {
           <!-- Recurso pago: fica visível e desabilitado, abrindo o upsell.
                Sumir com o item esconderia o motivo para assinar. -->
           <button
@@ -43,6 +45,10 @@
         }
       }
     </nav>
+
+    @if (cartaoIa(); as cia) {
+      <app-conectar-ia-card class="sidebar-cartao-ia" [bloqueado]="cia.bloqueado" (bloqueadoClick)="abrirPaywall(cia)" />
+    }
 
     <div class="sidebar-bottom">
       @if (mostrarUpgradeCard()) {

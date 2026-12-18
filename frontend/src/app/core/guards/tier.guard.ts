@@ -40,6 +40,7 @@ function contextoDaRota(url: string | undefined): string {
   const path = url?.split(/[?#]/)[0] ?? '';
   if (path.startsWith('/dashboard/materiais')) return 'materiais';
   if (path.startsWith('/dashboard/flashcards')) return 'flashcards';
+  if (path.startsWith('/dashboard/conectar-ia')) return 'conectar-ia';
   if (path.startsWith('/imprimir')) return 'impressao';
   if (path.includes('/simulados/montar')) return 'simulado-personalizado';
   return 'recurso-pago';

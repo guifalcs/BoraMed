@@ -6,6 +6,7 @@
 export type PaywallContexto =
   | 'materiais'
   | 'flashcards'
+  | 'conectar-ia'
   | 'simulado-personalizado'
   | 'limite-tentativas'
   | 'impressao'
@@ -44,6 +45,17 @@ export const PAYWALL_CONTEUDO: Record<PaywallContexto, PaywallConteudo> = {
       'Decks oficiais BoraMed prontos para estudar',
       'Crie os seus e compartilhe com a comunidade',
       'Revisão rápida entre um simulado e outro',
+    ],
+    fechamento: 'Incluso no plano Avançado.',
+    cta: 'Ver planos',
+  },
+  'conectar-ia': {
+    titulo: 'Conecte sua IA',
+    subtitulo: 'Use o Claude, o ChatGPT ou outra IA para estudar com os seus dados do BoraMed.',
+    beneficios: [
+      'A sua IA analisa o seu desempenho por tema',
+      'Ela gera simulados sob medida para você fazer no BoraMed',
+      'Revisão dos simulados que você já finalizou, com você',
     ],
     fechamento: 'Incluso no plano Avançado.',
     cta: 'Ver planos',

@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { lazyNivelPagoGuard, lazyTierAvancadoGuard } from '../core/guards/lazy-route-guards';
+import { lazyMcpAlunoGuard, lazyNivelPagoGuard, lazyTierAvancadoGuard } from '../core/guards/lazy-route-guards';
 
 export const dashboardRoutes: Routes = [
   {
@@ -80,6 +80,13 @@ export const dashboardRoutes: Routes = [
     canActivateChild: [lazyTierAvancadoGuard],
     loadChildren: () =>
       import('./flashcards/flashcards.routes').then((m) => m.flashcardsRoutes),
+  },
+  {
+    path: 'conectar-ia',
+    title: 'Conecte sua IA',
+    canActivate: [lazyMcpAlunoGuard, lazyTierAvancadoGuard],
+    loadComponent: () =>
+      import('./conectar-ia/conectar-ia.component').then((m) => m.ConectarIaComponent),
   },
   {
     path: 'assinatura',

@@ -62,6 +62,12 @@ export const BmCadernoErros = fino(
   'M7 2.8h10a2 2 0 0 1 2 2v14.4a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4.8a2 2 0 0 1 2-2z',
   'M10 2.8v6.4l2.2-1.7 2.2 1.7V2.8',
 );
+export const BmConectarIa = fino(
+  'M9 2.5v5',
+  'M15 2.5v5',
+  'M6.5 7.5h11v3.5a5.5 5.5 0 0 1-11 0z',
+  'M12 16.5v4',
+);
 
 export const Acerto = fino(
   'M18.5 5.5l-13 13',

@@ -51,6 +51,10 @@ const CABECALHO_POR_ORIGEM: Record<string, { titulo: string; subtitulo: string }
     titulo: 'Flashcards no plano Avançado',
     subtitulo: 'Decks oficiais e da comunidade para revisão ativa.',
   },
+  'conectar-ia': {
+    titulo: 'Conecte sua IA no plano Avançado',
+    subtitulo: 'Use o Claude, o ChatGPT ou outra IA para analisar seu desempenho e gerar simulados.',
+  },
   'simulado-personalizado': {
     titulo: 'Monte seus próprios simulados',
     subtitulo: 'Escolha temas, quantidade e formato, sem limite. Disponível no plano Avançado.',
