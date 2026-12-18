@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/angular';
-import { TrendingUp, CheckCircle2, AlertTriangle, Award } from 'lucide-angular';
+import { AlertTriangle, Award, CheckCircle2, TrendingUp } from '../../icons/bm-icons';
 import { KpiCardComponent } from './kpi-card.component';
 
 const meta: Meta<KpiCardComponent> = {

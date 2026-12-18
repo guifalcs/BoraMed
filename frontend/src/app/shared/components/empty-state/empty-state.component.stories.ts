@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/angular';
-import { BookOpen } from 'lucide-angular';
+import { BmSimulados as BookOpen } from '../../icons/bm-icons';
 import { EmptyStateComponent } from './empty-state.component';
 
 const meta: Meta<EmptyStateComponent> = {

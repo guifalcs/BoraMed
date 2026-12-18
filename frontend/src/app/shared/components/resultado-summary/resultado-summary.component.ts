@@ -1,7 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Printer } from 'lucide-angular';
+import { UiIconComponent } from '../ui/icon/ui-icon.component';
 import type { ResultadoTentativa } from '../../../core/models/tentativa';
-import { UiButtonComponent } from '../ui/button/ui-button.component';
+import { UpgradeBadgeComponent } from '../upgrade-badge/upgrade-badge.component';
+import { AnelNotaComponent } from '../anel-nota/anel-nota.component';
+import { corDaNota } from '../evolucao-nota-chart/grafico-notas';
 
 /** Vírgula decimal: o `number` pipe sai em en-US ("33.3"), o app não registra pt-BR. */
 const NOTA_FMT = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
@@ -15,8 +19,30 @@ interface TemaPrioritario {
 @Component({
   selector: 'app-resultado-summary',
   standalone: true,
-  imports: [UiButtonComponent, RouterLink],
+  imports: [UpgradeBadgeComponent, AnelNotaComponent, UiIconComponent, RouterLink],
   templateUrl: './resultado-summary.component.html',
+  styles: `
+    .dado { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-radius: 1rem; background: var(--color-surface-2); padding: 12px 16px; }
+    .dado dt { font-size: 0.8125rem; color: var(--color-text-muted); }
+    .dado dd { font-family: Gabarito, sans-serif; font-size: 1.125rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--color-text); }
+    .celula { display: block; border-radius: 0.6rem; padding: 8px 0; text-align: center; font-size: 0.8125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .celula-certa { background: #e3f7ec; color: #0e7a4b; }
+    .celula-errada { background: #fde8e8; color: #c81e1e; }
+    .celula-neutra { background: var(--color-surface-2); color: var(--color-text-muted); }
+    .acao { display: flex; align-items: center; gap: 12px; padding: 16px 20px; }
+    .acao > span { min-width: 0; flex: 1; }
+    .acao b { display: block; font-family: Gabarito, sans-serif; font-size: 0.9375rem; font-weight: 600; color: var(--color-text); }
+    .acao small { display: block; margin-top: 2px; font-size: 0.75rem; line-height: 1.4; color: var(--color-text-muted); }
+    .acao > i { font-style: normal; font-size: 1.125rem; color: var(--color-primary); }
+    .acao-principal { border-radius: 1.5rem; background: linear-gradient(135deg, #2451d8, #6a2fd9); }
+    .acao-principal b, .acao-principal > i { color: #fff; }
+    .acao-principal small { color: rgb(255 255 255 / 0.8); }
+    .acao-principal, .acao-imprimir { padding: 20px 22px; }
+    .acao-principal b, .acao-imprimir b { font-size: 1.0625rem; }
+    .acao-imprimir { border-radius: 1.5rem; background: var(--color-text); color: #fff; }
+    .acao-imprimir b, .acao-imprimir > i { color: #fff; }
+    .acao-imprimir small { color: rgb(255 255 255 / 0.75); }
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ResultadoSummaryComponent {
@@ -37,6 +63,27 @@ export class ResultadoSummaryComponent {
   protected readonly provaRemovida = computed(() => this.provaId() === null);
 
   protected readonly nota = computed(() => this.resultado().tentativa.nota ?? 0);
+
+  protected readonly printerIcon = Printer;
+  protected readonly corDaNota = corDaNota;
+  protected readonly inteiro = Math.round;
+
+  protected dataCurta(iso: string): string {
+    return new Date(iso).toLocaleDateString('pt-BR');
+  }
+
+  /** Uma célula por questão, na ordem da prova: certa, errada ou neutra (anulada, sem resposta, sem correção). */
+  protected readonly mapa = computed(() => {
+    const porQuestao = new Map(this.resultado().respostas.map((r) => [r.questao_id, r]));
+    return this.resultado().questoes.map((q, i) => {
+      const r = porQuestao.get(q.id);
+      const certa = r?.correta === true || (r?.pontos != null && r.pontos >= 70);
+      const errada = r?.correta === false || (r?.pontos != null && r.correta == null && r.pontos < 70);
+      const neutra = q.anulada || r?.anulada_usuario || (!certa && !errada);
+      const estado: 'certa' | 'errada' | 'neutra' = neutra ? 'neutra' : certa ? 'certa' : 'errada';
+      return { id: q.id, numero: i + 1, estado, rotulo: estado === 'certa' ? 'Acertou' : estado === 'errada' ? 'Errou' : 'Fora da nota' };
+    });
+  });
 
   protected formatarNota(valor: number): string {
     return NOTA_FMT.format(valor);

@@ -5,7 +5,7 @@ import { LucideAngularModule, LucideIconData } from 'lucide-angular';
   selector: 'app-ui-icon',
   standalone: true,
   imports: [LucideAngularModule],
-  template: `<lucide-angular [img]="icon()" [size]="size()" color="currentColor" class="block" />`,
+  template: `<lucide-angular [img]="icon()" [size]="size()" [strokeWidth]="1.6" color="currentColor" class="block" />`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UiIconComponent {

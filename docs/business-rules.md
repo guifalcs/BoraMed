@@ -374,11 +374,18 @@ dela e mantém o contrato antigo (NULL para quem não paga).
 | Impressão em PDF | não | sim | sim |
 | Materiais de estudo | não | não | sim |
 | Flashcards | não | não | sim |
+| Conecte sua IA (ChatGPT/Claude), limite de 200 pontos/dia | não | não | sim |
 | Caderno de Erros | não | sim (só nacional) | sim |
 | Histórico e revisão das próprias tentativas | sim | sim | sim |
 | Desafio diário | sim | sim | sim |
 | Competitivo / ranking | sim | sim | sim |
 | Correção da Aurora (discursivas) | sim, dentro das 3 tentativas | sim | sim |
+
+> **Conecte sua IA** (`docs/mcp-aluno.md`): exclusivo do Avançado, com teto
+> diário de 200 pontos por aluno (consultas pesam 1, gerar simulado/revisar
+> tentativa/criar deck pesam 5). Fica atrás da flag `environment.mcpAluno` no
+> front e `MCP_ALUNO_ABERTO` na Edge Function; fora delas só admin usa, e
+> `/planos` e a landing só citam o recurso com a flag ligada.
 
 > **A inversão gratuito × Essencial é deliberada.** Montar simulado é o único
 > recurso que o grátis tem e o Essencial não. O que separa os dois planos é o

@@ -5,7 +5,8 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { Flag, LucideIconData, Pencil, ThumbsDown, ThumbsUp, Trash2, UserX } from 'lucide-angular';
+import { LucideIconData, ThumbsDown, ThumbsUp } from 'lucide-angular';
+import { Flag, Pencil, Trash2, UserX } from '../../icons/bm-icons';
 import type { ComentarioQuestao } from '../../../core/models/comentario';
 import { TimeAgoPipe } from '../../pipes/time-ago.pipe';
 import { UiAvatarComponent } from '../ui/avatar/ui-avatar.component';

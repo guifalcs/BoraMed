@@ -69,3 +69,10 @@ export const lazyMontarSimuladoGuard: CanActivateFn = (route, state) => {
     runInInjectionContext(injector, () => m.montarSimuladoGuard(route, state)),
   ) as Promise<GuardResult>;
 };
+
+export const lazyMcpAlunoGuard: CanActivateFn = (route, state) => {
+  const injector = inject(EnvironmentInjector);
+  return import('./mcp-aluno.guard').then((m) =>
+    runInInjectionContext(injector, () => m.mcpAlunoGuard(route, state)),
+  ) as Promise<GuardResult>;
+};

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { Check, Loader2 } from 'lucide-angular';
+import { Check, Loader2 } from '../../shared/icons/bm-icons';
 import type { NotasDimensao, TipoDimensao } from '../../core/models/notas';
 import {
   fmtPts,
@@ -10,6 +10,11 @@ import {
   type ResumoDimensao,
 } from '../../core/utils/notas-calculo.util';
 import { UiIconComponent } from '../../shared/components/ui/icon/ui-icon.component';
+import { AnelNotaComponent } from '../../shared/components/anel-nota/anel-nota.component';
+import { corDaNota } from '../../shared/components/evolucao-nota-chart/grafico-notas';
+
+/** Cor de cada nível (anel, barra e selo); a mesma paleta dos números do Início. */
+export const COR_NIVEL = { sucesso: '#10b981', info: '#2f6bff', atencao: '#f59e0b', risco: '#ef4444', neutro: '#94a3b8' } as const;
 
 export interface SalvarNotaEvento {
   itemId: string;
@@ -32,7 +37,7 @@ const TITULO: Record<TipoDimensao, string> = {
   unica: 'Nota única',
 };
 
-const STATUS: Record<ResumoDimensao['situacao'], string> = {
+export const STATUS_DIMENSAO: Record<ResumoDimensao['situacao'], string> = {
   sem_notas: 'Sem notas',
   garantida: 'Meta atingida',
   confortavel: 'No caminho',
@@ -50,7 +55,7 @@ const STATUS: Record<ResumoDimensao['situacao'], string> = {
 @Component({
   selector: 'app-notas-dimensao',
   standalone: true,
-  imports: [NgTemplateOutlet, UiIconComponent],
+  imports: [NgTemplateOutlet, UiIconComponent, AnelNotaComponent],
   templateUrl: './notas-dimensao.component.html',
   styleUrl: './notas-dimensao.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -67,7 +72,7 @@ export class NotasDimensaoComponent {
 
   protected readonly linha = computed(() => linhaDimensao(this.resumo()));
   protected readonly titulo = computed(() => TITULO[this.dimensao().tipo]);
-  protected readonly status = computed(() => STATUS[this.resumo().situacao]);
+  protected readonly status = computed(() => STATUS_DIMENSAO[this.resumo().situacao]);
 
   protected readonly linhas = computed<LinhaGrupo[]>(() => {
     const porId = new Map(this.resumo().folhas.map((f) => [f.id, f]));
@@ -86,6 +91,21 @@ export class NotasDimensaoComponent {
     const pct = (v: number) => (r.total > 0 ? Math.max(0, Math.min(100, (v / r.total) * 100)) : 0);
     return { obtido: pct(r.obtido), meta: pct(r.meta) };
   });
+
+  protected readonly cor = computed(() => COR_NIVEL[this.linha().nivel]);
+  /** Frase ao lado do anel: quanto falta para o mínimo. */
+  protected readonly falta = computed(() => {
+    const r = this.resumo();
+    if (!r.lancadas) return 'Lance a primeira nota para começar';
+    return r.falta > 0 ? `Faltam ${fmtPts(r.falta)} pontos para os ${fmtPts(r.meta)} do mínimo` : `Mínimo de ${fmtPts(r.meta)} garantido`;
+  });
+
+  /** Aproveitamento da avaliação (0 a 100) e a cor da nota; `null` sem nota. */
+  protected mini(f: FolhaNota): { pct: number; cor: string } | null {
+    if (f.nota === null || f.pontos <= 0) return null;
+    const pct = Math.min(100, (f.nota / f.pontos) * 100);
+    return { pct, cor: corDaNota(pct) };
+  }
 
   protected readonly fmtPts = fmtPts;
   protected readonly iconCheck = Check;

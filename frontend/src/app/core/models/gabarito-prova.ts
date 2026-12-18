@@ -188,3 +188,11 @@ export interface GabaritoEmailPrevia {
   assunto: string;
   html: string;
 }
+
+const TIPOS_COM_ARTE = new Set(['n1', 'n2', 'p1', 'p2', 'integradora', 'tpi', 'soi', 'ham']);
+
+/** Arte do tipo de prova (`public/gabaritos/tipos`); `null` para tipo sem arte, que cai no selo de texto. */
+export function arteTipoProva(tipo: string): string | null {
+  const chave = tipo.trim().toLowerCase();
+  return TIPOS_COM_ARTE.has(chave) ? `/gabaritos/tipos/${chave}.webp` : null;
+}

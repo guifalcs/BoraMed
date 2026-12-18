@@ -2,13 +2,7 @@
   @case ('corrigida') {
     <div class="mt-4 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
       <div class="mb-3 flex items-center gap-3">
-        <span
-          class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white shadow-sm"
-          style="background: var(--gradient-brand)"
-          aria-hidden="true"
-        >
-          <app-ui-icon [icon]="sparklesIcon" [size]="18" />
-        </span>
+        <app-aurora-bolha [segue]="true" style="--s: 2.25rem" />
         <div class="min-w-0 flex-1">
           <div class="flex items-center gap-2">
             <h4 class="text-sm font-semibold text-[var(--color-text)]">Corrigido por {{ agenteNome }}</h4>
@@ -87,13 +81,7 @@
   @default {
     <!-- pendente / corrigindo -->
     <div class="mt-4 flex items-center gap-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] p-4">
-      <span
-        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white shadow-sm"
-        style="background: var(--gradient-brand)"
-        aria-hidden="true"
-      >
-        <app-ui-icon [icon]="sparklesIcon" [size]="18" class="animate-pulse" />
-      </span>
+      <app-aurora-bolha estado="lendo" style="--s: 2.25rem" />
       <span class="text-sm text-[var(--color-text-muted)]">{{ agenteNome }} está corrigindo sua resposta…</span>
     </div>
   }

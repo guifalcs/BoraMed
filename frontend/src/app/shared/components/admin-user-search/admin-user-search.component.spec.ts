@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { AdminUserSearchComponent, UsuarioBusca } from './admin-user-search.component';
 import { AdminService } from '../../../core/services/admin.service';
 import type { Profile } from '../../../core/models/auth.types';
@@ -29,6 +29,9 @@ function perfilMock(overrides: Partial<Profile>): Profile {
 describe('AdminUserSearchComponent', () => {
   let fixture: ComponentFixture<AdminUserSearchComponent>;
   const listarUsuarios = vi.fn();
+
+  // Sem isto o relógio falso vaza para os próximos arquivos do mesmo worker e trava quem espera setTimeout.
+  afterEach(() => vi.useRealTimers());
 
   beforeEach(async () => {
     vi.useFakeTimers();

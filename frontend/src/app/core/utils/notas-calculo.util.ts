@@ -256,6 +256,11 @@ const URGENCIA: Record<SituacaoDimensao, number> = {
   garantida: 7,
 };
 
+/** A dimensão que mais pede atenção agora; `null` sem dimensões. */
+export function dimensaoMaisUrgente(dims: readonly ResumoDimensao[]): ResumoDimensao | null {
+  return [...dims].sort(compararUrgencia)[0] ?? null;
+}
+
 function compararUrgencia(a: ResumoDimensao, b: ResumoDimensao): number {
   return URGENCIA[a.situacao] - URGENCIA[b.situacao] || (b.necessario ?? 0) - (a.necessario ?? 0);
 }
@@ -288,7 +293,7 @@ export function calcularPeriodo(reg: NotasRegulamento, lancamentos: readonly Not
 
 // ─── Mensagens ──────────────────────────────────────────────────────────────
 
-const NIVEL: Record<SituacaoDimensao, NivelInsight> = {
+export const NIVEL_DIMENSAO: Record<SituacaoDimensao, NivelInsight> = {
   sem_notas: 'neutro',
   garantida: 'sucesso',
   confortavel: 'sucesso',
@@ -321,7 +326,7 @@ function ritmo(r: ResumoDimensao): string | null {
 }
 
 export function mensagemDimensao(r: ResumoDimensao): MensagemDimensao {
-  const nivel = NIVEL[r.situacao];
+  const nivel = NIVEL_DIMENSAO[r.situacao];
   const base = { nivel, proxima: null, ritmo: ritmo(r) };
   const meta = fmtPts(r.meta);
 
@@ -500,7 +505,7 @@ export interface LinhaDimensao {
  * disponível para outros usos.
  */
 export function linhaDimensao(r: ResumoDimensao): LinhaDimensao {
-  const nivel = NIVEL[r.situacao];
+  const nivel = NIVEL_DIMENSAO[r.situacao];
   const meta = fmtPts(r.meta);
   switch (r.situacao) {
     case 'sem_notas':

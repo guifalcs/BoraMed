@@ -1,42 +1,54 @@
 <div class="competitivo-page">
   <header class="page-header">
     <div class="page-title">
-      <span class="title-icon"><app-ui-icon [icon]="trophyIcon" [size]="22" /></span>
       <h1>Competitivo</h1>
+      <p class="page-sub">Ganhe XP estudando e acompanhe sua posição entre os colegas.</p>
     </div>
     <a routerLink="/dashboard/simulados" class="secondary-action">
       Fazer simulado <app-ui-icon [icon]="arrowIcon" [size]="16" />
     </a>
   </header>
 
-  <section
-    class="stats-panel"
-    aria-label="Seu progresso de estudo"
-    [attr.aria-busy]="isLoadingStats()"
-  >
+  <section class="cx-cartoes" aria-label="Seu progresso de estudo" [attr.aria-busy]="isLoadingStats()">
     @if (isLoadingStats()) {
       @for (_ of [1, 2, 3]; track $index) {
-        <div class="stat-skeleton animate-pulse"></div>
+        <div class="cx-cartao cx-skeleton animate-pulse"></div>
       }
       <span class="sr-only" role="status">Carregando seu progresso…</span>
     } @else if (statsError()) {
-      <div class="inline-error stats-error" role="alert">
+      <div class="cx-cartao inline-error stats-error" role="alert">
         <p>{{ statsError() }}</p>
         <button class="text-action" (click)="loadStats()">Tentar novamente</button>
       </div>
     } @else {
-      @for (metric of metrics(); track metric.label) {
-        <article class="stat">
-          <span class="stat-icon" [class]="metricToneClass(metric.tone)"
-            ><app-ui-icon [icon]="metric.icon" [size]="18"
-          /></span>
-          <div class="stat-label">
-            <h2>{{ metric.label }}</h2>
-            <p>{{ metric.detail }}</p>
-          </div>
-          <p class="stat-value">{{ metric.value }}</p>
-        </article>
-      }
+      @let n = nivel();
+      <article class="cx-cartao">
+        <app-anel-nota [valor]="n.pct" [texto]="'Nv ' + n.nivel" [tamanho]="64" [marca]="true" />
+        <div class="cx-texto">
+          <h2>{{ formatNumber(stats().xp_total) }} XP no total</h2>
+          <p>Faltam {{ formatNumber(n.faltam) }} XP para o nível {{ n.nivel + 1 }}.</p>
+        </div>
+      </article>
+      <article class="cx-cartao">
+        <p class="cx-num cx-num--marca">{{ formatNumber(stats().xp_semana_atual) }}</p>
+        <div class="cx-texto">
+          <h2>XP nesta semana</h2>
+          <p>{{ semanaAtualRange }}</p>
+        </div>
+      </article>
+      <article class="cx-cartao">
+        <p class="cx-num cx-num--fogo">{{ formatNumber(stats().streak_atual) }}</p>
+        <div class="cx-texto">
+          <h2>{{ stats().streak_atual === 1 ? 'Dia seguido' : 'Dias seguidos' }}</h2>
+          <p>
+            {{
+              stats().freezes_disponiveis === 0
+                ? 'Nenhum protetor disponível.'
+                : stats().freezes_disponiveis + (stats().freezes_disponiveis === 1 ? ' protetor disponível.' : ' protetores disponíveis.')
+            }}
+          </p>
+        </div>
+      </article>
     }
   </section>
 
@@ -297,10 +309,9 @@
     <section class="panel ranking-panel" aria-labelledby="ranking-titulo">
       <header class="panel-header ranking-heading">
         <div>
-          <h2 id="ranking-titulo">Ranking de estudo</h2>
+          <h2 id="ranking-titulo">Ranking</h2>
           <p>Classificação por XP de atividade.</p>
         </div>
-        <app-ui-icon class="ranking-trophy" [icon]="trophyIcon" [size]="21" />
       </header>
       <div class="ranking-tabs" role="tablist" aria-label="Período do ranking">
         @for (tab of rankingTabs; track tab) {

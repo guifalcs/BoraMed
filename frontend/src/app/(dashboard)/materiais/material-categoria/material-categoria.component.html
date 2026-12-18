@@ -1,151 +1,108 @@
 <div class="px-4 py-6 md:px-8 lg:px-12 xl:px-16">
-  <div class="mx-auto max-w-6xl">
-    <button
-      type="button"
-      class="mb-4 inline-flex items-center gap-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-sm font-medium text-[var(--color-text)] transition-colors hover:border-blue-300 hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
-      (click)="voltar()"
-    >
-      <app-ui-icon [icon]="backIcon" [size]="16" />
-      Voltar aos materiais
-    </button>
-
-    <app-page-header
-      [titulo]="categoria()?.titulo ?? 'Materiais'"
-      [subtitulo]="categoria()?.descricao ?? null"
-      [breadcrumbs]="breadcrumbs()"
-    />
-
-    @if (isLoading()) {
-      <div class="space-y-3">
-        @for (i of [1, 2, 3]; track i) {
-          <div class="h-16 animate-pulse rounded-xl bg-[var(--color-surface-2)]"></div>
+  <div id="mat-topo" class="mx-auto max-w-6xl scroll-mt-20">
+    @if (arquivoSelecionado(); as aberto) {
+      <!-- Leitura: o PDF ocupa a largura toda -->
+      <div class="mt-topo">
+        <button type="button" class="mt-voltar" (click)="fecharViewer()">← {{ categoria()?.titulo ?? 'Materiais' }}</button>
+        @if (vizinhos().total > 1 && vizinhos().posicao > 0) {
+          <span class="mt-chip">{{ vizinhos().posicao }} de {{ vizinhos().total }}</span>
         }
       </div>
-    } @else if (erro()) {
-      <div class="flex flex-col items-center gap-3 py-16 text-center text-[var(--color-text-muted)]">
-        <app-ui-icon [icon]="fileIcon" [size]="40" />
-        <p class="text-sm">{{ erro() }}</p>
-      </div>
-    } @else if (arquivos().length === 0) {
-      <div class="flex flex-col items-center gap-3 py-16 text-center text-[var(--color-text-muted)]">
-        <app-ui-icon [icon]="fileIcon" [size]="40" />
-        <p class="text-sm">Nenhum material disponível nesta categoria.</p>
-      </div>
+      @let p = partes(aberto.titulo);
+      <h1 class="mt-titulo">
+        @if (p.numero) {
+          <span class="mt-sigla">{{ p.sigla }} {{ p.numero }}</span>
+        }
+        {{ p.titulo }}
+      </h1>
+
+      @if (loadingUrl()) {
+        <div class="flex h-[70vh] min-h-[420px] items-center justify-center rounded-3xl bg-[var(--color-surface-2)]">
+          <p class="text-sm text-[var(--color-text-muted)]">Carregando…</p>
+        </div>
+      } @else {
+        <div class="h-[78vh] min-h-[480px]">
+          <app-pdf-viewer [signedUrl]="signedUrl()" />
+        </div>
+      }
+
+      @if (vizinhos().anterior || vizinhos().proximo) {
+        <nav class="mt-nav" aria-label="Outros resumos">
+          @if (vizinhos().anterior; as a) {
+            <button type="button" class="mt-ant" (click)="abrirArquivo(a)"><span aria-hidden="true">←</span><span class="truncate">{{ rotulo(a) }}</span></button>
+          } @else {
+            <span></span>
+          }
+          @if (vizinhos().proximo; as n) {
+            <button type="button" class="mt-prox" (click)="abrirArquivo(n)"><span class="truncate">{{ rotulo(n) }}</span><span aria-hidden="true">→</span></button>
+          }
+        </nav>
+      }
     } @else {
-      <div class="flex flex-col gap-6 lg:flex-row">
-        <!-- Lista de arquivos -->
-        <aside class="shrink-0 lg:w-72">
-          <h2 class="mb-3 text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
-            Arquivos ({{ arquivosFiltrados().length }})
-          </h2>
+      <button type="button" class="mt-voltar mb-3" (click)="voltar()">← Materiais</button>
+      <header class="mb-5">
+        <h1 class="font-display text-[1.75rem] font-extrabold leading-tight text-[var(--color-text)]">{{ categoria()?.titulo ?? 'Materiais' }}</h1>
+        @if (categoria()?.descricao) {
+          <p class="mt-1 text-sm text-[var(--color-text-muted)]">{{ categoria()!.descricao }}</p>
+        }
+      </header>
 
-          <!-- Filtro por período -->
-          <div class="mb-3">
-            <app-ui-select
-              label="Período"
-              name="periodo"
-              [options]="periodoOpcoes"
-              [value]="periodoFiltro()"
-              (valueChange)="atualizarPeriodo($event)"
-            />
-          </div>
-
-          <!-- Busca por nome -->
-          <div class="relative mb-3">
-            <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]">
-              <app-ui-icon [icon]="searchIcon" [size]="16" />
-            </span>
+      @if (isLoading()) {
+        <div class="grid gap-3.5 lg:grid-cols-2">
+          @for (i of [1, 2, 3, 4]; track i) {
+            <div class="h-28 animate-pulse rounded-3xl bg-[var(--color-surface-2)]"></div>
+          }
+        </div>
+      } @else if (erro()) {
+        <div class="flex flex-col items-center gap-3 py-16 text-center text-[var(--color-text-muted)]">
+          <app-ui-icon [icon]="fileIcon" [size]="40" />
+          <p class="text-sm">{{ erro() }}</p>
+        </div>
+      } @else if (arquivos().length === 0) {
+        <div class="flex flex-col items-center gap-3 py-16 text-center text-[var(--color-text-muted)]">
+          <app-ui-icon [icon]="fileIcon" [size]="40" />
+          <p class="text-sm">Nenhum material disponível nesta categoria.</p>
+        </div>
+      } @else {
+        <div class="mt-filtros">
+          @if (periodos().length > 1) {
+            <div class="mt-chips" role="group" aria-label="Período">
+              @for (p of periodos(); track p.periodo) {
+                <button type="button" class="mt-filtro" [class.mt-filtro--on]="periodoFiltro() === p.periodo" [attr.aria-pressed]="periodoFiltro() === p.periodo" (click)="escolherPeriodo(p.periodo)">
+                  {{ p.periodo }}º período · {{ p.total }}
+                </button>
+              }
+              <button type="button" class="mt-filtro" [class.mt-filtro--on]="periodoFiltro() === 0" [attr.aria-pressed]="periodoFiltro() === 0" (click)="escolherPeriodo(0)">Todos</button>
+            </div>
+          }
+          <label class="mt-busca" [class.mt-busca--so]="periodos().length < 2">
+            <app-ui-icon [icon]="searchIcon" [size]="16" />
             <input
               type="search"
               [value]="termoBusca()"
               (input)="atualizarBusca($any($event.target).value)"
-              placeholder="Buscar por nome…"
-              aria-label="Buscar arquivo por nome"
-              class="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] py-2 pl-9 pr-3 text-sm text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] focus-visible:border-blue-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+              placeholder="Buscar por tema"
+              aria-label="Buscar material por tema"
             />
-          </div>
+          </label>
+        </div>
 
-          @if (arquivosFiltrados().length === 0) {
-            <p class="rounded-xl border border-dashed border-[var(--color-border)] px-4 py-6 text-center text-sm text-[var(--color-text-muted)]">
-              @if (periodoFiltro() !== 0 && !termoBusca().trim()) {
-                Ainda não há materiais do {{ periodoFiltro() }}º período nesta categoria.
-              } @else {
-                Nenhum arquivo encontrado.
-              }
-            </p>
-          } @else {
-          <ul
-            class="max-h-[70vh] space-y-2 overflow-y-auto overscroll-contain pr-1 lg:sticky lg:top-4"
-            role="listbox"
-            aria-label="Arquivos disponíveis"
-          >
-            @for (arquivo of arquivosFiltrados(); track arquivo.id) {
-              <li>
-                <button
-                  type="button"
-                  role="option"
-                  [attr.aria-selected]="arquivoSelecionado()?.id === arquivo.id"
-                  class="group flex w-full items-center gap-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-left bm-press [--press-scale:0.985] hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
-                  [class.border-blue-400]="arquivoSelecionado()?.id === arquivo.id"
-                  [class.bg-blue-50]="arquivoSelecionado()?.id === arquivo.id"
-                  [class.shadow-sm]="arquivoSelecionado()?.id === arquivo.id"
-                  (click)="abrirArquivo(arquivo)"
-                >
-                  <div
-                    class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-blue-600 transition-colors"
-                    [class.bg-blue-100]="arquivoSelecionado()?.id === arquivo.id"
-                    [class.bg-[var(--color-surface-2)]]="arquivoSelecionado()?.id !== arquivo.id"
-                  >
-                    <app-ui-icon [icon]="fileIcon" [size]="18" />
-                  </div>
-                  <div class="min-w-0 flex-1">
-                    <p class="truncate text-sm font-medium text-[var(--color-text)]">{{ arquivo.titulo }}</p>
-                    @if (arquivo.tamanho_bytes) {
-                      <p class="text-xs text-[var(--color-text-muted)]">{{ formatarTamanho(arquivo.tamanho_bytes) }}</p>
-                    }
-                  </div>
-                </button>
-              </li>
+        @if (arquivosFiltrados().length === 0) {
+          <p class="mt-vazio">
+            @if (periodoFiltro() !== 0 && !termoBusca().trim()) {
+              Ainda não há materiais do {{ periodoFiltro() }}º período nesta categoria.
+            } @else {
+              Nenhum material encontrado para "{{ termoBusca().trim() }}".
             }
-          </ul>
-          }
-        </aside>
-
-        <!-- Visualizador -->
-        <main class="min-h-[500px] flex-1">
-          @if (arquivoSelecionado()) {
-            <div class="flex flex-col gap-3">
-              <div class="flex items-center justify-between">
-                <h2 class="text-sm font-semibold text-[var(--color-text)]">
-                  {{ arquivoSelecionado()!.titulo }}
-                </h2>
-                <button
-                  type="button"
-                  class="text-xs text-[var(--color-text-muted)] underline hover:text-[var(--color-text)]"
-                  (click)="fecharViewer()"
-                >
-                  Fechar
-                </button>
-              </div>
-
-              @if (loadingUrl()) {
-                <div class="flex h-[500px] items-center justify-center rounded-2xl bg-[var(--color-surface-2)]">
-                  <p class="text-sm text-[var(--color-text-muted)]">Carregando…</p>
-                </div>
-              } @else {
-                <div class="h-[70vh] min-h-[500px]">
-                  <app-pdf-viewer [signedUrl]="signedUrl()" />
-                </div>
-              }
-            </div>
-          } @else {
-            <div class="flex h-full min-h-[300px] flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-[var(--color-border)] text-[var(--color-text-muted)]">
-              <app-ui-icon [icon]="fileIcon" [size]="32" />
-              <p class="text-sm">Selecione um arquivo para visualizar.</p>
-            </div>
-          }
-        </main>
-      </div>
+          </p>
+        } @else {
+          <div class="grid gap-3.5 lg:grid-cols-2">
+            @for (arquivo of arquivosFiltrados(); track arquivo.id) {
+              <app-material-arquivo-card [arquivo]="arquivo" (abrir)="abrirArquivo($event)" />
+            }
+          </div>
+        }
+      }
     }
   </div>
 </div>

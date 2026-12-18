@@ -1,0 +1,31 @@
+.mt-voltar { font-size: 0.875rem; font-weight: 700; color: var(--color-action); }
+.mt-topo { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.75rem; }
+.mt-chip,
+.mt-filtro {
+  display: inline-flex; align-items: center; height: 2.5rem; padding: 0 0.95rem; border-radius: 999px;
+  background: var(--color-surface); color: var(--color-text); font-size: 0.8125rem; font-weight: 600; white-space: nowrap;
+  box-shadow: 0 0 0 1px rgb(10 16 51 / 0.06), 0 6px 14px -10px rgb(30 64 175 / 0.4);
+}
+.mt-filtro--on { background: var(--color-text); color: #fff; }
+.mt-titulo { margin: 0 0 1rem; font-family: Gabarito, 'Hanken Grotesk', sans-serif; font-size: 1.5rem; font-weight: 800; line-height: 1.2; color: var(--color-text); }
+.mt-sigla { display: block; font-size: 0.8125rem; font-weight: 700; color: var(--color-text-muted); margin-bottom: 0.25rem; }
+.mt-filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 1rem; }
+.mt-chips { display: flex; gap: 0.5rem; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+.mt-busca {
+  display: flex; align-items: center; gap: 0.5rem; height: 2.5rem; padding: 0 0.95rem; margin-left: auto; width: 100%; max-width: 20rem;
+  border-radius: 999px; background: var(--color-surface); color: var(--color-text-muted);
+  box-shadow: 0 0 0 1px rgb(10 16 51 / 0.06), 0 6px 14px -10px rgb(30 64 175 / 0.4);
+}
+.mt-busca--so { margin-left: 0; }
+.mt-busca:focus-within { box-shadow: 0 0 0 2px var(--color-primary); }
+.mt-busca input { flex: 1; min-width: 0; border: 0; background: none; font-size: 0.875rem; color: var(--color-text); outline: none; }
+.mt-vazio { padding: 1.5rem; border-radius: 1.5rem; background: var(--color-surface-2); text-align: center; font-size: 0.875rem; color: var(--color-text-muted); }
+.mt-nav { display: flex; justify-content: space-between; gap: 0.75rem; margin-top: 1rem; }
+.mt-ant,
+.mt-prox { display: inline-flex; align-items: center; gap: 0.4rem; min-width: 0; max-width: 48%; height: 2.75rem; padding: 0 1.1rem; border-radius: 999px; font-size: 0.875rem; font-weight: 700; white-space: nowrap; }
+.mt-ant { background: var(--color-surface); color: var(--color-text); box-shadow: 0 0 0 1px rgb(10 16 51 / 0.06); }
+.mt-prox { margin-left: auto; background: linear-gradient(135deg, #2f6bff, #7c3aed); color: #fff; }
+@media (max-width: 639px) {
+  .mt-busca { max-width: none; margin-left: 0; }
+  .mt-titulo { font-size: 1.25rem; }
+}

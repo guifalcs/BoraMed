@@ -53,6 +53,23 @@ export class MaterialService {
     }
   }
 
+  /** Todos os arquivos ativos de todas as categorias (a página inicial conta e sugere por período). */
+  async listarTodosArquivos(): Promise<MaterialResult<MaterialArquivo[]>> {
+    try {
+      const { data, error } = await this.supabase
+        .from('material_arquivo')
+        .select('*')
+        .eq('ativo', true)
+        .order('ordem')
+        .order('criado_em');
+
+      if (error) throw error;
+      return { ok: true, data: (data ?? []) as MaterialArquivo[] };
+    } catch {
+      return { ok: false, error: 'Não foi possível carregar os arquivos.' };
+    }
+  }
+
   async listarArquivos(categoriaId: string): Promise<MaterialResult<MaterialArquivo[]>> {
     try {
       const { data, error } = await this.supabase

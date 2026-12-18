@@ -12,7 +12,8 @@ import {
 } from '@angular/core';
 import { Location, isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { ArrowLeft, Check, LogOut, ShieldCheck, Sparkles, X, type LucideIconData } from 'lucide-angular';
+import { type LucideIconData } from 'lucide-angular';
+import { ArrowLeft, Check, LockOpen as Sparkles, LogOut, ShieldCheck, X } from '../../shared/icons/bm-icons';
 import { environment } from '../../../environments/environment';
 import { AuthService } from '../../core/services/auth.service';
 import { ProfileService } from '../../core/services/profile.service';
@@ -50,6 +51,10 @@ const CABECALHO_POR_ORIGEM: Record<string, { titulo: string; subtitulo: string }
     titulo: 'Flashcards no plano Avançado',
     subtitulo: 'Decks oficiais e da comunidade para revisão ativa.',
   },
+  'conectar-ia': {
+    titulo: 'Conecte sua IA no plano Avançado',
+    subtitulo: 'Use o Claude, o ChatGPT ou outra IA para analisar seu desempenho e gerar simulados.',
+  },
   'simulado-personalizado': {
     titulo: 'Monte seus próprios simulados',
     subtitulo: 'Escolha temas, quantidade e formato, sem limite. Disponível no plano Avançado.',
@@ -84,10 +89,14 @@ const ESSENCIAL_BENEFICIOS: readonly string[] = [
   'Suporte 24h',
 ];
 
+// Atrás da flag `environment.mcpAluno` até a abertura do recurso.
+const CONECTE_SUA_IA = 'Conecte sua IA: use o BoraMed no ChatGPT e no Claude';
+
 const ESSENCIAL_NAO_INCLUSO: readonly string[] = [
   'Montar simulado por tema (processual e laboratório)',
   'Materiais de estudo',
   'Flashcards',
+  ...(environment.mcpAluno ? [CONECTE_SUA_IA] : []),
 ];
 
 const AVANCADO_BENEFICIOS: readonly string[] = [
@@ -95,6 +104,7 @@ const AVANCADO_BENEFICIOS: readonly string[] = [
   'Montar simulados sem limite (processual e laboratório) até o 2º período, com impressão em PDF',
   'Materiais de estudo',
   'Flashcards',
+  ...(environment.mcpAluno ? [CONECTE_SUA_IA] : []),
 ];
 
 // Percentual de economia do plano semestral em relação ao mensal, usado no

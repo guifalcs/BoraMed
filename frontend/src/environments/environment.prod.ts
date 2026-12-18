@@ -10,4 +10,8 @@ export const environment = {
   // Assinatura mensal no cartão pela página do Asaas (em vez do Brick do MP).
   // Só ligar em produção quando a conta real do Asaas estiver aprovada.
   assinaturaCartaoAsaas: false,
+  // MCP do aluno (Conecte sua IA). Desligado: só admin vê.
+  mcpAluno: false,
+  // Endereço do servidor que o aluno cola na IA (Edge Function boramed-mcp-aluno).
+  mcpAlunoUrl: 'https://gakvktwtdunljojghpff.supabase.co/functions/v1/boramed-mcp-aluno',
 };

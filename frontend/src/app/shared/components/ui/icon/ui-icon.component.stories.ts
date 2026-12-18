@@ -1,20 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/angular';
 import { moduleMetadata } from '@storybook/angular';
-import {
-  Eye,
-  EyeOff,
-  Lock,
-  Mail,
-  User,
-  Search,
-  ChevronDown,
-  ChevronRight,
-  Check,
-  X,
-  AlertCircle,
-  Info,
-  Loader,
-} from 'lucide-angular';
+import { Mail, AlertCircle } from 'lucide-angular';
+import { Check, ChevronDown, ChevronRight, Eye, EyeOff, Info, Loader, Lock, Search, User, X } from '../../../icons/bm-icons';
 import { UiIconComponent } from './ui-icon.component';
 
 const meta: Meta<UiIconComponent> = {

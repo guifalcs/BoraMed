@@ -26,10 +26,7 @@
     </div>
   } @else {
     <section aria-labelledby="overview-title">
-      <div class="section-heading">
-        <h2 id="overview-title">Visão geral</h2>
-        <span class="scope-label">Todo o período</span>
-      </div>
+      <h2 id="overview-title" class="sr-only">Visão geral</h2>
       @if (kpisError()) {
         <div class="history-panel">
           <app-empty-state
@@ -40,96 +37,73 @@
           />
         </div>
       } @else {
-        <div class="metrics">
-          @for (kpi of kpis(); track kpi.label; let first = $first) {
-            <article class="metric" [class]="'metric-' + kpi.tone" [class.metric-primary]="first">
-              <div class="metric-label">
-                <h3>{{ kpi.label }}</h3>
-                <app-ui-icon [icon]="kpi.icone" [size]="16" />
+        @if (kpisRaw(); as k) {
+          <div class="grid grid-cols-2 gap-3 lg:gap-4 xl:grid-cols-4">
+            <article class="kpi">
+              <app-anel-nota [valor]="k.taxa_acerto" />
+              <div class="min-w-0">
+                <h3>Acerto geral</h3>
+                <p>{{ formatNumero(k.total_questoes_respondidas) }} {{ k.total_questoes_respondidas === 1 ? 'questão respondida' : 'questões respondidas' }}.</p>
               </div>
-              <p class="metric-value">{{ kpi.valor }}</p>
-              @if (kpi.sublabel) {
-                <p class="metric-context">{{ kpi.sublabel }}</p>
-              }
             </article>
-          }
-        </div>
-      }
-      @if (!temasError() && temaPrioritario(); as tema) {
-        <div class="review-suggestion">
-          <span class="review-icon"><app-ui-icon [icon]="icons.Target" [size]="20" /></span>
-          <div class="review-copy">
-            <p class="eyebrow">Seu próximo foco</p>
-            <h3>Reforce {{ tema.tema_nome }}</h3>
-            <p>
-              {{ formatNumero(tema.taxa) }}% de acerto em {{ formatNumero(tema.total) }}
-              {{ tema.total === 1 ? 'questão respondida' : 'questões respondidas' }}.
-            </p>
+            <article class="kpi">
+              <span class="kpi-numero">{{ formatNumero(k.total_finalizadas) }}</span>
+              <div class="min-w-0">
+                <h3>Simulados concluídos</h3>
+                <p>{{ naSemana() === 0 ? 'Nenhum nesta semana.' : naSemana() + ' nesta semana.' }}</p>
+              </div>
+            </article>
+            <article class="kpi">
+              <app-anel-nota [valor]="k.ultima_nota" />
+              <div class="min-w-0">
+                <h3>Última nota</h3>
+                @if (deltaUltima(); as d) {
+                  <p>
+                    <span class="selo" [class.selo-queda]="d < 0">{{ d > 0 ? '↑' : '↓' }} {{ formatNumero(d > 0 ? d : -d) }} p.p.</span>
+                    <span class="mt-1 block whitespace-nowrap">Contra a anterior.</span>
+                  </p>
+                } @else {
+                  <p>{{ k.ultima_nota_data ? dataRelativa(k.ultima_nota_data) + '.' : 'Ainda sem nota.' }}</p>
+                }
+              </div>
+            </article>
+            <article class="kpi">
+              <app-anel-nota [valor]="melhor()?.nota ?? null" />
+              <div class="min-w-0">
+                <h3>Melhor nota</h3>
+                <p class="line-clamp-2">{{ melhor() ? melhor()!.prova_nome : 'Ainda sem nota.' }}</p>
+              </div>
+            </article>
           </div>
-          <a
-            routerLink="/dashboard/simulados/montar"
-            [queryParams]="{ tema: tema.tema_nome, qtd: 10, modo: 'estudo' }"
-            class="review-link"
-            >Treinar tema<app-ui-icon [icon]="icons.ArrowRight" [size]="16"
-          /></a>
-        </div>
+        }
       }
     </section>
     @if (temHistorico()) {
-      <section class="history-filters history-panel" aria-labelledby="filters-title">
-        <div class="filters-intro">
-          <h2 id="filters-title">Explore seu histórico</h2>
-          <p id="filter-scope">
-            Os filtros se aplicam à evolução de notas e à lista de tentativas.
-          </p>
-        </div>
-        <div class="filters-controls" aria-describedby="filter-scope">
-          <label class="filter-field"
-            >Período<select
-              #periodo
-              [value]="filtroPeriodo()"
-              (change)="onPeriodoChange(periodo.value)"
-            >
-              @for (p of periodosDisponiveis; track p.valor) {
-                <option [value]="p.valor">
-                  {{ p.valor === 'todos' ? 'Todo o período' : p.label }}
-                </option>
-              }
-            </select></label
-          >
-          <label class="filter-field"
-            >Tipo de simulado<select
-              #tipo
-              [value]="filtroTipo()"
-              (change)="onTipoChange(tipo.value)"
-            >
-              @for (t of tiposDisponiveis; track t.valor) {
-                <option [value]="t.valor">
-                  {{ t.valor === 'todos' ? 'Todos os tipos' : t.label }}
-                </option>
-              }
-            </select></label
-          >
-          <label class="filter-field search-field"
-            >Buscar simulado<span class="search-input"
-              ><app-ui-icon [icon]="icons.Search" [size]="16" /><input
-                #search
-                type="search"
-                placeholder="Nome ou modo de estudo"
-                [value]="busca()"
-                (input)="busca.set(search.value); pagina.set(1)" /></span
-          ></label>
+      <section class="mt-4" aria-label="Filtros do histórico">
+        <div class="chips">
+          <div class="chips-grupo" role="group" aria-label="Período">
+            @for (p of periodosDisponiveis; track p.valor) {
+              <button type="button" class="chip" [class.chip-on]="filtroPeriodo() === p.valor" [attr.aria-pressed]="filtroPeriodo() === p.valor" (click)="onPeriodoChange(p.valor)">{{ p.label }}</button>
+            }
+          </div>
+          <div class="chips-grupo" role="group" aria-label="Tipo de simulado">
+            @for (t of tiposDisponiveis; track t.valor) {
+              <button type="button" class="chip" [class.chip-on]="filtroTipo() === t.valor" [attr.aria-pressed]="filtroTipo() === t.valor" (click)="onTipoChange(t.valor)">{{ t.label }}</button>
+            }
+          </div>
+          <label class="chip-busca">
+            <span class="sr-only">Buscar simulado</span>
+            <app-ui-icon [icon]="icons.Search" [size]="16" />
+            <input #search type="search" placeholder="Buscar simulado" [value]="busca()" (input)="busca.set(search.value); pagina.set(1)" />
+          </label>
           <button
             type="button"
-            class="favorite-filter"
-            [class.selected]="filtroFavorito() === 'favoritas'"
+            class="chip"
+            [class.chip-on]="filtroFavorito() === 'favoritas'"
             [attr.aria-pressed]="filtroFavorito() === 'favoritas'"
-            (click)="
-              filtroFavorito.set(filtroFavorito() === 'favoritas' ? 'todos' : 'favoritas');
-              pagina.set(1)
-            "
+            (click)="filtroFavorito.set(filtroFavorito() === 'favoritas' ? 'todos' : 'favoritas'); pagina.set(1)"
           >
-            <app-ui-icon [icon]="starIcon" [size]="16" />Favoritas
+            <app-ui-icon [icon]="starIcon" [size]="14" />Favoritas
           </button>
         </div>
         @if (temFiltroAtivo()) {
@@ -149,13 +123,17 @@
       </section>
     }
     @if (temHistorico() || temTemas()) {
-      <div class="insights-grid">
+      <!-- Sem temas e sem erro (aluno novo ou plano gratuito): o gráfico ocupa a linha toda, em vez de um cartão vazio ao lado. -->
+      @let comTemas = temTemas() || !!temasError();
+      <div class="insights-grid" [class.insights-grid-so-grafico]="!comTemas">
         <section class="history-panel chart-panel" aria-labelledby="evolution-title">
-          <div class="section-heading">
-            <h2 id="evolution-title">Evolução de notas</h2>
-            <span class="scope-label">{{
-              temFiltroAtivo() ? 'Recorte selecionado' : 'Últimas 50 tentativas'
-            }}</span>
+          <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+            <h2 id="evolution-title">Evolução das suas notas</h2>
+            <p class="flex flex-wrap gap-x-3.5 gap-y-1 text-xs text-[var(--color-text-muted)]">
+              <span class="flex items-center gap-1.5"><i class="h-2 w-2 rounded-full bg-emerald-500"></i>70% ou mais</span>
+              <span class="flex items-center gap-1.5"><i class="h-2 w-2 rounded-full bg-amber-500"></i>50 a 69%</span>
+              <span class="flex items-center gap-1.5"><i class="h-2 w-2 rounded-full bg-red-500"></i>Abaixo de 50%</span>
+            </p>
           </div>
           @if (tentativasError()) {
             <p class="panel-note">
@@ -166,28 +144,24 @@
               Sem notas neste recorte. Ajuste os filtros para ver sua evolução.
             </p>
           } @else {
-            @if (resumoEvolucao(); as resumo) {
-              <p class="evolution-summary" [class.positive]="resumo.diferenca > 0">
-                {{ resumo.texto }}
-              </p>
-            } @else {
-              <p class="evolution-summary">
-                Sua primeira nota. Continue praticando para acompanhar a evolução.
+            @if (tendencia(); as t) {
+              <p class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span class="font-display text-5xl font-semibold leading-none tracking-tight tabular-nums">{{ inteiro(t.recente) }}%</span>
+                @if (t.delta !== null && t.delta !== 0) {
+                  <span class="selo" [class.selo-queda]="t.delta < 0">{{ t.delta > 0 ? '↑' : '↓' }} {{ formatNumero(t.delta > 0 ? t.delta : -t.delta) }} p.p.</span>
+                }
+                <span class="text-sm text-[var(--color-text-muted)]">{{ temFiltroAtivo() ? 'Média recente no recorte selecionado' : 'Média dos simulados mais recentes' }}</span>
               </p>
             }
-            @defer (on viewport) {
-              <app-evolucao-nota-chart [pontos]="pontosEvolucao()" />
-            } @placeholder {
-              <div class="h-60 animate-pulse rounded-lg bg-[var(--color-surface-2)]"></div>
-            }
+            <app-evolucao-nota-chart class="mt-2 h-60" [class.lg:h-80]="comTemas" [class.lg:h-64]="!comTemas" [pontos]="pontosEvolucao()" />
           }
         </section>
+        @if (comTemas) {
         <section class="history-panel themes-panel" aria-labelledby="themes-title">
           <div class="section-heading">
             <h2 id="themes-title">Desempenho por tema</h2>
-            <span class="scope-label">Todo o período</span>
+            <span class="scope-label">Do mais fraco ao mais forte</span>
           </div>
-          <p class="panel-description">Do menor para o maior aproveitamento.</p>
           @if (temasError()) {
             <app-empty-state
               titulo="Não foi possível carregar os temas"
@@ -204,43 +178,29 @@
                 <li>
                   <div class="theme-heading">
                     <span>{{ tema.tema_nome }}</span
-                    ><strong>{{ formatNumero(tema.taxa) }}%</strong>
+                    ><strong [style.color]="corDaNota(tema.taxa)">{{ inteiro(tema.taxa) }}%</strong>
                   </div>
                   <div class="theme-track" aria-hidden="true">
-                    <span
-                      [style.width.%]="tema.taxa"
-                      [class]="
-                        tema.taxa >= 70
-                          ? 'theme-good'
-                          : tema.taxa >= 50
-                            ? 'theme-medium'
-                            : 'theme-low'
-                      "
-                    ></span>
+                    <span [style.width.%]="tema.taxa > 2 ? tema.taxa : 2" [style.background]="corDaNota(tema.taxa)"></span>
                   </div>
                   <p>
                     {{ formatNumero(tema.acertos) }} de {{ formatNumero(tema.total) }}
-                    {{ tema.total === 1 ? 'questão correta' : 'questões corretas' }}
+                    {{ tema.total === 1 ? 'questão' : 'questões' }}
                   </p>
                 </li>
               }
             </ul>
             @if (temasOrdenados().length > 5) {
-              <button
-                type="button"
-                class="text-button theme-toggle"
-                [attr.aria-expanded]="mostrarTodosTemas()"
-                (click)="mostrarTodosTemas.set(!mostrarTodosTemas())"
-              >
-                {{
-                  mostrarTodosTemas()
-                    ? 'Mostrar menos temas'
-                    : 'Ver todos os ' + temasOrdenados().length + ' temas'
-                }}
+              <button type="button" class="text-button theme-toggle" [attr.aria-expanded]="mostrarTodosTemas()" (click)="mostrarTodosTemas.set(!mostrarTodosTemas())">
+                {{ mostrarTodosTemas() ? 'Mostrar menos temas' : 'Ver todos os ' + temasOrdenados().length + ' temas' }}
               </button>
+            }
+            @if (temaPrioritario(); as pior) {
+              <a routerLink="/dashboard/simulados/montar" [queryParams]="{ tema: pior.tema_nome, qtd: 10, modo: 'estudo' }" class="treinar bm-press">Treinar {{ pior.tema_nome }} →</a>
             }
           }
         </section>
+        }
       </div>
     }
     <section class="attempts-section" aria-labelledby="attempts-title">
@@ -288,9 +248,6 @@
             (acao)="onLimparFiltros()"
           />
         } @else {
-          <div class="attempts-labels" aria-hidden="true">
-            <span>Simulado</span><span>Nota e acertos</span><span>Favorito</span>
-          </div>
           <ul class="attempt-list">
             @for (tentativa of tentativasPaginadas(); track tentativa.id) {
               <li class="attempt-row">
@@ -305,6 +262,7 @@
                   ]"
                   [state]="{ fromHistorico: true }"
                 >
+                  <app-anel-nota class="attempt-anel" [valor]="tentativa.nota" [tamanho]="52" />
                   <div class="attempt-copy">
                     <div class="attempt-meta">
                       <span>{{ getTipoLabel(tentativa.tipo_prova) }}</span
@@ -321,14 +279,8 @@
                     }
                   </div>
                   <div class="attempt-result">
-                    <strong class="score" [class]="getNotaBadgeClass(tentativa.nota)">{{
-                      getNotaLabel(tentativa.nota)
-                    }}</strong
-                    ><span class="correct-count"
-                      >{{ tentativa.acertos }}/{{ tentativa.total_questoes }} acertos</span
-                    ><span class="result-link"
-                      >Ver resultado<app-ui-icon [icon]="icons.ArrowUpRight" [size]="14"
-                    /></span>
+                    <span class="correct-count">{{ tentativa.acertos }} de {{ tentativa.total_questoes }} acertos</span>
+                    <span class="result-link">Ver resultado →</span>
                   </div>
                 </a>
                 <button

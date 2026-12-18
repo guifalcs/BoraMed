@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { describe, it, expect } from 'vitest';
 import { KpiCardComponent } from './kpi-card.component';
-import { TrendingUp } from 'lucide-angular';
+import { TrendingUp } from '../../icons/bm-icons';
 
 describe('KpiCardComponent', () => {
   let fixture: ComponentFixture<KpiCardComponent>;

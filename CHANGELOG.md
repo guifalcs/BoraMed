@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026-12-17 | Funcionalidade | Cupom vale na assinatura mensal no cartão (Asaas)
+## 2026-12-18 | Funcionalidade | Cupom vale na assinatura mensal no cartão (Asaas)
 
 - Com o Asaas ligado, o aluno que aplica um cupom no plano mensal pode assinar no cartão: paga o valor com desconto pelo período do cupom e depois a assinatura segue no preço cheio. O checkout avisa isso antes do pagamento.
 - **Período do cupom configurável:** novo campo "Meses com desconto" em Gestão → Cupons (padrão 1 mês, até 12).
@@ -8,6 +8,101 @@
 - **Correção:** aplicar o cupom logo que o checkout abria podia deixar dois formulários de Pix na tela.
 - Docs: `docs/asaas-assinatura.md`, `docs/business-rules.md`.
 
+## 2026-12-18 | Feature | Conecte sua IA: o aluno Avançado usa o BoraMed dentro do ChatGPT, do Claude ou de outra IA
+
+- **O que o aluno faz:** conecta a própria IA à conta (OAuth, autorização na tela de consentimento no visual novo) e, pelo chat, consulta desempenho e notas, gera simulados (sorteio no servidor, a IA recebe só o link), revisa um simulado finalizado por vez com gabarito e explicação, cria decks de flashcards privados e lê os gabaritos extraoficiais já publicados. Materiais ficam de fora.
+- **Página "Conecte sua IA":** benefícios no topo, pedido copiável para a própria IA ensinar a conectar (sem tutorial com prints, que envelhece), uso do dia e conexões autorizadas com "Revogar acesso". Entrada por um cartão de vidro na sidebar, acima de Notificações; fora do Avançado o cartão abre a oferta do plano.
+- **Servidor:** edge function nova `boramed-mcp-aluno` com o token do próprio aluno (nunca service role), 9 ferramentas, cota de 200 pontos por dia (renova à meia-noite de Brasília) cobrada só quando a ferramenta dá certo. Migration `20261218162335_mcp_aluno.sql`: tabela `mcp_aluno_uso` (RLS), `mcp_aluno_autorizar`, `mcp_aluno_uso_hoje` e `mcp_revisar_tentativa` (só a tentativa finalizada do próprio aluno, plano checado no banco).
+- **Atrás de flag:** `environment.mcpAluno` (tela, landing e /planos) e o secret `MCP_ALUNO_ABERTO` (servidor). Desligadas, só admin usa. Abrir: primeiro o secret, depois a flag da tela.
+- **Testes:** unitários (página, cartão, serviço, consentimento, guard, flag em /planos e landing), Deno (porta de acesso, cota, payloads), SQL (`supabase/tests/mcp_aluno_test.sql`) e e2e `conectar-ia.spec.ts` (roda com a flag ligada).
+- Docs: `docs/mcp-aluno.md`, `docs/architecture.md` (ADR-045), `docs/business-rules.md`.
+- Último commit: `d08d58f`.
+
+## 2026-12-18 | Melhoria | E-mails passam do Resend para o MillionSend
+
+- **Por quê:** o MillionSend tem a mesma API do Resend e um plano Starter de US$ 9/mês, mais barato que o primeiro plano pago do Resend. A assinatura começa em 2027.
+- **Campanhas e e-mail de gabarito:** a edge function `enviar-campanha-email` envia por `https://api.millionsend.com/emails/batch`. Secrets novos: `MILLIONSEND_API_KEY` e `MILLIONSEND_FROM` (substituem `RESEND_API_KEY` e `RESEND_FROM`). Lotes, retomada, opt-out e List-Unsubscribe não mudam.
+- **Cadastro e recuperação de senha:** o SMTP do Supabase Auth passa para `smtp.millionsend.com:587` (STARTTLS), usuário `millionsend`, senha = chave `ms_`.
+- **Descadastro em um clique:** o "Cancelar inscrição" do Gmail/Outlook agora descadastra direto, sem abrir o site. Nova edge function pública `descadastrar-email`: o POST grava o opt-out e o GET leva à página `/descadastrar`. O MillionSend recusa campanhas sem isso.
+- **No ar em 18/12:** domínio verificado no MillionSend (DKIM e DMARC novos no DNS da Vercel), secrets em produção, as duas functions publicadas e o SMTP do Auth trocado. Testado com envio pela API e com recuperação de senha real, ambos entregues.
+- A coluna `resend_id` manteve o nome e agora guarda o id do MillionSend.
+- Docs: `docs/campanhas-email.md`, `docs/architecture.md` (ADR-033).
+
+## 2026-12-18 | Melhoria | Comunidade com o ícone do WhatsApp
+
+No menu do perfil (computador e celular), o item "Comunidade" troca o balão genérico pelo glifo oficial do WhatsApp (Simple Icons, CC0), no verde da marca.
+
+## 2026-12-18 | Melhoria | Flashcards: estudo e fim da rodada no visual 2027.1
+
+Topo simples ("← Flashcards" + título grande) e Embaralhar em pílula. Progresso em tira com um pedaço por card (verde acerto, vermelho erro, azul atual); acima de 40 cards vira barra contínua. Carta com duas cartas aparecendo atrás; Errei e Acertei com o mesmo peso. Atalhos no computador: Espaço vira a carta, 1 = Errei, 2 = Acertei (a dica de tecla só aparece com mouse). Fim da rodada: anel colorido pela nota, acertos e erros em pílulas, lista dos cards errados com o número de cada um e "Revisar os N que errei" ao lado de "Refazer o deck inteiro"; sem erros, um cartão só. A lista de decks não mudou.
+
+## 2026-12-18 | Melhoria | Materiais no visual 2027.1
+
+Página inicial com cartão por categoria (total, períodos e "Abrir"; largo quando há uma só) e "Do seu período" com seis materiais do período do perfil. Lista da categoria com períodos em chips, busca em pílula e cartões com o número da APG em destaque, título inteiro e descrição; saíram o tamanho do arquivo e a caixa vazia ao lado da lista. A leitura passa a ocupar a largura toda, com anterior/próximo, e o arquivo aberto fica na URL (o voltar do celular volta à lista). Acesso, regras de RLS e URLs assinadas não mudam.
+
+## 2026-12-18 | Melhoria | Competitivo no padrão de números 2027.1 e últimos simulados no hub
+
+Competitivo: a faixa de indicadores vira três cartões (nível em anel com o quanto falta para o próximo, XP da semana em número com degradê, dias seguidos em laranja); ranking com "Global/Semana" em chips, sua linha sem a borda lateral e "de N participantes" colado à posição; alternativas do desafio em fundo suave. Simulados: os dois caminhos ficam como estavam e, abaixo, entram os três últimos simulados com o anel da nota e link para o resultado. O cálculo de progresso de nível passou para `core/utils/nivel.util.ts`, usado pelo Início e pelo Competitivo.
+
+## 2026-12-18 | Melhoria | Caderno de Erros no visual 2027.1
+
+Topo em um cartão só (questões esperando revisão, selos, "Começar revisão" e "Treinar em simulado", que saiu do fim da página) ao lado de "Onde você mais erra"; filtros em chips numa linha; temas num cartão único com a quantidade de erros em selo e barra; "Dominei" e "Ver no simulado" com texto no lugar de ícones. A tela de refazer questão acompanha: topo enxuto ("← Caderno de Erros" e o contador em chip), barra de progresso em degradê, retorno em cartão sem borda e "Próxima questão" em pílula.
+
+## 2026-12-18 | Melhoria | Minhas notas no padrão de números 2027.1
+
+Eixos viram cartões com anel (mostram a parte que mais pede atenção, porque teoria e prática não se compensam); cada dimensão ganha anel com os pontos, frase de quanto falta para o mínimo e uma barrinha de aproveitamento por avaliação. Cálculo e salvamento não mudam.
+
+## 2026-12-18 | Melhoria | Gabaritos: arte por tipo de prova
+
+N1, N2, P1, P2, Integradora, TPI, SOI e HAM ganham arte em vidro (`public/gabaritos/tipos/*.webp`) na lista, na vitrine e na página do gabarito; tipo sem arte segue com o selo de texto (`arteTipoProva`).
+
+## 2026-12-18 | Melhoria | Histórico e resultado do simulado no padrão do Início
+
+- Histórico: indicadores em anel na cor da nota (acerto geral, última nota com variação, melhor nota), filtros de período e tipo em botões, o mesmo gráfico de evolução do Início, temas com barra colorida e atalho para treinar o mais fraco, e anel com a nota em cada tentativa.
+- Resultado: anel grande com a nota, placar e tempos, mapa "Questão por questão" (verde acertou, vermelho errou) que abre a revisão direto na questão, temas em porcentagem e ações em lista com "Revisar e anotar" em destaque.
+- Gráfico de evolução e anel viraram componentes compartilhados (`app-evolucao-nota-chart` em SVG, `app-anel-nota`).
+
+## 2026-12-17 | Melhoria | Início repensado: semana, evolução das notas e onde focar
+
+- Sua semana: questões de simulados por dia, com o número em cima de cada barra, os dias seguidos e a comparação com a semana passada.
+- Evolução das suas notas: gráfico de linha com eixo, valor em cada ponto e a cor da nota (verde, laranja, vermelho), mais a média recente e a variação.
+- Onde focar: os cinco temas de pior aproveitamento, com barra na cor da nota e atalho para treinar o pior.
+- Última linha com acerto geral e nível em anel, posição no ranking e o desafio do dia em destaque.
+- A saudação continua como era; saem os cartões de número solto, a lista de últimos simulados e o cartão da comunidade.
+
+## 2026-12-17 | Melhoria | Ícones próprios no menu e Aurora com o bot
+
+- Menu e barra do celular: ícones próprios, só de contorno e com traço fino; o item ativo engrossa o traço.
+- "Novo" de Gabaritos: pílula de vidro com um brilho que atravessa, sem o ícone de brilho.
+- Correção de discursiva: a Aurora aparece como o bot da landing, com os olhos acompanhando o ponteiro.
+- Convites de upgrade: cadeado abrindo no lugar do ícone de brilho.
+- Área do aluno inteira na biblioteca de ícones BoraMed: cerca de 70 desenhos próprios, traço fino em todos, sem o ícone de alvo e sem o de brilho.
+
+## 2026-12-17 | Melhoria | Onboarding novo, sem mascote
+
+- **Onboarding em 4 telas curtas** no lugar do tour de 7 passos pelos menus: boas-vindas e depois o que a plataforma tem, em três blocos (Treine, Estude, Acompanhe), cada item com o nome e o ícone do menu. O botão final leva para Simulados.
+- **Mascote removido** do produto: onboarding, páginas de erro (404, 403 e erro genérico, que agora mostram o código em destaque) e a tela de período sem regulamento em Minhas notas. A pasta `public/illustrations` saiu do projeto.
+- **Mais leve:** sem imagens, sem holofote sobre o menu e sem ouvintes de rolagem/redimensionamento; só `transform`, `opacity` e cor animam.
+- O onboarding marca o que é pago conforme o plano (selo PRO, "1 grátis" em Montar simulado) e avisa o aluno gratuito dos 3 simulados grátis.
+- Quem já concluiu ou pulou o tour antigo não vê o novo; quem parou no meio recomeça do primeiro passo.
+- Detalhes em `docs/onboarding.md`.
+
+## 2026-12-17 | Melhoria | Área logada no visual da landing (redesign 2027.1)
+
+A área logada passa a falar a mesma língua visual da landing nova.
+
+- **Base:** fontes Hanken Grotesk (texto) e Gabarito (títulos e números), paleta de tinta azulada no lugar dos cinzas, botões em pílula. Feito nas paletas do Tailwind e nas variáveis de `styles.css`, sem reescrever os templates.
+- **Menu lateral** no campo da logo (azul → roxo), com o item atual em vidro.
+- **Vidro do sistema** (`.bm-vidro`), campo da logo (`.bm-campo`) e cartão padrão (`.bm-cartao`) como classes globais.
+- **Início:** saudação no campo da logo com a ficha "Seu simulado" em vidro (substitui a faixa amarela de retomar), Desafio do dia em campo roxo, cartões sem faixa colorida, números grandes, evolução das notas com trilho e `%`, trajetória com nota em número colorido.
+- **Simulados, Histórico, Competitivo, Flashcards, Caderno de Erros, Minhas notas, Assinatura, Perfil, Montar simulado, resultado e cartão da questão:** cartões sem borda, ícones soltos, rótulos sem caixa alta, botões em pílula, números em Gabarito.
+- **Título de página** maior nas telas principais.
+- **Texto:** toda linha começa com inicial maiúscula ("Ontem", "Há 2 dias", "Últimas 4 notas").
+- **Correção:** percentuais do Início usam vírgula decimal ("58,3%"), como no Histórico.
+- O cartão de números compartilhado (`app-kpi-card`) mudou junto nas duas telas do admin que o usam.
+- **Gabaritos** (lista e detalhe, também na versão pública): cartões sem borda com sombra macia, filtros e botões em pílula.
+- Textos que começavam com minúscula corrigidos ("Ver curtidas", "Nível 3", datas relativas em comentários e curtidas); ícone do "Montar simulado" solto, sem ficha de fundo.
+- Regras em `docs/design-system.md` ("Superfícies e padrão de cartão", "Vidro", "Tipografia").
 ## 2026-12-17 | Melhoria | Selo de recurso bloqueado usa o nome do plano
 
 - O selo "PRO" não correspondia a nenhum plano. No menu, Materiais e Flashcards mostram "Avançado"; nos demais recursos pagos, "Assinante".

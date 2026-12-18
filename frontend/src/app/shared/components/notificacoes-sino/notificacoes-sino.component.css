@@ -13,7 +13,8 @@
   border: none;
   border-radius: 0.5rem;
   background: transparent;
-  color: #6b7280;
+  /* Quem hospeda o sino sobre fundo escuro (menu lateral) troca estas três. */
+  color: var(--sino-cor, #6b7280);
   cursor: pointer;
   transition:
     background 0.15s,
@@ -22,15 +23,15 @@
 }
 
 .sino-btn--ativo {
-  background: #f3f4f6;
-  color: #111827;
+  background: var(--sino-fundo-ativo, #f3f4f6);
+  color: var(--sino-cor-ativa, #111827);
 }
 
 /* Só com mouse: no toque o hover grudava cinza depois de fechar o painel. */
 @media (hover: hover) and (pointer: fine) {
   .sino-btn:hover {
-    background: #f3f4f6;
-    color: #111827;
+    background: var(--sino-fundo-ativo, #f3f4f6);
+    color: var(--sino-cor-ativa, #111827);
   }
 }
 

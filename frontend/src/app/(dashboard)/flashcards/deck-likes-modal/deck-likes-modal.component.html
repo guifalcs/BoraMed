@@ -30,7 +30,7 @@
         @for (like of likes(); track like.user_id) {
           <li class="likes-modal__item">
             <span class="likes-modal__nome">{{ like.nome }}</span
-            ><span class="likes-modal__data">{{ like.criado_em | timeAgo }}</span>
+            ><span class="likes-modal__data inline-block first-letter:uppercase">{{ like.criado_em | timeAgo }}</span>
           </li>
         }
       </ul>

@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, OnInit, PLATFORM_ID, computed, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { AlertTriangle, Check, ChevronDown, ChevronRight, CloudUpload, GraduationCap, Loader2 } from 'lucide-angular';
+import { CloudUpload } from 'lucide-angular';
+import { AlertTriangle, Check, ChevronDown, GraduationCap, Loader2 } from '../../shared/icons/bm-icons';
 import { NotasService } from '../../core/services/notas.service';
 import { ProfileService } from '../../core/services/profile.service';
 import { NotificationService } from '../../core/services/notification.service';
@@ -9,6 +10,8 @@ import { PERIODO_OPTIONS } from '../../core/models/periodo';
 import type { MinhasNotas, NotaLancamento } from '../../core/models/notas';
 import {
   calcularPeriodo,
+  dimensaoMaisUrgente,
+  NIVEL_DIMENSAO,
   fmtPts,
   linhaDimensao,
   type ResumoEixo,
@@ -17,7 +20,8 @@ import {
 import { UiIconComponent } from '../../shared/components/ui/icon/ui-icon.component';
 import { UiSelectComponent } from '../../shared/components/ui/select/ui-select.component';
 import { UiConfirmDialogComponent } from '../../shared/components/ui/confirm-dialog/ui-confirm-dialog.component';
-import { NotasDimensaoComponent, type SalvarNotaEvento } from './notas-dimensao.component';
+import { COR_NIVEL, NotasDimensaoComponent, STATUS_DIMENSAO, type SalvarNotaEvento } from './notas-dimensao.component';
+import { AnelNotaComponent } from '../../shared/components/anel-nota/anel-nota.component';
 
 const TITULO_DIM = { cognitiva: 'Teoria', habilidades: 'Prática', unica: 'Nota única' } as const;
 const STATUS_EIXO: Record<SituacaoEixo, string> = {
@@ -31,7 +35,7 @@ const STATUS_EIXO: Record<SituacaoEixo, string> = {
 @Component({
   selector: 'app-minhas-notas',
   standalone: true,
-  imports: [RouterLink, UiIconComponent, UiSelectComponent, UiConfirmDialogComponent, NotasDimensaoComponent],
+  imports: [RouterLink, UiIconComponent, UiSelectComponent, UiConfirmDialogComponent, NotasDimensaoComponent, AnelNotaComponent],
   templateUrl: './minhas-notas.component.html',
   styleUrl: './minhas-notas.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -92,11 +96,25 @@ export class MinhasNotasComponent implements OnInit {
   });
 
   protected readonly fmtPts = fmtPts;
+
+  /**
+   * Anel do cartão do eixo: mostra a parte que mais pede atenção, porque teoria e
+   * prática não se compensam (a nota boa de uma esconderia o risco da outra).
+   */
+  protected cartaoEixo(e: ResumoEixo): { pct: number | null; texto: string; cor: string; rotulo: string } {
+    const d = dimensaoMaisUrgente(e.dimensoes.filter((x) => x.lancadas > 0));
+    if (!d) return { pct: null, texto: '—', cor: COR_NIVEL.neutro, rotulo: 'Sem notas' };
+    return {
+      pct: d.total > 0 ? (d.obtido / d.total) * 100 : 0,
+      texto: fmtPts(Math.round(d.obtido)),
+      cor: COR_NIVEL[NIVEL_DIMENSAO[d.situacao]],
+      rotulo: STATUS_DIMENSAO[d.situacao],
+    };
+  }
   protected readonly statusEixo = STATUS_EIXO;
 
   protected readonly iconAlerta = AlertTriangle;
   protected readonly iconChevron = ChevronDown;
-  protected readonly iconIr = ChevronRight;
   protected readonly iconPeriodo = GraduationCap;
   protected readonly iconNuvem = CloudUpload;
   protected readonly iconCheck = Check;

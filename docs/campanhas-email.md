@@ -1,45 +1,67 @@
-# Campanhas de e-mail (Resend)
+# Campanhas de e-mail (MillionSend)
 
 Disparo de e-mails personalizados para segmentos de alunos — reativação de quem
 criou conta e não assinou, avisos de lançamento, etc.
 
 Não confundir com os e-mails **transacionais** do Supabase Auth (confirmação de
-cadastro, recuperação de senha), que continuam saindo pelo SMTP do Supabase e
-não passam por aqui.
+cadastro, recuperação de senha), que saem pelo SMTP do Supabase Auth — também
+apontado para o MillionSend (seção 2.1) — e não passam por esta function.
 
 Decisões de arquitetura: `docs/architecture.md`, ADR-033.
 
 ---
 
-## 1. Setup no Resend (uma vez)
+## 1. Setup no MillionSend (uma vez)
 
-1. Criar conta em <https://resend.com>. O plano gratuito cobre 3.000 e-mails/mês
-   e 100/dia — suficiente para as primeiras campanhas; acima disso o disparo
-   volta com 429 e a campanha fica `parcial` (é só retomar no dia seguinte).
-2. **Domains → Add Domain** → `boramedoficial.com.br` (é o domínio do app;
-   `boramed.com.br` não resolve).
-3. Publicar no DNS os registros que o Resend mostrar. São três:
-   - **MX** e **TXT (SPF)** num subdomínio de envio (`send.boramedoficial.com.br`);
-   - **TXT (DKIM)** em `resend._domainkey`;
-   - opcionalmente **TXT (DMARC)** em `_dmarc` — recomendado:
-     `v=DMARC1; p=none; rua=mailto:dmarc@boramedoficial.com.br`.
-4. Esperar o status virar **Verified** (minutos a algumas horas, conforme a
-   propagação). Sem isso, todo envio falha com erro de domínio.
-5. **API Keys → Create API Key**, permissão *Sending access*. A chave aparece
-   uma única vez.
+O provedor era o Resend até 18/12/2026. O MillionSend tem API compatível com a
+do Resend (mesmo `POST /emails/batch`, mesmo payload, mesma resposta
+`{ data: [{ id }] }`), então a troca foi só URL e secrets. Plano previsto:
+Starter (US$ 9/mês), a partir de 2027.
 
-> Enquanto o domínio não estiver verificado, dá para testar usando o remetente
-> de sandbox `onboarding@resend.dev`, que só entrega para o e-mail dono da conta
-> Resend. Serve para conferir layout, não para disparar campanha.
+1. Criar conta em <https://millionsend.com> (hosted cloud, API em
+   `https://api.millionsend.com`).
+2. Opcional, mas poupa trabalho: `npx @millionsend/cli migrate --from resend`
+   copia domínios, supressões (bounces/complaints) e webhooks da conta Resend.
+   Só lê do Resend, pode rodar de novo antes da virada.
+3. Adicionar o domínio `boramedoficial.com.br` (é o domínio do app;
+   `boramed.com.br` não resolve) e publicar no DNS os registros que o painel
+   mostrar (DKIM/SPF). Manter o DMARC em `_dmarc` —
+   `v=DMARC1; p=none; rua=mailto:dmarc@boramedoficial.com.br`.
+4. Esperar o domínio ficar verificado. Sem isso, todo envio falha com erro de
+   domínio.
+5. Criar uma chave de API (`ms_...`) com acesso de envio. A mesma chave serve
+   de senha do SMTP do Auth (seção 2.1).
 
 ## 2. Secrets das edge functions
 
 ```bash
 npx supabase secrets set \
-  RESEND_API_KEY=re_xxxxxxxxxxxxxxxx \
-  RESEND_FROM="BoraMed <contato@boramedoficial.com.br>" \
+  MILLIONSEND_API_KEY=ms_xxxxxxxxxxxxxxxx \
+  MILLIONSEND_FROM="BoraMed <contato@boramedoficial.com.br>" \
   --project-ref <PROJECT_REF>
 ```
+
+Depois da virada, apagar os antigos: `npx supabase secrets unset RESEND_API_KEY
+RESEND_FROM --project-ref <PROJECT_REF>`.
+
+### 2.1 SMTP do Supabase Auth
+
+Confirmação de cadastro e recuperação de senha saem pelo SMTP do Auth, que
+também apontava para o Resend (`smtp.resend.com:465`, usuário `resend`). No
+MillionSend:
+
+| Campo   | Valor                                   |
+| ------- | --------------------------------------- |
+| Host    | `smtp.millionsend.com`                  |
+| Porta   | `587` (STARTTLS; 465 não é oferecida)   |
+| Usuário | `millionsend`                           |
+| Senha   | a chave `ms_...`                        |
+
+Remetente (`nao-responda@boramedoficial.com.br`, nome "BoraMed") não muda.
+Aplicar por PATCH cirúrgico na Management API
+(`/v1/projects/<ref>/config/auth`, campos `smtp_host`, `smtp_port`,
+`smtp_user`, `smtp_pass`) ou pelo Dashboard → Auth → SMTP — nunca por
+`config push`, que levaria o `site_url` local junto.
 
 `APP_URL` já é usada por outras functions e não precisa ser redefinida — é ela
 que monta o link de descadastro (`{APP_URL}/descadastrar?token=…`) e, por
@@ -124,12 +146,12 @@ desktop.
 ### A prévia é o mesmo caminho do envio
 
 O HTML da prévia sai do `montarEmail()` da edge function (modo `previa`), o
-mesmo que monta o payload do Resend — envelope aplicado, tokens substituídos,
+mesmo que monta o payload do MillionSend — envelope aplicado, tokens substituídos,
 rodapé de descadastro incluído. Nada é remontado no frontend, então o preview
 não divirge do que é enviado.
 
-A prévia não chama o Resend: funciona antes de o domínio estar verificado e sem
-`RESEND_API_KEY` configurada. Duas coisas que ela **não** garante:
+A prévia não chama o MillionSend: funciona antes de o domínio estar verificado e sem
+`MILLIONSEND_API_KEY` configurada. Duas coisas que ela **não** garante:
 
 - o link de descadastro do rodapé usa um token zerado (não descadastra ninguém);
 - cada cliente de e-mail (Gmail, Outlook, Apple Mail) aplica as próprias regras
@@ -230,8 +252,9 @@ só entra no e-mail se você escrever o token no conteúdo da campanha.
 Decisão de produto (2026-07-30): o link de descadastro **não vai no corpo** do
 e-mail. Os caminhos que restam:
 
-- header `List-Unsubscribe` em todo envio — Gmail e Outlook mostram "Cancelar
-  inscrição" no topo da mensagem, e o clique abre a página no browser;
+- headers `List-Unsubscribe` + `List-Unsubscribe-Post` (um clique, RFC 8058)
+  em todo envio — Gmail e Outlook mostram "Cancelar inscrição" no topo da
+  mensagem e descadastram sem abrir o browser (ver "Descadastro em um clique");
 - página pública `/descadastrar?token=…`, que continua funcionando;
 - `{{link_descadastro}}` no conteúdo, se o autor da campanha quiser.
 
@@ -240,9 +263,9 @@ Não há mais rodapé de opt-out anexado automaticamente — a função que fazi
 
 O risco assumido: sem link visível no corpo, quem usa um cliente de e-mail que
 não honra o `List-Unsubscribe` não tem saída óbvia e tende a clicar em **spam**.
-Complaint pesa mais na reputação do domínio do que descadastro, e o Resend exige
+Complaint pesa mais na reputação do domínio do que descadastro, e o MillionSend exige
 mecanismo de opt-out em e-mail de marketing. Se a taxa de spam subir no painel do
-Resend, o primeiro ajuste a fazer é devolver o link ao rodapé.
+MillionSend, o primeiro ajuste a fazer é devolver o link ao rodapé.
 
 ## 5. Campanha `parcial` e retomada
 
@@ -251,9 +274,9 @@ campanha como `parcial`. Isso é esperado em listas grandes (~9 mil e-mails por
 execução).
 
 O botão **Retomar** no histórico reprocessa os destinatários `pendente` (nunca
-tentados) **e** `falhou` (o Resend recusou) — nunca `enviado`, então não duplica
+tentados) **e** `falhou` (o MillionSend recusou) — nunca `enviado`, então não duplica
 quem já recebeu. Incluir `falhou` é o que torna a retomada útil no caso real:
-estourar a cota diária do Resend marca as linhas como `falhou`, e sem isso elas
+estourar a cota diária do MillionSend marca as linhas como `falhou`, e sem isso elas
 nunca seriam tentadas de novo.
 
 Como o status sai dos totais do log:
@@ -271,7 +294,7 @@ com "campanha já concluída".
 ### Quem recebeu — botão "Destinatários"
 
 Cada linha do histórico abre um modal com a lista por destinatário: e-mail, nome,
-status, quando saiu e o erro do Resend quando houve. Filtros por status
+status, quando saiu e o erro do MillionSend quando houve. Filtros por status
 (enviados, falhas, descadastrados, pendentes) e paginação de 200 em 200.
 
 A ordem é **problema primeiro** (falhou → pendente → cancelado → enviado): quem
@@ -285,23 +308,23 @@ consulta. São e-mails de pessoas reais: a lista é descartada da memória ao fe
 o modal.
 
 `falhou` sem nenhum envio geralmente é chave inválida, domínio não verificado ou
-remetente fora do domínio. A resposta literal do Resend fica em
+remetente fora do domínio. A resposta literal do MillionSend fica em
 `email_campanha.erro` e, por destinatário, em
 `email_campanha_destinatario.erro` — dá para diagnosticar pelo histórico, sem
 abrir o log da function.
 
-### "Resend: 401 API key is invalid"
+### "MillionSend: 401" (chave inválida)
 
 O disparo (ou o **Enviar teste**) volta com 401 e a tela mostra a resposta
-literal do Resend. É credencial, e o caminho é sempre o mesmo secret:
-`RESEND_API_KEY` das edge functions.
+literal do MillionSend. É credencial, e o caminho é sempre o mesmo secret:
+`MILLIONSEND_API_KEY` das edge functions.
 
 **O e-mail de cadastro continuar funcionando não diz nada sobre essa chave.**
 Confirmação de cadastro e recuperação de senha saem pelo SMTP do Supabase Auth
 (GoTrue), que é outro caminho e outra credencial: se o SMTP estiver apontado
-para o Resend, ele usa **usuário e senha SMTP**, não a API key. Rotacionar a
-chave no Resend invalida a antiga na hora; atualizar só o lado do Auth deixa a
-campanha com a chave morta.
+para o MillionSend, a senha SMTP é uma chave `ms_` — pode ser outra chave, ou
+a mesma. Rotacionar a chave revoga a antiga; atualizar só um dos lados deixa o
+outro com a chave morta.
 
 Ordem de diagnóstico:
 
@@ -309,21 +332,21 @@ Ordem de diagnóstico:
 
    ```bash
    curl -s -o /dev/null -w '%{http_code}\n' \
-     -H "Authorization: Bearer re_sua_chave" https://api.resend.com/domains
+     -H "Authorization: Bearer ms_sua_chave" https://api.millionsend.com/domains
    ```
 
    `200` = a chave é válida e o problema é o que está guardado no secret.
    `401` = a chave em si não vale (revogada na rotação, de outra conta/time do
-   Resend, ou copiada pela metade).
+   MillionSend, ou copiada pela metade).
 
 2. **Regrave o secret**:
 
    ```bash
-   npx supabase secrets set RESEND_API_KEY=re_sua_chave --project-ref <PROJECT_REF>
+   npx supabase secrets set MILLIONSEND_API_KEY=ms_sua_chave --project-ref <PROJECT_REF>
    ```
 
    Sem aspas em volta do valor: elas entram no secret e viajam no header. E o
-   valor é a chave real do painel do Resend — em 09/09 o `re_sua_chave` deste
+   valor é a chave real do painel do MillionSend — em 09/09 o `ms_sua_chave` deste
    exemplo foi colado literalmente e o 401 continuou, com a mesma mensagem.
 
    **Não precisa redeploy.** Medido em 09/09: o `secrets set` sozinho subiu a
@@ -334,7 +357,7 @@ Ordem de diagnóstico:
 
 3. **Espaço ou `\n` no fim do valor** é a causa clássica quando a chave passa no
    passo 1 e mesmo assim dá 401 — colar do painel ou usar `--env-file` com quebra
-   de linha final. A função agora aplica `.trim()` na chave e no `RESEND_FROM`
+   de linha final. A função agora aplica `.trim()` na chave e no `MILLIONSEND_FROM`
    (`enviar-campanha-email/index.ts`), então esse caso morre a partir do próximo
    deploy da function.
 
@@ -344,12 +367,12 @@ Ordem de diagnóstico:
 
 Para ver o que aconteceu de fato, os logs contam: `POST | 502` em
 `function_edge_logs` para `enviar-campanha-email` é exatamente o teste recusado
-pelo Resend (o modo `teste` devolve 502 quando o envio falha). O `deployment_id`
+pelo MillionSend (o modo `teste` devolve 502 quando o envio falha). O `deployment_id`
 na mesma linha diz qual versão da function atendeu.
 
 ### "falha ao registrar a campanha"
 
-É erro de **grant**, não de Resend: o `service_role` não tem INSERT em
+É erro de **grant**, não de MillionSend: o `service_role` não tem INSERT em
 `email_campanha`. O log da function mostra
 `permission denied for table email_campanha`. Sintoma característico: o
 **Enviar teste funciona** (não toca nas tabelas) e só o disparo falha.
@@ -372,14 +395,17 @@ select defaclacl from pg_default_acl
   domínio sem histórico é o gatilho clássico de filtro de spam.
 - Evitar palavra de gatilho no assunto (GRÁTIS, URGENTE, excesso de `!`) e
   e-mail só-imagem.
-- Acompanhar bounce e complaint no painel do Resend depois de cada campanha. O
+- Acompanhar bounce e complaint no painel do MillionSend depois de cada campanha. O
   `resend_id` gravado em `email_campanha_destinatario` permite cruzar um evento
   do painel com o destinatário.
 - Respeitar o descadastro: nunca reimportar manualmente quem saiu.
-- O e-mail leva o header `List-Unsubscribe` (o Gmail mostra "Cancelar inscrição"
-  no topo da mensagem, e o clique abre a página de opt-out no browser). **Não**
-  levamos `List-Unsubscribe-Post`: aquele header declara que a URL processa um
-  POST de um-clique, e a nossa é uma página do SPA — um POST devolve 200 sem
-  gravar nada. O provedor diria à pessoa que ela saiu da lista enquanto o
-  opt-out não seria registrado, e ela marcaria a campanha seguinte como spam.
-  Para ter o um-clique de verdade é preciso um endpoint que aceite POST.
+- **Descadastro em um clique (desde 18/12/2026).** O MillionSend recusa
+  (422) `List-Unsubscribe` sem `List-Unsubscribe-Post`, então o header aponta
+  para a edge function pública `descadastrar-email`
+  (`{SUPABASE_URL}/functions/v1/descadastrar-email?token=<email_token>`, sem
+  JWT). O `POST` grava o opt-out pela mesma RPC da página
+  (`descadastrar_email_marketing`) e responde 200 sempre, para não servir de
+  oráculo de tokens. O `GET` não descadastra (scanners de link fazem GET
+  sozinhos): só redireciona para `/descadastrar?token=…`. Antes disso, sem
+  endpoint, o header não levava o `-Post`, porque um POST na página do SPA
+  devolvia 200 sem gravar nada.

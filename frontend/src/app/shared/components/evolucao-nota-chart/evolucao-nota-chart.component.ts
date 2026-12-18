@@ -1,102 +1,67 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { BaseChartDirective, provideCharts, withDefaultRegisterables } from 'ng2-charts';
-import type { ChartData, ChartOptions } from 'chart.js';
+import { ChangeDetectionStrategy, Component, ElementRef, afterNextRender, computed, inject, input, signal, DestroyRef } from '@angular/core';
+import { corDaNota, graficoNotas } from './grafico-notas';
 
 export interface PontoEvolucao {
   data: string;
   nota: number;
 }
 
+const DIA_MES = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit' });
+let proximoId = 0;
+
+/**
+ * Linha das notas: degradê azul para roxo, ponto na cor da nota, eixo de 0 a 100%.
+ * Desenha no tamanho real da caixa (quem usa define a altura por classe), então o
+ * texto nunca encolhe nem estica: caixa menor = gráfico menor, mesma letra.
+ */
 @Component({
   selector: 'app-evolucao-nota-chart',
   standalone: true,
-  imports: [BaseChartDirective],
   templateUrl: './evolucao-nota-chart.component.html',
-  providers: [provideCharts(withDefaultRegisterables())],
+  styles: `
+    :host { display: block; position: relative; }
+    svg { position: absolute; inset: 0; }
+    .linha { stroke-dasharray: 1; animation: linha-desenha 900ms var(--ease-out) both; }
+    @keyframes linha-desenha { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .linha { animation: none; } }
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EvolucaoNotaChartComponent {
   pontos = input.required<PontoEvolucao[]>();
 
-  protected readonly temDados = computed(() => this.pontos().length > 0);
+  protected readonly id = `nota-${proximoId++}`;
+  protected readonly corDaNota = corDaNota;
+  protected readonly inteiro = Math.round;
+  /** Tamanho medido da caixa; `null` até a primeira medida (servidor e primeiro quadro). */
+  protected readonly caixa = signal<{ largura: number; altura: number } | null>(null);
 
-  protected readonly chartData = computed<ChartData<'line'>>(() => {
-    const sorted = [...this.pontos()].sort(
-      (a, b) => new Date(a.data).getTime() - new Date(b.data).getTime(),
-    );
-
-    const labels = sorted.map((p) => {
-      const d = new Date(p.data);
-      return `${d.getDate().toString().padStart(2, '0')}/${(d.getMonth() + 1).toString().padStart(2, '0')}`;
-    });
-
-    const cores = sorted.map((p) =>
-      p.nota >= 70 ? '#10b981' : p.nota >= 50 ? '#f59e0b' : '#ef4444',
-    );
-
-    return {
-      labels,
-      datasets: [
-        {
-          data: sorted.map((p) => p.nota),
-          label: 'Nota',
-          fill: true,
-          tension: 0.35,
-          borderColor: '#2554dc',
-          backgroundColor: 'rgba(37, 84, 220, 0.06)',
-          pointBackgroundColor: cores,
-          pointBorderColor: '#fff',
-          pointBorderWidth: 2,
-          pointRadius: 5,
-          pointHoverRadius: 7,
-        },
-      ],
-    };
+  private readonly itens = computed(() =>
+    [...this.pontos()]
+      .sort((a, b) => a.data.localeCompare(b.data))
+      .map((p) => ({ nota: p.nota, rotulo: DIA_MES.format(new Date(p.data)) })),
+  );
+  protected readonly grafico = computed(() => {
+    const c = this.caixa();
+    return c ? graficoNotas(this.itens(), c.largura, c.altura) : null;
   });
+  /** Com pontos demais para a largura, só um a cada `passo` leva rótulo. */
+  protected readonly passo = computed(() => Math.ceil(this.itens().length / Math.max(2, Math.floor((this.caixa()?.largura ?? 760) / 56))));
 
-  protected readonly chartOptions: ChartOptions<'line'> = {
-    animation: false,
-    responsive: true,
-    maintainAspectRatio: false,
-    interaction: {
-      mode: 'index',
-      intersect: false,
-    },
-    plugins: {
-      legend: { display: false },
-      tooltip: {
-        backgroundColor: 'rgba(0,0,0,0.8)',
-        padding: 10,
-        cornerRadius: 8,
-        callbacks: {
-          label: (ctx) => `Nota: ${ctx.parsed.y}%`,
-        },
-      },
-    },
-    scales: {
-      y: {
-        min: 0,
-        max: 100,
-        ticks: {
-          stepSize: 25,
-          callback: (v) => `${v}%`,
-          color: '#64748b',
-          font: { size: 11 },
-        },
-        grid: {
-          color: 'rgba(0,0,0,0.06)',
-        },
-        border: { display: false },
-      },
-      x: {
-        ticks: {
-          color: '#64748b',
-          font: { size: 11 },
-          maxRotation: 0,
-        },
-        grid: { display: false },
-        border: { display: false },
-      },
-    },
-  };
+  constructor() {
+    const el = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      const medir = () => {
+        const { width, height } = el.getBoundingClientRect();
+        // Sem layout (testes) ou caixa ainda sem altura: usa um quadro padrão.
+        this.caixa.set({ largura: Math.round(width) || 760, altura: Math.round(height) || 300 });
+      };
+      medir();
+      if (typeof ResizeObserver === 'undefined') return;
+      const obs = new ResizeObserver(medir);
+      obs.observe(el);
+      destroyRef.onDestroy(() => obs.disconnect());
+    });
+  }
 }

@@ -781,3 +781,110 @@ button:not(:disabled):active,
 a:active {
   transform: scale(0.97);
 }
+
+/* ── Redesign 2027.1: mesma linguagem do Início (cartão sem borda, ícone solto, botão em pílula) ──
+   Fica no fim do arquivo de propósito: vence as regras de base acima sem reescrevê-las. */
+.title-icon {
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+}
+/* Sem alargar o botão: em 280 px com texto a 200% o "Tente novamente" estourava o painel. */
+.secondary-action,
+.primary-action {
+  border-radius: 999px;
+  font-weight: 600;
+}
+.secondary-action {
+  border-color: transparent;
+  background: var(--color-surface);
+  box-shadow: 0 0 0 1px rgb(10 16 51 / 0.08);
+}
+.primary-action {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+}
+.stats-panel,
+.panel {
+  border: 0;
+  border-radius: 24px;
+  box-shadow:
+    0 0 0 1px rgb(10 16 51 / 0.05),
+    0 18px 32px -24px rgb(10 16 51 / 0.28);
+}
+.stat-icon,
+.section-icon {
+  background: none;
+}
+.status-badge,
+.discipline {
+  border-radius: 999px;
+  background: var(--color-surface-2);
+  color: var(--color-text-muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.alternative {
+  border-radius: 16px;
+}
+.ranking-tabs {
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-surface-2);
+}
+.ranking-tabs button {
+  border-radius: 999px;
+  font-weight: 600;
+}
+.my-position {
+  border: 0;
+  border-radius: 16px;
+  background: var(--color-surface-2);
+}
+.ranking-footer {
+  background: none;
+}
+/* Tamanho do .stat-value fica como está: a altura do painel foi medida para não haver salto. */
+.stat-value,
+.my-position strong {
+  font-family: Gabarito, 'Hanken Grotesk', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.my-position strong,
+.my-position > span {
+  color: var(--color-text);
+}
+
+/* ── Padrão de números 2027.1: três cartões no lugar da faixa, ranking sem borda lateral, chips ── */
+.page-header { align-items: flex-start; }
+.page-title { display: grid; gap: 4px; }
+.page-sub { margin: 0; font-size: 0.875rem; color: var(--color-text-muted); }
+.cx-cartoes { display: grid; gap: 12px; margin-bottom: 16px; }
+.cx-cartao {
+  display: flex;
+  flex-wrap: wrap; /* cartão estreito (768px, número grande, texto a 200%): o texto desce para baixo do número */
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 16px 18px;
+  border-radius: 24px;
+  background: var(--color-surface);
+  box-shadow: 0 0 0 1px rgb(10 16 51 / 0.05), 0 18px 32px -24px rgb(10 16 51 / 0.28);
+}
+.cx-skeleton { height: 96px; }
+.cx-texto { flex: 1 1 9rem; min-width: 0; }
+.cx-texto h2 { margin: 0; overflow-wrap: anywhere; font-family: Gabarito, 'Hanken Grotesk', sans-serif; font-size: 1rem; font-weight: 700; color: var(--color-text); }
+.cx-texto p { margin: 2px 0 0; font-size: 0.8125rem; line-height: 1.45; color: var(--color-text-muted); }
+.cx-num { flex: 0 1 auto; min-width: 64px; max-width: 100%; overflow-wrap: anywhere; margin: 0; text-align: center; font-family: Gabarito, 'Hanken Grotesk', sans-serif; font-size: 2.75rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; color: transparent; -webkit-background-clip: text; background-clip: text; }
+.cx-num--marca { background-image: linear-gradient(135deg, #2f6bff, #9b5cff); }
+.cx-num--fogo { background-image: linear-gradient(135deg, #f59e0b, #ef4444); }
+@media (min-width: 768px) { .cx-cartoes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+
+.ranking-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; background: none; }
+.ranking-tabs button { min-height: 44px; /* alvo de toque mínimo (e2e competitivo-ui) */ padding: 0 16px; background: var(--color-surface-2); color: var(--color-text); box-shadow: none; }
+.ranking-tabs [aria-selected='true'] { background: var(--color-text); color: #fff; box-shadow: none; }
+.my-row { border-left: 0; padding-left: 20px !important; background: #eef2ff; }
+/* "de N participantes" ao lado do número, não solto no meio do bloco. */
+.my-position { justify-content: flex-start; align-items: flex-end; column-gap: 10px; }
+.my-position > span { flex: 0 1 auto; padding-bottom: 5px; color: var(--color-text-muted); }

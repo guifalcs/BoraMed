@@ -555,3 +555,160 @@ a:focus-visible {
     transform: none;
   }
 }
+
+/* ── Redesign 2027.1: mesma linguagem do Início (cartão sem borda, ícone solto, botão em pílula) ──
+   Fica no fim do arquivo de propósito: vence as regras de base acima sem reescrevê-las. */
+.revisao-convite,
+.filtros-panel,
+.tema-card,
+.estado-card,
+.simulado-panel {
+  border: 0;
+  border-radius: 24px;
+  background: var(--color-surface);
+  box-shadow:
+    0 0 0 1px rgb(10 16 51 / 0.05),
+    0 18px 32px -24px rgb(10 16 51 / 0.28);
+}
+.tema-card,
+.simulado-panel {
+  overflow: hidden;
+}
+.revisao-convite__icone,
+.tema-icon {
+  border: 0;
+  background: none;
+}
+.caderno-btn,
+.questao-refazer {
+  border-radius: 999px;
+}
+.caderno-btn--primary {
+  background: var(--color-primary);
+}
+.status-switch {
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-surface-2);
+}
+.status-switch button {
+  border-radius: 999px;
+}
+.busca-input {
+  border-radius: 14px;
+}
+.tema-count,
+.tipo-badge,
+.redo-badge {
+  border-radius: 999px;
+}
+.tipo-badge {
+  background: var(--color-surface-2);
+  color: var(--color-text-muted);
+}
+.questao-refazer {
+  border-color: transparent;
+  background: var(--color-surface-2);
+  color: var(--color-text);
+}
+
+/* ── Padrão 2027.1: topo em cartão único, filtros em chips, temas num cartão só ── */
+.ce-head h1 { margin: 0; font-family: var(--font-display, inherit); font-size: 1.875rem; font-weight: 800; line-height: 1.2; color: var(--color-text); }
+.ce-head p { margin: 0.25rem 0 0; font-size: 0.875rem; color: var(--color-text-muted); }
+.ce-cartao { border-radius: 1.5rem; background: var(--color-surface); box-shadow: 0 0 0 1px rgb(10 16 51 / 0.05), 0 18px 32px -24px rgb(10 16 51 / 0.28); }
+.ce-topo { display: grid; gap: 1rem; margin-top: 1.25rem; }
+.ce-rev { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; padding: 1.25rem; }
+.ce-rev .resumo-skeleton { flex: 1; height: 6rem; }
+.ce-num { margin: 0; font-family: var(--font-display, inherit); font-size: 3.5rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; color: transparent; background: linear-gradient(135deg, #ef4444, #f59e0b); -webkit-background-clip: text; background-clip: text; }
+.ce-num--ok { background-image: linear-gradient(135deg, #10b981, #2f6bff); }
+.ce-rev-texto { flex: 1 1 16rem; min-width: 0; }
+.ce-rev-texto h2 { margin: 0; font-family: var(--font-display, inherit); font-size: 1.25rem; font-weight: 700; color: var(--color-text); }
+.ce-rev-texto p { margin: 0.25rem 0 0; font-size: 0.875rem; line-height: 1.5; color: var(--color-text-muted); }
+.ce-selos { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+.ce-selo { padding: 0.3rem 0.7rem; border-radius: 999px; background: #eef2ff; color: #3730a3; font-size: 0.75rem; font-weight: 800; white-space: nowrap; }
+.ce-selo--ok { background: #e7f8f0; color: #047857; }
+.ce-acoes { display: grid; flex: 1 1 100%; gap: 0.625rem; }
+.ce-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.875rem; padding: 0.7rem 1.4rem; border: 0; border-radius: 999px; background: var(--color-surface-2); color: var(--color-action); font: inherit; font-size: 0.9375rem; font-weight: 700; white-space: nowrap; cursor: pointer; text-decoration: none; }
+.ce-btn--primario { background: linear-gradient(135deg, #2f6bff, #7c3aed); color: #fff; box-shadow: 0 14px 24px -14px #4f46e5; }
+.ce-btn:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+.ce-btn:focus-visible { outline: 2px solid var(--color-action); outline-offset: 2px; }
+.ce-onde { padding: 1.25rem; }
+.ce-onde h2 { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; margin: 0 0 0.25rem; font-family: var(--font-display, inherit); font-size: 1rem; font-weight: 700; color: var(--color-text); }
+.ce-onde h2 small { font-family: var(--font-sans, inherit); font-size: 0.75rem; font-weight: 500; color: var(--color-text-muted); }
+.ce-onde ul { margin: 0; padding: 0; list-style: none; }
+.ce-onde li { margin-top: 0.625rem; }
+.ce-onde p { display: flex; justify-content: space-between; gap: 0.75rem; margin: 0; font-size: 0.8125rem; font-weight: 600; color: var(--color-text); }
+.ce-onde p span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ce-onde p strong { color: #ef4444; font-variant-numeric: tabular-nums; }
+.ce-onde i { display: block; height: 0.375rem; margin-top: 0.3rem; border-radius: 999px; background: var(--color-surface-2); }
+.ce-onde i b { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ef4444, #f59e0b); }
+.ce-simulado { margin-top: 1rem; padding: 1.25rem; }
+.ce-simulado h2 { margin: 0 0 0.75rem; font-family: var(--font-display, inherit); font-size: 1rem; font-weight: 700; color: var(--color-text); }
+.ce-simulado .simulado-config { padding: 0; border: 0; }
+
+.ce-filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.875rem; }
+.ce-filtros h2 { margin: 0 0.5rem 0 0; font-family: var(--font-display, inherit); font-size: 1.25rem; font-weight: 700; color: var(--color-text); flex: 1 0 100%; }
+.ce-filtros .status-switch { display: flex; gap: 0.5rem; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.ce-filtros .status-switch button,
+.ce-filtros .busca-input,
+:host ::ng-deep .ce-filtro .ui-select__trigger { min-height: 2.5rem; padding: 0.5rem 0.95rem; border: 0; border-radius: 999px; background: var(--color-surface); box-shadow: 0 0 0 1px rgb(10 16 51 / 0.05), 0 8px 16px -12px rgb(10 16 51 / 0.35); font-size: 0.8125rem; font-weight: 600; color: var(--color-text); }
+.ce-filtros .status-switch button.is-selected { background: var(--color-text); color: #fff; }
+:host ::ng-deep .ce-filtro .ui-field__label-row { display: none; }
+:host ::ng-deep .ce-filtro .ui-field { gap: 0; }
+.ce-filtro { flex: 0 1 11rem; min-width: 9rem; }
+.ce-filtros .busca-input { display: flex; flex: 1 1 100%; align-items: center; gap: 0.5rem; color: var(--color-text-muted); }
+.ce-filtros .busca-input input { flex: 1; min-width: 0; padding: 0; border: 0; background: none; font: inherit; color: var(--color-text); outline: none; }
+.ce-filtros .busca-input:focus-within { outline: 2px solid var(--color-action); outline-offset: 2px; }
+
+/* Temas: um cartão só, linhas separadas por fio. */
+.questoes-lista { gap: 0; padding: 0.25rem 1.25rem; border-radius: 1.5rem; background: var(--color-surface); box-shadow: 0 0 0 1px rgb(10 16 51 / 0.05), 0 18px 32px -24px rgb(10 16 51 / 0.28); }
+.questoes-lista .tema-card { border: 0; border-radius: 0; background: none; box-shadow: none; border-bottom: 1px solid var(--color-surface-2); }
+.questoes-lista .tema-card:last-of-type { border-bottom: 0; }
+.questoes-lista .estado-card { border: 0; box-shadow: none; background: none; }
+.tema-trigger { gap: 0.875rem; padding: 0.875rem 0; }
+.tema-count { display: grid; flex: none; place-items: center; width: 2.375rem; height: 2.375rem; padding: 0; border-radius: 0.75rem; background: #fff1dc; color: #b45309; font-family: var(--font-display, inherit); font-size: 1rem; font-weight: 800; }
+.tema-count--alto { background: #fee9e9; color: #dc2626; }
+.tema-nome { flex: 1; min-width: 0; text-align: left; }
+.tema-barra { display: none; flex: none; width: 9.5rem; height: 0.375rem; border-radius: 999px; background: var(--color-surface-2); }
+.tema-barra b { display: block; height: 100%; border-radius: 999px; background: #f59e0b; }
+.tema-barra b.alto { background: #ef4444; }
+.questao-linha { margin: 0 0 0.75rem; padding: 0.75rem 1rem; border: 0; border-radius: 1rem; background: var(--color-bg); }
+.questao-refazer, .questao-dominei { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.5rem; padding: 0.5rem 0.95rem; border: 0; border-radius: 999px; background: var(--color-surface); box-shadow: 0 8px 16px -12px rgb(10 16 51 / 0.45); font: inherit; font-size: 0.8125rem; font-weight: 700; color: var(--color-action); cursor: pointer; white-space: nowrap; }
+.questao-dominei { color: #047857; }
+.questao-dominei:disabled { opacity: 0.6; cursor: wait; }
+.paginacao { padding-bottom: 0.75rem; }
+
+@media (min-width: 640px) {
+  .ce-rev { padding: 1.5rem 1.75rem; flex-wrap: nowrap; }
+  .ce-num { font-size: 4.75rem; }
+  .ce-acoes { flex: none; }
+  .ce-filtros h2 { flex: none; }
+  .ce-filtros .busca-input { flex: 0 1 15rem; margin-left: auto; }
+  .tema-barra { display: block; }
+  .questao-linha { margin-left: 3.25rem; }
+}
+@media (min-width: 1024px) {
+  .ce-topo { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .ce-topo--so { grid-template-columns: minmax(0, 1fr); }
+}
+/* Chips do filtro todos da mesma altura fina; texto nunca quebra dentro do chip. */
+.ce-filtros .status-switch button,
+.ce-filtros .busca-input,
+:host ::ng-deep .ce-filtro .ui-select__trigger { height: 2.5rem; min-height: 0; padding-block: 0; white-space: nowrap; line-height: 1; }
+.ce-filtros .status-switch button { display: inline-flex; align-items: center; flex: none; width: auto; }
+.ce-filtros .status-switch { flex: none; }
+
+.questao-ver { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0.5rem 0.6rem; font-size: 0.8125rem; font-weight: 600; color: var(--color-text-muted); text-decoration: none; white-space: nowrap; }
+.questao-acoes { justify-content: flex-start; gap: 0.5rem; }
+.ce-topo > *, .ce-rev > * { min-width: 0; }
+.ce-rev-texto { flex-basis: 10rem; }
+.questao-acoes { flex-wrap: wrap; }
+.ce-filtro { flex: 1 1 9rem; }
+@media (min-width: 640px) { .ce-filtro { flex: 0 1 11rem; } }
+.questao-acoes > * { flex: none; margin: 0; }
+
+/* Resultado de busca (sem agrupar por tema): sem o recuo das linhas e com a mesma folga em cima e embaixo. */
+.tema-card--plano { padding-top: 1.25rem; }
+.tema-card--plano .questao-linha { margin-left: 0; }
+.tema-card--plano .questao-linha:last-child { margin-bottom: 1.25rem; }
+.questoes-lista:has(.tema-card--plano) { padding-block: 0; }

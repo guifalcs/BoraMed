@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { Location } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
-import { Stethoscope, Zap, Building2, ChevronLeft } from 'lucide-angular';
+import { Stethoscope, Building2 } from 'lucide-angular';
+import { ChevronLeft, Zap } from '../../../shared/icons/bm-icons';
 import { EmBreveBannerComponent } from '../../../shared/components/em-breve-banner/em-breve-banner.component';
 import { UiIconComponent } from '../../../shared/components/ui/icon/ui-icon.component';
 import type { LucideIconData } from 'lucide-angular';

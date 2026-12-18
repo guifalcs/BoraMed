@@ -48,14 +48,6 @@
     } @else if (!regulamento()) {
       <!-- Período sem regulamento publicado -->
       <section class="mn-espera">
-        <img
-          class="mn-espera-img"
-          src="illustrations/periodo-em-breve.webp"
-          alt=""
-          width="600"
-          height="534"
-          decoding="async"
-        />
         <h1>O {{ d.periodo }}º período ainda não chegou</h1>
         <p>
           @if (d.periodos_disponiveis.length) {
@@ -76,7 +68,7 @@
           <p class="mn-sub">Acompanhe o que já conquistou e quanto falta para passar.</p>
           @if (reg.titulo) { <p class="mn-reg-titulo">{{ reg.titulo }}</p> }
         </div>
-        <span class="mn-periodo"><app-ui-icon [icon]="iconPeriodo" [size]="16" />{{ reg.periodo }}º período <span aria-hidden="true">·</span> {{ reg.semestre }}</span>
+        <span class="mn-periodo">{{ reg.periodo }}º período <span aria-hidden="true">·</span> {{ reg.semestre }}</span>
       </header>
 
       <!-- Uma linha, só quando algo pede atenção -->
@@ -84,7 +76,7 @@
         <button type="button" class="mn-foco bm-press" [attr.data-situacao]="f.resumo.situacao" (click)="irParaDimensao(f.resumo.eixoId, f.resumo.id)">
           <app-ui-icon [icon]="iconAlerta" [size]="18" />
           <span><strong>{{ f.rotulo }}:</strong> {{ f.frase }}</span>
-          <app-ui-icon class="mn-foco-ir" [icon]="iconIr" [size]="18" />
+          <span class="mn-foco-ir">Ver →</span>
         </button>
       }
 
@@ -106,7 +98,12 @@
             (click)="selecionarEixo(e.eixo.id)"
             (keydown)="navegarEixos($event, i)"
           >
-            <i class="mn-tab-dot" aria-hidden="true"></i>{{ e.eixo.sigla }}
+            @let c = cartaoEixo(e);
+            <app-anel-nota [valor]="c.pct" [texto]="c.texto" [tamanho]="52" [cor]="c.cor" />
+            <span class="mn-tab-texto">
+              <strong>{{ e.eixo.sigla }}</strong>
+              <small aria-hidden="true">{{ c.rotulo }}</small>
+            </span>
             <span class="sr-only" [id]="'status-eixo-' + e.eixo.id">{{ statusEixo[e.situacao] }}</span>
           </button>
         }

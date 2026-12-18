@@ -1,49 +1,4 @@
-<div class="inicio-page mx-auto max-w-screen-2xl px-4 py-6 md:px-8 md:py-8">
-
-  <!-- Defs de gradiente reaproveitados por todos os anéis SVG -->
-  <svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="grad-brand" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#1e40af" />
-        <stop offset="100%" stop-color="#7c3aed" />
-      </linearGradient>
-      <linearGradient id="grad-success" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#059669" />
-        <stop offset="100%" stop-color="#34d399" />
-      </linearGradient>
-      <linearGradient id="grad-warning" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#d97706" />
-        <stop offset="100%" stop-color="#fbbf24" />
-      </linearGradient>
-      <linearGradient id="grad-danger" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#dc2626" />
-        <stop offset="100%" stop-color="#fb7185" />
-      </linearGradient>
-    </defs>
-  </svg>
-
-  <!-- Faixa de tentativa ativa (continuar simulado) -->
-  @if (resumoTentativaAtiva(); as resumo) {
-    <a
-      [routerLink]="provasRoute()"
-      class="bento group mb-4 flex items-center gap-3 overflow-hidden rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50 px-5 py-4 text-amber-900 shadow-sm bm-press [--press-scale:0.985] hover:shadow-md"
-      style="--d:0ms"
-    >
-      <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-400/90 text-white shadow-sm">
-        <app-ui-icon [icon]="chevronIcon" [size]="22" />
-      </span>
-      <div class="min-w-0 flex-1">
-        <p class="text-sm font-bold">
-          <span class="sm:hidden">Continuar simulado</span>
-          <span class="hidden sm:inline">Você tem um simulado para continuar</span>
-        </p>
-        <p class="truncate text-xs text-amber-800">{{ resumo }}</p>
-      </div>
-      <span class="shrink-0 rounded-full bg-white px-3.5 py-1 text-xs font-bold text-amber-700 shadow-sm transition-transform group-hover:translate-x-0.5">
-        Continuar →
-      </span>
-    </a>
-  }
+<div class="inicio-page mx-auto flex max-w-screen-2xl flex-col px-4 py-6 md:px-8 lg:h-dvh lg:min-h-[35rem] lg:py-5">
 
   <!-- Contador do plano gratuito: primeiro bloco da tela, para o teto ficar
        visível bem antes de bloquear -->
@@ -57,365 +12,203 @@
     </div>
   }
 
-  <!-- ───────────────────────── BENTO ───────────────────────── -->
-  <div class="grid grid-cols-2 gap-4 md:gap-5 lg:grid-cols-12">
+  <!-- A tela responde três perguntas, nesta ordem: o que faço agora (saudação),
+       como estou indo (semana e notas) e onde preciso melhorar (temas). -->
+  <div class="grid grid-cols-2 gap-4 lg:min-h-0 lg:flex-1 lg:grid-cols-12 lg:grid-rows-[auto_minmax(0,1fr)_auto]">
 
-    <!-- Hero -->
     <app-greeting-hero
       class="bento col-span-2 h-full lg:col-span-8"
       style="--d:0ms; --sobe:12px; --dur:380ms"
-      data-onboarding-target="inicio-hero"
       [nomeCompleto]="profile()?.nome_completo ?? null"
       [periodo]="profile()?.periodo ?? null"
       [faculdadeUnidade]="profile()?.faculdade_unidade ?? null"
       [temTentativaAtiva]="temTentativaAtiva()"
       [rotaCta]="provasRoute()"
+      [respondidas]="tentativaAtiva()?.total_respondidas ?? null"
+      [totalQuestoes]="tentativaAtiva()?.total_questoes ?? null"
     />
 
-    <!-- Nível & XP -->
-    <article class="bento card relative flex h-full flex-col overflow-hidden col-span-2 lg:col-span-4" style="--d:70ms; --sobe:6px; --dur:340ms">
-      <span class="accent-strip" style="background: linear-gradient(90deg,#1e40af,#7c3aed)"></span>
-      <div class="mb-4 flex items-center justify-between">
-        <p class="text-xs font-bold uppercase tracking-wide text-[var(--color-text-muted)]">Seu progresso</p>
-        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
-          <app-ui-icon [icon]="xpIcon" [size]="18" />
-        </span>
-      </div>
-
-      <div class="flex flex-1 items-center gap-4">
-        <!-- anel de progresso de nível -->
-        <div class="relative h-24 w-24 shrink-0">
-          <svg viewBox="0 0 100 100" class="h-full w-full -rotate-90">
-            <circle cx="50" cy="50" r="40" fill="none" stroke="var(--color-surface-2)" stroke-width="9" />
-            <circle
-              cx="50" cy="50" r="40" fill="none" stroke="url(#grad-brand)" stroke-width="9" stroke-linecap="round"
-              class="gauge-arc"
-              [attr.stroke-dasharray]="GAUGE_CIRC"
-              [attr.stroke-dashoffset]="gaugeOffset(nivelInfo().pct)"
-            />
-          </svg>
-          <div class="absolute inset-0 flex flex-col items-center justify-center">
-            <span class="text-[10px] font-semibold uppercase text-[var(--color-text-muted)]">Nível</span>
-            <span class="text-2xl font-extrabold leading-none text-[var(--color-text)]">{{ nivelInfo().nivel }}</span>
-          </div>
-        </div>
-
-        <div class="min-w-0">
-          <!-- Celular pequeno com XP de veterano (248.930): a fonte acompanha a tela
-               e o "XP" desce de linha em vez de ser cortado na borda do card. -->
-          <p class="flex flex-wrap items-baseline gap-x-1 text-[clamp(1.375rem,7.5vw,1.875rem)] font-extrabold leading-tight text-[var(--color-text)]">
-            {{ formatNumber(nivelInfo().xp) }}<span class="text-base font-bold text-[var(--color-text-muted)]">XP</span>
-          </p>
-          <p class="mt-1 text-xs text-[var(--color-text-muted)]">
-            Faltam <span class="font-bold text-violet-600">{{ formatNumber(nivelInfo().faltam) }} XP</span> para o nível {{ nivelInfo().nivel + 1 }}
-          </p>
-          @if ((gamificacao()?.xp_semana_atual ?? 0) > 0) {
-            <span class="mt-2 inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">
-              +{{ formatNumber(gamificacao()?.xp_semana_atual ?? 0) }} XP esta semana
-            </span>
+    <!-- Sua semana: ritmo de estudo, dia a dia -->
+    <section class="bento card col-span-2 flex h-full flex-col lg:col-span-4" style="--d:70ms; --sobe:6px; --dur:340ms">
+      <div class="flex items-center justify-between gap-3">
+        <h2 class="font-display text-base font-semibold text-[var(--color-text)]">Sua semana</h2>
+        @if (streak(); as s) {
+          @if (s.atual > 0) {
+            <span class="rounded-full bg-orange-50 px-2.5 py-1 text-xs font-bold text-orange-700">{{ s.atual }} dia{{ s.atual > 1 ? 's' : '' }} seguido{{ s.atual > 1 ? 's' : '' }}</span>
           }
-        </div>
-      </div>
-    </article>
-
-    <!-- Evolução (gráfico de barras) -->
-    <section class="bento card relative flex flex-col overflow-hidden col-span-2 lg:col-span-8" style="--d:120ms; --sobe:4px">
-      <span class="accent-strip" style="background: linear-gradient(90deg,#2554dc,#3b82f6)"></span>
-      <div class="mb-5 flex items-center justify-between">
-        <div>
-          <h2 class="text-base font-bold text-[var(--color-text)]">Evolução das notas</h2>
-          @if (evolucao().count > 0) {
-            <p class="hidden text-xs text-[var(--color-text-muted)] sm:block">últimas {{ evolucao().count }} notas</p>
-          } @else if (!carregado()) {
-            <div class="mt-1 hidden h-3 w-24 animate-pulse rounded bg-[var(--color-surface-2)] sm:block"></div>
-          }
-        </div>
-        @if (evolucao().media !== null) {
-          <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-[var(--color-primary)]">
-            média {{ evolucao().media }}%
-          </span>
         }
+      </div>
+      <p class="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+        <span class="num font-display text-4xl font-semibold leading-none tracking-tight text-[var(--color-text)]">{{ formatNumber(semana().total) }}</span>
+        <span class="text-sm text-[var(--color-text-muted)]">{{ semana().total === 1 ? 'questão' : 'questões' }} em simulados</span>
+      </p>
+      @if (semana().anterior > 0 || semana().total > 0) {
+        @let dif = semana().total - semana().anterior;
+        <p class="mt-2">
+          <span class="num rounded-full px-2.5 py-1 text-xs font-bold" [class]="dif >= 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'">
+            {{ dif >= 0 ? '↑' : '↓' }} {{ formatNumber(dif >= 0 ? dif : -dif) }} contra a semana passada
+          </span>
+        </p>
+      }
+      <div class="mt-3 flex flex-1 items-stretch gap-1.5" role="img" [attr.aria-label]="'Questões por dia nesta semana, total ' + semana().total">
+        @for (d of semana().dias; track $index) {
+          <div class="flex flex-1 flex-col items-center gap-1">
+            <div class="semana-barra flex min-h-16 w-full flex-1 flex-col items-center justify-end gap-1">
+              @if (d.questoes > 0) { <span class="num text-[0.6875rem] font-bold text-[var(--color-text)]">{{ d.questoes }}</span> }
+              <div
+                class="w-full rounded-lg"
+                [class]="d.questoes > 0 ? 'barra-semana' : 'bg-[var(--color-surface-2)]'"
+                [style.height.%]="d.questoes > 0 ? (d.questoes / maiorDia()) * 78 : 5"
+              ></div>
+            </div>
+            <span class="text-[0.6875rem]" [class]="d.hoje ? 'font-bold text-[var(--color-text)]' : 'text-[var(--color-text-muted)]'">{{ d.rotulo }}</span>
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- Evolução das notas: média recente, variação e a linha dos últimos simulados -->
+    <section class="bento card col-span-2 flex flex-col lg:col-span-8 lg:min-h-0" style="--d:120ms; --sobe:4px">
+      <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+        <h2 class="font-display text-base font-semibold text-[var(--color-text)]">Evolução das suas notas</h2>
+        <p class="flex flex-wrap gap-x-3.5 gap-y-1 text-xs text-[var(--color-text-muted)]">
+          <span class="flex items-center gap-1.5"><i class="h-2 w-2 rounded-full bg-emerald-500"></i>70% ou mais</span>
+          <span class="flex items-center gap-1.5"><i class="h-2 w-2 rounded-full bg-amber-500"></i>50 a 69%</span>
+          <span class="flex items-center gap-1.5"><i class="h-2 w-2 rounded-full bg-red-500"></i>Abaixo de 50%</span>
+        </p>
       </div>
 
       @if (!carregado()) {
-        <!-- Mesma altura do gráfico: sem isso aparecia o estado vazio e a linha
-             inteira crescia quando as notas chegavam. -->
-        <div class="h-44 animate-pulse rounded-xl bg-[var(--color-surface-2)]" role="status" aria-label="Carregando evolução"></div>
-      } @else if (evolucao().bars.length > 0) {
-        <div class="flex h-44 items-stretch gap-2 sm:gap-3">
-          @for (b of evolucao().bars; track $index) {
-            <div class="flex h-full flex-1 flex-col items-center gap-1.5">
-              <span class="text-[11px] font-bold" [class]="corVariante(b.variante)">{{ b.nota }}</span>
-              <div class="flex w-full flex-1 items-end justify-center">
-                <div
-                  class="w-full max-w-[2.75rem] rounded-t-lg shadow-sm"
-                  [class]="barBg(b.variante)"
-                  [style.height.%]="b.altura"
-                ></div>
-              </div>
-            </div>
+        <div class="mt-4 h-72 animate-pulse rounded-xl bg-[var(--color-surface-2)]" role="status" aria-label="Carregando suas notas"></div>
+      } @else if (tendencia(); as t) {
+        <p class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span class="num font-display text-4xl font-semibold leading-none tracking-tight text-[var(--color-text)]">{{ inteiro(t.recente) }}%</span>
+          @if (t.delta !== null && t.delta !== 0) {
+            <span class="num rounded-full px-2.5 py-1 text-xs font-bold" [class]="t.delta > 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'">{{ t.delta > 0 ? '↑' : '↓' }} {{ formatNumber(t.delta > 0 ? t.delta : -t.delta) }} p.p.</span>
           }
-        </div>
-      } @else {
-        <div class="flex flex-1 flex-col items-center justify-center gap-2 py-10 text-center">
-          <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-[var(--color-primary)]">
-            <app-ui-icon [icon]="trendingIcon" [size]="24" />
+          <span class="text-sm text-[var(--color-text-muted)]">
+            @if (t.anterior !== null) { Média dos simulados mais recentes } @else { Nota do seu primeiro simulado }
           </span>
-          <p class="text-sm font-semibold text-[var(--color-text)]">Sua evolução aparece aqui</p>
-          <p class="text-xs text-[var(--color-text-muted)]">Finalize simulados para ver a curva das suas notas.</p>
+          <a routerLink="/dashboard/historico" class="ml-auto text-sm font-semibold text-[var(--color-primary)] hover:text-[var(--color-primary-dark)]">Ver histórico →</a>
+        </p>
+        <app-evolucao-nota-chart class="mt-1 h-60 lg:h-auto lg:min-h-0 lg:flex-1" [pontos]="pontosNotas()" />
+      } @else {
+        <div class="flex flex-1 flex-col items-start justify-center gap-1 py-6">
+          <p class="text-sm font-semibold text-[var(--color-text)]">Suas notas aparecem aqui</p>
+          <p class="text-sm text-[var(--color-text-muted)]">Finalize um simulado para ver sua média e para onde ela está indo.</p>
+          <button type="button" class="mt-3 rounded-full bg-[var(--color-action)] px-4 py-2 text-sm font-semibold text-white bm-press" (click)="onComecarSimulado()">Fazer um simulado</button>
         </div>
       }
     </section>
+
+    <!-- Onde focar: temas do mais fraco ao mais forte -->
+    <section class="bento card col-span-2 flex flex-col lg:col-span-4 lg:min-h-0" style="--d:150ms">
+      <div class="flex items-baseline justify-between gap-3">
+        <h2 class="font-display text-base font-semibold text-[var(--color-text)]">Onde focar</h2>
+        <span class="text-xs text-[var(--color-text-muted)]">Por tema</span>
+      </div>
+
+      @if (!carregado()) {
+        <div class="mt-4 h-72 animate-pulse rounded-xl bg-[var(--color-surface-2)]" role="status" aria-label="Carregando temas"></div>
+      } @else if (temasFoco().length > 0) {
+        <ul class="temas-foco mt-2 flex flex-1 flex-col justify-around">
+          @for (t of temasFoco(); track t.tema_nome) {
+            <li class="w-full py-1.5">
+              <p class="flex items-baseline justify-between gap-3">
+                <span class="min-w-0 truncate text-sm font-semibold text-[var(--color-text)]">{{ t.tema_nome }}</span>
+                <span class="num text-sm font-extrabold" [style.color]="corDaNota(t.taxa)">{{ inteiro(t.taxa) }}%</span>
+              </p>
+              <p class="my-1 h-[7px] overflow-hidden rounded-full bg-[var(--color-surface-2)]" aria-hidden="true">
+                <span class="block h-full rounded-full" [style.width.%]="t.taxa > 2 ? t.taxa : 2" [style.background]="corDaNota(t.taxa)"></span>
+              </p>
+              <p class="num text-xs text-[var(--color-text-muted)]">{{ t.acertos }} de {{ t.total }} {{ t.total === 1 ? 'questão' : 'questões' }}</p>
+            </li>
+          }
+          @if (temasFoco().length < 3) {
+            <li class="rounded-2xl bg-[var(--color-surface-2)] p-4 text-sm text-[var(--color-text-muted)]">Quanto mais simulados você faz, mais temas aparecem aqui para comparar.</li>
+          }
+        </ul>
+        <a
+          routerLink="/dashboard/simulados/montar"
+          [queryParams]="{ tema: temasFoco()[0].tema_nome, qtd: 10, modo: 'estudo' }"
+          class="mt-3 block truncate rounded-full px-4 py-3 text-center text-sm font-bold text-white bm-press"
+          style="background: linear-gradient(135deg, #2451d8, #6a2fd9)"
+        >Treinar {{ temasFoco()[0].tema_nome }} →</a>
+      } @else {
+        <div class="flex flex-1 flex-col items-start justify-center gap-1 py-6">
+          <p class="text-sm font-semibold text-[var(--color-text)]">Seus temas aparecem aqui</p>
+          <p class="text-sm text-[var(--color-text-muted)]">Depois do primeiro simulado, mostramos em que assunto vale mais a pena treinar.</p>
+        </div>
+      }
+    </section>
+
+    <!-- Acerto geral -->
+    <a routerLink="/dashboard/historico" class="bento card flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4 lg:col-span-3 bm-press [--press-scale:0.985]" style="--d:150ms">
+      @let acerto = kpisData()?.taxa_acerto ?? null;
+      <app-anel-nota [valor]="acerto" />
+      <span class="min-w-0">
+        <span class="block font-display text-base font-semibold text-[var(--color-text)]">Acerto geral</span>
+        <span class="num block text-sm text-[var(--color-text-muted)]">{{ formatNumber(kpisData()?.total_questoes_respondidas ?? 0) }} questões em {{ kpisData()?.total_finalizadas ?? 0 }} simulado{{ (kpisData()?.total_finalizadas ?? 0) === 1 ? '' : 's' }}.</span>
+      </span>
+    </a>
+
+    <!-- Nível -->
+    <a routerLink="/dashboard/competitivo" class="bento card flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4 lg:col-span-3 bm-press [--press-scale:0.985]" style="--d:150ms">
+      <app-anel-nota [valor]="nivelInfo().pct" [texto]="'Nv ' + nivelInfo().nivel" [marca]="true" />
+      <span class="min-w-0">
+        <span class="num block font-display text-base font-semibold text-[var(--color-text)]">{{ formatNumber(nivelInfo().xp) }} XP</span>
+        <span class="num block text-sm text-[var(--color-text-muted)]">Faltam {{ formatNumber(nivelInfo().faltam) }} XP para o nível {{ nivelInfo().nivel + 1 }}.</span>
+      </span>
+    </a>
+
+    <!-- Ranking -->
+    <a routerLink="/dashboard/competitivo" class="bento card flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4 lg:col-span-3 bm-press [--press-scale:0.985]" style="--d:150ms">
+      @let posSemana = rankingPosicao()?.posicao_semana ?? null;
+      @let posGeral = rankingPosicao()?.posicao_global ?? null;
+      @if (posSemana ?? posGeral; as pos) {
+        <span class="num shrink-0 bg-gradient-to-br from-amber-500 to-orange-500 bg-clip-text font-display text-5xl font-bold leading-none text-transparent">{{ pos }}º</span>
+        <span class="min-w-0">
+          <span class="block font-display text-base font-semibold text-[var(--color-text)]">{{ posSemana ? 'Ranking da semana' : 'Ranking geral' }}</span>
+          <span class="num block text-sm text-[var(--color-text-muted)]">{{ formatNumber(gamificacao()?.xp_semana_atual ?? 0) }} XP nesta semana.</span>
+        </span>
+      } @else {
+        <span class="shrink-0 bg-gradient-to-br from-amber-500 to-orange-500 bg-clip-text font-display text-5xl font-bold leading-none text-transparent">—</span>
+        <span class="min-w-0">
+          <span class="block font-display text-base font-semibold text-[var(--color-text)]">Ranking</span>
+          <span class="block text-sm text-[var(--color-text-muted)]">Finalize um simulado para entrar.</span>
+        </span>
+      }
+    </a>
 
     <!-- Desafio do dia -->
     @if (desafio(); as d) {
       @if (d.disponivel && d.minha_resposta === null) {
-        <a
-          routerLink="/dashboard/competitivo"
-          class="bento group relative flex flex-col justify-between overflow-hidden rounded-2xl p-6 text-white shadow-lg bm-press [--press-scale:0.985] hover:-translate-y-0.5 hover:shadow-xl col-span-2 lg:col-span-4"
-          style="--d:150ms; background: linear-gradient(150deg,#4f1d96 0%,#5b21b6 45%,#1e40af 100%)"
-        >
-          <div class="pointer-events-none absolute -right-6 -top-8 h-28 w-28 rounded-full bg-white/10"></div>
-          <div class="relative flex items-center justify-between">
-            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/20 backdrop-blur-sm">
-              <app-ui-icon [icon]="desafioPendenteIcon" [size]="22" />
-            </span>
-            <span class="rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-wide">Diário</span>
-          </div>
-          <div class="relative mt-4">
-            <h3 class="text-xl font-extrabold">Desafio do dia</h3>
-            <p class="mt-1 hidden text-sm text-white/80 sm:block">Responda a questão de hoje e ganhe XP.</p>
-            <span class="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-sm font-bold text-violet-700 shadow-sm transition-transform group-hover:translate-x-0.5">
-              Fazer agora →
-            </span>
-          </div>
+        <a routerLink="/dashboard/competitivo" class="bento desafio-campo flex flex-col justify-center rounded-3xl p-5 text-white lg:col-span-3 bm-press [--press-scale:0.985]" style="--d:150ms">
+          <span class="text-xs text-white/80">Desafio do dia</span>
+          <span class="mt-1 font-display text-lg font-semibold leading-tight">Uma questão, dois minutos</span>
+          <span class="mt-3 self-start rounded-full bg-white px-4 py-2 text-xs font-bold text-[var(--color-primary)]">Responder e ganhar XP →</span>
         </a>
-      } @else if (d.minha_resposta; as resp) {
-        <article class="bento card relative flex flex-col justify-between overflow-hidden col-span-2 lg:col-span-4" style="--d:150ms">
-          <span class="accent-strip" style="background: linear-gradient(90deg,#059669,#34d399)"></span>
-          <div class="flex items-center justify-between">
-            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
-              <app-ui-icon [icon]="desafioFeitoIcon" [size]="22" />
-            </span>
-            <span class="rounded-full px-3 py-1 text-xs font-bold"
-              [class]="resp.correta ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'">
-              {{ resp.correta ? 'Acertou!' : 'Errou' }}
-            </span>
-          </div>
-          <div class="mt-4">
-            <h3 class="text-xl font-extrabold text-[var(--color-text)]">Desafio concluído</h3>
-            <p class="mt-1 text-sm text-[var(--color-text-muted)]">
-              +{{ formatNumber(resp.xp_ganho) }} XP hoje
-              @if (d.estatistica.total_responderam > 0) {
-                · {{ d.estatistica.percentual_acerto }}% acertaram
-              }
-            </p>
-          </div>
-        </article>
       } @else {
-        <article class="bento card relative flex flex-col justify-center overflow-hidden text-center col-span-2 lg:col-span-4" style="--d:150ms">
-          <span class="flex h-11 w-11 mx-auto items-center justify-center rounded-xl bg-[var(--color-surface-2)] text-[var(--color-text-muted)]">
-            <app-ui-icon [icon]="desafioPendenteIcon" [size]="22" />
-          </span>
-          <h3 class="mt-3 text-lg font-bold text-[var(--color-text)]">Sem desafio hoje</h3>
-          <p class="mt-1 text-xs text-[var(--color-text-muted)]">Volte amanhã para um novo desafio diário.</p>
-        </article>
+        <a routerLink="/dashboard/competitivo" class="bento card flex flex-col justify-center lg:col-span-3 bm-press [--press-scale:0.985]" style="--d:150ms">
+          <span class="text-xs text-[var(--color-text-muted)]">Desafio do dia</span>
+          @if (d.minha_resposta; as resp) {
+            <span class="mt-1 flex items-center gap-2 font-display text-lg font-semibold leading-tight text-[var(--color-text)]">
+              <app-ui-icon [icon]="desafioFeitoIcon" [size]="20" [class]="resp.correta ? 'text-emerald-600' : 'text-[var(--color-text-muted)]'" />
+              {{ resp.correta ? 'Você acertou' : 'Feito por hoje' }}
+            </span>
+            <span class="num mt-1 text-sm text-[var(--color-text-muted)]">+{{ formatNumber(resp.xp_ganho) }} XP @if (d.estatistica.total_responderam > 0) { · {{ d.estatistica.percentual_acerto }}% acertaram }</span>
+          } @else {
+            <span class="mt-1 font-display text-lg font-semibold leading-tight text-[var(--color-text)]">Sem desafio hoje</span>
+            <span class="mt-1 text-sm text-[var(--color-text-muted)]">Volte amanhã para o próximo.</span>
+          }
+        </a>
       }
     } @else if (!carregado()) {
-      <!-- Lugar do desafio guardado enquanto os dados chegam: sem ele, o card
-           entrava depois e empurrava os cards seguintes uma coluna para o lado. -->
-      <div class="bento card col-span-2 min-h-[188px] lg:col-span-4 lg:min-h-0" style="--d:150ms" role="status" aria-label="Carregando desafio do dia">
-        <div class="h-11 w-11 animate-pulse rounded-xl bg-[var(--color-surface-2)]"></div>
-        <div class="mt-4 h-5 w-36 animate-pulse rounded bg-[var(--color-surface-2)]"></div>
-        <div class="mt-2 h-4 w-52 max-w-full animate-pulse rounded bg-[var(--color-surface-2)]"></div>
+      <div class="bento card min-h-[7rem] lg:col-span-3" style="--d:150ms" role="status" aria-label="Carregando desafio do dia">
+        <div class="h-3 w-24 animate-pulse rounded bg-[var(--color-surface-2)]"></div>
+        <div class="mt-3 h-5 w-36 max-w-full animate-pulse rounded bg-[var(--color-surface-2)]"></div>
       </div>
     }
-
-    <!-- % Acerto geral (anel) -->
-    <article class="bento card flex flex-col items-center text-center lg:col-span-3" style="--d:150ms">
-      <div class="relative h-24 w-24">
-        <svg viewBox="0 0 100 100" class="h-full w-full -rotate-90">
-          <circle cx="50" cy="50" r="40" fill="none" stroke="var(--color-surface-2)" stroke-width="9" />
-          <circle
-            cx="50" cy="50" r="40" fill="none" stroke-width="9" stroke-linecap="round" class="gauge-arc"
-            [attr.stroke]="'url(#' + gradId(varianteNota(kpisData()?.taxa_acerto ?? null)) + ')'"
-            [attr.stroke-dasharray]="GAUGE_CIRC"
-            [attr.stroke-dashoffset]="gaugeOffset(kpisData()?.taxa_acerto ?? 0)"
-          />
-        </svg>
-        <div class="absolute inset-0 flex items-center justify-center">
-          <span class="text-xl font-extrabold tracking-tight" [class]="corVariante(varianteNota(kpisData()?.taxa_acerto ?? null))">
-            {{ kpisData()?.taxa_acerto !== null && kpisData()?.taxa_acerto !== undefined ? kpisData()!.taxa_acerto + '%' : '—' }}
-          </span>
-        </div>
-      </div>
-      <p class="mt-3 text-sm font-bold text-[var(--color-text)]">Acerto geral</p>
-      <p class="hidden text-xs text-[var(--color-text-muted)] sm:block">todas as tentativas</p>
-    </article>
-
-    <!-- Última nota (anel) -->
-    <article class="bento card flex flex-col items-center text-center lg:col-span-3" style="--d:150ms">
-      <div class="relative h-24 w-24">
-        <svg viewBox="0 0 100 100" class="h-full w-full -rotate-90">
-          <circle cx="50" cy="50" r="40" fill="none" stroke="var(--color-surface-2)" stroke-width="9" />
-          <circle
-            cx="50" cy="50" r="40" fill="none" stroke-width="9" stroke-linecap="round" class="gauge-arc"
-            [attr.stroke]="'url(#' + gradId(varianteNota(kpisData()?.ultima_nota ?? null)) + ')'"
-            [attr.stroke-dasharray]="GAUGE_CIRC"
-            [attr.stroke-dashoffset]="gaugeOffset(kpisData()?.ultima_nota ?? 0)"
-          />
-        </svg>
-        <div class="absolute inset-0 flex items-center justify-center">
-          <span class="text-xl font-extrabold tracking-tight" [class]="corVariante(varianteNota(kpisData()?.ultima_nota ?? null))">
-            {{ kpisData()?.ultima_nota !== null && kpisData()?.ultima_nota !== undefined ? kpisData()!.ultima_nota + '%' : '—' }}
-          </span>
-        </div>
-      </div>
-      <p class="mt-3 text-sm font-bold text-[var(--color-text)]">Última nota</p>
-      <p class="hidden text-xs text-[var(--color-text-muted)] sm:block">simulado mais recente</p>
-    </article>
-
-    <!-- Questões respondidas + Simulados concluídos -->
-    <article class="bento card relative flex flex-col justify-between overflow-hidden lg:col-span-3" style="--d:150ms">
-      <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-[var(--color-primary)]">
-        <app-ui-icon [icon]="concluidosIcon" [size]="22" />
-      </span>
-      <div class="mt-4">
-        <p class="text-4xl font-extrabold leading-none text-[var(--color-text)]">{{ formatNumber(kpisData()?.total_questoes_respondidas ?? 0) }}</p>
-        <p class="mt-2 text-sm font-bold text-[var(--color-text)]">Questões respondidas</p>
-        <p class="hidden text-xs text-[var(--color-text-muted)] sm:block">em {{ kpisData()?.total_finalizadas ?? 0 }} simulado{{ (kpisData()?.total_finalizadas ?? 0) !== 1 ? 's' : '' }}</p>
-      </div>
-    </article>
-
-    <!-- Ranking -->
-    <a
-      routerLink="/dashboard/competitivo"
-      class="bento card group relative flex flex-col justify-between overflow-hidden bm-press [--press-scale:0.985] hover:-translate-y-0.5 hover:shadow-lg lg:col-span-3"
-      style="--d:150ms"
-    >
-      <div class="flex items-center justify-between">
-        <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-500">
-          <app-ui-icon [icon]="trophyIcon" [size]="22" />
-        </span>
-        <app-ui-icon [icon]="chevronIcon" [size]="18" class="text-[var(--color-text-muted)] transition-transform group-hover:translate-x-0.5" />
-      </div>
-      <div class="mt-4">
-        @if (rankingPosicao()?.posicao_global; as pos) {
-          <p class="text-4xl font-extrabold leading-none text-[var(--color-text)]">#{{ pos }}</p>
-          <p class="mt-2 text-sm font-bold text-[var(--color-text)]">Ranking geral</p>
-          <p class="hidden text-xs text-[var(--color-text-muted)] sm:block">{{ formatNumber(gamificacao()?.xp_semana_atual ?? 0) }} XP na semana</p>
-        } @else {
-          <p class="text-2xl font-extrabold leading-tight text-[var(--color-text)]">Entre no<br />ranking</p>
-          <p class="mt-2 text-xs text-[var(--color-text-muted)]">Finalize um simulado para competir.</p>
-        }
-      </div>
-    </a>
-
-    <!-- Trajetória recente -->
-    <section class="bento card flex flex-col col-span-2 lg:col-span-8" style="--d:150ms">
-      <div class="mb-3 flex items-center justify-between">
-        <h2 class="text-base font-bold text-[var(--color-text)]">Trajetória recente</h2>
-        <a routerLink="/dashboard/historico" class="text-xs font-bold text-[var(--color-primary)] transition-colors hover:text-[var(--color-primary-dark)]">
-          Ver tudo →
-        </a>
-      </div>
-      @if (tentativasRecentes().length > 0) {
-        <div class="flex flex-col">
-          @for (t of tentativasRecentes(); track t.id) {
-            <app-tentativa-recente-item
-              [nomeProva]="t.prova_nome"
-              [dataIso]="t.finalizada_em ?? ''"
-              [nota]="t.nota"
-              [tentativaId]="t.id"
-              [provaId]="t.prova_id ?? 'removida'"
-              [modo]="t.modo"
-            />
-          }
-        </div>
-      } @else {
-        <app-empty-state
-          titulo="Nenhum simulado ainda"
-          descricao="Faça seu primeiro simulado para acompanhar sua evolução aqui."
-          labelBotao="Começar agora"
-          (acao)="onComecarSimulado()"
-        />
-      }
-    </section>
-
-    <!-- Aside: reforçar tema + streak -->
-    <aside class="bento flex flex-col gap-4 col-span-2 lg:col-span-4" style="--d:150ms">
-      @if (temaRecomendado(); as tema) {
-        <a
-          routerLink="/dashboard/simulados/montar"
-          [queryParams]="{ tema: tema.nome, qtd: 10, modo: 'estudo' }"
-          class="card group relative flex items-center gap-3 overflow-hidden bm-press [--press-scale:0.985] hover:-translate-y-0.5 hover:shadow-lg"
-        >
-          <span class="accent-strip" style="background: linear-gradient(90deg,#dc2626,#fb7185)"></span>
-          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600">
-            <app-ui-icon [icon]="temaIcon" [size]="22" />
-          </span>
-          <div class="min-w-0 flex-1">
-            <p class="text-xs font-semibold uppercase tracking-wide text-red-500">Tema mais fraco</p>
-            <p class="truncate text-sm font-bold text-[var(--color-text)]">{{ tema.nome }}</p>
-            <p class="text-xs text-[var(--color-text-muted)]">
-              @if (tema.taxa !== null) { {{ tema.taxa }}% de aproveitamento } @else { tema prioritário }
-            </p>
-          </div>
-          <span class="shrink-0 rounded-full bg-red-600 px-3 py-1 text-xs font-bold text-white transition-transform group-hover:translate-x-0.5">Treinar</span>
-        </a>
-      }
-
-      @if (streak(); as s) {
-        @if (s.atual > 0) {
-          <article class="card relative flex items-center gap-3 overflow-hidden">
-            <span class="accent-strip" style="background: linear-gradient(90deg,#ea580c,#fb923c)"></span>
-            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-orange-500">
-              <app-ui-icon [icon]="streakIcon" [size]="22" />
-            </span>
-            <div class="min-w-0 flex-1">
-              <p class="text-sm font-bold text-[var(--color-text)]">{{ s.atual }} dia{{ s.atual > 1 ? 's' : '' }} seguido{{ s.atual > 1 ? 's' : '' }}</p>
-              <p class="text-xs text-[var(--color-text-muted)]">
-                recorde {{ s.recorde }}
-                @if (s.dias_para_proximo_marco > 0) { · {{ s.dias_para_proximo_marco }} dia{{ s.dias_para_proximo_marco === 1 ? '' : 's' }} para o marco }
-              </p>
-            </div>
-          </article>
-        }
-      }
-
-      <!-- Fallback motivacional quando não há tema nem streak -->
-      @if (!temaRecomendado() && !(streak() && streak()!.atual > 0)) {
-        <a
-          [routerLink]="provasRoute()"
-          class="card group relative flex flex-1 flex-col justify-center overflow-hidden text-center bm-press [--press-scale:0.985] hover:-translate-y-0.5 hover:shadow-lg"
-        >
-          <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-[var(--color-primary)]">
-            <app-ui-icon [icon]="trendingIcon" [size]="24" />
-          </span>
-          <p class="mt-3 text-sm font-bold text-[var(--color-text)]">Pronto para treinar?</p>
-          <p class="mt-1 text-xs text-[var(--color-text-muted)]">Comece um simulado e construa sua sequência.</p>
-        </a>
-      }
-
-      <!-- Comunidade WhatsApp -->
-      <a
-        href="https://chat.whatsapp.com/JriNxPNzlmp3JJLTrL9rFi"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="card group relative flex items-center gap-3 overflow-hidden bm-press [--press-scale:0.985] hover:-translate-y-0.5 hover:shadow-lg"
-      >
-        <span class="accent-strip" style="background: linear-gradient(90deg,#16a34a,#4ade80)"></span>
-        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-green-50 text-green-600">
-          <app-ui-icon [icon]="communityIcon" [size]="22" />
-        </span>
-        <div class="min-w-0 flex-1">
-          <p class="hidden text-xs font-semibold uppercase tracking-wide text-green-600 sm:block">Comunidade</p>
-          <p class="text-sm font-bold text-[var(--color-text)]">Grupo no WhatsApp</p>
-          <p class="hidden text-xs text-[var(--color-text-muted)] sm:block">Networking e troca de conteúdo</p>
-        </div>
-        <span class="shrink-0 rounded-full bg-green-600 px-3 py-1 text-xs font-bold text-white transition-transform group-hover:translate-x-0.5">Entrar</span>
-      </a>
-    </aside>
 
   </div>
 </div>

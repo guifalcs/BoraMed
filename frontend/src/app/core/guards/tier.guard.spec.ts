@@ -168,6 +168,7 @@ describe('tierAvancadoGuard', () => {
   it.each([
     ['/dashboard/materiais', 'materiais'],
     ['/dashboard/flashcards/novo', 'flashcards'],
+    ['/dashboard/conectar-ia', 'conectar-ia'],
     ['/dashboard/simulados/montar', 'simulado-personalizado'],
     ['/imprimir/simulado/montado', 'impressao'],
     ['/dashboard/simulados/montar?tema=x', 'simulado-personalizado'],

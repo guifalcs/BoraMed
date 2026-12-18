@@ -41,7 +41,7 @@ Deno.test('passa pelo montarEmail das campanhas: tokens resolvidos e descadastro
   const c = conteudoEmailGabarito(G, 'https://www.boramedoficial.com.br');
   const email = montarEmail(
     { user_id: 'u1', email: 'maria@exemplo.com', nome_completo: 'maria clara', email_token: 'tok-1' },
-    { remetente: 'BoraMed <contato@boramedoficial.com.br>', assunto: c.assunto, htmlBase: c.html, appUrl: 'https://www.boramedoficial.com.br', assetsUrl: '' },
+    { remetente: 'BoraMed <contato@boramedoficial.com.br>', assunto: c.assunto, htmlBase: c.html, appUrl: 'https://www.boramedoficial.com.br', assetsUrl: '', functionsUrl: 'https://ref.supabase.co/functions/v1' },
   );
   assertStringIncludes(email.html, 'Oi, Maria.');
   assert(!email.html.includes('{{link_descadastro}}'));

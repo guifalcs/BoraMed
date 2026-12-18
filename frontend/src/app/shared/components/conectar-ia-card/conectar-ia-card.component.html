@@ -1,0 +1,36 @@
+<ng-template #conteudo>
+  <span class="cia-topo">
+    <span class="cia-logos" aria-hidden="true">
+      @for (logo of logos; track logo.nome) {
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" focusable="false">
+          <path [attr.d]="logo.d" />
+        </svg>
+      }
+    </span>
+    @if (bloqueado()) {
+      <app-upgrade-badge variante="contorno" label="Avançado" [comIcone]="false" />
+    }
+  </span>
+  <span class="cia-titulo">Conecte sua IA</span>
+  <span class="cia-texto">Use o BoraMed no seu chat</span>
+</ng-template>
+
+@if (bloqueado()) {
+  <button
+    type="button"
+    class="cia-card bm-vidro"
+    aria-label="Conecte sua IA (recurso do plano Avançado)"
+    (click)="bloqueadoClick.emit()"
+  >
+    <ng-container *ngTemplateOutlet="conteudo" />
+  </button>
+} @else {
+  <a
+    class="cia-card bm-vidro"
+    routerLink="/dashboard/conectar-ia"
+    routerLinkActive="cia-card--ativo"
+    aria-label="Conecte sua IA com ChatGPT, Claude ou Gemini"
+  >
+    <ng-container *ngTemplateOutlet="conteudo" />
+  </a>
+}

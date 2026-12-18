@@ -6,65 +6,12 @@ import type { Tables, TablesInsert } from '../types/database.types';
 
 type OnboardingStateRow = Tables<'user_onboarding_state'>;
 
+// Versão mantida em 1 de propósito: quem já concluiu ou pulou o tour antigo não vê o novo.
 const DASHBOARD_ONBOARDING_FLOW: IOnboardingFlow = {
   key: 'dashboard_intro',
   version: 1,
-  titulo: 'Conheça o BoraMed',
-  subtitulo: 'Um giro rápido para você achar o melhor treino sem perder tempo.',
-  steps: [
-    {
-      id: 'welcome',
-      titulo: 'O treino para a Rede Afya em um só lugar',
-      descricao: 'Em menos de um minuto você entende onde começar, como acompanhar sua evolução e onde ajustar sua privacidade.',
-      target: null,
-      placement: 'center',
-      ctaLabel: 'Conhecer o BoraMed',
-    },
-    {
-      id: 'inicio',
-      titulo: 'Comece pelo panorama do dia',
-      descricao: 'O Início concentra progresso, recomendações, streak, desafio diário e sinais rápidos do que estudar agora.',
-      target: 'inicio-hero',
-      placement: 'content',
-    },
-    {
-      id: 'simulados',
-      titulo: 'Monte o treino principal',
-      descricao: 'Em Simulados você acessa treinos nacionais autorais e cria práticas por tema, período e quantidade de questões.',
-      target: 'nav-simulados',
-      placement: 'sidebar',
-    },
-    {
-      id: 'competitivo',
-      titulo: 'Use competição como constância',
-      descricao: 'O Competitivo mostra XP, ranking e desafio diário sem expor seu desempenho privado. A privacidade fica no Perfil.',
-      target: 'nav-competitivo',
-      placement: 'sidebar',
-    },
-    {
-      id: 'historico',
-      titulo: 'Revise pelo que os dados mostram',
-      descricao: 'Histórico mostra notas, tentativas e temas fracos para transformar resultado em próximo treino.',
-      target: 'nav-historico',
-      placement: 'sidebar',
-    },
-    {
-      id: 'perfil',
-      titulo: 'Ajustes, privacidade e suporte',
-      descricao: 'No menu do perfil ficam dados pessoais, privacidade competitiva, suporte e saída da conta.',
-      target: 'profile-menu',
-      placement: 'sidebar',
-    },
-    {
-      id: 'final',
-      titulo: 'Agora escolha seu primeiro treino',
-      descricao: 'Abra Simulados e escolha o caminho: modelo nacional, personalizado por temas ou formatos de prova em breve.',
-      target: null,
-      placement: 'center',
-      ctaLabel: 'Escolher treino',
-      route: '/dashboard/simulados',
-    },
-  ],
+  titulo: 'Boas-vindas ao BoraMed',
+  steps: [{ id: 'welcome' }, { id: 'treinar' }, { id: 'estudar' }, { id: 'acompanhar' }],
 };
 
 @Injectable({ providedIn: 'root' })
@@ -140,7 +87,7 @@ export class OnboardingService {
   }
 
   async complete(): Promise<void> {
-    await this.persist('completed', this.activeStep()?.id ?? 'final');
+    await this.persist('completed', this.activeStep()?.id ?? null);
   }
 
   async next(): Promise<void> {
@@ -210,7 +157,9 @@ export class OnboardingService {
 
   private applyState(state: IOnboardingState): void {
     this._state.set(state);
-    this._activeStepId.set(state.currentStep ?? this.flow.steps[0].id);
+    // Passo salvo pelo tour antigo (ex.: 'simulados') não existe mais: recomeça do primeiro.
+    const conhecido = this.flow.steps.some((step) => step.id === state.currentStep);
+    this._activeStepId.set(conhecido ? state.currentStep : this.flow.steps[0].id);
     this._isVisible.set(state.status !== 'completed' && state.status !== 'skipped');
   }
 

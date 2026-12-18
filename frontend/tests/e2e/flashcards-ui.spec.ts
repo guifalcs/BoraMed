@@ -248,7 +248,7 @@ test('curtidas têm foco preso no diálogo e retornam ao fechar', async ({ page 
   const ui = new FlashcardsUiPage(page);
   const origem = ui
     .deck('Conceitos para compartilhar')
-    .getByRole('button', { name: 'ver curtidas' });
+    .getByRole('button', { name: 'Ver curtidas' });
   await origem.click();
   await expect(ui.dialogo).toBeVisible();
   await expect(ui.botao('Fechar')).toBeFocused();

@@ -820,3 +820,32 @@
     text-decoration: underline;
   }
 }
+
+/* ── Redesign 2027.1: mesma linguagem do Início (cartão sem borda, ícone solto, número em Gabarito) ──
+   Fica no fim do arquivo de propósito: vence as regras de base acima sem reescrevê-las. */
+.perfil-card {
+  border: 0;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgb(10 16 51 / 0.05),
+    0 18px 32px -24px rgb(10 16 51 / 0.28);
+}
+.perfil-nivel-card,
+.perfil-privacidade-card,
+.perfil-competitivo-card,
+.perfil-conquistas,
+.perfil-suporte-link {
+  border-radius: 1.25rem;
+}
+.perfil-nivel-icon,
+.perfil-competitivo-icon,
+.perfil-competitivo-icon--success,
+.perfil-competitivo-icon--warning,
+.perfil-competitivo-icon--info {
+  background: none;
+}
+.perfil-competitivo-value {
+  font-family: Gabarito, 'Hanken Grotesk', sans-serif;
+  font-weight: 700;
+}

@@ -9,15 +9,8 @@ import {
   input,
   signal,
 } from '@angular/core';
-import {
-  AlertTriangle,
-  Bell,
-  CheckCheck,
-  Info,
-  LucideIconData,
-  Trophy,
-  Zap,
-} from 'lucide-angular';
+import { LucideIconData } from 'lucide-angular';
+import { AlertTriangle, Bell, BmCompetitivo as Trophy, CheckCheck, Info, Zap } from '../../icons/bm-icons';
 import { Router } from '@angular/router';
 import { AppNotificacaoService } from '../../../core/services/app-notification.service';
 import { UiIconComponent } from '../ui/icon/ui-icon.component';

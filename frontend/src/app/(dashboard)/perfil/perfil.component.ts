@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
-import { Award, Camera, Flame, LucideIconData, Medal, Shield, Trash2, Trophy } from 'lucide-angular';
+import { Camera, LucideIconData, Medal } from 'lucide-angular';
+import { Award, BmCompetitivo as Trophy, Flame, Shield, Trash2 } from '../../shared/icons/bm-icons';
 import { UiAvatarComponent } from '../../shared/components/ui/avatar/ui-avatar.component';
 import { UiButtonComponent } from '../../shared/components/ui/button/ui-button.component';
 import { UiInputComponent } from '../../shared/components/ui/input/ui-input.component';

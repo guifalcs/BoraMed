@@ -60,15 +60,20 @@ markdown td {
   --color-success: #059669;
   --color-danger: #dc2626;
   --color-warning: #d97706;
-  --color-bg: #f8fafc;
-  --color-bg-soft: #fbfbfc;
+  --color-bg: #f4f5fb;
+  --color-bg-soft: #f8f9fd;
   --color-surface: #ffffff;
-  --color-surface-2: #f1f5f9;
-  --color-border: #e2e8f0;
-  --color-text: #0f172a;
-  --color-text-muted: #64748b;
+  --color-surface-2: #eff1f9;
+  --color-border: #e4e7f2;
+  --color-text: #0a1033;
+  --color-text-muted: #6a7290;
   --color-text-inverse: #ffffff;
   --gradient-brand: linear-gradient(145deg, #1e40af 0%, #2451d8 48%, #6427d9 100%);
+  /* Tinta e borda do vidro (.bm-vidro); variáveis para quem precisa repetir num seletor mais específico. */
+  --vidro-fundo: linear-gradient(135deg, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.05));
+  --vidro-borda: inset 0 1px 0 rgb(255 255 255 / 0.3), inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  /* Grão do campo da logo (menu lateral, saudação do Início): entra com background-blend-mode: overlay. */
+  --grao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
   --gradient-brand-highlight: radial-gradient(circle at 82% 22%, rgba(255, 255, 255, 0.18), transparent 26%);
   --gradient-brand-accent: radial-gradient(circle at 20% 85%, rgba(13, 148, 136, 0.22), transparent 28%);
   /* Curva única de UI: sai rápido e assenta, sem o "mole" do ease-out nativo. */
@@ -373,8 +378,18 @@ body {
 body {
   margin: 0;
   color: var(--color-text);
-  font-family: Inter, "Inter Fallback", "Inter Fallback R", "Segoe UI", sans-serif;
+  font-family: 'Hanken Grotesk', 'Hanken Fallback', 'Hanken Fallback R', sans-serif;
   background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Títulos em Gabarito, como na landing. */
+h1,
+h2,
+h3,
+h4 {
+  font-family: Gabarito, 'Gabarito Fallback', 'Gabarito Fallback R', sans-serif;
+  letter-spacing: -0.015em;
 }
 
 * {
@@ -500,3 +515,52 @@ input {
   }
 }
 
+/* ── Vidro: o Liquid Glass do sistema (padrão escolhido em 17/12/2026) ──
+   Para fichas, botões e o item atual do menu, pousados sobre o campo da logo. Tinta branca leve
+   (0,13 → 0,05), luz na borda de cima e um aro fino; desfoca o que estiver atrás. É o meio-termo:
+   com o dobro de tinta ficou claro demais numa ficha grande, e em tinta escura ficou pesado.
+   Texto em cima: branco, peso 500+. Botão em cima: sólido branco. Nunca vidro sobre vidro.
+   shortcut: sem a lente que entorta o fundo na borda (backdrop-filter com filtro SVG só existe no Chromium; o Safari ignora). */
+.bm-vidro {
+  background: var(--vidro-fundo);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--vidro-borda), 0 16px 28px -20px rgb(10 16 51 / 0.6);
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .bm-vidro {
+    background: #1b3aa6;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Leitura longa (enunciado, alternativas, explicação): a Hanken tem altura-x de 0,50
+   contra 0,55 da Inter, então no mesmo tamanho parecia menor e mais apertada.
+   Iguala o tamanho aparente da letra e abre um fio o espaço entre elas. */
+:is(app-questao-card, app-alternativa-item, app-questao-explicacao) {
+  font-size-adjust: 0.54;
+  letter-spacing: 0.01em;
+}
+
+/* ── Campo da logo e cartão: as duas superfícies do sistema ──
+   .bm-campo: destaque da tela (um por tela, no máximo dois). Texto branco; fichas e selos em .bm-vidro.
+   .bm-cartao: superfície branca padrão, sem borda nem faixa colorida. */
+.bm-campo {
+  color: #fff;
+  border-radius: 1.5rem;
+  background:
+    var(--grao),
+    radial-gradient(60% 90% at 88% 0%, rgb(120 200 255 / 0.28) 0%, rgb(120 200 255 / 0) 70%),
+    radial-gradient(90% 120% at 100% 100%, #6427d9 0%, rgb(100 39 217 / 0) 62%),
+    linear-gradient(135deg, #1e40af 0%, #2451d8 60%, #3a3fd6 100%);
+  background-blend-mode: overlay, normal, normal, normal;
+  box-shadow: 0 28px 48px -32px rgb(36 81 216 / 0.75);
+}
+.bm-cartao {
+  border-radius: 1.5rem;
+  background: var(--color-surface);
+  box-shadow:
+    0 0 0 1px rgb(10 16 51 / 0.05),
+    0 18px 32px -24px rgb(10 16 51 / 0.28);
+}

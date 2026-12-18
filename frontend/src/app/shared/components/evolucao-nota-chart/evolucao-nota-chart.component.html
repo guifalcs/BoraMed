@@ -1,14 +1,34 @@
-@if (temDados()) {
-  <div class="h-[240px]">
-    <canvas
-      role="img"
-      [attr.aria-label]="'Evolução de ' + pontos().length + ' notas de simulados, em porcentagem de acertos.'"
-      baseChart
-      type="line"
-      [data]="chartData()"
-      [options]="chartOptions"
-    ></canvas>
-  </div>
-} @else {
+@if (grafico(); as g) {
+  @let c = caixa()!;
+  <svg
+    [attr.width]="c.largura"
+    [attr.height]="c.altura"
+    [attr.viewBox]="'0 0 ' + c.largura + ' ' + c.altura"
+    role="img"
+    [attr.aria-label]="'Evolução de ' + g.pontos.length + ' notas de simulados, em porcentagem de acertos.'"
+  >
+    <defs>
+      <linearGradient [attr.id]="id + '-linha'" x1="0" x2="1"><stop offset="0" stop-color="#2f6bff" /><stop offset="1" stop-color="#9b5cff" /></linearGradient>
+      <linearGradient [attr.id]="id + '-area'" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5b6bff" stop-opacity="0.32" /><stop offset="1" stop-color="#5b6bff" stop-opacity="0" /></linearGradient>
+    </defs>
+    @for (gr of g.grades; track gr.valor) {
+      @if (c.altura >= 190 || gr.valor % 50 === 0) {
+        <line x1="40" [attr.x2]="c.largura" [attr.y1]="gr.y" [attr.y2]="gr.y" stroke="#e8ebf5" stroke-width="1" />
+        <text x="32" [attr.y]="gr.y + 4" text-anchor="end" font-size="11" fill="#8a92b0">{{ gr.valor }}%</text>
+      }
+    }
+    <path [attr.d]="g.area" [attr.fill]="'url(#' + id + '-area)'" />
+    <path class="linha" pathLength="1" [attr.d]="g.caminho" fill="none" [attr.stroke]="'url(#' + id + '-linha)'" stroke-width="3.5" stroke-linecap="round" />
+    @for (p of g.pontos; track $index) {
+      <circle [attr.cx]="p.x" [attr.cy]="p.y" [attr.r]="passo() > 1 ? 4 : 6" [attr.fill]="corDaNota(p.nota)" stroke="#fff" [attr.stroke-width]="passo() > 1 ? 2 : 3" />
+      @if (($count - 1 - $index) % passo() === 0) {
+        <text [attr.x]="p.x" [attr.y]="p.y - 13" text-anchor="middle" font-size="12" font-weight="700" fill="var(--color-text)">{{ inteiro(p.nota) }}%</text>
+        <text [attr.x]="p.x" [attr.y]="c.altura - 6" text-anchor="middle" font-size="11" fill="#8a92b0">{{ p.rotulo }}</text>
+      }
+    }
+  </svg>
+} @else if (pontos().length === 1) {
+  <p class="rounded-2xl bg-[var(--color-surface-2)] p-4 text-sm text-[var(--color-text-muted)]">A linha da sua evolução aparece a partir do segundo simulado.</p>
+} @else if (pontos().length === 0) {
   <p class="py-6 text-center text-sm text-[var(--color-text-muted)]">Finalize simulados para ver sua evolução.</p>
 }

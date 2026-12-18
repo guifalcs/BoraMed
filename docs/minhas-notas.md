@@ -13,7 +13,7 @@ O aluno vê **só o regulamento publicado do período cadastrado no perfil** (`p
 | Situação | O que a tela mostra |
 |---|---|
 | Sem período no perfil | "Em que período você está?" com o seletor ali mesmo; salvar recarrega a tela. (Na prática o modal de dados obrigatórios já cobra o período; esta é a rede para quem escapou dele, como na impersonação.) |
-| Período sem regulamento publicado | Ilustração do mascote (`public/illustrations/periodo-em-breve.webp`, gerada com o Codex no estilo das demais), "O Nº período ainda não chegou", os períodos já disponíveis e o link para atualizar o perfil. Sem card. |
+| Período sem regulamento publicado | "O Nº período ainda não chegou", os períodos já disponíveis e o link para atualizar o perfil. Sem card. |
 | Período com regulamento | A tela completa, abaixo. |
 
 ### Tela completa
@@ -22,8 +22,8 @@ Enxuta de propósito (06/11: a primeira versão foi considerada carregada demais
 
 1. **Cabeçalho**: "Minhas notas", período/semestre e título opcional do regulamento. Texto de apoio apenas a partir de 640px.
 2. **Aviso de foco** (uma linha, só quando algo pede atenção, risco ou exame): "HAM I · Teoria: Precisa de 84% no que falta". Clicar abre o eixo e rola até a dimensão.
-3. **Abas por eixo**: sigla com um ponto de status (garantido, em andamento, exame, abaixo), seleção azul sublinhada e descrição acessível. Abre no eixo que mais pede atenção. Setas, Home e End selecionam/focam a aba; painel associado por ARIA. Abaixo, **nome completo do eixo**, quantidade de avaliações lançadas e indicação de salvamento automático.
-4. **Um cartão por dimensão** ("Teoria", "Prática" ou "Nota única"): placar, status escrito, barra com legenda **Mínimo: N**, **uma frase** do que fazer (`linhaDimensao`) com no máximo um detalhe, e os campos de nota de pelo menos 44px. Ausência de lançamento usa travessão; nota zero continua aparecendo como zero. Itens divididos mostram nome, peso total e uma linha por parte, separados visualmente. Aceita vírgula ou ponto; salva ao sair do campo ou com Enter; Esc desfaz; vazio apaga; acima do peso mostra "Máximo N" e não salva. Erros são associados ao campo por `aria-describedby`. O aviso de foco também leva o foco à dimensão e respeita movimento reduzido.
+3. **Abas por eixo**, em cartões (desde 18/12/2026): anel com os pontos da parte que mais pede atenção no eixo (teoria e prática não se compensam), sigla e a situação dessa parte; o eixo aberto tem contorno azul e a descrição acessível continua. Abre no eixo que mais pede atenção. Setas, Home e End selecionam/focam a aba; painel associado por ARIA. Abaixo, **nome completo do eixo**, quantidade de avaliações lançadas e indicação de salvamento automático.
+4. **Um cartão por dimensão** ("Teoria", "Prática" ou "Nota única"): anel com os pontos acumulados e a frase de quanto falta para o mínimo, barrinha de aproveitamento por avaliação (do tablet para cima), status escrito, barra com legenda **Mínimo: N**, **uma frase** do que fazer (`linhaDimensao`) com no máximo um detalhe, e os campos de nota de pelo menos 44px. Ausência de lançamento usa travessão; nota zero continua aparecendo como zero. Itens divididos mostram nome, peso total e uma linha por parte, separados visualmente. Aceita vírgula ou ponto; salva ao sair do campo ou com Enter; Esc desfaz; vazio apaga; acima do peso mostra "Máximo N" e não salva. Erros são associados ao campo por `aria-describedby`. O aviso de foco também leva o foco à dimensão e respeita movimento reduzido.
 5. **Como funciona a aprovação**, recolhido, em três linhas.
 6. Rodapé: "Calculadora independente. A nota oficial é a do portal da sua faculdade." e o link **Apagar minhas notas** (com confirmação). Indisponível enquanto há gravação pendente; durante a exclusão, campos ficam bloqueados e o estado é informado. Falha preserva as notas para nova tentativa.
 

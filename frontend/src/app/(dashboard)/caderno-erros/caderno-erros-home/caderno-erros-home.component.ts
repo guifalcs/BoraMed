@@ -10,25 +10,8 @@ import {
 } from '@angular/core';
 import { isPlatformBrowser, NgTemplateOutlet } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
-import {
-  AlertTriangle,
-  ArrowRight,
-  BookOpen,
-  Check,
-  CheckCircle2,
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  Eye,
-  LoaderCircle,
-  RotateCcw,
-  Search,
-  Shuffle,
-  TrendingDown,
-  Undo2,
-  SlidersHorizontal,
-} from 'lucide-angular';
-import type { LucideIconData } from 'lucide-angular';
+import { SlidersHorizontal } from 'lucide-angular';
+import { ArrowRight, BmSimulados as BookOpen, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Eye, LoaderCircle, RotateCcw, Search, Shuffle, Undo2 } from '../../../shared/icons/bm-icons';
 import type {
   CadernoErrosResumo,
   FiltrosCadernoErros,
@@ -42,22 +25,11 @@ import { TemaService } from '../../../core/services/tema.service';
 import { NotificationService } from '../../../core/services/notification.service';
 import { NavigationProgressService } from '../../../core/services/navigation-progress.service';
 import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
-import { KpiCardComponent } from '../../../shared/components/kpi-card/kpi-card.component';
-import {
-  PageHeaderComponent,
-  type Breadcrumb,
-} from '../../../shared/components/page-header/page-header.component';
 import { UiIconComponent } from '../../../shared/components/ui/icon/ui-icon.component';
 import { UiMultiselectComponent } from '../../../shared/components/ui/multiselect/ui-multiselect.component';
 import type { SelectOption } from '../../../shared/components/ui/select/ui-select.component';
 
-interface KpiData {
-  label: string;
-  valor: string;
-  sublabel: string | null;
-  icone: LucideIconData;
-  variante: 'default' | 'success' | 'danger';
-}
+const ONDE_MAIS_ERRA: Record<string, string> = { Nacional: 'provas nacionais', Processual: 'simulados processuais', Laboratório: 'laboratório' };
 
 interface TipoQuestaoOpcao {
   valor: TipoQuestaoCadernoErros;
@@ -104,9 +76,7 @@ const ROTULO_SECAO: Record<'tipo' | 'disciplina' | 'tema', string> = {
   imports: [
     RouterLink,
     NgTemplateOutlet,
-    KpiCardComponent,
     EmptyStateComponent,
-    PageHeaderComponent,
     UiIconComponent,
     UiMultiselectComponent,
   ],
@@ -124,10 +94,6 @@ export class CadernoErrosHomeComponent {
   private readonly destroyRef = inject(DestroyRef);
   private itensRequest = 0;
 
-  protected readonly breadcrumbs: Breadcrumb[] = [
-    { label: 'Início', route: '/dashboard' },
-    { label: 'Caderno de Erros' },
-  ];
 
   protected readonly shuffleIcon = Shuffle;
   protected readonly loaderIcon = LoaderCircle;
@@ -288,39 +254,25 @@ export class CadernoErrosHomeComponent {
     return this.tiposQuestao.find((t) => t.valor === tipo)?.label ?? tipo;
   });
 
-  protected readonly kpis = computed<KpiData[]>(() => {
-    const r = this.resumo();
-    if (!r) return [];
-    return [
-      {
-        label: 'Para revisar',
-        valor: this.formatNumero(r.totalPendentes),
-        sublabel: r.totalPendentes > 0 ? 'aguardando revisão' : 'nenhuma pendência',
-        icone: AlertTriangle,
-        variante: r.totalPendentes > 0 ? 'danger' : 'success',
-      },
-      {
-        label: 'Dominadas na semana',
-        valor: this.formatNumero(r.dominadasUltimos7Dias),
-        sublabel: 'nos últimos 7 dias',
-        icone: CheckCircle2,
-        variante: r.dominadasUltimos7Dias > 0 ? 'success' : 'default',
-      },
-      {
-        label: 'Foco sugerido',
-        valor: r.temaMaisFraco ?? '—',
-        sublabel: r.temaMaisFraco ? 'tema com mais dificuldade' : 'continue praticando',
-        icone: TrendingDown,
-        variante: r.temaMaisFraco ? 'danger' : 'default',
-      },
-      {
-        label: 'Tipo com mais erros',
-        valor: this.tipoComMaisErros() ?? '—',
-        sublabel: null,
-        icone: BookOpen,
-        variante: 'default',
-      },
-    ];
+  /** "Mais erros em …": o tipo com mais erros, dito como o aluno fala. */
+  protected readonly ondeMaisErra = computed(() => {
+    const tipo = this.tipoComMaisErros();
+    return tipo ? (ONDE_MAIS_ERRA[tipo] ?? tipo.toLowerCase()) : null;
+  });
+
+  protected readonly maiorGrupo = computed(() => Math.max(1, ...this.grupos().map((g) => g.itens.length)));
+
+  /**
+   * Os três temas com mais erros pendentes.
+   * shortcut: conta só a página carregada (até 100 questões); trocar por contagem no banco se alunos passarem disso.
+   */
+  protected readonly topTemas = computed(() => {
+    if (this.mostrarDominadas() || this.temFiltroAtivo()) return [];
+    const maior = this.maiorGrupo();
+    return [...this.grupos()]
+      .sort((a, b) => b.itens.length - a.itens.length)
+      .slice(0, 3)
+      .map((g) => ({ chave: g.chave, tema: g.tema, qtd: g.itens.length, pct: (g.itens.length / maior) * 100 }));
   });
 
   constructor() {

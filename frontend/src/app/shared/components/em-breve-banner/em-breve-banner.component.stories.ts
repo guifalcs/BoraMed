@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular';
-import { Stethoscope, FlaskConical } from 'lucide-angular';
+import { Stethoscope } from 'lucide-angular';
+import { FlaskConical } from '../../icons/bm-icons';
 import { EmBreveBannerComponent } from './em-breve-banner.component';
 
 const meta: Meta<EmBreveBannerComponent> = {

@@ -44,7 +44,7 @@ A conta é grátis, a mesma do plano gratuito.
    recebeu. Se publicou sem avisar, ou não havia aluno do período ainda, o editor
    mostra **Avisar alunos agora**. *Ver o e-mail que os alunos recebem* abre a prévia.
    O e-mail entra no histórico de `/admin/campanhas` ("Gabarito publicado
-   (automático)"). Se o Resend falhar, é ali que se usa o **Retomar**.
+   (automático)"). Se o MillionSend falhar, é ali que se usa o **Retomar**.
 
    Depois aparecem **Copiar link** e **WhatsApp**. O link é o **público**
    (`/gabaritos/<slug>`). Quem já está logado vai direto ao gabarito dentro do app.
@@ -190,7 +190,7 @@ publicado**.
   (Azul, Verde, Amarelo), cada um com folha própria, a anulada em posição diferente em
   cada um e uma questão em análise no Amarelo: é a prova para testar cadernos. Os alunos do seed são do 6º período.
 * **E-mail no ambiente local:** os e-mails do seed (`@boramed.com`) não existem, e
-  enviá-los com a chave real do Resend geraria bounce e mancharia o domínio. Para
-  testar, sirva as functions com `RESEND_API_KEY` vazia: a prévia funciona e o
-  envio responde "RESEND_API_KEY não configurada" sem criar campanha. O envio real
+  enviá-los com a chave real do MillionSend geraria bounce e mancharia o domínio. Para
+  testar, sirva as functions com `MILLIONSEND_API_KEY` vazia: a prévia funciona e o
+  envio responde "MILLIONSEND_API_KEY não configurada" sem criar campanha. O envio real
   se testa em produção ou com destinatários reais.
