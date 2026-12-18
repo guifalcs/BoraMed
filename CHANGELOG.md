@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-18 | Melhoria | Menu do avatar: logos do ChatGPT e do Claude em "Conecte sua IA"
+
+- O item "Conecte sua IA" do menu do avatar (celular e iPad em pé) troca o ícone de tomada pelos logos oficiais do ChatGPT e do Claude, os mesmos da página.
+- O menu passa a ter a largura do maior item: ancorado no avatar, ele encolhia até 160px e quebrava "Conecte sua / IA".
+
 ## 2026-12-18 | Funcionalidade | Cupom vale na assinatura mensal no cartão (Asaas)
 
 - Com o Asaas ligado, o aluno que aplica um cupom no plano mensal pode assinar no cartão: paga o valor com desconto pelo período do cupom e depois a assinatura segue no preço cheio. O checkout avisa isso antes do pagamento.
