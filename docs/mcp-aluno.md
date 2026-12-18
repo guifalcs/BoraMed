@@ -3,7 +3,7 @@
 O aluno do plano **Avançado** conecta o ChatGPT, o Claude ou outra IA compatível ao BoraMed e, por conversa, consulta o próprio desempenho, gera simulados, revisa tentativas e cria flashcards. Na interface a palavra "MCP" não aparece (só dentro do pedido copiável, que a IA precisa ler).
 
 - Tela: `/dashboard/conectar-ia` (`(dashboard)/conectar-ia`) e cartão na sidebar. Mostra o pedido para copiar, o uso do dia e as conexões ativas, com revogação.
-- Endpoint: `https://gakvktwtdunljojghpff.supabase.co/functions/v1/boramed-mcp-aluno` (MCP Streamable HTTP + OAuth 2.1 com PKCE pelo Supabase Auth, o mesmo servidor OAuth do `docs/mcp-conteudo.md`).
+- Endpoint público: `https://www.boramedoficial.com.br/ia`, um rewrite da Vercel (`vercel.json`, incluindo `/.well-known/oauth-protected-resource/ia`) para `https://gakvktwtdunljojghpff.supabase.co/functions/v1/boramed-mcp-aluno`, que continua funcionando direto. O secret `MCP_ALUNO_URL_PUBLICA=https://www.boramedoficial.com.br/ia` faz a metadata OAuth anunciar o endereço público; sem ele (local) vale o padrão da biblioteca. (MCP Streamable HTTP + OAuth 2.1 com PKCE pelo Supabase Auth, o mesmo servidor OAuth do `docs/mcp-conteudo.md`).
 - Consentimento: `/oauth/consent`, a mesma página do MCP de conteúdo. Para o aluno ela mostra o texto "A IA poderá consultar seu desempenho e suas notas, gerar simulados, revisar os simulados que você finalizou e criar flashcards na sua conta. Esses dados vão para a IA que você escolheu."
 
 ## Como a IA aprende a conectar

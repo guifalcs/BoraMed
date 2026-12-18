@@ -13,5 +13,5 @@ export const environment = {
   // MCP do aluno (Conecte sua IA). Desligado: só admin vê.
   mcpAluno: false,
   // Endereço do servidor que o aluno cola na IA (Edge Function boramed-mcp-aluno).
-  mcpAlunoUrl: 'https://gakvktwtdunljojghpff.supabase.co/functions/v1/boramed-mcp-aluno',
+  mcpAlunoUrl: 'https://www.boramedoficial.com.br/ia',
 };
