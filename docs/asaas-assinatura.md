@@ -126,8 +126,11 @@ da API não funciona (testado no sandbox), por isso a busca é por data.
 3. Deploy de `asaas-criar-checkout`, `asaas-webhook` e `mp-gerenciar-assinatura`.
 4. Webhook no Asaas apontando para `.../functions/v1/asaas-webhook`, com o
    mesmo token e os eventos da tabela acima.
-5. `assinaturaCartaoAsaas: true` em `environment.prod.ts` e atualizar os e2e do
-   mensal no cartão, que hoje cobrem o fluxo do Mercado Pago.
+5. `assinaturaCartaoAsaas: true` em `environment.prod.ts`. Os e2e seguem com a
+   flag desligada (`environment.e2e.ts`) e cobrem o fluxo do Mercado Pago; o
+   fluxo do Asaas não tem e2e porque a página dele exige pagamento manual.
+
+Ligado em produção em 18/12/2026 (todos os passos acima feitos).
 
 ## Sandbox
 

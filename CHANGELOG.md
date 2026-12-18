@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18 | Funcionalidade | Assinatura mensal no cartão passa a ser pelo Asaas
+
+- A conta do Asaas foi aprovada e a assinatura mensal no cartão sai do Mercado Pago: o botão "Assinar com cartão" leva o aluno à página de pagamento do Asaas. Pix e planos semestrais continuam no Mercado Pago.
+- Assinaturas antigas do Mercado Pago seguem como estão até o aluno cancelar.
+- Docs: `docs/asaas-assinatura.md`.
+
 ## 2026-12-18 | Funcionalidade | Cupom vale na assinatura mensal no cartão (Asaas)
 
 - Com o Asaas ligado, o aluno que aplica um cupom no plano mensal pode assinar no cartão: paga o valor com desconto pelo período do cupom e depois a assinatura segue no preço cheio. O checkout avisa isso antes do pagamento.
