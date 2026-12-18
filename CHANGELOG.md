@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-18 | Funcionalidade | Conecte sua IA liberado para os alunos do Avançado
+
+O secret `MCP_ALUNO_ABERTO=true` foi ligado no servidor e `mcpAluno: true` em produção, nesta ordem. O cartão no menu, a página "Conecte sua IA" e o item na landing e em /planos aparecem para todos. Quem não tem o Avançado vê a oferta do plano. O aluno conecta a IA em `https://www.boramedoficial.com.br/ia`.
+
 ## 2026-12-18 | Funcionalidade | Assinatura mensal no cartão passa a ser pelo Asaas
 
 - A conta do Asaas foi aprovada e a assinatura mensal no cartão sai do Mercado Pago: o botão "Assinar com cartão" leva o aluno à página de pagamento do Asaas. Pix e planos semestrais continuam no Mercado Pago.

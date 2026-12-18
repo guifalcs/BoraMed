@@ -44,7 +44,7 @@ A Edge Function valida, nesta ordem: sessão válida, conta não banida, flag do
 
 ## Flag de abertura
 
-Duas chaves independentes; ambas desligadas = só admin.
+Duas chaves independentes; ambas desligadas = só admin. **Abertas aos alunos Avançado em 18/12/2026** (secret `MCP_ALUNO_ABERTO=true` e `mcpAluno: true` em `environment.prod.ts`).
 
 | Onde | Chave | Efeito |
 |---|---|---|
