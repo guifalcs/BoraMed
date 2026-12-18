@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-18 | Correção | Financeiro do admin com contagens coerentes
+
+- O mês do financeiro passa a ser o de Brasília: venda depois das 21h do último dia não cai mais no mês seguinte.
+- "Assinaturas ativas" virou "Alunos pagantes" e passa a contar quem cancelou a renovação mas ainda tem acesso pago.
+- "Novos no mês" conta só a primeira compra do aluno; recompra do mensal avulso não conta mais como nova.
+- "Cancelamentos no mês" virou "Saídas no mês": inclui quem deixou o acesso acabar sem renovar (Pix, semestral), que antes nunca aparecia.
+- A legenda da receita do mês mostra os pagamentos do mês, e não mais o total histórico.
+- Docs: `docs/business-rules.md`.
+
 ## 2026-12-18 | Correção | MRR do admin conta só assinatura que renova sozinha
 
 - O MRR e a previsão de 30 dias somavam compras de 1 mês do plano mensal (Pix ou o mensal de pagamento único), que acabam sem renovar. Agora contam só assinaturas com cobrança automática no Mercado Pago ou no Asaas.

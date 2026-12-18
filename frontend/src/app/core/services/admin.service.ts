@@ -412,6 +412,8 @@ export interface AdminFinanceiro {
   assinaturas_canceladas: number;
   novas_no_mes: number;
   cancelamentos_no_mes: number;
+  /** Acesso pago terminou no mês sem outro acesso pago (inclui Pix e semestral que não renovam). */
+  saidas_no_mes: number;
   mrr_centavos: number;
   previsao_30d_centavos: number;
   receita_total_centavos: number;
@@ -419,6 +421,7 @@ export interface AdminFinanceiro {
   receita_liquida_total_centavos: number;
   receita_liquida_mes_centavos: number;
   pagamentos_aprovados: number;
+  pagamentos_aprovados_mes: number;
   pagamentos_recusados: number;
   por_plano: AdminFinanceiroPlano[];
 }
