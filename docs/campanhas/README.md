@@ -79,8 +79,8 @@ assunto derruba entregabilidade (ver seção 6 de `docs/campanhas-email.md`).
 
 | Plano | Mensal | Semestral |
 | --- | --- | --- |
-| Essencial | R$ 23,90/mês | R$ 13,90/mês (R$ 83,40, até 6x) |
-| Avançado | R$ 69,90/mês (teve promoção a R$ 49,90 de 25/11 a 02/12/2026) | R$ 49,90/mês (R$ 299,40, até 6x) |
+| Essencial | R$ 23,90/mês | R$ 13,90/mês (R$ 83,40, até 3x) |
+| Avançado | R$ 69,90/mês (teve promoção a R$ 49,90 de 25/11 a 02/12/2026) | R$ 49,90/mês (R$ 299,40, até 3x) |
 
 O e-mail cita só o "a partir de R$ 13,90/mês" (Essencial semestral). **Reconferir antes de disparar** —
 o preço vive no banco (`plano.preco_centavos`) e já divergiu do que estava no
@@ -91,7 +91,7 @@ código uma vez (commit `e458fe8`).
 1. Colar o HTML, conferir a prévia no desktop e no celular.
 2. **Enviar teste** para si mesmo — a prévia não é palavra final de layout.
 3. Conferir a contagem do público ao lado do seletor.
-4. Se a base for grande e o domínio ainda estiver novo no Resend, disparar em
+4. Se a base for grande e o domínio ainda estiver novo no MillionSend, disparar em
    ondas (cota do plano gratuito: 100/dia, 3.000/mês).
 
 ### Decisões da copy

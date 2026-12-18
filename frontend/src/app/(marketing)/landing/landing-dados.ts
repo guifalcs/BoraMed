@@ -1,3 +1,5 @@
+import { environment } from '../../../environments/environment';
+
 export interface LandingDuvida {
   readonly pergunta: string;
   readonly resposta: string;
@@ -40,8 +42,9 @@ export const LANDING_DUVIDAS: readonly LandingDuvida[] = [
   },
   {
     pergunta: 'Quais formas de pagamento posso usar?',
-    resposta:
-      'Tudo acontece sem sair da plataforma, em campos seguros do Mercado Pago. Você paga com cartão, Pix ou boleto. No semestral, pode parcelar no cartão em até 6x sem juros.',
+    resposta: environment.assinaturaCartaoAsaas
+      ? 'No mensal, você assina no cartão pela página segura do Asaas ou paga 1 mês com Pix. No semestral, paga com cartão em até 3x sem juros, Pix ou boleto, em campos seguros do Mercado Pago.'
+      : 'Tudo acontece sem sair da plataforma, em campos seguros do Mercado Pago. Você paga com cartão, Pix ou boleto. No semestral, pode parcelar no cartão em até 3x sem juros.',
   },
   {
     pergunta: 'A nota da Aurora é a correção oficial da prova?',

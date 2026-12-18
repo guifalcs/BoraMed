@@ -11,7 +11,7 @@ import { SeoService } from '../../core/seo/seo.service';
 })
 export class TermosDeUsoComponent {
   private readonly seo = inject(SeoService);
-  readonly dataAtualizacao = '11 de junho de 2026';
+  readonly dataAtualizacao = '17 de dezembro de 2026';
 
   constructor() {
     this.seo.update({

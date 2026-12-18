@@ -1,5 +1,5 @@
 // ============================================================
-// enviar-campanha-email — disparo de campanhas via Resend
+// enviar-campanha-email — disparo de campanhas via MillionSend
 //
 // Modos (body.modo):
 //   'teste'   → envia UMA cópia para o e-mail informado (ou o do próprio admin),
@@ -9,7 +9,7 @@
 //               body.destinatarios_manual (e-mails digitados pelo admin) em
 //               vez de um recorte da base — mesmo rastro das demais campanhas;
 //   'previa'  → renderiza o e-mail (mesmo montarEmail() do envio) e devolve o
-//               HTML sem tocar no Resend nem na base — é o preview do admin;
+//               HTML sem tocar no MillionSend nem na base — é o preview do admin;
 //   'gabarito'→ e-mail automático "saiu o gabarito": texto fixo
 //               (_shared/gabarito-email.ts), público = até 50 alunos do período
 //               da prova, fora de Ipatinga primeiro (RPC email_publico_gabarito).
@@ -17,17 +17,17 @@
 //               de novo devolve a existente em vez de reenviar. Com
 //               `somente_previa: true` só renderiza, como o modo 'previa';
 //   'retomar' → reprocessa os destinatários 'pendente' (nunca tentados) e
-//               'falhou' (o Resend recusou) de uma campanha existente. Nunca
+//               'falhou' (o MillionSend recusou) de uma campanha existente. Nunca
 //               reenvia para quem já está 'enviado' — a UNIQUE (campanha_id,
 //               email) + o status são a garantia de idempotência.
 //
 // Secrets necessários:
-//   RESEND_API_KEY   chave da API do Resend
-//   RESEND_FROM      remetente padrão, ex.: "BoraMed <contato@boramedoficial.com.br>"
-//   APP_URL          base pública do app (monta o link de descadastro)
-//   EMAIL_ASSETS_URL opcional — host da logo do envelope. Só é necessário em
-//                    desenvolvimento, onde a APP_URL é localhost e o proxy de
-//                    imagem do Gmail não alcança.
+//   MILLIONSEND_API_KEY chave da API do MillionSend (ms_...)
+//   MILLIONSEND_FROM    remetente padrão, ex.: "BoraMed <contato@boramedoficial.com.br>"
+//   APP_URL             base pública do app (monta o link de descadastro)
+//   EMAIL_ASSETS_URL    opcional — host da logo do envelope. Só é necessário em
+//                       desenvolvimento, onde a APP_URL é localhost e o proxy de
+//                       imagem do Gmail não alcança.
 // ============================================================
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { corsHeaders, json } from '../_shared/cors.ts';
@@ -45,7 +45,7 @@ import {
 } from '../_shared/campanha-email.ts';
 import { conteudoEmailGabarito, MAX_EMAILS_GABARITO } from '../_shared/gabarito-email.ts';
 
-/** Rate limit padrão do Resend: 2 req/s. 600ms deixa folga. */
+/** Folga entre lotes (herdada do 2 req/s do Resend); o MillionSend limita por minuto por chave. */
 const INTERVALO_ENTRE_LOTES_MS = 600;
 
 /**
@@ -56,7 +56,7 @@ const INTERVALO_ENTRE_LOTES_MS = 600;
  */
 const ORCAMENTO_MS = 100_000;
 
-const RESEND_BATCH_URL = 'https://api.resend.com/emails/batch';
+const BATCH_URL = 'https://api.millionsend.com/emails/batch';
 
 type Modo = 'previa' | 'teste' | 'enviar' | 'retomar' | 'gabarito';
 
@@ -151,10 +151,10 @@ Deno.serve(async (req) => {
   // `.trim()` porque a causa mais comum de "401 API key is invalid" depois de
   // uma rotação de chave é espaço ou \n no valor do secret (copiar e colar do
   // painel, `secrets set --env-file` com quebra de linha final). A chave vai
-  // literal no header `Authorization: Bearer <chave>`, e o Resend recusa a
+  // literal no header `Authorization: Bearer <chave>`, e o MillionSend recusa a
   // string inteira sem dizer que o problema é o invisível no fim.
-  const resendKey = Deno.env.get('RESEND_API_KEY')?.trim();
-  const remetentePadrao = (Deno.env.get('RESEND_FROM') ?? '').trim();
+  const apiKey = Deno.env.get('MILLIONSEND_API_KEY')?.trim();
+  const remetentePadrao = (Deno.env.get('MILLIONSEND_FROM') ?? '').trim();
   const appUrl = (Deno.env.get('APP_URL') ?? '').replace(/\/$/, '');
   /**
    * Host da logo do envelope. Separado da APP_URL porque o Gmail/Outlook busca
@@ -163,6 +163,7 @@ Deno.serve(async (req) => {
    * produção pode ficar vazio — a APP_URL já é pública.
    */
   const assetsUrl = (Deno.env.get('EMAIL_ASSETS_URL') ?? '').replace(/\/$/, '');
+  const functionsUrl = `${supabaseUrl.replace(/\/$/, '')}/functions/v1`;
 
   if (!appUrl) return reply({ error: 'APP_URL não configurada' }, 500);
 
@@ -202,11 +203,11 @@ Deno.serve(async (req) => {
   }
 
   const remetente = (body.remetente ?? remetentePadrao).trim();
-  // A prévia não envia nada: nem exige remetente válido nem chave do Resend —
+  // A prévia não envia nada: nem exige remetente válido nem chave do MillionSend —
   // dá para conferir o layout antes de o domínio estar verificado.
   if ((modo === 'teste' || modo === 'enviar' || (modo === 'gabarito' && !body.somente_previa)) && !remetenteValido(remetente)) {
     return reply(
-      { error: 'remetente inválido — use "Nome <email@dominio>" ou configure RESEND_FROM' },
+      { error: 'remetente inválido — use "Nome <email@dominio>" ou configure MILLIONSEND_FROM' },
       400,
     );
   }
@@ -225,6 +226,7 @@ Deno.serve(async (req) => {
       htmlBase: html,
       appUrl,
       assetsUrl,
+      functionsUrl,
     });
 
     return reply({
@@ -281,6 +283,7 @@ Deno.serve(async (req) => {
         htmlBase: conteudo.html,
         appUrl,
         assetsUrl,
+        functionsUrl,
       });
       return reply({ modo: 'previa', remetente: email.from, destino: email.to[0], assunto: email.subject, html: email.html });
     }
@@ -306,8 +309,8 @@ Deno.serve(async (req) => {
     gabaritoPronto = { ...conteudo, periodo: g.periodo as number, id: gabaritoId };
   }
 
-  if (!resendKey) return reply({ error: 'RESEND_API_KEY não configurada' }, 500);
-  const enviarLote = criarEnviadorDeLote(resendKey);
+  if (!apiKey) return reply({ error: 'MILLIONSEND_API_KEY não configurada' }, 500);
+  const enviarLote = criarEnviadorDeLote(apiKey);
 
   // ============================================================
   // Modo TESTE — não cria campanha, não registra destinatários.
@@ -327,10 +330,11 @@ Deno.serve(async (req) => {
       htmlBase: html,
       appUrl,
       assetsUrl,
+      functionsUrl,
     });
 
     const resultado = await enviarLote([email]);
-    if (!resultado.ok) return reply({ error: `Resend: ${resultado.erro}` }, 502);
+    if (!resultado.ok) return reply({ error: `MillionSend: ${resultado.erro}` }, 502);
     return reply({ modo: 'teste', destino, enviados: 1 });
   }
 
@@ -528,6 +532,7 @@ Deno.serve(async (req) => {
     campanhaId,
     appUrl,
     assetsUrl,
+    functionsUrl,
     enviarLote,
   });
 
@@ -552,7 +557,7 @@ function criarEnviadorDeLote(apiKey: string) {
   ): Promise<ResultadoLote> {
     let resposta: Response;
     try {
-      resposta = await fetch(RESEND_BATCH_URL, {
+      resposta = await fetch(BATCH_URL, {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${apiKey}`,
@@ -593,6 +598,7 @@ async function processarCampanha(deps: {
   campanhaId: string;
   appUrl: string;
   assetsUrl: string;
+  functionsUrl: string;
   enviarLote: (emails: readonly unknown[]) => Promise<ResultadoLote>;
 }): Promise<{
   status: 'enviada' | 'parcial' | 'falhou';
@@ -601,7 +607,7 @@ async function processarCampanha(deps: {
   cancelados: number;
   pendentes: number;
 }> {
-  const { admin, campanhaId, appUrl, assetsUrl, enviarLote } = deps;
+  const { admin, campanhaId, appUrl, assetsUrl, functionsUrl, enviarLote } = deps;
   const inicio = Date.now();
 
   const { data: campanha } = await admin
@@ -614,14 +620,14 @@ async function processarCampanha(deps: {
   }
 
   /**
-   * Fila desta rodada: 'pendente' (nunca tentado) E 'falhou' (tentado e o Resend
+   * Fila desta rodada: 'pendente' (nunca tentado) E 'falhou' (tentado e o MillionSend
    * recusou). Incluir 'falhou' é o que faz "Retomar" servir para o caso mais
-   * comum de verdade — estourar a cota diária do Resend marca centenas de linhas
+   * comum de verdade — estourar a cota diária do MillionSend marca centenas de linhas
    * como 'falhou', e sem isto elas nunca mais seriam tentadas.
    *
    * Nunca inclui 'enviado': é o status que garante não duplicar entrega. Uma
-   * linha só vira 'falhou' depois de resposta não-2xx do Resend, então não houve
-   * entrega. A exceção teórica — 5xx depois de o Resend já ter enfileirado —
+   * linha só vira 'falhou' depois de resposta não-2xx do MillionSend, então não houve
+   * entrega. A exceção teórica — 5xx depois de o MillionSend já ter enfileirado —
    * pode gerar um e-mail repetido; o retry vale mais que esse risco.
    */
   let aEnviar: LinhaDestinatario[];
@@ -672,7 +678,7 @@ async function processarCampanha(deps: {
   let falhas = 0;
   let estourouOrcamento = false;
   /**
-   * Último erro do Resend, para virar `email_campanha.erro` quando NADA sai.
+   * Último erro do MillionSend, para virar `email_campanha.erro` quando NADA sai.
    * Sem isto o admin vê a campanha "falhou" sem motivo no histórico e precisa
    * do log da function para descobrir que era a chave ou o domínio.
    */
@@ -701,6 +707,7 @@ async function processarCampanha(deps: {
           htmlBase: campanha.corpo_html as string,
           appUrl,
           assetsUrl,
+          functionsUrl,
         },
       )
     );
@@ -709,8 +716,8 @@ async function processarCampanha(deps: {
     const agora = new Date().toISOString();
 
     if (resultado.ok) {
-      // O update é por linha porque cada uma leva o seu resend_id (útil para
-      // cruzar bounce/complaint no painel do Resend depois).
+      // O update é por linha porque cada uma leva o seu resend_id (nome histórico; guarda o id do MillionSend — útil para
+      // cruzar bounce/complaint no painel do MillionSend depois).
       await Promise.all(
         lote.map((d, idx) =>
           admin
@@ -781,7 +788,7 @@ async function processarCampanha(deps: {
       total_enviados: totalEnviados,
       total_falhas: totalFalhas,
       total_cancelados: totalCancelados,
-      // Motivo concreto do Resend (chave inválida, domínio não verificado, cota
+      // Motivo concreto do MillionSend (chave inválida, domínio não verificado, cota
       // estourada) quando houver: é o que o admin lê no histórico, sem precisar
       // abrir o log da function.
       erro: status === 'enviada'

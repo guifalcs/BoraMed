@@ -5,6 +5,7 @@ import {
   OnInit,
   inject,
   input,
+  output,
   signal,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -29,10 +30,9 @@ const CONTAINER_ID = 'status-screen-brick-container';
         <div class="h-64 animate-pulse rounded-lg bg-gray-100"></div>
       </div>
     }
-    @if (erro()) {
-      <p class="p-4 text-center text-sm text-red-600">{{ erro() }}</p>
-    }
-    <div [id]="containerId"></div>
+    <!-- Em falha o Brick desenha um erro genérico próprio: some com ele e o
+         pai mostra as saídas (Pix / tentar de novo). -->
+    <div [id]="containerId" [hidden]="falha()"></div>
   `,
 })
 export class TresDsChallengeComponent implements OnInit, OnDestroy {
@@ -42,7 +42,9 @@ export class TresDsChallengeComponent implements OnInit, OnDestroy {
   private readonly sdk = inject(MercadoPagoSdkService);
   readonly containerId = CONTAINER_ID;
   readonly carregando = signal(true);
-  readonly erro = signal<string | null>(null);
+  /** O challenge não abriu: o pai oferece Pix / nova tentativa. */
+  readonly falhou = output<void>();
+  readonly falha = signal(false);
 
   private brick: BrickController | null = null;
 
@@ -60,19 +62,19 @@ export class TresDsChallengeComponent implements OnInit, OnDestroy {
           onReady: () => this.carregando.set(false),
           onError: (err: { message?: string }) => {
             console.error('Status Screen Brick error:', err?.message);
-            this.carregando.set(false);
-            this.erro.set(
-              'Não foi possível abrir a verificação do banco. Volte e tente o pagamento novamente.',
-            );
+            this.aoFalhar();
           },
         },
       });
     } catch {
-      this.carregando.set(false);
-      this.erro.set(
-        'Não foi possível abrir a verificação do banco. Volte e tente o pagamento novamente.',
-      );
+      this.aoFalhar();
     }
+  }
+
+  private aoFalhar(): void {
+    this.carregando.set(false);
+    this.falha.set(true);
+    this.falhou.emit();
   }
 
   ngOnDestroy(): void {

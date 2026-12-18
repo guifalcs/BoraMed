@@ -472,65 +472,23 @@ input {
   }
 }
 
-/* ── Animated Gradient Shift (hero banners) ──────────── */
+/* ── Barra de destaque (cards de números, nota do resultado) ── */
 
-@keyframes gradient-shift {
-  0%   { background-position: 0% 50%; }
-  50%  { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-.animate-gradient-shift {
-  background-size: 200% 200% !important;
-  animation: gradient-shift 8s ease infinite;
-}
-
-/* ── Count pop (contadores de acerto/erro dos flashcards) ── */
-
-@keyframes count-pop {
-  0%   { scale: 1; }
-  45%  { scale: 1.35; }
-  100% { scale: 1; }
-}
-
-.animate-count-pop {
-  animation: count-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-/* ── Shimmer sweep (accent bars, progress fills) ─────── */
-
-/* `transform`, não `left`: roda no compositor, sem recalcular layout a cada quadro.
-   A faixa tem 40% da barra, então -100% → 350% dela cobre de -40% a 140%. */
-@keyframes shimmer-sweep {
-  0%   { transform: translateX(-100%); }
-  100% { transform: translateX(350%); }
-}
-
+/* Antes havia um brilho correndo em laço infinito: decoração num elemento que
+   fica na tela, removido. A classe ficou pelo posicionamento. */
 .animate-shimmer-bar {
   position: relative;
   overflow: hidden;
 }
 
-.animate-shimmer-bar::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  width: 40%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.35) 50%,
-    transparent 100%
-  );
-  animation: shimmer-sweep 2.5s ease-in-out infinite;
-}
-
 /* ── Entrada do resultado do simulado ────────────────── */
 
-/* Momento raro e de emoção alta: os blocos sobem em cascata e a barra da nota
-   se revela da esquerda. `--i` é a posição do bloco na cascata. */
+/* Momento raro e de emoção alta. A nota é a protagonista: sobe mais e primeiro;
+   a barra enche logo que o card assenta (efeito da nota); o resto acompanha
+   com menos deslocamento e intervalos que encurtam (90 → 60 → 40ms), uma onda
+   e não uma fila. Cada bloco define `--atraso`, `--sobe` e `--dur`. */
 @keyframes rise-in {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(var(--sobe, 8px)); }
 }
 
 @keyframes bar-reveal {
@@ -538,71 +496,23 @@ input {
 }
 
 .animate-rise-in {
-  animation: rise-in 400ms var(--ease-out) backwards;
+  animation: rise-in var(--dur, 400ms) var(--ease-out) backwards;
 }
 
 .animate-bar-reveal {
-  animation: bar-reveal 700ms var(--ease-out) backwards;
+  animation: bar-reveal 550ms var(--ease-out) backwards;
 }
 
-/* O atraso da cascata só existe com movimento ligado: no modo reduzido a
-   duração é zerada e um atraso deixaria o bloco invisível à toa. */
+/* O atraso só existe com movimento ligado: no modo reduzido a duração é
+   zerada e um atraso deixaria o bloco invisível à toa. */
 @media (prefers-reduced-motion: no-preference) {
   .animate-rise-in {
-    animation-delay: calc(var(--i, 0) * 60ms);
+    animation-delay: var(--atraso, 0ms);
   }
 
   .animate-bar-reveal {
-    animation-delay: 250ms;
+    animation-delay: 150ms;
   }
-}
-
-/* ── Breathing glow (status badges, featured links) ──── */
-
-@keyframes breathe-glow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 84, 220, 0); }
-  50%      { box-shadow: 0 0 12px 2px rgba(37, 84, 220, 0.15); }
-}
-
-.animate-breathe {
-  animation: breathe-glow 3s ease-in-out infinite;
-}
-
-/* ── Floating decorative circles ─────────────────────── */
-
-@keyframes float-slow {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50%      { transform: translate(6px, -8px) scale(1.05); }
-}
-
-.animate-float {
-  animation: float-slow 6s ease-in-out infinite;
-}
-
-.animate-float-delayed {
-  animation: float-slow 7s ease-in-out 1s infinite;
-}
-
-/* ── Gradient text shimmer ───────────────────────────── */
-
-@keyframes text-shimmer {
-  0%   { background-position: -200% center; }
-  100% { background-position: 200% center; }
-}
-
-.animate-text-shimmer {
-  background: linear-gradient(
-    90deg,
-    #fff 0%,
-    rgba(255, 255, 255, 0.6) 40%,
-    #fff 50%,
-    rgba(255, 255, 255, 0.6) 60%,
-    #fff 100%
-  );
-  background-size: 200% auto;
-  background-clip: text;
-  -webkit-background-clip: text;
-  animation: text-shimmer 4s linear infinite;
 }
 
 /* ── Vidro: o Liquid Glass do sistema (padrão escolhido em 17/12/2026) ──

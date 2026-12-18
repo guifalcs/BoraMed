@@ -24,7 +24,7 @@ const cardToken = async () => {
       expiration_month: 11,
       expiration_year: 2030,
       security_code: '123',
-      cardholder: { name: 'APRO', identification: { type: 'CPF', number: '12345678909' } },
+      cardholder: { name: process.env.HOLDER ?? 'APRO', identification: { type: 'CPF', number: '12345678909' } },
     }),
   }).then((r) => r.json());
   if (!t.id) throw new Error('card token falhou: ' + JSON.stringify(t).slice(0, 300));

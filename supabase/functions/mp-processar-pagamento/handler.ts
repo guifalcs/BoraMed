@@ -220,7 +220,7 @@ export async function handleProcessarPagamento(req: Request, deps: Deps): Promis
   if (existente?.mp_payment_id) {
     const pay = await mpGet(mp, `/v1/payments/${existente.mp_payment_id}`);
     if (!pay) return reply({ error: 'falha ao consultar pagamento' }, 502);
-    await syncAcessoUnicoPayment(admin, pay, deps.now(), mp);
+    await syncAcessoUnicoPayment(admin, pay, deps.now(), mp, deps);
     return reply(sanitizePaymentResponse(existente.id, pay));
   }
 
@@ -256,9 +256,9 @@ export async function handleProcessarPagamento(req: Request, deps: Deps): Promis
 
   // 7. Método e parcelas (whitelist estrita — nada além disto vai ao MP).
   //    O teto de parcelas espelha o período de acesso do plano: semestral
-  //    (frequency=6) em até 6x; mensal (frequency=1) só à vista.
+  //    (frequency=6) em até 3x; mensal (frequency=1) só à vista.
   const isPix = metodo === 'pix';
-  const maxParcelas = Math.min(6, Math.max(1, Number(plano.frequency) || 1));
+  const maxParcelas = Math.min(3, Math.max(1, Number(plano.frequency) || 1));
   let installments = 1;
   if (isCard) {
     installments = Number(fd.installments ?? 1);
@@ -442,7 +442,7 @@ export async function handleProcessarPagamento(req: Request, deps: Deps): Promis
   // 11. Sincroniza o banco (idempotente; o webhook fará o mesmo depois) e
   // marca a expiração da intenção para Pix/boleto.
   const pay = res.body;
-  await syncAcessoUnicoPayment(admin, pay, deps.now(), mp);
+  await syncAcessoUnicoPayment(admin, pay, deps.now(), mp, deps);
   if (pay['date_of_expiration']) {
     await admin
       .from('pagamento_intencao')

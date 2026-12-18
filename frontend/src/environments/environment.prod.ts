@@ -7,4 +7,7 @@ export const environment = {
   // Public key do Mercado Pago (frontend-safe, produção). Usada pelo SDK v2
   // para montar o Payment Brick do checkout embutido.
   mercadoPagoPublicKey: 'APP_USR-3e1aeaf2-1669-41a2-ac11-1a81c9ed9f7e',
+  // Assinatura mensal no cartão pela página do Asaas (em vez do Brick do MP).
+  // Só ligar em produção quando a conta real do Asaas estiver aprovada.
+  assinaturaCartaoAsaas: false,
 };

@@ -14,6 +14,7 @@ import { Location, isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { type LucideIconData } from 'lucide-angular';
 import { ArrowLeft, Check, LockOpen as Sparkles, LogOut, ShieldCheck, X } from '../../shared/icons/bm-icons';
+import { environment } from '../../../environments/environment';
 import { AuthService } from '../../core/services/auth.service';
 import { ProfileService } from '../../core/services/profile.service';
 import { SubscriptionService } from '../../core/services/subscription.service';
@@ -234,7 +235,7 @@ function calcularPercentualEconomia(mensal: Plano, semestral: Plano): number {
                       <p class="mt-1 text-sm text-gray-500">
                         {{ preco(pe) }} {{ periodoExtenso(pe) }}
                       </p>
-                      <p class="mt-1 text-xs text-gray-500">em até 6x sem juros de {{ porMes(pe) }}</p>
+                      <p class="mt-1 text-xs text-gray-500">em até 3x sem juros de {{ parcela(pe) }}</p>
                     } @else {
                       <div class="mt-6 flex items-baseline gap-1">
                         <span class="text-4xl font-extrabold text-gray-900">{{ preco(pe) }}</span>
@@ -304,7 +305,7 @@ function calcularPercentualEconomia(mensal: Plano, semestral: Plano): number {
                       <p class="mt-1 text-sm text-white/80">
                         {{ preco(pa) }} {{ periodoExtenso(pa) }}
                       </p>
-                      <p class="mt-1 text-xs text-white/80">em até 6x sem juros de {{ porMes(pa) }}</p>
+                      <p class="mt-1 text-xs text-white/80">em até 3x sem juros de {{ parcela(pa) }}</p>
                     } @else {
                       @if (precoOriginal(pa); as original) {
                         <p class="mt-4 text-xs text-white/60">
@@ -370,9 +371,16 @@ function calcularPercentualEconomia(mensal: Plano, semestral: Plano): number {
           <div class="flex max-w-xl flex-col items-center gap-2 md:flex-row md:items-start md:gap-2.5">
             <app-ui-icon [icon]="shieldIcon" [size]="16" class="shrink-0 text-gray-400 md:mt-0.5" />
             <p class="text-center text-xs leading-relaxed text-gray-400 md:text-left">
-              Pague sem sair da plataforma. Os dados do seu cartão são digitados em campos
-              seguros do <span class="font-medium text-gray-500">Mercado&nbsp;Pago</span> e nunca
-              passam pelos servidores do BoraMed.
+              @if (cartaoViaAsaas) {
+                Os dados do seu cartão são digitados em páginas seguras do
+                <span class="font-medium text-gray-500">Asaas</span> (assinatura mensal) ou do
+                <span class="font-medium text-gray-500">Mercado&nbsp;Pago</span> (Pix e semestral)
+                e nunca passam pelos servidores do BoraMed.
+              } @else {
+                Pague sem sair da plataforma. Os dados do seu cartão são digitados em campos
+                seguros do <span class="font-medium text-gray-500">Mercado&nbsp;Pago</span> e nunca
+                passam pelos servidores do BoraMed.
+              }
             </p>
           </div>
           <div
@@ -420,6 +428,7 @@ export class PlanosComponent implements OnInit {
   readonly xIcon: LucideIconData = X;
   readonly logoutIcon: LucideIconData = LogOut;
   readonly shieldIcon: LucideIconData = ShieldCheck;
+  readonly cartaoViaAsaas = environment.assinaturaCartaoAsaas;
   readonly sparklesIcon: LucideIconData = Sparkles;
   readonly ano = new Date().getFullYear();
 
@@ -519,6 +528,11 @@ export class PlanosComponent implements OnInit {
       return this.brl(Math.round(plano.preco_centavos / plano.frequency), plano.moeda);
     }
     return null;
+  }
+
+  /** Valor de cada parcela no teto de 3x sem juros. */
+  parcela(plano: Plano): string {
+    return this.brl(Math.round(plano.preco_centavos / 3), plano.moeda);
   }
 
   economia(plano: Plano): string | null {

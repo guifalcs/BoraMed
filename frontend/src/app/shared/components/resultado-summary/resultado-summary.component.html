@@ -1,6 +1,6 @@
 <div class="mx-auto max-w-5xl space-y-4 px-4 py-6 md:space-y-5 md:py-8">
   <!-- Nota: anel na cor da nota, placar e tempos -->
-  <div class="animate-rise-in bm-cartao flex flex-col items-center gap-6 p-6 md:flex-row md:gap-8 md:p-8">
+  <div class="animate-rise-in bm-cartao flex flex-col items-center gap-6 p-6 md:flex-row md:gap-8 md:p-8" style="--sobe: 12px; --dur: 450ms">
     <app-anel-nota class="max-md:!h-[132px] max-md:!w-[132px] max-md:[--anel:132px]" [valor]="nota()" [texto]="formatarNota(nota()) + '%'" [tamanho]="168" />
     <div class="min-w-0 flex-1 text-center md:text-left">
       @if (resultado().tentativa.finalizada_em; as fim) {
@@ -55,7 +55,7 @@
 
   <!-- Questão por questão: onde acertou e onde errou -->
   @if (mapa().length > 0) {
-    <div class="animate-rise-in bm-cartao p-6" style="--i: 1">
+    <div class="animate-rise-in bm-cartao p-6" style="--atraso: 90ms; --sobe: 6px; --dur: 380ms">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="font-display text-base font-semibold text-[var(--color-text)]">Questão por questão</h2>
         <p class="flex gap-3.5 text-xs text-[var(--color-text-muted)]">
@@ -94,7 +94,7 @@
       Esta prova não está mais disponível no catálogo, mas seu resultado e seu desempenho continuam salvos aqui.
     </p>
   } @else {
-    <div class="animate-rise-in grid gap-3 sm:grid-cols-2 md:gap-4" style="--i: 2">
+    <div class="animate-rise-in grid gap-3 sm:grid-cols-2 md:gap-4" style="--atraso: 150ms; --sobe: 4px; --dur: 380ms">
       <a
         class="acao acao-principal bm-press"
         [routerLink]="['/dashboard/simulados', provaId(), 'tentativa', resultado().tentativa.id, 'revisao']"
@@ -115,7 +115,7 @@
       }
     </div>
   }
-  <div class="animate-rise-in grid gap-3 sm:grid-cols-2 md:gap-4 lg:grid-flow-col lg:auto-cols-fr lg:grid-cols-none" style="--i: 3">
+  <div class="animate-rise-in grid gap-3 sm:grid-cols-2 md:gap-4 lg:grid-flow-col lg:auto-cols-fr lg:grid-cols-none" style="--atraso: 190ms; --sobe: 0px; --dur: 300ms">
     @if (temQuestoesErradas() && !provaRemovida()) {
       <a
         class="acao bm-cartao bm-press"
@@ -154,7 +154,7 @@
 
   <!-- Desempenho por tema: em duas colunas, para não esticar a tela nem os botões -->
   @if (resultado().distribuicao_temas.length > 0) {
-    <div class="animate-rise-in bm-cartao p-6" style="--i: 4">
+    <div class="animate-rise-in bm-cartao p-6" style="--atraso: 190ms; --sobe: 0px; --dur: 300ms">
       <div class="flex items-baseline justify-between gap-3">
         <h2 class="font-display text-base font-semibold text-[var(--color-text)]">Desempenho por tema</h2>
         <span class="text-xs text-[var(--color-text-muted)]">Neste simulado</span>

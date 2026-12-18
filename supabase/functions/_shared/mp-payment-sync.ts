@@ -12,6 +12,8 @@
 // acesso). A atualização de pagamento_intencao só acontece quando o payment
 // traz metadata.intencao_id (checkout embutido).
 
+import { encerrarNoAsaas } from './asaas-api.ts';
+import type { Deps } from './deps.ts';
 import { mpPut, type MpClientOpts } from './mp-api.ts';
 
 // deno-lint-ignore no-explicit-any
@@ -65,6 +67,7 @@ export async function syncAcessoUnicoPayment(
   pay: Record<string, unknown>,
   now: Date,
   mp?: MpClientOpts,
+  asaasDeps?: Pick<Deps, 'env' | 'fetch'>,
 ): Promise<SyncResult> {
   const paymentId = String(pay['id'] ?? '');
   const status = String(pay['status'] ?? 'pending');
@@ -109,14 +112,24 @@ export async function syncAcessoUnicoPayment(
     //    (bookkeeping puro; não há nada a cancelar no MP).
     const { data: anteriores } = await admin
       .from('assinatura')
-      .select('id, mp_preapproval_id, status')
+      .select('id, mp_preapproval_id, asaas_subscription_id, status')
       .eq('user_id', userId)
       .in('status', ['authorized', 'paused']);
     for (
       const a of (anteriores ?? []) as Array<
-        { id: string; mp_preapproval_id: string | null; status: string }
+        {
+          id: string;
+          mp_preapproval_id: string | null;
+          asaas_subscription_id: string | null;
+          status: string;
+        }
       >
     ) {
+      // Recorrente do Asaas: encerra lá primeiro; se falhar, fica viva e visível.
+      if (
+        a.asaas_subscription_id &&
+        !(asaasDeps && await encerrarNoAsaas(asaasDeps, a.asaas_subscription_id))
+      ) continue;
       if (a.mp_preapproval_id) {
         if (!mp) {
           console.error('preapproval recorrente sem cliente MP para cancelar — mantido vivo', {

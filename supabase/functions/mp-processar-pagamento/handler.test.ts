@@ -77,7 +77,7 @@ function cardBody(overrides: Record<string, unknown> = {}) {
       token: 'tok-abc',
       payment_method_id: 'master',
       issuer_id: '24',
-      installments: 6,
+      installments: 3,
       payer: {
         email: 'aluno@boramed.com',
         first_name: 'Ana',
@@ -115,7 +115,7 @@ function approvedPayment(overrides: Record<string, unknown> = {}) {
     transaction_amount: 240,
     transaction_details: { net_received_amount: 228 },
     payment_method_id: 'master',
-    installments: 6,
+    installments: 3,
     date_approved: '2026-06-24T12:00:01.000Z',
     metadata: {
       tipo: 'acesso_unico',
@@ -383,8 +383,8 @@ Deno.test('processar-pagamento: intenções antigas (>15min) não contam no rate
   assertEquals(res.status, 200);
 });
 
-Deno.test('processar-pagamento: installments fora de 1–6 → 400', async () => {
-  for (const installments of [0, 7, 1.5]) {
+Deno.test('processar-pagamento: installments fora de 1–3 → 400', async () => {
+  for (const installments of [0, 4, 6, 1.5]) {
     const body = cardBody();
     (body.form_data as { installments?: number }).installments = installments;
     const res = await handleProcessarPagamento(
@@ -479,7 +479,7 @@ Deno.test('processar-pagamento aprovado (cartão): preço DO BANCO no body, idem
   const sent = JSON.parse(String(calls[0].init?.body));
   assertEquals(sent.transaction_amount, 240, 'preço vem do banco, nunca do cliente');
   assertEquals(sent.token, 'tok-abc');
-  assertEquals(sent.installments, 6);
+  assertEquals(sent.installments, 3);
   assertEquals(sent.statement_descriptor, 'BORAMED');
   assertExists(sent.metadata.intencao_id);
   assertEquals(
@@ -511,7 +511,7 @@ Deno.test('processar-pagamento aprovado (cartão): preço DO BANCO no body, idem
   assertExists(assin, 'acesso concedido na resposta síncrona');
   assertEquals(assin?.status, 'authorized');
   const pag = find(db, 'pagamento', (r) => r.mp_payment_id === '999');
-  assertEquals(pag?.parcelas, 6);
+  assertEquals(pag?.parcelas, 3);
 });
 
 Deno.test('processar-pagamento: SUPABASE_URL http (stack local) → payload SEM notification_url', async () => {

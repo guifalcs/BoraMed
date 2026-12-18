@@ -22,4 +22,7 @@ export const environment = {
   // Public key de TESTE do Mercado Pago (começa com TEST-...). Não é segredo,
   // mas use a do seu vendedor de teste:
   mercadoPagoPublicKey: 'TEST-aef365d1-0442-4174-8e02-3da444226cab',
+  // Assinatura mensal no cartão pela página do Asaas (em vez do Brick do MP).
+  // Só ligar em produção quando a conta real do Asaas estiver aprovada.
+  assinaturaCartaoAsaas: false,
 };

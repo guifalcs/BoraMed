@@ -171,6 +171,31 @@ export class CheckoutService {
     }
   }
 
+  /** Assinatura mensal no cartão: cria a página de pagamento do Asaas e devolve o link. */
+  async criarCheckoutAsaas(
+    planoSlug: string,
+  ): Promise<{ ok: true; link: string } | { ok: false; error: string; status?: number }> {
+    if (this.processando) return { ok: false, error: 'Pagamento em processamento. Aguarde…' };
+    this.processando = true;
+    try {
+      const { data, error } = await this.supabase.functions.invoke('asaas-criar-checkout', {
+        body: { attempt_id: crypto.randomUUID(), plano_slug: planoSlug },
+        // Sem prazo, rede ruim deixava o botão preso em "Abrindo…" para sempre.
+        timeout: 20000,
+      });
+      if (error) {
+        const e = await this.erroEdge(error, ERRO_PROCESSAMENTO);
+        return { ok: false, error: e.mensagem, status: e.status };
+      }
+      const link = (data as { link?: unknown })?.link;
+      return typeof link === 'string' ? { ok: true, link } : { ok: false, error: ERRO_PROCESSAMENTO };
+    } catch {
+      return { ok: false, error: ERRO_PROCESSAMENTO };
+    } finally {
+      this.processando = false;
+    }
+  }
+
   /** Reconciliação ativa ("Já paguei", webhook atrasado, pós-3DS). */
   async consultarPagamento(intencaoId: string): Promise<ConsultarPagamentoResponse | null> {
     const { data, error } = await this.supabase.functions.invoke('mp-consultar-pagamento', {

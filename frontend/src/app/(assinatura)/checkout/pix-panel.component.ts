@@ -76,8 +76,8 @@ import type { PixInfo } from '../../core/models/checkout.types';
         </div>
       </div>
 
-      <p class="mt-4 flex items-center justify-center gap-2 text-xs text-gray-400">
-        <span class="inline-block h-2 w-2 animate-pulse rounded-full bg-emerald-500"></span>
+      <p class="mt-4 text-center text-xs text-gray-400">
+        <span class="mr-1.5 inline-block h-2 w-2 animate-pulse rounded-full bg-emerald-500"></span>
         Aguardando pagamento — esta página atualiza sozinha.
       </p>
     </div>

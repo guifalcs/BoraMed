@@ -279,7 +279,7 @@ describe('ResultadoSummaryComponent', () => {
       expect(Array.from(el.querySelectorAll('.celula')).map((c) => c.className.match(/celula-(\w+)/)?.[1])).toEqual(['certa', 'errada']);
     });
 
-    it('bloqueia a impressão com selo PRO e sem link quando impressaoBloqueada', async () => {
+    it('bloqueia a impressão com selo de assinante e sem link quando impressaoBloqueada', async () => {
       await setup(resultadoFactory());
       fixture.componentRef.setInput('impressaoBloqueada', true);
       fixture.detectChanges();

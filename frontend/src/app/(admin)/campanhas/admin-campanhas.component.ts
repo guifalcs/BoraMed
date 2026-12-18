@@ -498,7 +498,7 @@ export class AdminCampanhasComponent implements OnInit {
       const { enviados, falhas = 0, pendentes = 0, status } = resultado.data;
       if (status === 'falhou') {
         this.toast.error(
-          'Nenhum e-mail saiu — confira a chave do Resend e o domínio do remetente.',
+          'Nenhum e-mail saiu — confira a chave do MillionSend e o domínio do remetente.',
         );
       } else if (pendentes > 0) {
         this.toast.success(

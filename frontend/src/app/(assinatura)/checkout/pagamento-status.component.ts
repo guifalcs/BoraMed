@@ -172,15 +172,45 @@ const TENTATIVAS_CARREGAR = 3;
             }
             @case ('tres_ds') {
               <h1 class="text-center text-xl font-bold text-gray-900">Confirmação do seu banco</h1>
-              <p class="mt-2 text-center text-sm text-gray-600">
-                Conclua a verificação abaixo para finalizar o pagamento.
-              </p>
+              @if (!tresDsFalhou()) {
+                <p class="mt-2 text-center text-sm text-gray-600">
+                  Conclua a verificação abaixo para finalizar o pagamento.
+                </p>
+              }
               <div class="mt-4">
                 @if (resultado()?.three_ds && resultado()?.payment_id) {
                   <app-tres-ds-challenge
                     [paymentId]="resultado()!.payment_id!"
                     [threeDs]="resultado()!.three_ds!"
+                    (falhou)="tresDsFalhou.set(true)"
                   />
+                  @if (tresDsFalhou()) {
+                    <div class="text-center" data-testid="tres-ds-falhou">
+                      <p class="text-sm text-gray-600">
+                        Não conseguimos abrir a verificação do seu banco, e nenhum valor foi cobrado.
+                        Tente de novo{{ ofertaPix() ? ' ou pague com Pix, que é aprovado na hora' : '' }}.
+                      </p>
+                      @if (ofertaPix()) {
+                        <button
+                          type="button"
+                          (click)="pagarComPix()"
+                          class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 font-semibold text-white hover:bg-emerald-700"
+                          data-testid="status-pagar-com-pix"
+                        >
+                          <app-ui-icon [icon]="pixIcon" [size]="18" />
+                          Pagar com Pix agora
+                        </button>
+                      }
+                      <button
+                        type="button"
+                        (click)="novaTentativa()"
+                        class="mt-3 w-full rounded-xl border border-gray-300 px-5 py-3 text-sm font-semibold text-gray-700 hover:bg-gray-50"
+                        data-testid="tentar-novamente"
+                      >
+                        Tentar novamente
+                      </button>
+                    </div>
+                  }
                 } @else {
                   <p class="text-center text-sm text-gray-600">
                     Não foi possível retomar a verificação (a página foi recarregada).
@@ -204,8 +234,8 @@ const TENTATIVAS_CARREGAR = 3;
                 </div>
                 <h1 class="mt-4 text-xl font-bold text-gray-900">{{ infoPendente().titulo }}</h1>
                 <p class="mt-2 text-sm text-gray-600">{{ infoPendente().mensagem }}</p>
-                <p class="mt-4 flex items-center justify-center gap-2 text-xs text-gray-400">
-                  <span class="inline-block h-2 w-2 animate-pulse rounded-full bg-amber-500"></span>
+                <p class="mt-4 text-center text-xs text-gray-400">
+                  <span class="mr-1.5 inline-block h-2 w-2 animate-pulse rounded-full bg-amber-500"></span>
                   Acompanhando o resultado: esta página atualiza sozinha.
                 </p>
                 @if (analiseDemorada()) {
@@ -284,7 +314,7 @@ const TENTATIVAS_CARREGAR = 3;
                 }
                 <button
                   type="button"
-                  (click)="novaTentativa()"
+                  (click)="pixExpirou() ? pagarComPix() : novaTentativa()"
                   [class]="ofertaPix()
                     ? 'mt-3 w-full rounded-xl border border-gray-300 px-5 py-3 text-sm font-semibold text-gray-700 hover:bg-gray-50'
                     : 'mt-6 w-full rounded-xl bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700'"
@@ -345,6 +375,7 @@ export class PagamentoStatusComponent implements OnInit, OnDestroy {
   readonly resultado = signal<ProcessarPagamentoResponse | null>(null);
   readonly liberandoAcesso = signal(false);
   readonly verificando = signal(false);
+  readonly tresDsFalhou = signal(false);
   readonly verificacaoSemMudanca = signal(false);
 
   /** Relógio do polling (atualizado a cada consulta) — detecta análise demorada. */
@@ -448,8 +479,14 @@ export class PagamentoStatusComponent implements OnInit, OnDestroy {
     return {
       titulo: 'O código expirou',
       mensagem: 'Nenhum valor foi cobrado. Gere um novo código para concluir o pagamento.',
-      cta: 'Gerar novo pagamento',
+      cta: this.pixExpirou() ? 'Gerar novo Pix' : 'Gerar novo pagamento',
     };
+  }
+
+  /** Pix vencido: o botão já gera outro Pix, sem passar pelo formulário de novo. */
+  pixExpirou(): boolean {
+    const i = this.intencao();
+    return !!this.planoSlug && i?.metodo === 'pix' && i.status === 'expirada';
   }
 
   /** Volta ao checkout gerando o Pix direto (sem procurar a aba Pix no Brick). */

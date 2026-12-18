@@ -460,13 +460,15 @@ dela e mantém o contrato antigo (NULL para quem não paga).
   dados de cartão são digitados em campos seguros (iframes) do Mercado Pago —
   o BoraMed segue fora do escopo PCI.
 * **Pagamento único (semestral, e o Pix do mensal)**: à vista, sem
-  renovação automática — cartão (só no semestral, em até 6x), Pix (expira em 30min) ou boleto (3 dias) via edge
+  renovação automática — cartão (só no semestral, em até 3x sem juros; teto no front e na edge, e o "sem juros" é configurado na conta do Mercado Pago), Pix (expira em 30min) ou boleto (3 dias) via edge
   `mp-processar-pagamento` → `POST /v1/payments`. O acesso é concedido por
   `frequency` meses (`proxima_cobranca = now + N meses`). Preço sempre do
   banco (nunca do cliente), idempotência por `attempt_id`/`X-Idempotency-Key`,
   rate limit de 5 tentativas/15min por usuário **e por tipo de meio** (cartão
   x Pix/boleto: o teto existe contra card testing, então recusas no cartão
   nunca bloqueiam o Pix), bloqueio 409 com acesso ativo.
+  A assinatura (`mp-processar-assinatura`) segue a mesma regra: o teto conta
+  só tentativas de cartão e a mensagem do 429 aponta o Pix de 1 mês.
   Cada tentativa vira uma linha em `pagamento_intencao` (o frontend acompanha
   por polling; RLS "select own").
 * **Recusa de pagamento (nov/2026)**: ninguém pode ficar sem saber o motivo
@@ -491,6 +493,9 @@ dela e mantém o contrato antigo (NULL para quem não paga).
   - A tela de status em análise pede para manter a página aberta (~1 min),
     reconsulta ao voltar para a aba e, depois de 2 min, libera o aluno para
     fechar. A última intenção recusada vira banner no próximo checkout.
+* **Mensal no cartão via Asaas (implementado, desligado em produção)**: com
+  `assinaturaCartaoAsaas` ligado, o cartão do mensal sai do Mercado Pago e vai
+  para a página do Asaas; Pix e semestral não mudam. Ver `docs/asaas-assinatura.md`.
 * **Mensal = assinatura no cartão + Pix avulso** (desde 17/12/2026; foi
   pagamento único de 07/2026 a 12/2026). Os dois planos mensais têm
   `plano.recorrente = true`:

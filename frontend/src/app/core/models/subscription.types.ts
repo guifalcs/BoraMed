@@ -90,6 +90,7 @@ export interface Assinatura {
   user_id: string;
   plano_id: string | null;
   mp_preapproval_id: string | null;
+  asaas_subscription_id: string | null;
   mp_payment_id: string | null;
   status: AssinaturaStatus;
   data_inicio: string | null;
@@ -109,6 +110,8 @@ export interface Pagamento {
   moeda: string;
   status: PagamentoStatus;
   metodo_pagamento: string | null;
+  /** Fatura no Asaas: onde se paga, com outro cartão, uma renovação recusada. */
+  asaas_invoice_url?: string | null;
   processado_em: string | null;
   criado_em: string;
   plano_nome: string | null;

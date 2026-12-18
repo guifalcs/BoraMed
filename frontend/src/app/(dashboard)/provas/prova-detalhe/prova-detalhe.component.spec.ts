@@ -306,7 +306,7 @@ describe('ProvaDetalheComponent', () => {
       return botoes[botoes.length - 1] as HTMLElement;
     }
 
-    it('marca o botão com o selo PRO no plano gratuito', async () => {
+    it('marca o botão com o selo do plano no plano gratuito', async () => {
       await setupComNivel('gratuito');
 
       const botao = botaoImprimir();

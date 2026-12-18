@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-18 | Melhoria | E-mails passam do Resend para o MillionSend
+
+- **Por quê:** o MillionSend tem a mesma API do Resend e um plano Starter de US$ 9/mês, mais barato que o primeiro plano pago do Resend. A assinatura começa em 2027.
+- **Campanhas e e-mail de gabarito:** a edge function `enviar-campanha-email` envia por `https://api.millionsend.com/emails/batch`. Secrets novos: `MILLIONSEND_API_KEY` e `MILLIONSEND_FROM` (substituem `RESEND_API_KEY` e `RESEND_FROM`). Lotes, retomada, opt-out e List-Unsubscribe não mudam.
+- **Cadastro e recuperação de senha:** o SMTP do Supabase Auth passa para `smtp.millionsend.com:587` (STARTTLS), usuário `millionsend`, senha = chave `ms_`.
+- **Descadastro em um clique:** o "Cancelar inscrição" do Gmail/Outlook agora descadastra direto, sem abrir o site. Nova edge function pública `descadastrar-email`: o POST grava o opt-out e o GET leva à página `/descadastrar`. O MillionSend recusa campanhas sem isso.
+- **No ar em 18/12:** domínio verificado no MillionSend (DKIM e DMARC novos no DNS da Vercel), secrets em produção, as duas functions publicadas e o SMTP do Auth trocado. Testado com envio pela API e com recuperação de senha real, ambos entregues.
+- A coluna `resend_id` manteve o nome e agora guarda o id do MillionSend.
+- Docs: `docs/campanhas-email.md`, `docs/architecture.md` (ADR-033).
+
 ## 2026-12-18 | Melhoria | Comunidade com o ícone do WhatsApp
 
 No menu do perfil (computador e celular), o item "Comunidade" troca o balão genérico pelo glifo oficial do WhatsApp (Simple Icons, CC0), no verde da marca.
@@ -76,6 +86,64 @@ A área logada passa a falar a mesma língua visual da landing nova.
 - Textos que começavam com minúscula corrigidos ("Ver curtidas", "Nível 3", datas relativas em comentários e curtidas); ícone do "Montar simulado" solto, sem ficha de fundo.
 - Regras em `docs/design-system.md` ("Superfícies e padrão de cartão", "Vidro", "Tipografia").
 
+## 2026-12-17 | Melhoria | Selo de recurso bloqueado usa o nome do plano
+
+- O selo "PRO" não correspondia a nenhum plano. No menu, Materiais e Flashcards mostram "Avançado"; nos demais recursos pagos, "Assinante".
+
+## 2026-12-17 | Funcionalidade | Assinatura mensal no cartão pelo Asaas (desligada em produção)
+
+- **Por quê:** o produto de assinatura do Mercado Pago recusa quase todo cartão na validação (1 aprovada em 17 tentativas desde julho), e ele não permite cobrar cartão salvo sem o código de segurança.
+- **O que muda quando ligar:** no plano mensal, o botão "Assinar com cartão" leva o aluno à página de pagamento do Asaas; ao pagar, a assinatura nasce no BoraMed pelo aviso do Asaas e renova todo mês. Pix e semestral continuam no Mercado Pago.
+- **Minha assinatura:** assinaturas do Asaas mostram próxima cobrança e podem ser canceladas; para trocar o cartão, o aluno cancela e assina de novo.
+- **Proteções contra cobrança indevida** (bateria de testes de 17/12): quem paga já tendo acesso recebe o estorno automático e mantém o plano vigente; abrir outra página de pagamento cancela a anterior; assinatura superada por outra compra é encerrada no Asaas ou no Mercado Pago, não só no banco; estorno de um mês antigo não derruba o mês atual.
+- **Renovação recusada:** "Minha assinatura" mostra "Pagamento recusado", o prazo do acesso e o botão "Pagar fatura pendente"; o aluno recebe um aviso no sino.
+- **Avisos do Asaas ao aluno (e-mail/SMS) são desligados** quando a assinatura nasce.
+- **Correções de tela:** desistir da página do Asaas não mostra mais "pagamento em análise"; a tela de retorno reconhece recusa; datas sempre no fuso de Brasília; botão não trava em rede ruim.
+- **Rede de segurança para aviso perdido:** a rotina horária de reconciliação relê no Asaas as cobranças confirmadas dos últimos 3 dias e libera o acesso de quem pagou e não foi registrado.
+- **Termos de uso e política de privacidade** passam a citar o Asaas como processador da assinatura mensal no cartão.
+- **Estado:** ligado só no ambiente local (`assinaturaCartaoAsaas`). Entra em produção quando a conta real do Asaas estiver aprovada.
+- Docs: `docs/asaas-assinatura.md`, `docs/business-rules.md`.
+
+## 2026-12-17 | Melhoria | Início entra com hierarquia
+
+- Na primeira visita da sessão, a saudação entra primeiro e com mais destaque; progresso e evolução das notas vêm logo depois; o resto chega junto, só esmaecendo. Tudo assenta em 0,45s (antes 0,6s).
+- Docs: `docs/ui/choreograph.md`.
+
+## 2026-12-17 | Melhoria | Resultado do simulado entra como uma onda
+
+- A nota entra primeiro e com mais destaque; a barra enche logo que o card assenta; os blocos seguintes chegam com cada vez menos movimento. Tudo assenta em ~0,7s (antes ~1s).
+- O aviso de questões anuladas entra junto com os números, em vez de aparecer antes dos blocos de cima.
+- Docs: `docs/ui/choreograph.md`.
+## 2026-12-17 | Mudança | Parcelamento sem juros passa a ser em até 3x
+
+- **Semestral no cartão:** o parcelamento máximo cai de 6x para 3x, no checkout e na validação do servidor.
+- **Textos:** página de planos, landing, FAQ e descrição dos planos passam a dizer "em até 3x sem juros" (com o valor da parcela em 3x).
+- **Mensal** segue à vista (assinatura no cartão ou Pix de 1 mês).
+
+## 2026-12-17 | Correção | Checkout: saídas claras em todos os erros de pagamento
+
+Resultado da bateria de testes no sandbox do Mercado Pago (cartão avulso, assinatura, Pix, boleto e 3DS, no computador e no celular).
+
+- **Verificação do banco (3DS) que não abre:** a tela mostrava dois erros empilhados e nenhum botão. Agora explica que nada foi cobrado e oferece "Pagar com Pix agora" e "Tentar novamente".
+- **Plano mensal:** o selo do cartão dizia "Parcelamento disponível"; passa a dizer "Assinatura mensal, cancele quando quiser". Com cupom, o Pix já abre selecionado e o resumo deixa de falar em assinatura.
+- **Limite de tentativas na assinatura:** passa a contar só tentativas de cartão e a mensagem aponta o Pix de 1 mês (antes dizia só para aguardar).
+- **Pix que falha ao ser gerado:** mensagem própria com botão para tentar de novo (antes mandava conferir o CPF do cartão).
+- **Pix expirado:** o botão "Gerar novo Pix" gera o código direto, sem voltar ao formulário.
+- **Trocar cartão:** o formulário abre direto no cartão e o selo deixa de falar em parcelamento.
+- **Recusa anterior da assinatura:** ao voltar ao checkout, o aviso mostra o motivo específico.
+
+
+## 2026-12-17 | Melhoria | Barra de carregamento do topo não pisca à toa
+
+- A barra só aparece quando o carregamento passa de 200ms. As navegações rápidas não piscam mais; nas lentas ela continua aparecendo.
+- Docs: `docs/ui/remove-animations.md`.
+
+## 2026-12-17 | Melhoria | Menos animação decorativa na área do aluno
+
+- O gradiente do topo do início e o brilho dos cards de números não correm mais em laço.
+- O anel de nível e as barras de evolução das notas aparecem prontos, sem se redesenhar do zero.
+- Removidas animações sem uso do CSS global.
+- Docs: `docs/ui/remove-animations.md`.
 ## 2026-12-17 | Melhoria | Landing carrega mais rápido no celular
 
 Medido em build de produção local, com celular lento simulado (CPU 4× mais lenta, 4G lento), mediana de rodadas intercaladas antes e depois:
