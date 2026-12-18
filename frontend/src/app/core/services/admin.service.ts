@@ -245,6 +245,8 @@ export interface AdminCupom {
   expira_em: string | null;
   max_usos: number | null;
   max_por_usuario: number | null;
+  /** Assinatura mensal no cartão: quantas cobranças saem com desconto. */
+  meses_desconto: number;
   /** Responsável com conta na plataforma (opcional). */
   responsavel_user_id: string | null;
   responsavel_user_nome: string | null;
@@ -277,6 +279,8 @@ export interface AdminCupomInput {
   expira_em: string | null;
   max_usos: number | null;
   max_por_usuario: number | null;
+  /** Omitido = mantém o valor atual. */
+  meses_desconto?: number;
   responsavel_user_id: string | null;
   responsavel_nome: string | null;
   comissao_ativa: boolean;
@@ -906,6 +910,7 @@ function traduzErroCupom(mensagem: string): string {
     valor_invalido: 'O valor do desconto precisa ser maior que zero.',
     percentual_acima_de_100: 'Desconto percentual não pode passar de 100%.',
     cupom_nao_encontrado: 'Cupom não encontrado.',
+    meses_invalidos: 'O período do desconto deve ficar entre 1 e 12 meses.',
     restrito_sem_destinatarios:
       'Cupom restrito precisa de ao menos um destinatário (e-mail ou usuário).',
     email_invalido: 'Há um e-mail inválido na lista de destinatários.',
@@ -1290,7 +1295,11 @@ export class AdminService {
   async listarCupons(): Promise<ServiceResult<AdminCupom[]>> {
     const { data, error } = await this.supabase.rpc('admin_listar_cupons');
     if (error) return { ok: false, error: error.message };
-    return { ok: true, data: (data ?? []) as unknown as AdminCupom[] };
+    // O período do desconto vive só na tabela (a RPC de listagem não o traz).
+    const { data: meses } = await this.supabase.from('cupom').select('id, meses_desconto');
+    const porId = new Map((meses ?? []).map((m) => [m.id, m.meses_desconto]));
+    const cupons = (data ?? []) as unknown as AdminCupom[];
+    return { ok: true, data: cupons.map((c) => ({ ...c, meses_desconto: porId.get(c.id) ?? 1 })) };
   }
 
   async salvarCupom(input: AdminCupomInput): Promise<ServiceResult<string>> {
@@ -1317,7 +1326,15 @@ export class AdminService {
       p_destinatarios: input.destinatarios,
     });
     if (error) return { ok: false, error: traduzErroCupom(error.message) };
-    return { ok: true, data: data as unknown as string };
+    const id = data as unknown as string;
+    if (input.meses_desconto != null) {
+      const { error: erroMeses } = await this.supabase.rpc('admin_definir_meses_cupom', {
+        p_id: id,
+        p_meses: input.meses_desconto,
+      });
+      if (erroMeses) return { ok: false, error: traduzErroCupom(erroMeses.message) };
+    }
+    return { ok: true, data: id };
   }
 
   async excluirCupom(id: string): Promise<ServiceResult<AdminCupomExclusao>> {

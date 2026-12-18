@@ -220,3 +220,40 @@ Deno.test("reconciliação Asaas: recupera a cobrança cujo aviso se perdeu e ig
   assertEquals(db.rows("pagamento_intencao")[0].status, "aprovada");
   assertEquals(db.rows("pagamento").length, 2);
 });
+
+// Cupom de 20% no Essencial mensal: 19,12 com desconto, 23,90 cheio.
+const dbCupom = (meses: number) =>
+  new FakeDb({
+    pagamento_intencao: [{ id: "int-1", user_id: "user-1", plano_id: "pl-m", asaas_checkout_id: "ck-1", status: "pendente", cupom_id: "cup-1" }],
+    cupom: [{ id: "cup-1", meses_desconto: meses }],
+    plano: [{ id: "pl-m", preco_centavos: 2390 }],
+  });
+const comDesconto = (id: string, dueDate: string, primeira = false) =>
+  payment({ id, value: 19.12, netValue: 18.25, dueDate, checkoutSession: primeira ? "ck-1" : null });
+
+Deno.test("asaas-webhook: cupom de 1 mês → paga a 1ª com desconto e a assinatura sobe para o preço cheio", async () => {
+  const db = dbCupom(1);
+  const g = gravador();
+  assertEquals((await run(db, { id: "e1", event: "PAYMENT_CONFIRMED", payment: comDesconto("pay_1", "2026-12-17", true) }, g.fetch)).status, 200);
+  assertEquals(g.chamadas, ["PUT /subscriptions/sub_1"]);
+  // 2ª cobrança já no preço cheio: não chama o Asaas de novo nem entra na comissão.
+  await run(db, { id: "e2", event: "PAYMENT_CONFIRMED", payment: payment({ id: "pay_2", checkoutSession: null, dueDate: "2027-01-17" }) }, g.fetch);
+  assertEquals(g.chamadas.length, 1);
+  assertEquals(db.rows("pagamento").map((p) => p.intencao_id ?? null), ["int-1", null]);
+});
+
+Deno.test("asaas-webhook: cupom de 3 meses → só sobe o preço depois da 3ª, e as 3 contam para a comissão", async () => {
+  const db = dbCupom(3);
+  const g = gravador();
+  await run(db, { id: "e1", event: "PAYMENT_CONFIRMED", payment: comDesconto("pay_1", "2026-12-17", true) }, g.fetch);
+  await run(db, { id: "e2", event: "PAYMENT_CONFIRMED", payment: comDesconto("pay_2", "2027-01-17") }, g.fetch);
+  assertEquals(g.chamadas, []);
+  await run(db, { id: "e3", event: "PAYMENT_CONFIRMED", payment: comDesconto("pay_3", "2027-02-17") }, g.fetch);
+  assertEquals(g.chamadas, ["PUT /subscriptions/sub_1"]);
+  assertEquals(db.rows("pagamento").map((p) => p.intencao_id), ["int-1", "int-1", "int-1"]);
+});
+
+Deno.test("asaas-webhook: Asaas fora do ar ao subir o preço → 500 para reenviar", async () => {
+  const res = await run(dbCupom(1), { id: "e1", event: "PAYMENT_CONFIRMED", payment: comDesconto("pay_1", "2026-12-17", true) }, gravador({ "/subscriptions/": 500 }).fetch);
+  assertEquals(res.status, 500);
+});

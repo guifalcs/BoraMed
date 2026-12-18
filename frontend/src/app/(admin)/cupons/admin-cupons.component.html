@@ -143,6 +143,21 @@
             />
           </label>
 
+          <label class="flex flex-col gap-1">
+            <span class="text-xs font-medium text-gray-600">Meses com desconto (assinatura no cartão)</span>
+            <input
+              type="number"
+              min="1"
+              max="12"
+              class="rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+              [ngModel]="form().mesesDesconto"
+              (ngModelChange)="atualizarForm('mesesDesconto', $event)"
+            />
+            <span class="text-xs text-gray-500">
+              Depois disso a assinatura cobra o preço cheio. A comissão conta só nesses meses. Não muda Pix nem semestral.
+            </span>
+          </label>
+
           <label class="flex items-center gap-2 pt-6">
             <input
               type="checkbox"

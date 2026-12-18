@@ -257,7 +257,11 @@ const JANELA_CARTAO_EM_ANALISE_MS = 15 * 60 * 1000;
 
           @if (plano()!.recorrente) {
             <p class="mt-4 text-sm leading-relaxed text-gray-600" data-testid="nota-mensal">
-              @if (cupomAplicado()) {
+              @if (cupomAplicado() && cartaoViaAsaas()) {
+                No cartão, o cupom vale {{ periodoCupom() }} e depois a assinatura segue por
+                {{ precoOriginalFormatado() }} por mês; cancele quando quiser. No Pix, você paga 1 mês com o
+                desconto, sem renovação.
+              } @else if (cupomAplicado()) {
                 O cupom vale no Pix, que libera 1 mês sem renovação. Para assinar no cartão, remova o cupom.
               } @else {
                 No cartão, a assinatura renova todo mês e você cancela quando quiser. No Pix, você paga 1 mês,
@@ -350,6 +354,8 @@ export class CheckoutComponent implements OnInit, OnDestroy {
   readonly cupomAplicado = signal<string | null>(null);
   readonly cupomErro = signal<string | null>(null);
   readonly validandoCupom = signal(false);
+  /** Cobranças com desconto na assinatura no cartão (cupom.meses_desconto). */
+  readonly mesesCupom = signal(1);
   private readonly descontoCentavos = signal(0);
   private readonly valorFinalCentavos = signal<number | null>(null);
 
@@ -383,7 +389,8 @@ export class CheckoutComponent implements OnInit, OnDestroy {
     // uma recusa): reaplica ANTES de montar o Brick, para o valor já sair
     // com desconto. Inválido para este plano → descarta em silêncio.
     await this.restaurarCupomComPrazo();
-    await this.montarBrick(plano);
+    this.montagem = this.montarBrick(plano);
+    await this.montagem;
 
     // "Pagar com Pix" vindo da tela de status (recusa do cartão): gera o Pix
     // direto, sem o aluno ter de achar a aba Pix dentro do Brick. O parâmetro
@@ -518,9 +525,15 @@ export class CheckoutComponent implements OnInit, OnDestroy {
     window.location.reload();
   }
 
-  /** Mensal sem cupom com o Asaas ligado: o cartão sai do Brick e vai para a página do Asaas. */
+  /** Mensal com o Asaas ligado: o cartão sai do Brick e vai para a página do Asaas (com ou sem cupom). */
   cartaoViaAsaas(): boolean {
-    return environment.assinaturaCartaoAsaas && !!this.plano()?.recorrente && !this.cupomAplicado();
+    return environment.assinaturaCartaoAsaas && !!this.plano()?.recorrente;
+  }
+
+  /** "no 1º mês" / "nos 3 primeiros meses": por quanto tempo o cupom vale na assinatura. */
+  periodoCupom(): string {
+    const n = this.mesesCupom();
+    return n === 1 ? 'no 1º mês' : `nos ${n} primeiros meses`;
   }
 
   async assinarNoAsaas(): Promise<void> {
@@ -528,7 +541,7 @@ export class CheckoutComponent implements OnInit, OnDestroy {
     if (!plano || this.abrindoAsaas()) return;
     this.recusa.set(null);
     this.abrindoAsaas.set(true);
-    const res = await this.checkout.criarCheckoutAsaas(plano.slug);
+    const res = await this.checkout.criarCheckoutAsaas(plano.slug, this.cupomAplicado() ?? undefined);
     if (res.ok) {
       window.location.href = res.link; // segue "Abrindo…" até a página trocar
       return;
@@ -552,8 +565,8 @@ export class CheckoutComponent implements OnInit, OnDestroy {
   descricaoPlano(): string {
     const p = this.plano();
     if (!p) return '';
-    // Com cupom o mensal só aceita Pix, que é 1 mês avulso (não assinatura).
-    if (p.recorrente && !this.cupomAplicado()) return 'Assinatura mensal — cancele quando quiser';
+    // Com cupom e sem o Asaas, o mensal só aceita Pix, que é 1 mês avulso (não assinatura).
+    if (p.recorrente && (!this.cupomAplicado() || this.cartaoViaAsaas())) return 'Assinatura mensal — cancele quando quiser';
     const periodo = p.frequency === 1 ? '1 mês' : `${p.frequency} meses`;
     return `Acesso por ${periodo}, sem renovação automática`;
   }
@@ -561,6 +574,9 @@ export class CheckoutComponent implements OnInit, OnDestroy {
   notaPreco(): string {
     const p = this.plano();
     if (!p) return '';
+    if (p.recorrente && this.cupomAplicado() && this.cartaoViaAsaas()) {
+      return `${this.periodoCupom()}, depois ${this.precoOriginalFormatado()} por mês`.replace(/^n/, 'N');
+    }
     if (p.recorrente) return this.cupomAplicado() ? '1 mês no Pix, sem renovação' : 'por mês';
     const max = this.maxParcelas(p);
     return max > 1 ? `em até ${max}x sem juros` : 'pagamento único';
@@ -623,6 +639,7 @@ export class CheckoutComponent implements OnInit, OnDestroy {
       return;
     }
     this.cupomAplicado.set(codigo);
+    this.carregarMesesCupom(codigo);
     this.descontoCentavos.set(res.desconto_centavos ?? 0);
     this.valorFinalCentavos.set(res.valor_final_centavos ?? p.preco_centavos);
     this.checkout.guardarCupom(codigo);
@@ -653,8 +670,16 @@ export class CheckoutComponent implements OnInit, OnDestroy {
     // agora deixaria resumo e Brick com valores diferentes.
     if (cancelado() || !res || !res.valido) return;
     this.cupomAplicado.set(codigo);
+    this.carregarMesesCupom(codigo);
     this.descontoCentavos.set(res.desconto_centavos ?? 0);
     this.valorFinalCentavos.set(res.valor_final_centavos ?? p.preco_centavos);
+  }
+
+  /** Só a assinatura no cartão (Asaas) usa o período; não segura a tela esperando. */
+  private carregarMesesCupom(codigo: string): void {
+    this.mesesCupom.set(1);
+    if (!this.cartaoViaAsaas()) return;
+    void this.checkout.mesesDescontoCupom(codigo).then((n) => this.mesesCupom.set(n));
   }
 
   /** A restauração do cupom nunca segura a montagem do Brick por mais de 4s (rede lenta). */
@@ -688,12 +713,18 @@ export class CheckoutComponent implements OnInit, OnDestroy {
     }
   }
 
-  private async remontarBrick(): Promise<void> {
-    const p = this.plano();
-    if (!p) return;
-    this.brick?.unmount();
-    this.brick = null;
-    await this.montarBrick(p);
+  /** Montagem em curso do Brick: remontar antes de ela terminar deixava dois formulários na tela. */
+  private montagem: Promise<void> = Promise.resolve();
+
+  private remontarBrick(): Promise<void> {
+    this.montagem = this.montagem.then(async () => {
+      const p = this.plano();
+      if (!p) return;
+      this.brick?.unmount();
+      this.brick = null;
+      await this.montarBrick(p);
+    });
+    return this.montagem;
   }
 
   private async montarBrick(plano: Plano): Promise<void> {

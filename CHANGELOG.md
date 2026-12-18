@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-17 | Funcionalidade | Cupom vale na assinatura mensal no cartão (Asaas)
+
+- Com o Asaas ligado, o aluno que aplica um cupom no plano mensal pode assinar no cartão: paga o valor com desconto pelo período do cupom e depois a assinatura segue no preço cheio. O checkout avisa isso antes do pagamento.
+- **Período do cupom configurável:** novo campo "Meses com desconto" em Gestão → Cupons (padrão 1 mês, até 12).
+- **Comissão:** conta só sobre as cobranças dentro do período do cupom. Pix e semestral não mudam.
+- **Correção:** aplicar o cupom logo que o checkout abria podia deixar dois formulários de Pix na tela.
+- Docs: `docs/asaas-assinatura.md`, `docs/business-rules.md`.
+
 ## 2026-12-17 | Melhoria | Selo de recurso bloqueado usa o nome do plano
 
 - O selo "PRO" não correspondia a nenhum plano. No menu, Materiais e Flashcards mostram "Avançado"; nos demais recursos pagos, "Assinante".
