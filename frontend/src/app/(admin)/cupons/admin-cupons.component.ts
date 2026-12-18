@@ -60,6 +60,7 @@ interface CupomForm {
   expiraEm: string;
   maxUsos: number | null;
   maxPorUsuario: number | null;
+  mesesDesconto: number;
   responsavelUserId: string | null;
   responsavelUserLabel: string;
   responsavelNome: string;
@@ -84,6 +85,7 @@ function formVazio(): CupomForm {
     expiraEm: '',
     maxUsos: null,
     maxPorUsuario: null,
+    mesesDesconto: 1,
     responsavelUserId: null,
     responsavelUserLabel: '',
     responsavelNome: '',
@@ -286,6 +288,7 @@ export class AdminCuponsComponent implements OnInit {
       expiraEm: c.expira_em ? c.expira_em.slice(0, 10) : '',
       maxUsos: c.max_usos,
       maxPorUsuario: c.max_por_usuario,
+      mesesDesconto: c.meses_desconto,
       responsavelUserId: c.responsavel_user_id,
       responsavelUserLabel: c.responsavel_user_id
         ? `${c.responsavel_user_nome ?? 'Sem nome'} · ${c.responsavel_user_email ?? ''}`
@@ -456,6 +459,7 @@ export class AdminCuponsComponent implements OnInit {
       expira_em: f.expiraEm ? `${f.expiraEm}T23:59:59` : null,
       max_usos: f.maxUsos || null,
       max_por_usuario: f.maxPorUsuario || null,
+      meses_desconto: Math.min(12, Math.max(1, Math.round(f.mesesDesconto || 1))),
       responsavel_user_id: f.responsavelUserId,
       responsavel_nome: f.responsavelNome.trim() || null,
       comissao_ativa: f.comissaoAtiva,

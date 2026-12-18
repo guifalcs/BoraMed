@@ -61,6 +61,30 @@ Idempotência: `mp_webhook_evento` com a chave `asaas:<id do evento>`.
 - **`processado_em`** do pagamento é a data da confirmação; o `PAYMENT_RECEIVED`
   (crédito, ~32 dias depois) não a altera.
 
+## Cupom de desconto
+
+- O aluno aplica o cupom no checkout e o botão "Assinar com cartão" continua
+  disponível. `asaas-criar-checkout` recebe `cupom_codigo`, valida por
+  `validar_cupom` (mesma fonte do Mercado Pago) e cria a página já com o valor
+  com desconto; a intenção guarda `cupom_id` e `desconto_centavos`.
+- **Período do cupom:** `cupom.meses_desconto` (1 a 12, padrão 1), campo "Meses
+  com desconto" em `/admin/cupons`. Vale só para a assinatura no cartão.
+- **Volta ao preço cheio:** quando a N-ésima cobrança é confirmada, o
+  `asaas-webhook` altera o valor da assinatura no Asaas para o preço do plano
+  (`PUT /subscriptions/{id}`). Se o Asaas falhar, responde 500 e o aviso é
+  reenviado. Enquanto chegar cobrança com valor menor que o do plano depois do
+  período, a correção é tentada de novo.
+- **Comissão:** as cobranças dentro do período ficam ligadas à intenção de
+  origem (`pagamento.intencao_id`), que é o que `comissao_vendas_calculadas`
+  lê. Renovação no preço cheio não gera comissão.
+- O checkout avisa o aluno antes de pagar: "No cartão, o cupom vale no 1º mês e
+  depois a assinatura segue por R$ X por mês". A página do Asaas repete na
+  descrição do item.
+- Valor com desconto abaixo de R$ 5,00 é recusado no cartão (mínimo do Asaas).
+- Não observado: a cobrança do 2º mês saindo com o valor novo. No ambiente de
+  testes o Asaas ainda não tinha gerado a cobrança seguinte horas depois da
+  primeira, então a troca de valor chega antes dela.
+
 ## Renovação recusada
 
 O Asaas tenta o cartão de novo por até 2 dias após o vencimento e depois

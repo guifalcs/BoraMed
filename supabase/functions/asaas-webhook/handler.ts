@@ -94,6 +94,66 @@ async function ok<T = any>(q: PromiseLike<{ data: T; error: unknown }>): Promise
   return data;
 }
 
+/**
+ * Cupom na assinatura: o desconto vale nas N primeiras cobranças
+ * (cupom.meses_desconto). As renovações com desconto ficam ligadas à intenção
+ * de origem (é o que a comissão lê) e, paga a N-ésima, a assinatura sobe para
+ * o preço cheio no Asaas. Se o Asaas falhar, lança: o aviso é reenviado.
+ */
+async function fimDoCupom(
+  deps: Deps,
+  assinaturaId: string,
+  subId: string,
+  payId: string,
+  valorPago: number | null,
+): Promise<void> {
+  const admin = deps.admin();
+  const cobrancas = await ok(
+    admin
+      .from("pagamento")
+      .select("intencao_id, status, asaas_payment_id")
+      .eq("assinatura_id", assinaturaId)
+      .in("status", ["approved", "refunded"])
+      .order("processado_em", { ascending: true }),
+  ) as Array<{ intencao_id: string | null; status: string; asaas_payment_id: string | null }>;
+  const origem = cobrancas.find((c) => c.intencao_id);
+  if (!origem) return;
+  const intencao = await ok(
+    admin
+      .from("pagamento_intencao")
+      .select("cupom_id, plano_id")
+      .eq("id", origem.intencao_id)
+      .maybeSingle(),
+  ) as { cupom_id: string | null; plano_id: string } | null;
+  if (!intencao?.cupom_id) return;
+  const cupom = await ok(
+    admin.from("cupom").select("meses_desconto").eq("id", intencao.cupom_id).maybeSingle(),
+  ) as { meses_desconto: number } | null;
+  const plano = await ok(
+    admin.from("plano").select("preco_centavos").eq("id", intencao.plano_id).maybeSingle(),
+  ) as { preco_centavos: number } | null;
+  if (!plano) return;
+  const meses = cupom?.meses_desconto ?? 1;
+  const pagos = cobrancas.length;
+
+  if (pagos <= meses && cobrancas.some((c) => c.asaas_payment_id === payId && !c.intencao_id)) {
+    await ok(
+      admin
+        .from("pagamento")
+        .update({ intencao_id: origem.intencao_id })
+        .eq("asaas_payment_id", payId),
+    );
+  }
+  // Só chama o Asaas enquanto a cobrança ainda vem com desconto (não a cada mês para sempre).
+  if (pagos >= meses && valorPago !== null && valorPago < plano.preco_centavos) {
+    const r = await asaas(deps, "PUT", `/subscriptions/${subId}`, {
+      value: plano.preco_centavos / 100,
+      updatePendingPayments: true,
+    });
+    if (!r?.ok) throw new Error("assinatura segue com o valor do cupom");
+  }
+}
+
 /** Trata um aviso do Asaas. Exportado para a reconciliação reaplicar um aviso perdido. */
 export async function processar(
   evento: string,
@@ -344,6 +404,7 @@ export async function processar(
       );
     }
     await gravarPagamento("approved", null);
+    if (subId && assin) await fimDoCupom(deps, assin.id, subId, payId, centavos(pay["value"]));
     return;
   }
 

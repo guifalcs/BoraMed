@@ -141,6 +141,12 @@ export class CheckoutService {
     return (row as ValidarCupomResult) ?? null;
   }
 
+  /** Em quantas cobranças da assinatura no cartão o cupom dá desconto (padrão 1). */
+  async mesesDescontoCupom(codigo: string): Promise<number> {
+    const { data } = await this.supabase.rpc('cupom_meses_desconto', { p_codigo: codigo });
+    return typeof data === 'number' && data > 0 ? data : 1;
+  }
+
   /** Cria a assinatura mensal com o card token gerado pelo Brick. */
   async processarAssinatura(
     planoSlug: string,
@@ -174,12 +180,13 @@ export class CheckoutService {
   /** Assinatura mensal no cartão: cria a página de pagamento do Asaas e devolve o link. */
   async criarCheckoutAsaas(
     planoSlug: string,
+    cupomCodigo?: string,
   ): Promise<{ ok: true; link: string } | { ok: false; error: string; status?: number }> {
     if (this.processando) return { ok: false, error: 'Pagamento em processamento. Aguarde…' };
     this.processando = true;
     try {
       const { data, error } = await this.supabase.functions.invoke('asaas-criar-checkout', {
-        body: { attempt_id: crypto.randomUUID(), plano_slug: planoSlug },
+        body: { attempt_id: crypto.randomUUID(), plano_slug: planoSlug, cupom_codigo: cupomCodigo },
         // Sem prazo, rede ruim deixava o botão preso em "Abrindo…" para sempre.
         timeout: 20000,
       });

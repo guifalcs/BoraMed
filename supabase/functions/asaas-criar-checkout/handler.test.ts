@@ -121,3 +121,22 @@ Deno.test("asaas-criar-checkout: abrir outra página cancela a anterior (uma pá
   assertEquals(urls[0], "https://asaas.test/v3/checkouts/ck-0/cancel");
   assertEquals(db.rows("pagamento_intencao").find((i) => i.id === "int-0")!.status, "cancelada");
 });
+
+Deno.test("asaas-criar-checkout: cupom cobra o valor com desconto e avisa o preço cheio depois", async () => {
+  const db = baseDb({ cupom: [{ id: "cup-1", meses_desconto: 3 }] });
+  let item: { value: number; description: string } | undefined;
+  const fetch = ((_u: string, init: RequestInit) => {
+    item = JSON.parse(String(init.body)).items[0];
+    return Promise.resolve(new Response(JSON.stringify({ id: "ck-1", link: "https://asaas.test/c/ck-1" })));
+  }) as unknown as typeof globalThis.fetch;
+  const deps = makeDeps({ db, fetch, env: ENV, caller: { id: "user-1", email: "a@b.com" } });
+  const admin = deps.admin();
+  // validar_cupom é a fonte do desconto; aqui devolve 20% de 23,90.
+  // deno-lint-ignore no-explicit-any
+  deps.admin = () => ({ ...admin, from: (t: string) => admin.from(t), rpc: () => Promise.resolve({ data: [{ valido: true, cupom_id: "cup-1", desconto_centavos: 478 }], error: null }) }) as any;
+  const res = await handleCriarCheckoutAsaas(request({ attempt_id: ATTEMPT, plano_slug: "essencial-mensal", cupom_codigo: "X20" }), deps);
+  assertEquals(res.status, 200);
+  const int = db.rows("pagamento_intencao")[0];
+  assertEquals([int.valor_centavos, int.desconto_centavos, int.cupom_id], [1912, 478, "cup-1"]);
+  assertEquals(item, { ...item!, value: 19.12, description: "3 primeiros meses com desconto, depois R$ 23,90 por mês" });
+});

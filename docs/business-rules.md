@@ -516,9 +516,14 @@ dela e mantém o contrato antigo (NULL para quem não paga).
     plano recorrente só com `payment_method_id = pix` (cartão e boleto dão 400).
     É a saída de quem não tem cartão ou teve o cartão recusado: a recusa da
     assinatura oferece "Pagar 1 mês com Pix" em 1 clique.
-  - **Cupom não vale na assinatura** (o preapproval cobra sempre o preço
-    cheio). Com cupom aplicado num plano mensal, o Brick mostra só o Pix. Logo,
-    comissão de cupom no mensal só existe em pagamento por Pix.
+  - **Cupom na assinatura do Mercado Pago não vale** (o preapproval cobra
+    sempre o preço cheio): com cupom aplicado, o Brick mostra só o Pix.
+  - **Cupom na assinatura do Asaas vale pelo período do cupom**
+    (`cupom.meses_desconto`, padrão 1, editável em `/admin/cupons`): as N
+    primeiras cobranças saem com desconto e depois a assinatura volta ao preço
+    cheio. A comissão do responsável conta só sobre essas N cobranças. Em
+    compra única (Pix do mensal, semestral) o cupom segue valendo sobre o valor
+    da compra. Detalhes em `docs/asaas-assinatura.md`.
   - A UI identifica a recorrência pelo `assinatura.mp_preapproval_id`, não
     pelo `plano.recorrente` (o mesmo plano pode ter sido pago por Pix).
   - Preapprovals anteriores a 17/12/2026 pertencem à conta antiga do Mercado
