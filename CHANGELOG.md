@@ -8,6 +8,9 @@
 - "Cancelamentos no mês" virou "Saídas no mês": inclui quem deixou o acesso acabar sem renovar (Pix, semestral), que antes nunca aparecia.
 - A legenda da receita do mês mostra os pagamentos do mês, e não mais o total histórico.
 - Docs: `docs/business-rules.md`.
+## 2026-12-18 | Melhoria | Início: cartão de saudação sem vão no celular e no iPad em pé
+
+- Até 1023px o cartão de saudação deixa a altura mínima de 16rem e fica com a altura do conteúdo (256 → 208px no celular): o botão "Novo simulado" vem logo abaixo do texto. No desktop, onde divide a linha com "Sua semana", nada muda.
 
 ## 2026-12-18 | Correção | MRR do admin conta só assinatura que renova sozinha
 
