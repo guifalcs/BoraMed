@@ -16,6 +16,21 @@ export class GreetingHeroComponent {
   faculdadeUnidade = input<string | null>(null);
   temTentativaAtiva = input(false);
   rotaCta = input<string[]>(['/dashboard/simulados']);
+  /** Questões respondidas e total do simulado em andamento (a ficha só aparece com os dois). */
+  respondidas = input<number | null>(null);
+  totalQuestoes = input<number | null>(null);
+
+  protected readonly progresso = computed(() => {
+    const respondidas = this.respondidas();
+    const total = this.totalQuestoes();
+    if (!this.temTentativaAtiva() || respondidas === null || !total) return null;
+    return {
+      respondidas,
+      total,
+      tracos: Math.min(total, 24),
+      pct: Math.min(100, Math.round((respondidas / total) * 100)),
+    };
+  });
 
   protected readonly saudacao = computed(() => {
     const hora = new Date().getHours();

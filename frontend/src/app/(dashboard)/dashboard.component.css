@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: 240px 1fr;
   min-height: 100svh;
-  background: #f4f5f7;
+  background: var(--color-bg);
 }
 
 /* ── Sidebar ─────────────────────────────────────────── */
@@ -15,7 +15,7 @@
   display: flex;
   flex-direction: column;
   padding: 1.5rem 0.875rem;
-  background: var(--color-surface);
+  background: var(--color-bg);
   border-right: 1px solid var(--color-border);
   overflow-y: auto;
 }
@@ -42,8 +42,8 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.6875rem 0.875rem;
-  border-radius: 0.5rem;
-  color: var(--color-text-muted);
+  border-radius: 0.75rem;
+  color: #3a4260;
   font-size: 0.9375rem;
   font-weight: 500;
   text-decoration: none;
@@ -81,22 +81,19 @@
   }
 }
 
-.nav-item--active {
-  background: rgba(37, 84, 220, 0.08);
-  color: #1d4ed8;
+/* Item atual: uma ficha branca pousada no menu, como na janela do app que a landing mostra. */
+.nav-item--active,
+.nav-item--active:hover {
+  background: var(--color-surface);
+  color: var(--color-text);
   font-weight: 600;
-  position: relative;
+  box-shadow:
+    0 0 0 1px var(--color-border),
+    0 1px 2px rgb(10 16 51 / 0.06);
 }
 
-.nav-item--active::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.375rem;
-  bottom: 0.375rem;
-  width: 3px;
-  border-radius: 0 3px 3px 0;
-  background: linear-gradient(180deg, #1e40af, #7c3aed);
+.nav-item--active app-ui-icon {
+  color: var(--color-action);
 }
 
 .sidebar-bottom {
@@ -211,6 +208,12 @@
 
 .desktop-menu-item--community {
   color: #16a34a;
+}
+
+/* Verde oficial do WhatsApp só no glifo; o texto segue o verde do item. */
+.community-icon {
+  flex-shrink: 0;
+  color: #25d366;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -611,24 +614,53 @@
   }
 }
 
-/* Selo "Novo" ao lado do item (gabarito publicado nas últimas 24h). Mesmo
-   formato do selo PRO, mas em azul: PRO = bloqueado; Novo = conteúdo novo. */
+/* "Novo" ao lado de Gabaritos (publicado nas últimas 24h): vidro do sistema
+   com um brilho que atravessa de tempos em tempos. Só transform anima. */
 .nav-novo {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.2rem;
+  position: relative;
+  overflow: hidden;
   margin-left: auto;
   flex-shrink: 0;
-  padding: 0.2rem 0.5rem;
+  padding: 0.2rem 0.55rem;
   border-radius: 999px;
-  background: var(--color-action);
+  background: rgb(255 255 255 / 0.16);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
   color: #fff;
-  font-size: 0.625rem;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  box-shadow: 0 2px 8px -2px rgba(37, 84, 220, 0.6);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.nav-novo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.6) 50%, transparent 70%);
+  transform: translateX(-130%);
+  animation: nav-novo-brilho 3.4s var(--ease-out) infinite;
+}
+
+@keyframes nav-novo-brilho {
+  0%,
+  60% {
+    transform: translateX(-130%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+/* No menu do perfil (celular) o fundo é claro: o vidro vira azul bem leve. */
+.mobile-menu-item .nav-novo {
+  background: color-mix(in srgb, var(--color-action) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-action) 22%, transparent);
+  color: var(--color-action);
+}
+
+/* Ícones próprios da navegação: o item ativo usa o mesmo desenho, com traço mais forte. */
+:host ::ng-deep .nav-item--active > app-ui-icon path,
+:host ::ng-deep .bottom-nav-item--active > app-ui-icon path {
+  stroke-width: 2.3;
 }
 
 .mobile-avatar-btn {
@@ -691,4 +723,52 @@
 /* O item bloqueado já é apagado (0.55): no toque ele apaga mais, não acende. */
 .bottom-nav-item--bloqueado:active {
   opacity: 0.4;
+}
+
+/* ── Menu no campo da logo (escolha de 17/12/2026) ──
+   Do azul ao roxo, com grão. Fica no fim e sob `.sidebar` para valer sobre as regras-base acima. */
+.sidebar {
+  border-right: 0;
+  background:
+    var(--grao),
+    radial-gradient(140% 60% at 100% 100%, #6427d9 0%, rgb(100 39 217 / 0) 70%),
+    linear-gradient(180deg, #1e40af 0%, #2b4be0 55%, #3a3fd6 100%);
+  background-blend-mode: overlay, normal, normal;
+  --sino-cor: rgb(255 255 255 / 0.85);
+  --sino-cor-ativa: #fff;
+  --sino-fundo-ativo: rgb(255 255 255 / 0.14);
+}
+.sidebar .sidebar-logo {
+  content: url('/landing-page/logo-branca.webp');
+}
+.sidebar .nav-item,
+.sidebar .sidebar-notif-label {
+  color: rgb(255 255 255 / 0.8);
+}
+/* Item atual em vidro (escolha de 17/12/2026): mesma receita do .bm-vidro, sem desfoque porque o fundo é o próprio campo. */
+.sidebar .nav-item--active,
+.sidebar .nav-item--active:hover {
+  background: var(--vidro-fundo);
+  color: #fff;
+  box-shadow: var(--vidro-borda), 0 10px 20px -14px rgb(10 16 51 / 0.6);
+}
+.sidebar .nav-item--active app-ui-icon {
+  color: #fff;
+}
+.sidebar .sidebar-bottom {
+  border-top-color: rgb(255 255 255 / 0.16);
+}
+.sidebar .user-card,
+.sidebar .user-name {
+  color: #fff;
+}
+.sidebar .user-role {
+  color: rgb(255 255 255 / 0.66);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sidebar .nav-item:not(.nav-item--active):hover,
+  .sidebar .user-card:hover {
+    background: rgb(255 255 255 / 0.1);
+    color: #fff;
+  }
 }

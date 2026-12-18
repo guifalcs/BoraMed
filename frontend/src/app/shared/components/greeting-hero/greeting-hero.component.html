@@ -1,37 +1,28 @@
-<div
-  class="greeting-hero-bg relative flex h-full flex-col justify-center overflow-hidden rounded-2xl px-6 py-8 shadow-lg md:px-8 md:py-10"
-  style="background: linear-gradient(145deg, #1E40AF 0%, #2451D8 25%, #6427D9 50%, #2451D8 75%, #1E40AF 100%);"
->
-  <!-- Radial highlights -->
-  <div class="pointer-events-none absolute inset-0" style="background: radial-gradient(circle at 82% 22%, rgba(255,255,255,0.18), transparent 26%), radial-gradient(circle at 20% 85%, rgba(13,148,136,0.22), transparent 28%);"></div>
-  <!-- Círculos decorativos -->
-  <div class="pointer-events-none absolute -right-8 -top-8 h-40 w-40 rounded-full bg-white opacity-5"></div>
-  <div class="pointer-events-none absolute -bottom-6 -left-6 h-28 w-28 rounded-full bg-white opacity-5"></div>
+<section class="hero">
+  <!-- Luzes do campo: dão ao vidro da ficha algo para desfocar (sem figura, decisão de 17/12/2026) -->
+  <div class="hero-luzes" aria-hidden="true"></div>
 
-  <div class="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-    <!-- Saudação -->
-    <div>
-      <p class="text-sm font-medium text-white/70">{{ saudacao() }},</p>
-      <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-white md:text-4xl">
-        {{ primeiroNome() }}
-      </h1>
-      @if (contexto()) {
-        <p class="mt-2 flex items-center gap-2 text-sm text-white/70">
-          <span class="inline-block h-1.5 w-1.5 rounded-full bg-white/60"></span>
-          {{ contexto() }}
-        </p>
-      }
-    </div>
-
-    <!-- CTA — vidro fosco, sem UiButtonComponent (precisa de variante branca) -->
-    <div class="shrink-0">
-      <a
-        [routerLink]="rotaCta()"
-        class="bm-press group inline-flex items-center gap-2 rounded-xl bg-white/20 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-sm hover:bg-white/30 hover:shadow-md"
-      >
-        {{ labelCta() }}
-        <span class="transition-transform group-hover:translate-x-0.5">→</span>
-      </a>
-    </div>
+  <div class="hero-texto">
+    <p class="hero-saudacao">{{ saudacao() }},</p>
+    <h1 class="hero-nome">{{ primeiroNome() }}</h1>
+    @if (contexto()) {
+      <p class="hero-contexto">{{ contexto() }}</p>
+    }
   </div>
-</div>
+
+  @if (progresso(); as p) {
+    <!-- O simulado em andamento vira o próprio convite: uma ficha só, sem faixa repetida acima -->
+    <a [routerLink]="rotaCta()" class="hero-ficha bm-vidro bm-press" data-testid="hero-continuar">
+      <span class="hero-ficha-info">
+        <span class="hero-ficha-rotulo">Seu simulado</span>
+        <span class="hero-ficha-num"><b>{{ p.respondidas }}</b> de {{ p.total }} questões</span>
+        <span class="hero-tracos" aria-hidden="true" [style.--n]="p.tracos" [style.--feito]="p.pct + '%'"></span>
+      </span>
+      <span class="hero-botao">Continuar <span aria-hidden="true">→</span></span>
+    </a>
+  } @else {
+    <a [routerLink]="rotaCta()" class="hero-botao hero-botao--solto bm-vidro bm-press">
+      {{ labelCta() }} <span aria-hidden="true">→</span>
+    </a>
+  }
+</section>

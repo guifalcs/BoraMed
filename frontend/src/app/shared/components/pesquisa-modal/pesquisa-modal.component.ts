@@ -6,7 +6,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { X } from 'lucide-angular';
+import { X } from '../../icons/bm-icons';
 import { AuthService } from '../../../core/services/auth.service';
 import { PesquisaService } from '../../../core/services/pesquisa.service';
 import { UiIconComponent } from '../ui/icon/ui-icon.component';

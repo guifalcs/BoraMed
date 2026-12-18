@@ -9,14 +9,8 @@ import {
 } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import {
-  CircleCheck,
-  Clock,
-  ExternalLink,
-  QrCode,
-  TriangleAlert,
-  type LucideIconData,
-} from 'lucide-angular';
+import { QrCode, type LucideIconData } from 'lucide-angular';
+import { CircleCheck, Clock, ExternalLink, TriangleAlert } from '../../shared/icons/bm-icons';
 import { CheckoutService } from '../../core/services/checkout.service';
 import { SubscriptionService } from '../../core/services/subscription.service';
 import { UiIconComponent } from '../../shared/components/ui/icon/ui-icon.component';

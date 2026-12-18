@@ -11,7 +11,8 @@ import {
   PLATFORM_ID,
 } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { Check, Copy, QrCode, type LucideIconData } from 'lucide-angular';
+import { QrCode, type LucideIconData } from 'lucide-angular';
+import { Check, Copy } from '../../shared/icons/bm-icons';
 import { UiIconComponent } from '../../shared/components/ui/icon/ui-icon.component';
 import type { PixInfo } from '../../core/models/checkout.types';
 

@@ -47,7 +47,6 @@
 
 /* Período sem regulamento: ilustração, sem card */
 .mn-espera { display: grid; justify-items: center; max-width: 30rem; margin: 1.5rem auto 0; text-align: center; }
-.mn-espera-img { width: min(17rem, 70vw); height: auto; margin-bottom: 0.75rem; }
 @media (min-width: 768px) { .mn-espera { margin-top: 4rem; } }
 .mn-espera h1 { margin: 0; font-size: 1.5rem; font-weight: 800; line-height: 1.2; color: var(--color-text); }
 .mn-espera p { margin: 0.5rem 0 0; font-size: 0.95rem; line-height: 1.55; color: var(--color-text-muted); }
@@ -141,3 +140,44 @@
 @keyframes brilho { to { background-position: -200% 0; } }
 
 @media (prefers-reduced-motion: reduce) { .skel { animation: none; } .mn-tab:active, .mn-btn:active, .mn-foco:active { transform: none; } }
+
+/* ── Redesign 2027.1: mesma linguagem do Início (cartão sem borda, cantos largos) ──
+   Fica no fim do arquivo de propósito: vence as regras de base acima sem reescrevê-las. */
+.mn-vazio {
+  border: 0;
+  border-radius: 1.5rem;
+  box-shadow:
+    0 0 0 1px rgb(10 16 51 / 0.05),
+    0 18px 32px -24px rgb(10 16 51 / 0.28);
+}
+.mn-periodo {
+  border: 0;
+  border-radius: 999px;
+  box-shadow: 0 0 0 1px rgb(10 16 51 / 0.08);
+}
+
+/* Padrão de números 2027.1: eixos em cartões com anel (no lugar das abas de texto). */
+.mn-periodo { border: 0; border-radius: 999px; padding: 0.5rem 0.9rem; box-shadow: 0 0 0 1px rgb(10 16 51 / 0.05), 0 10px 20px -16px rgb(10 16 51 / 0.3); color: var(--color-text); }
+.mn-foco { border: 0; border-radius: 1.125rem; padding: 0.85rem 1.1rem; background: linear-gradient(90deg, #fff4e0, #fff9ee); }
+.mn-foco[data-situacao='risco'] { background: linear-gradient(90deg, #fee9e9, #fff5f5); }
+.mn-foco-ir { flex: none !important; opacity: 1; font-weight: 700; white-space: nowrap; }
+.mn-tabs { gap: 0.75rem; margin: 0 -0.25rem 1.25rem; padding: 0.25rem 0.25rem 0.75rem; border-bottom: 0; }
+.mn-tab {
+  flex: 1 0 9.5rem;
+  gap: 0.75rem;
+  min-height: 0;
+  padding: 0.75rem 0.9rem;
+  border: 2px solid transparent;
+  border-radius: 1.25rem;
+  background: var(--color-surface);
+  box-shadow: 0 0 0 1px rgb(10 16 51 / 0.05), 0 14px 26px -22px rgb(10 16 51 / 0.3);
+  color: var(--color-text);
+  text-align: left;
+}
+.mn-tab.is-on { border-color: var(--color-action); color: var(--color-text); box-shadow: 0 16px 30px -20px rgb(47 107 255 / 0.7); }
+.mn-tab-texto { display: grid; min-width: 0; }
+.mn-tab-texto strong { font-family: var(--font-display, inherit); font-size: 1rem; font-weight: 700; line-height: 1.3; }
+.mn-tab-texto small { font-size: 0.75rem; font-weight: 500; color: var(--color-text-muted); white-space: nowrap; }
+.mn-eixo-contexto h2 { font-family: var(--font-display, inherit); font-size: 1.25rem; }
+@media (hover: hover) and (pointer: fine) { .mn-tab:hover { background: var(--color-surface); color: var(--color-text); border-color: rgb(47 107 255 / 0.35); } }
+.mn-tab:focus-visible { outline-offset: 2px; border-radius: 1.25rem; }

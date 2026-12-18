@@ -5,7 +5,7 @@ import {
   computed,
   inject,
 } from '@angular/core';
-import { X } from 'lucide-angular';
+import { X } from '../../icons/bm-icons';
 import { AvisoService } from '../../../core/services/aviso.service';
 import { UiIconComponent } from '../ui/icon/ui-icon.component';
 import { PuxadorSheetDirective } from '../../directives/puxador-sheet.directive';

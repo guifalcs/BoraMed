@@ -1,20 +1,12 @@
-<div class="relative flex h-full min-h-[120px] flex-col justify-between overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 pb-4 pt-4 shadow-sm transition-shadow hover:shadow-md">
-  <!-- Acento colorido no topo -->
-  <div class="animate-shimmer-bar absolute inset-x-0 top-0 h-[3px]" [class]="acentoClass()"></div>
-
-  <div class="mt-2 flex items-center justify-between gap-2">
-    <span class="text-xs font-medium leading-tight text-[var(--color-text-muted)]">{{ label() }}</span>
-    <div
-      class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
-      [class]="iconeBgClass()"
-    >
-      <app-ui-icon [icon]="icone()" [size]="16" />
-    </div>
+<div class="bm-cartao flex h-full min-h-[120px] flex-col justify-between p-5">
+  <div class="flex items-center justify-between gap-2">
+    <span class="text-[0.8125rem] font-semibold leading-tight text-[var(--color-text-muted)]">{{ label() }}</span>
+    <app-ui-icon [icon]="icone()" [size]="18" class="shrink-0" [class]="iconeClass()" />
   </div>
 
   <div>
     <p
-      class="font-extrabold tracking-tight"
+      class="mt-4 font-display font-bold"
       [class]="valorClass() + ' ' + valorTamanhoClass()"
     >
       {{ valor() }}
@@ -33,7 +25,7 @@
         </svg>
       }
       <p
-        class="hidden truncate text-xs text-[var(--color-text-muted)] sm:block"
+        class="hidden truncate text-xs text-[var(--color-text-muted)] first-letter:uppercase sm:block"
         [class.invisible]="!sublabel()"
         [title]="sublabel() ?? ''"
       >{{ sublabel() ?? '-' }}</p>

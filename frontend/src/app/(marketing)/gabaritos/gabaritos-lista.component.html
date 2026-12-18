@@ -87,10 +87,10 @@
           @for (g of grupo.itens; track g.id) {
             <a class="gb-card" [routerLink]="[base, g.slug]">
               <div class="gb-card__top">
-                <span class="gb-tipo">{{ g.tipo_prova }}</span>
+                @if (arteTipo(g.tipo_prova); as arte) { <img class="gb-tipo gb-tipo--arte" [src]="arte" alt="" width="48" height="48" /> } @else { <span class="gb-tipo">{{ g.tipo_prova }}</span> }
                 <div class="gb-card__badges">
                   @if (ehNovo(g)) {
-                    <span class="gb-pill gb-pill--novo"><app-ui-icon [icon]="iconNovo" [size]="12" />Novo</span>
+                    <span class="gb-pill gb-pill--novo">Novo</span>
                   }
                   @if (g.conferido_oficial) {
                     <span class="gb-pill gb-pill--ok"><app-ui-icon [icon]="iconCheck" [size]="12" />Bate com o oficial</span>

@@ -10,7 +10,7 @@ import {
   viewChild,
   computed,
 } from '@angular/core';
-import { FileText, Loader } from 'lucide-angular';
+import { FileText, Loader } from '../../icons/bm-icons';
 import { SupabaseService } from '../../../core/services/supabase.service';
 import { UiIconComponent } from '../ui/icon/ui-icon.component';
 

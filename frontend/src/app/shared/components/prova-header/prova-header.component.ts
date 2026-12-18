@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { ArrowLeft, Flag, Maximize2, Minimize2, Pause, Play } from 'lucide-angular';
+import { ArrowLeft, Flag, Maximize2, Minimize2, Pause, Play } from '../../icons/bm-icons';
 import type { ModoProva } from '../../../core/models/tentativa';
 import { TimerComponent } from '../timer/timer.component';
 import { UiIconComponent } from '../ui/icon/ui-icon.component';

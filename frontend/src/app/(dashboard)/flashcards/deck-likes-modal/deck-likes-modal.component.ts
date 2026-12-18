@@ -12,7 +12,7 @@ import {
   type AfterViewInit,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { X } from 'lucide-angular';
+import { X } from '../../../shared/icons/bm-icons';
 import { FlashcardService } from '../../../core/services/flashcard.service';
 import type { DeckLikeUsuario } from '../../../core/models/flashcard';
 import { UiIconComponent } from '../../../shared/components/ui/icon/ui-icon.component';

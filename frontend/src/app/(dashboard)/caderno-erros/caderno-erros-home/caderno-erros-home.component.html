@@ -1,141 +1,169 @@
 <div class="caderno-page">
-  <app-page-header
-    titulo="Caderno de Erros"
-    subtitulo="Revise as questões que você errou e acompanhe o quanto já domina."
-    [breadcrumbs]="breadcrumbs"
-  />
+  <header class="ce-head">
+    <h1>Caderno de Erros</h1>
+    <p>Revise as questões que você errou e acompanhe o quanto já domina.</p>
+  </header>
 
-  <section class="resumo-grid" aria-label="Resumo do caderno" [attr.aria-busy]="isLoadingResumo()">
-    @if (isLoadingResumo()) {
-      @for (_ of [1, 2, 3, 4]; track $index) {
+  <section class="ce-topo" [class.ce-topo--so]="!topTemas().length" aria-label="Resumo do caderno">
+    <div class="ce-cartao ce-rev" [attr.aria-busy]="isLoadingResumo()">
+      @if (isLoadingResumo()) {
         <div class="resumo-skeleton animate-pulse" aria-hidden="true"></div>
-      }
-      <span class="sr-only" role="status">Carregando indicadores…</span>
-    } @else if (resumoError()) {
-      <div
-        class="col-span-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)]"
-      >
+        <span class="sr-only" role="status">Carregando indicadores…</span>
+      } @else if (resumoError()) {
         <app-empty-state
+          class="flex-1"
           titulo="Não foi possível carregar seus indicadores"
           [descricao]="resumoError()"
           labelBotao="Tentar novamente"
           (acao)="onTentarNovamente()"
         />
-      </div>
-    } @else {
-      @for (kpi of kpis(); track kpi.label) {
-        <app-kpi-card
-          [label]="kpi.label"
-          [valor]="kpi.valor"
-          [sublabel]="kpi.sublabel"
-          [icone]="kpi.icone"
-          [variante]="kpi.variante"
-          [title]="kpi.valor"
-        />
+      } @else if (resumo(); as r) {
+        <p class="ce-num" [class.ce-num--ok]="r.totalPendentes === 0">{{ formatNumero(r.totalPendentes) }}</p>
+        <div class="ce-rev-texto">
+          <h2>{{ r.totalPendentes === 1 ? 'Questão esperando revisão' : 'Questões esperando revisão' }}</h2>
+          <p>Uma questão por vez, com a explicação logo depois da resposta.</p>
+          <div class="ce-selos">
+            @if (r.dominadasUltimos7Dias > 0) {
+              <span class="ce-selo ce-selo--ok">↑ {{ formatNumero(r.dominadasUltimos7Dias) }} {{ r.dominadasUltimos7Dias === 1 ? 'dominada' : 'dominadas' }} nesta semana</span>
+            }
+            @if (ondeMaisErra(); as onde) {
+              <span class="ce-selo">Mais erros em {{ onde }}</span>
+            }
+          </div>
+        </div>
+        <div class="ce-acoes">
+          @if (podeRevisar()) {
+            <a
+              class="ce-btn ce-btn--primario bm-press"
+              [routerLink]="['/dashboard/caderno-de-erros/refazer', idsPendentes()[0]]"
+              [state]="{ filaIds: idsPendentes() }"
+            >Começar revisão →</a>
+          } @else {
+            <button type="button" class="ce-btn ce-btn--primario" disabled>Começar revisão →</button>
+          }
+          <button
+            type="button"
+            class="ce-btn bm-press"
+            [attr.aria-expanded]="simuladoAberto()"
+            aria-controls="configurar-simulado"
+            [disabled]="!podeRevisar()"
+            (click)="simuladoAberto.set(!simuladoAberto())"
+          >Treinar em simulado</button>
+        </div>
       }
+    </div>
+    @if (topTemas().length) {
+      <div class="ce-cartao ce-onde">
+        <h2>Onde você mais erra <small>Por tema</small></h2>
+        <ul>
+          @for (t of topTemas(); track t.chave) {
+            <li>
+              <p><span>{{ t.tema }}</span><strong>{{ t.qtd }}</strong></p>
+              <i aria-hidden="true"><b [style.width.%]="t.pct"></b></i>
+            </li>
+          }
+        </ul>
+      </div>
     }
   </section>
 
-  @if (!mostrarDominadas()) {
-    <section class="revisao-convite" aria-labelledby="revisao-titulo">
-      <div class="revisao-convite__icone" aria-hidden="true">
-        <app-ui-icon [icon]="bookIcon" [size]="23" />
-      </div>
-      <div class="revisao-convite__texto">
-        <h2 id="revisao-titulo">Seu próximo acerto começa aqui</h2>
-        <p>Uma questão por vez, com feedback após responder.</p>
-      </div>
-      @if (podeRevisar()) {
-        <a
+  <div id="configurar-simulado" [hidden]="!simuladoAberto()">
+    @if (simuladoAberto()) {
+      <section class="ce-cartao ce-simulado" aria-label="Simulado com seus erros">
+        <h2>Treinar em simulado</h2>
+<div class="simulado-config">
+        <div>
+          <fieldset>
+            <legend>Quantidade de questões</legend>
+            <div class="quantidade-switch">
+              @for (qtd of opcoesQtd; track qtd) {
+                <button
+                  type="button"
+                  class="bm-press"
+                  [class.is-selected]="quantidadeSimulado() === qtd"
+                  [attr.aria-pressed]="quantidadeSimulado() === qtd"
+                  (click)="setQuantidadeSimulado(qtd)"
+                >
+                  {{ qtd }}
+                </button>
+              }
+            </div>
+          </fieldset>
+          <p class="simulado-ajuda" id="simulado-ajuda">
+            {{
+              restricaoSimulado() ??
+                'Usa os temas e o tipo selecionados acima. Se houver menos questões, usa as disponíveis.'
+            }}
+          </p>
+        </div>
+        <button
+          type="button"
           class="caderno-btn caderno-btn--primary bm-press"
-          [routerLink]="['/dashboard/caderno-de-erros/refazer', idsPendentes()[0]]"
-          [state]="{ filaIds: idsPendentes() }"
+          aria-describedby="simulado-ajuda"
+          [disabled]="gerando() || !podeRevisar() || !!restricaoSimulado()"
+          (click)="onGerarSimulado()"
         >
-          Começar revisão <app-ui-icon [icon]="proximaIcon" [size]="17" aria-hidden="true" />
-        </a>
-      } @else {
-        <button type="button" class="caderno-btn caderno-btn--primary" disabled>
-          Começar revisão <app-ui-icon [icon]="proximaIcon" [size]="17" aria-hidden="true" />
+          <app-ui-icon
+            [icon]="gerando() ? loaderIcon : shuffleIcon"
+            [size]="16"
+            [class.animate-spin]="gerando()"
+            aria-hidden="true"
+          />
+          {{ gerando() ? 'Gerando…' : 'Gerar simulado' }}
         </button>
-      }
-    </section>
-  }
-
-  <section class="questoes-section" aria-labelledby="questoes-titulo">
-    <div class="questoes-heading">
-      <div class="flex flex-wrap items-center gap-2.5">
-        <h2 id="questoes-titulo">Suas questões</h2>
-        @if (!isLoadingItens() && !itensError()) {
-          <span class="contagem" role="status"
-            >{{ formatNumero(totalCount()) }}
-            {{ totalCount() === 1 ? 'questão' : 'questões' }}</span
-          >
+        @if (erroGerar()) {
+          <p class="simulado-erro" role="alert">{{ erroGerar() }}</p>
         }
       </div>
-      <div class="status-switch" role="group" aria-label="Status das questões">
-        <button
-          type="button"
-          class="bm-press"
-          [class.is-selected]="!mostrarDominadas()"
-          [attr.aria-pressed]="!mostrarDominadas()"
-          (click)="selecionarStatus(false)"
-        >
-          <app-ui-icon [icon]="bookIcon" [size]="15" aria-hidden="true" /> Pendentes
-        </button>
-        <button
-          type="button"
-          class="bm-press"
-          [class.is-selected]="mostrarDominadas()"
-          [attr.aria-pressed]="mostrarDominadas()"
-          (click)="selecionarStatus(true)"
-        >
-          <app-ui-icon [icon]="checkCircleIcon" [size]="15" aria-hidden="true" /> Dominadas
-        </button>
-      </div>
-    </div>
+      </section>
+    }
+  </div>
 
-    <div class="filtros-panel">
-      <div class="filtros-grid">
-        <div class="busca-field">
-          <label for="busca-caderno-erros">Buscar questão</label>
-          <div class="busca-input">
-            <app-ui-icon [icon]="searchIcon" [size]="18" aria-hidden="true" />
-            <input
-              id="busca-caderno-erros"
-              type="search"
-              placeholder="Digite parte do enunciado…"
-              [value]="buscaInput()"
-              (input)="onBuscaInput($event)"
-            />
-          </div>
-        </div>
-        <app-ui-multiselect
-          label="Tipo"
-          name="tipo-questao"
-          placeholder="Todos"
-          [options]="tipoOpcoes()"
-          [values]="tipoSelecionadoValues()"
-          (valuesChange)="onTipoQuestaoChange($event)"
-        />
-        <app-ui-multiselect
-          label="Temas"
-          name="temas"
-          placeholder="Todos"
-          [options]="temaOpcoes()"
-          [values]="temasSelecionadosValues()"
-          (valuesChange)="onTemasChange($event)"
+  <section class="questoes-section" aria-labelledby="questoes-titulo">
+    <div class="ce-filtros">
+      <h2 id="questoes-titulo">Suas questões</h2>
+      <div class="status-switch" role="group" aria-label="Status das questões">
+        <button type="button" class="bm-press" [class.is-selected]="!mostrarDominadas()" [attr.aria-pressed]="!mostrarDominadas()" (click)="selecionarStatus(false)">
+          Pendentes@if (resumo(); as r) { · {{ formatNumero(r.totalPendentes) }} }
+        </button>
+        <button type="button" class="bm-press" [class.is-selected]="mostrarDominadas()" [attr.aria-pressed]="mostrarDominadas()" (click)="selecionarStatus(true)">
+          Dominadas
+        </button>
+      </div>
+      <app-ui-multiselect
+        class="ce-filtro"
+        label="Tipo"
+        name="tipo-questao"
+        placeholder="Todos os tipos"
+        [options]="tipoOpcoes()"
+        [values]="tipoSelecionadoValues()"
+        (valuesChange)="onTipoQuestaoChange($event)"
+      />
+      <app-ui-multiselect
+        class="ce-filtro"
+        label="Temas"
+        name="temas"
+        placeholder="Todos os temas"
+        [options]="temaOpcoes()"
+        [values]="temasSelecionadosValues()"
+        (valuesChange)="onTemasChange($event)"
+      />
+      @if (temFiltroAtivo()) {
+        <button type="button" class="caderno-text-btn bm-press" (click)="limparFiltros()">Limpar filtros</button>
+      }
+      <div class="busca-input">
+        <app-ui-icon [icon]="searchIcon" [size]="16" aria-hidden="true" />
+        <input
+          id="busca-caderno-erros"
+          type="search"
+          aria-label="Buscar questão pelo enunciado"
+          placeholder="Buscar no enunciado…"
+          [value]="buscaInput()"
+          (input)="onBuscaInput($event)"
         />
       </div>
-      @if (temFiltroAtivo()) {
-        <div class="filtros-resumo">
-          <span
-            ><app-ui-icon [icon]="filtrosIcon" [size]="14" aria-hidden="true" /> Filtros aplicados à
-            lista</span
-          >
-          <button type="button" class="caderno-text-btn bm-press" (click)="limparFiltros()">
-            Limpar filtros
-          </button>
-        </div>
+      @if (!isLoadingItens() && !itensError() && (mostrarDominadas() || temFiltroAtivo())) {
+        <span class="sr-only" role="status">{{ formatNumero(totalCount()) }} {{ totalCount() === 1 ? 'questão' : 'questões' }}</span>
       }
     </div>
 
@@ -206,18 +234,14 @@
                 [attr.aria-controls]="'tema-conteudo-' + i"
                 (click)="toggleGrupo(grupo.chave)"
               >
-                <span class="tema-icon" aria-hidden="true"
-                  ><app-ui-icon [icon]="bookIcon" [size]="17"
-                /></span>
-                <span class="tema-nome">{{ grupo.tema }}</span>
-                <span class="tema-count"
+                <span class="tema-count" [class.tema-count--alto]="grupo.itens.length === maiorGrupo()"
                   >{{ formatNumero(grupo.itens.length)
                   }}<span class="sr-only">
-                    {{
-                      grupo.itens.length === 1 ? 'questão nesta página' : 'questões nesta página'
-                    }}</span
+                    {{ grupo.itens.length === 1 ? 'questão nesta página' : 'questões nesta página' }}</span
                   ></span
                 >
+                <span class="tema-nome">{{ grupo.tema }}</span>
+                <span class="tema-barra" aria-hidden="true"><b [class.alto]="grupo.itens.length === maiorGrupo()" [style.width.%]="(grupo.itens.length / maiorGrupo()) * 100"></b></span>
                 <app-ui-icon
                   [icon]="chevronDownIcon"
                   [size]="17"
@@ -239,7 +263,7 @@
             </div>
           }
         } @else {
-          <div class="tema-card">
+          <div class="tema-card tema-card--plano">
             @for (item of itens(); track item.questaoId) {
               <ng-container
                 [ngTemplateOutlet]="linhaQuestao"
@@ -277,25 +301,9 @@
               >
                 <app-ui-icon [icon]="refazerIcon" [size]="15" aria-hidden="true" /> Refazer
               </a>
-              @if (item.provaId && item.tentativaId) {
-                <a
-                  [routerLink]="[
-                    '/dashboard/simulados',
-                    item.provaId,
-                    'tentativa',
-                    item.tentativaId,
-                    'revisao',
-                  ]"
-                  [queryParams]="{ filtro: 'erros' }"
-                  class="questao-icon-btn bm-press"
-                  title="Ver revisão completa"
-                  aria-label="Ver revisão completa"
-                  ><app-ui-icon [icon]="revisaoIcon" [size]="17" aria-hidden="true"
-                /></a>
-              }
               <button
                 type="button"
-                class="questao-icon-btn bm-press"
+                class="questao-dominei bm-press"
                 [disabled]="atualizandoIds().has(item.questaoId)"
                 [title]="
                   item.status === 'pendente' ? 'Marcar como dominada' : 'Reabrir como pendente'
@@ -313,11 +321,26 @@
                         ? domineiIcon
                         : reabrirIcon
                   "
-                  [size]="17"
+                  [size]="15"
                   [class.animate-spin]="atualizandoIds().has(item.questaoId)"
                   aria-hidden="true"
                 />
+                {{ item.status === 'pendente' ? 'Dominei' : 'Reabrir' }}
               </button>
+              @if (item.provaId && item.tentativaId) {
+                <a
+                  [routerLink]="[
+                    '/dashboard/simulados',
+                    item.provaId,
+                    'tentativa',
+                    item.tentativaId,
+                    'revisao',
+                  ]"
+                  [queryParams]="{ filtro: 'erros' }"
+                  class="questao-ver bm-press"
+                  >Ver no simulado</a
+                >
+              }
             </div>
           </article>
         </ng-template>
@@ -354,80 +377,4 @@
     </div>
   </section>
 
-  @if (!mostrarDominadas()) {
-    <section class="simulado-panel" aria-label="Simulado com seus erros">
-      <button
-        type="button"
-        class="simulado-trigger"
-        [attr.aria-expanded]="simuladoAberto()"
-        aria-controls="configurar-simulado"
-        (click)="simuladoAberto.set(!simuladoAberto())"
-      >
-        <span class="simulado-trigger__icone" aria-hidden="true"
-          ><app-ui-icon [icon]="shuffleIcon" [size]="19"
-        /></span>
-        <span class="min-w-0 flex-1"
-          ><strong>Prefere treinar em simulado?</strong
-          ><span class="simulado-trigger__descricao"
-            >Monte um treino com suas questões pendentes.</span
-          ></span
-        >
-        <app-ui-icon
-          [icon]="chevronDownIcon"
-          [size]="18"
-          class="tema-chevron"
-          [class.tema-chevron--aberto]="simuladoAberto()"
-          aria-hidden="true"
-        />
-      </button>
-      <div id="configurar-simulado" [hidden]="!simuladoAberto()">
-        @if (simuladoAberto()) {
-          <div class="simulado-config">
-            <div>
-              <fieldset>
-                <legend>Quantidade de questões</legend>
-                <div class="quantidade-switch">
-                  @for (qtd of opcoesQtd; track qtd) {
-                    <button
-                      type="button"
-                      class="bm-press"
-                      [class.is-selected]="quantidadeSimulado() === qtd"
-                      [attr.aria-pressed]="quantidadeSimulado() === qtd"
-                      (click)="setQuantidadeSimulado(qtd)"
-                    >
-                      {{ qtd }}
-                    </button>
-                  }
-                </div>
-              </fieldset>
-              <p class="simulado-ajuda" id="simulado-ajuda">
-                {{
-                  restricaoSimulado() ??
-                    'Usa os temas e o tipo selecionados acima. Se houver menos questões, usa as disponíveis.'
-                }}
-              </p>
-            </div>
-            <button
-              type="button"
-              class="caderno-btn caderno-btn--primary bm-press"
-              aria-describedby="simulado-ajuda"
-              [disabled]="gerando() || !podeRevisar() || !!restricaoSimulado()"
-              (click)="onGerarSimulado()"
-            >
-              <app-ui-icon
-                [icon]="gerando() ? loaderIcon : shuffleIcon"
-                [size]="16"
-                [class.animate-spin]="gerando()"
-                aria-hidden="true"
-              />
-              {{ gerando() ? 'Gerando…' : 'Gerar simulado' }}
-            </button>
-            @if (erroGerar()) {
-              <p class="simulado-erro" role="alert">{{ erroGerar() }}</p>
-            }
-          </div>
-        }
-      </div>
-    </section>
-  }
 </div>

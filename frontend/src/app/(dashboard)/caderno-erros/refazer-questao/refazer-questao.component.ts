@@ -10,22 +10,18 @@ import {
 import { isPlatformBrowser } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ArrowRight, Undo2, CheckCircle2, BookOpen, LoaderCircle } from 'lucide-angular';
+import { ArrowRight, BmSimulados as BookOpen, CheckCircle2, LoaderCircle, Undo2 } from '../../../shared/icons/bm-icons';
 import type { QuestaoComAlternativas } from '../../../core/models/questao';
 import type { ModoProva } from '../../../core/models/tentativa';
 import { CadernoErrosService } from '../../../core/services/caderno-erros.service';
 import { QuestaoCardComponent } from '../../../shared/components/questao-card/questao-card.component';
 import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
-import {
-  PageHeaderComponent,
-  type Breadcrumb,
-} from '../../../shared/components/page-header/page-header.component';
 import { UiIconComponent } from '../../../shared/components/ui/icon/ui-icon.component';
 
 @Component({
   selector: 'app-refazer-questao',
   standalone: true,
-  imports: [QuestaoCardComponent, EmptyStateComponent, PageHeaderComponent, UiIconComponent],
+  imports: [QuestaoCardComponent, EmptyStateComponent, UiIconComponent],
   templateUrl: './refazer-questao.component.html',
   styleUrl: './refazer-questao.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -39,11 +35,6 @@ export class RefazerQuestaoComponent {
   /** Fila de questões pendentes vinda do Caderno de Erros (navegação [state]); vazia quando acessado direto. */
   private readonly filaIds = signal<string[]>([]);
 
-  protected readonly breadcrumbs: Breadcrumb[] = [
-    { label: 'Início', route: '/dashboard' },
-    { label: 'Caderno de Erros', route: '/dashboard/caderno-de-erros' },
-    { label: 'Refazer questão' },
-  ];
 
   protected readonly proximaIcon = ArrowRight;
   protected readonly voltarIcon = Undo2;

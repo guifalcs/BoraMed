@@ -1,7 +1,9 @@
 import { ChangeDetectionStrategy, Component, PLATFORM_ID, computed, effect, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { BookOpen, BookX, Calculator, CreditCard, FileCheck2, History, Sparkles, Home, Layers, Library, LogOut, LucideIconData, MessageCircle, Settings, Trophy, User } from 'lucide-angular';
+import { LucideIconData, Settings } from 'lucide-angular';
+import { CreditCard, LogOut, User } from '../shared/icons/bm-icons';
+import { BmCadernoErros, BmCompetitivo, BmFlashcards, BmGabaritos, BmHistorico, BmInicio, BmMateriais, BmNotas, BmSimulados } from '../shared/icons/bm-icons';
 import { UiIconComponent } from '../shared/components/ui/icon/ui-icon.component';
 import { UiAvatarComponent } from '../shared/components/ui/avatar/ui-avatar.component';
 import { OnboardingTourComponent } from '../shared/components/onboarding-tour/onboarding-tour.component';
@@ -41,7 +43,6 @@ interface NavItem {
   icon: LucideIconData;
   route: string;
   exact?: boolean;
-  onboardingTarget?: string;
   /** Exclusivo do plano Avançado: nos demais níveis aparece bloqueado. */
   requerAvancado?: boolean;
   /** Exclusivo de contas pagas (Essencial ou Avançado): só o gratuito fica bloqueado. */
@@ -103,8 +104,6 @@ export class DashboardComponent {
     () => this.gabaritoNovo() && this.navItems.some((i) => i.novidade === 'gabaritos' && i.ocultoNaBarraMobile),
   );
 
-  protected readonly iconNovo = Sparkles;
-
   protected temNovidade(item: NavItem): boolean {
     return item.novidade === 'gabaritos' && this.gabaritoNovo();
   }
@@ -114,7 +113,9 @@ export class DashboardComponent {
   protected readonly userIcon = User;
   protected readonly settingsIcon = Settings;
   protected readonly creditCardIcon = CreditCard;
-  protected readonly communityIcon = MessageCircle;
+  // Glifo oficial do WhatsApp (Simple Icons, CC0): marca preenchida, por isso não passa pelo app-ui-icon (só contorno).
+  protected readonly WHATSAPP_PATH =
+    'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z';
   protected readonly WHATSAPP_COMMUNITY_URL = 'https://chat.whatsapp.com/JriNxPNzlmp3JJLTrL9rFi';
   protected readonly isAdmin = computed(() => {
     const papel = this.profileService.profile()?.papel;
@@ -141,6 +142,7 @@ export class DashboardComponent {
   // para o assinante não ver um flash de cadeado. O acesso real continua
   // protegido pelo tierAvancadoGuard nas rotas e pelos gates das RPCs.
   private readonly nivel = signal<NivelAcesso | null>(null);
+  protected readonly nivelAcesso = this.nivel.asReadonly();
 
   protected readonly statusAcesso = this.subscriptionService.statusAcesso;
 
@@ -245,23 +247,20 @@ export class DashboardComponent {
   }
 
   protected async handleOnboardingComplete(): Promise<void> {
-    const route = this.onboarding.activeStep()?.route;
     await this.onboarding.complete();
-    if (route) {
-      await this.router.navigateByUrl(route);
-    }
+    await this.router.navigateByUrl('/dashboard/simulados');
   }
 
   protected readonly navItems: NavItem[] = [
-    { label: 'Início', icon: Home, route: '/dashboard', exact: true },
-    { label: 'Simulados', icon: BookOpen, route: '/dashboard/simulados', onboardingTarget: 'nav-simulados' },
-    { label: 'Materiais', icon: Library, route: '/dashboard/materiais', requerAvancado: true, paywall: 'materiais' },
-    { label: 'Flashcards', icon: Layers, route: '/dashboard/flashcards', requerAvancado: true, paywall: 'flashcards' },
-    { label: 'Competitivo', icon: Trophy, route: '/dashboard/competitivo', onboardingTarget: 'nav-competitivo' },
-    { label: 'Minhas notas', icon: Calculator, route: '/dashboard/notas', ocultoNaBarraMobile: true },
-    { label: 'Gabaritos', icon: FileCheck2, route: '/dashboard/gabaritos', ocultoNaBarraMobile: true, novidade: 'gabaritos' },
-    { label: 'Histórico', icon: History, route: '/dashboard/historico', onboardingTarget: 'nav-historico', ocultoNaBarraMobile: true },
-    { label: 'Caderno de Erros', icon: BookX, route: '/dashboard/caderno-de-erros', ocultoNaBarraMobile: true, requerPago: true, paywall: 'recurso-pago' },
+    { label: 'Início', icon: BmInicio, route: '/dashboard', exact: true },
+    { label: 'Simulados', icon: BmSimulados, route: '/dashboard/simulados' },
+    { label: 'Materiais', icon: BmMateriais, route: '/dashboard/materiais', requerAvancado: true, paywall: 'materiais' },
+    { label: 'Flashcards', icon: BmFlashcards, route: '/dashboard/flashcards', requerAvancado: true, paywall: 'flashcards' },
+    { label: 'Competitivo', icon: BmCompetitivo, route: '/dashboard/competitivo' },
+    { label: 'Minhas notas', icon: BmNotas, route: '/dashboard/notas', ocultoNaBarraMobile: true },
+    { label: 'Gabaritos', icon: BmGabaritos, route: '/dashboard/gabaritos', ocultoNaBarraMobile: true, novidade: 'gabaritos' },
+    { label: 'Histórico', icon: BmHistorico, route: '/dashboard/historico', ocultoNaBarraMobile: true },
+    { label: 'Caderno de Erros', icon: BmCadernoErros, route: '/dashboard/caderno-de-erros', ocultoNaBarraMobile: true, requerPago: true, paywall: 'recurso-pago' },
   ];
 
   // No mobile, módulos com `ocultoNaBarraMobile` saem da barra inferior — ela

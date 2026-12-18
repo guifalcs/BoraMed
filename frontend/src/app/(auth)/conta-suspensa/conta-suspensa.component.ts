@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { LogOut } from 'lucide-angular';
+import { LogOut } from '../../shared/icons/bm-icons';
 import { AuthService } from '../../core/services/auth.service';
 import { ProfileService } from '../../core/services/profile.service';
 import { SuporteWidgetComponent } from '../../shared/components/suporte-widget/suporte-widget.component';

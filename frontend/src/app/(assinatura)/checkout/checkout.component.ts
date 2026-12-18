@@ -13,7 +13,8 @@ import {
 } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { ArrowLeft, Clock, QrCode, ShieldCheck, Tag, TriangleAlert, type LucideIconData } from 'lucide-angular';
+import { QrCode, type LucideIconData } from 'lucide-angular';
+import { ArrowLeft, Clock, ShieldCheck, Tag, TriangleAlert } from '../../shared/icons/bm-icons';
 import { AuthService } from '../../core/services/auth.service';
 import { CheckoutService } from '../../core/services/checkout.service';
 import { MercadoPagoSdkService, SDK_ERRO_CARREGAMENTO } from '../../core/services/mercado-pago-sdk.service';

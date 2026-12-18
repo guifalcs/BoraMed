@@ -10,7 +10,8 @@ import {
 import { isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { MarkdownComponent, provideMarkdown } from 'ngx-markdown';
-import { ChevronLeft, Printer } from 'lucide-angular';
+import { Printer } from 'lucide-angular';
+import { ChevronLeft } from '../shared/icons/bm-icons';
 import { ImpressaoSimuladoService } from '../core/services/impressao-simulado.service';
 import { TIER_UPGRADE_REQUIRED } from '../core/utils/tier-error.util';
 import type { SimuladoImpressao, OpcoesImpressao, TamanhoFonteImpressao } from '../core/models/impressao';

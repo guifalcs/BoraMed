@@ -9,7 +9,8 @@ import {
   signal,
 } from '@angular/core';
 import { NgStyle } from '@angular/common';
-import { Check, ChevronDown, LucideIconData } from 'lucide-angular';
+import { LucideIconData } from 'lucide-angular';
+import { Check, ChevronDown } from '../../../icons/bm-icons';
 import { UiIconComponent } from '../icon/ui-icon.component';
 import type { SelectOption } from '../select/ui-select.component';
 import { RetomaSaidaDirective } from '../../../directives/retoma-saida.directive';

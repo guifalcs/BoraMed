@@ -185,3 +185,16 @@
     transform: none;
   }
 }
+
+/* ── Redesign 2027.1: mesma linguagem do Início (cartão sem borda, ícone solto, botão em pílula) ──
+   Fica no fim do arquivo de propósito: vence as regras de base acima sem reescrevê-las. */
+.fc-create {
+  border-radius: 999px;
+  padding-inline: 1.25rem;
+  background: var(--color-primary);
+  font-weight: 600;
+  box-shadow: 0 8px 16px -8px rgb(37 84 220 / 0.7);
+}
+.fc-tabs button {
+  font-weight: 600;
+}

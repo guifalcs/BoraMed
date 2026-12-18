@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-import { ShieldCheck, type LucideIconData } from 'lucide-angular';
+import { type LucideIconData } from 'lucide-angular';
+import { ShieldCheck } from '../../shared/icons/bm-icons';
 import { SubscriptionService } from '../../core/services/subscription.service';
 import { UiConfirmDialogComponent } from '../../shared/components/ui/confirm-dialog/ui-confirm-dialog.component';
 import { UiIconComponent } from '../../shared/components/ui/icon/ui-icon.component';
@@ -53,7 +54,7 @@ const METODO_PAGAMENTO_LABEL: Record<string, string> = {
         <!-- Card reservado na altura do card pronto (pago e gratuito ficam perto
              disso): o "Carregando…" tinha uma linha e o resto da página descia
              ~300px quando a assinatura chegava. -->
-        <div class="mt-6 h-[321px] rounded-xl border border-gray-200 bg-white p-6 sm:h-[301px]" role="status" aria-label="Carregando assinatura">
+        <div class="mt-6 h-[321px] bm-cartao p-6 sm:h-[301px]" role="status" aria-label="Carregando assinatura">
           @for (largura of ['w-1/3', 'w-1/2', 'w-2/5', 'w-1/2']; track $index) {
             <div class="flex items-center justify-between border-gray-100 py-3 [&:not(:first-child)]:border-t">
               <div class="h-4 w-20 animate-pulse rounded bg-gray-100"></div>
@@ -62,7 +63,7 @@ const METODO_PAGAMENTO_LABEL: Record<string, string> = {
           }
         </div>
       } @else if (!assinatura()) {
-        <div class="mt-6 rounded-xl border border-gray-200 bg-white p-6">
+        <div class="mt-6 bm-cartao p-6">
           <div class="flex items-center justify-between">
             <span class="text-sm text-gray-500">Plano</span>
             <span class="text-sm font-medium text-gray-900">Gratuito</span>
@@ -93,7 +94,7 @@ const METODO_PAGAMENTO_LABEL: Record<string, string> = {
           </button>
         </div>
       } @else {
-        <div class="mt-6 rounded-xl border border-gray-200 bg-white p-6">
+        <div class="mt-6 bm-cartao p-6">
           <div class="flex items-center justify-between">
             <span class="text-sm text-gray-500">Plano</span>
             <span class="text-sm font-medium text-gray-900">{{ planoNome() }}</span>
@@ -217,7 +218,7 @@ const METODO_PAGAMENTO_LABEL: Record<string, string> = {
 
         @if (pagamentos().length > 0) {
           <h2 class="mt-8 text-lg font-semibold text-gray-900">Histórico de pagamentos</h2>
-          <div class="mt-3 divide-y divide-gray-100 rounded-xl border border-gray-200 bg-white">
+          <div class="mt-3 divide-y divide-gray-100 bm-cartao">
             @for (p of pagamentos(); track p.id) {
               <div class="flex items-center justify-between gap-3 px-4 py-3">
                 <div class="min-w-0">

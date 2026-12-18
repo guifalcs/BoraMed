@@ -141,7 +141,7 @@ describe('DeckCardComponent', () => {
       const spy = vi.spyOn(fixture.componentInstance.verCurtidas, 'emit');
       const el = fixture.nativeElement as HTMLElement;
       const btn = Array.from(el.querySelectorAll('button')).find((b) =>
-        b.textContent?.includes('ver curtidas'),
+        b.textContent?.includes('Ver curtidas'),
       );
       btn?.click();
       expect(spy).toHaveBeenCalledWith('deck-pub');
@@ -151,7 +151,7 @@ describe('DeckCardComponent', () => {
       const fixture = await createComponent(deckFactory({ oficial: false, publico: false }));
       const el = fixture.nativeElement as HTMLElement;
       const btn = Array.from(el.querySelectorAll('button')).find(
-        (b) => b.textContent?.includes('3') || b.textContent?.includes('ver curtidas'),
+        (b) => b.textContent?.includes('3') || b.textContent?.includes('Ver curtidas'),
       );
       expect(btn).toBeUndefined();
       expect(el.textContent).toContain('3');
@@ -177,7 +177,7 @@ describe('DeckCardComponent', () => {
       expect(el.querySelector('button[aria-label="Curtir deck"]')).toBeNull();
       expect(
         Array.from(el.querySelectorAll('button')).find((b) =>
-          b.textContent?.includes('ver curtidas'),
+          b.textContent?.includes('Ver curtidas'),
         ),
       ).toBeUndefined();
       // Sem coração: o único número visível é a contagem de cards, não o likes_count.

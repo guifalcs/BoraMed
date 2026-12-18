@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { AlertTriangle, CheckCircle, LucideIconData, X, XCircle } from 'lucide-angular';
+import { LucideIconData } from 'lucide-angular';
+import { AlertTriangle, CheckCircle, X, XCircle } from '../../../icons/bm-icons';
 import type { NotificationType } from '../../../../core/services/notification.service';
 import { UiIconComponent } from '../icon/ui-icon.component';
 

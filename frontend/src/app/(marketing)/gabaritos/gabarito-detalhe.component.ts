@@ -1,3 +1,4 @@
+import { arteTipoProva } from '../../core/models/gabarito-prova';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -12,19 +13,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import {
-  ArrowLeft,
-  BadgeCheck,
-  Ban,
-  ClipboardPaste,
-  Copy,
-  HelpCircle,
-  Layers,
-  MessageSquareText,
-  RotateCcw,
-  Share2,
-  ListChecks,
-} from 'lucide-angular';
+import { BadgeCheck, ClipboardPaste, Share2 } from 'lucide-angular';
+import { ArrowLeft, Ban, BmFlashcards as Layers, Copy, HelpCircle, ListChecks, MessageSquareText, RotateCcw } from '../../shared/icons/bm-icons';
 import { GabaritoProvaService } from '../../core/services/gabarito-prova.service';
 import { AuthService } from '../../core/services/auth.service';
 import { NotificationService } from '../../core/services/notification.service';
@@ -62,6 +52,7 @@ const STORAGE_CADERNO = 'bm-gabarito-caderno:';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GabaritoDetalheComponent {
+  protected readonly arteTipo = arteTipoProva;
   private readonly service = inject(GabaritoProvaService);
   private readonly route = inject(ActivatedRoute);
   private readonly seo = inject(SeoService);

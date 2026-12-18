@@ -29,6 +29,8 @@ export const ComTentativaAtiva: Story = {
     nomeCompleto: 'Arthur Barata',
     periodo: 3,
     temTentativaAtiva: true,
+    respondidas: 8,
+    totalQuestoes: 20,
     rotaCta: ['/dashboard/simulados', 'prova-1', 'tentativa', 'tentativa-1'],
   },
 };

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Eye, EyeOff, LucideIconData } from 'lucide-angular';
+import { LucideIconData } from 'lucide-angular';
+import { Eye, EyeOff } from '../../../icons/bm-icons';
 import { UiIconComponent } from '../icon/ui-icon.component';
 
 export type UiInputType = 'text' | 'email' | 'password';

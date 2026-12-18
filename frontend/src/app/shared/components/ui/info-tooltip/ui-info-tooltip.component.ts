@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { Info } from 'lucide-angular';
+import { Info } from '../../../icons/bm-icons';
 import { UiIconComponent } from '../icon/ui-icon.component';
 
 /**

@@ -9,16 +9,8 @@ import {
 } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import {
-  ChevronDown,
-  FileImage,
-  FileVideo,
-  LifeBuoy,
-  MessageCircle,
-  Paperclip,
-  Send,
-  X,
-} from 'lucide-angular';
+import { FileImage, FileVideo, LifeBuoy, Paperclip } from 'lucide-angular';
+import { ChevronDown, MessageCircle, Send, X } from '../../icons/bm-icons';
 import { UiIconComponent } from '../ui/icon/ui-icon.component';
 import type { SuporteAnexo, TicketCategoria } from '../../../core/models/suporte.types';
 import { CATEGORIA_LABELS, STATUS_LABELS } from '../../../core/models/suporte.types';

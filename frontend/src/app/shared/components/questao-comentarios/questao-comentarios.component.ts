@@ -9,7 +9,8 @@ import {
   untracked,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { ChevronDown, LucideIconData, MessageSquare } from 'lucide-angular';
+import { LucideIconData } from 'lucide-angular';
+import { ChevronDown, MessageSquare } from '../../icons/bm-icons';
 
 import { ComentarioQuestaoService } from '../../../core/services/comentario-questao.service';
 import { UiIconComponent } from '../ui/icon/ui-icon.component';

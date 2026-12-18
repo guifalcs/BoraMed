@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { LandingBolhaComponent } from './landing-bolha.component';
+import { AuroraBolhaComponent } from '../../shared/components/aurora-bolha/aurora-bolha.component';
 import { LandingVida } from './landing-vida.service';
 
 /** Largura em que a janela do app foi desenhada; ela é escalada por `zoom` para caber no palco. */
@@ -24,7 +24,7 @@ const LARGURA_JANELA = 1120;
 @Component({
   selector: 'app-landing-hero',
   standalone: true,
-  imports: [RouterLink, LandingBolhaComponent],
+  imports: [RouterLink, AuroraBolhaComponent],
   templateUrl: './landing-hero.component.html',
   host: { style: 'display: contents' },
   encapsulation: ViewEncapsulation.None,

@@ -258,14 +258,25 @@ describe('ResultadoSummaryComponent', () => {
       expect(el.textContent).toContain('Montar treino em modo estudo');
     });
 
-    it('exibe imprimir antes de revisar na linha final de acoes', async () => {
+    it('põe revisar e imprimir em destaque, antes das outras ações', async () => {
       await setup(resultadoFactory());
 
       const el = fixture.nativeElement as HTMLElement;
-      const botoes = Array.from(el.querySelectorAll('app-ui-button button'))
-        .map((button) => button.textContent?.trim() ?? '');
+      const acoes = Array.from(el.querySelectorAll('.acao b')).map((b) => b.textContent?.trim() ?? '');
 
-      expect(botoes.slice(-2)).toEqual(['Imprimir com gabarito', 'Revisar e anotar']);
+      expect(acoes.slice(0, 2)).toEqual(['Revisar e anotar', 'Imprimir com gabarito']);
+    });
+
+    it('desenha uma célula por questão, na cor do acerto', async () => {
+      const base = resultadoFactory();
+      await setup({
+        ...base,
+        questoes: [{ id: 'q1', anulada: false }, { id: 'q2', anulada: false }] as typeof base.questoes,
+        respostas: [{ questao_id: 'q1', correta: true }, { questao_id: 'q2', correta: false }] as typeof base.respostas,
+      });
+
+      const el = fixture.nativeElement as HTMLElement;
+      expect(Array.from(el.querySelectorAll('.celula')).map((c) => c.className.match(/celula-(\w+)/)?.[1])).toEqual(['certa', 'errada']);
     });
 
     it('bloqueia a impressão com selo PRO e sem link quando impressaoBloqueada', async () => {
@@ -289,7 +300,7 @@ describe('ResultadoSummaryComponent', () => {
       component.impressaoBloqueadaClick.subscribe(() => (emitiu = true));
 
       const el = fixture.nativeElement as HTMLElement;
-      const botao = Array.from(el.querySelectorAll('app-ui-button button')).find((b) =>
+      const botao = Array.from(el.querySelectorAll('button.acao')).find((b) =>
         b.textContent?.includes('Imprimir com gabarito'),
       ) as HTMLButtonElement | undefined;
       botao?.click();

@@ -63,7 +63,7 @@
       <!-- ── Cartão bloqueado ────────────────────────────────────────────── -->
       <section class="gv-card" aria-label="Prévia do gabarito, bloqueada">
         <div class="gv-card__head">
-          <span class="gb-tipo">{{ v.tipo_prova }}</span>
+          @if (arteTipo(v.tipo_prova); as arte) { <img class="gb-tipo gb-tipo--arte" [src]="arte" alt="" width="48" height="48" /> } @else { <span class="gb-tipo">{{ v.tipo_prova }}</span> }
           <div>
             <strong>{{ nome() }}</strong>
             <small>

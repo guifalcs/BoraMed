@@ -8,14 +8,8 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import {
-  ArrowLeft,
-  CircleCheck,
-  CircleX,
-  LucideIconData,
-  PartyPopper,
-  Shuffle,
-} from 'lucide-angular';
+import { LucideIconData } from 'lucide-angular';
+import { Shuffle } from '../../../shared/icons/bm-icons';
 import { FlashcardService } from '../../../core/services/flashcard.service';
 import { NotificationService } from '../../../core/services/notification.service';
 import type { Flashcard } from '../../../core/models/flashcard';
@@ -24,10 +18,8 @@ import {
   type DeckCardItem,
 } from '../../../shared/components/deck-card/deck-card.component';
 import { FlashcardFlipComponent } from '../../../shared/components/flashcard-flip/flashcard-flip.component';
-import {
-  PageHeaderComponent,
-  type Breadcrumb,
-} from '../../../shared/components/page-header/page-header.component';
+import { AnelNotaComponent } from '../../../shared/components/anel-nota/anel-nota.component';
+import { corDaNota } from '../../../shared/components/evolucao-nota-chart/grafico-notas';
 import { UiButtonComponent } from '../../../shared/components/ui/button/ui-button.component';
 import { UiIconComponent } from '../../../shared/components/ui/icon/ui-icon.component';
 import { UiConfirmDialogComponent } from '../../../shared/components/ui/confirm-dialog/ui-confirm-dialog.component';
@@ -36,6 +28,11 @@ import { ArrastarCardDirective } from '../../../shared/directives/arrastar-card.
 type EstadoResposta = 'acertou' | 'errou';
 
 const MAX_SUGESTOES = 3;
+
+// Acima disso a tira de um pedaço por card fica fina demais; vira barra contínua.
+const MAX_SEGMENTOS = 40;
+
+export type Segmento = 'ok' | 'erro' | 'atual' | 'vazio';
 
 // Quantos cards à frente têm as imagens pré-carregadas. Janela pequena de
 // propósito: cobre a navegação imediata sem baixar o deck inteiro de uma vez.
@@ -48,7 +45,7 @@ const JANELA_PRELOAD = 3;
     DeckCardComponent,
     FlashcardFlipComponent,
     ArrastarCardDirective,
-    PageHeaderComponent,
+    AnelNotaComponent,
     UiButtonComponent,
     UiIconComponent,
     UiConfirmDialogComponent,
@@ -56,6 +53,7 @@ const JANELA_PRELOAD = 3;
   templateUrl: './deck-execucao.component.html',
   styleUrl: './deck-execucao.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '(document:keydown)': 'teclado($event)' },
 })
 export class DeckExecucaoComponent {
   private readonly route = inject(ActivatedRoute);
@@ -63,11 +61,8 @@ export class DeckExecucaoComponent {
   private readonly flashcardService = inject(FlashcardService);
   private readonly toast = inject(NotificationService);
 
-  protected readonly checkIcon: LucideIconData = CircleCheck;
-  protected readonly xIcon: LucideIconData = CircleX;
   protected readonly shuffleIcon: LucideIconData = Shuffle;
-  protected readonly voltarIcon: LucideIconData = ArrowLeft;
-  protected readonly festaIcon: LucideIconData = PartyPopper;
+  protected readonly corDaNota = corDaNota;
 
   protected readonly deckId = signal<string | null>(null);
   protected readonly deckTitulo = signal('');
@@ -91,18 +86,12 @@ export class DeckExecucaoComponent {
   // Sugestões de outros decks exibidas na tela de conclusão.
   protected readonly sugestoes = signal<DeckCardItem[]>([]);
 
-  protected readonly breadcrumbs: Breadcrumb[] = [
-    { label: 'Início', route: '/dashboard' },
-    { label: 'Flashcards', route: '/dashboard/flashcards' },
-    { label: 'Estudar' },
-  ];
-
   protected readonly cardAtual = computed<Flashcard | null>(
     () => this.cards()[this.indiceAtual()] ?? null,
   );
 
   protected readonly progresso = computed(
-    () => `Card ${this.indiceAtual() + 1} de ${this.cards().length}`,
+    () => `${this.indiceAtual() + 1} de ${this.cards().length}`,
   );
 
   protected readonly acertos = computed(
@@ -118,6 +107,42 @@ export class DeckExecucaoComponent {
   protected readonly cardsErrados = computed<Flashcard[]>(() =>
     this.cards().filter((c) => this.respostas()[c.id] === 'errou'),
   );
+  /** Um pedaço por card (verde/vermelho/atual); `null` em deck grande demais para a tira. */
+  protected readonly segmentos = computed<Segmento[] | null>(() => {
+    const cards = this.cards();
+    if (cards.length > MAX_SEGMENTOS) return null;
+    const respostas = this.respostas();
+    return cards.map((c, i) =>
+      respostas[c.id] === 'acertou'
+        ? 'ok'
+        : respostas[c.id] === 'errou'
+          ? 'erro'
+          : i === this.indiceAtual()
+            ? 'atual'
+            : 'vazio',
+    );
+  });
+
+  protected numeroDoCard(card: Flashcard): number {
+    return this.cards().indexOf(card) + 1;
+  }
+
+  /** Espaço vira a carta; 1 = Errei, 2 = Acertei. Não intercepta campos nem botões focados (o Espaço deles já clica). */
+  protected teclado(evento: KeyboardEvent): void {
+    if (evento.ctrlKey || evento.metaKey || evento.altKey || evento.repeat) return;
+    if (this.finalizado() || this.confirmarEmbaralhar() || !this.cardAtual()) return;
+    const alvo = evento.target as HTMLElement | null;
+    if (alvo?.closest('input, textarea, select, [contenteditable="true"], [role="dialog"]')) return;
+    if (evento.key === ' ') {
+      if (alvo?.closest('button, a')) return;
+      evento.preventDefault();
+      this.flip(!this.virado());
+    } else if (this.virado() && (evento.key === '1' || evento.key === '2')) {
+      evento.preventDefault();
+      this.responder(evento.key === '1' ? 'errou' : 'acertou');
+    }
+  }
+
   protected readonly progressoPct = computed(() => {
     const total = this.cards().length;
     return total === 0 ? 0 : Math.round((Object.keys(this.respostas()).length / total) * 100);

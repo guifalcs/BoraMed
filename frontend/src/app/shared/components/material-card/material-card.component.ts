@@ -1,74 +1,80 @@
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import {
-  BookOpen,
-  Brain,
-  FileText,
-  FlaskConical,
-  Heart,
-  Microscope,
-  LucideIconData,
-  ArrowRight,
-} from 'lucide-angular';
-import { UiIconComponent } from '../ui/icon/ui-icon.component';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import type { MaterialCategoria } from '../../../core/models/material';
 
-const ICON_MAP: Record<string, LucideIconData> = {
-  BookOpen,
-  Brain,
-  FileText,
-  FlaskConical,
-  Heart,
-  Microscope,
-};
+export interface ContagemPeriodo {
+  periodo: number;
+  total: number;
+}
 
-const RADIAL_HIGHLIGHTS =
-  'radial-gradient(circle at 82% 22%, rgba(255,255,255,0.18), transparent 26%), radial-gradient(circle at 18% 80%, rgba(13,148,136,0.20), transparent 28%)';
-
+/** Cartão de categoria no padrão 2027.1: total em número grande, períodos em pílulas e "Abrir". */
 @Component({
   selector: 'app-material-card',
   standalone: true,
-  imports: [UiIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'block min-w-0' },
   template: `
     <button
       type="button"
-      class="group relative w-full overflow-hidden rounded-2xl p-6 text-left shadow-md bm-press [--press-scale:0.98] hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2"
+      class="mc bm-press [--press-scale:0.985]"
+      [class.mc--largo]="largo()"
       [style.background]="categoria().gradiente"
       (click)="abrir.emit(categoria())"
     >
-      <div
-        class="pointer-events-none absolute inset-0"
-        [style.background]="radialHighlights"
-      ></div>
-
-      <div class="relative flex flex-col gap-4">
-        <div class="flex items-start justify-between">
-          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-white/20 text-white backdrop-blur-sm">
-            <app-ui-icon [icon]="icone()" [size]="24" />
-          </div>
-          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white/20 text-white backdrop-blur-sm transition-transform group-hover:translate-x-1">
-            <app-ui-icon [icon]="arrowIcon" [size]="18" />
+      <span class="mc-num">{{ total() }}</span>
+      <span class="mc-corpo">
+        <span class="mc-titulo">{{ categoria().titulo }}</span>
+        @if (categoria().descricao) {
+          <span class="mc-desc">{{ categoria().descricao }}</span>
+        }
+        @if (porPeriodo().length) {
+          <span class="mc-pills">
+            @for (p of porPeriodo(); track p.periodo) {
+              <span>{{ p.periodo }}º período · {{ p.total }}</span>
+            }
           </span>
-        </div>
-
-        <div class="min-w-0">
-          <h3 class="text-lg font-bold leading-tight text-white">{{ categoria().titulo }}</h3>
-          @if (categoria().descricao) {
-            <p class="mt-1 text-sm leading-relaxed text-white/75">{{ categoria().descricao }}</p>
-          }
-        </div>
-      </div>
+        }
+      </span>
+      <span class="mc-bt">Abrir →</span>
     </button>
+  `,
+  styles: `
+    .mc {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
+      width: 100%;
+      height: 100%;
+      padding: 1.25rem 1.375rem;
+      border-radius: 1.5rem;
+      color: #fff;
+      text-align: left;
+      box-shadow: 0 18px 32px -24px rgb(10 16 51 / 0.45);
+    }
+    .mc:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }
+    .mc-num { font-family: Gabarito, 'Hanken Grotesk', sans-serif; font-size: 2.75rem; font-weight: 800; line-height: 1; margin-bottom: 0.375rem; font-variant-numeric: tabular-nums; }
+    .mc-corpo { display: flex; flex-direction: column; gap: 0.125rem; min-width: 0; }
+    .mc-titulo { font-family: Gabarito, 'Hanken Grotesk', sans-serif; font-size: 1.125rem; font-weight: 700; }
+    .mc-desc { font-size: 0.8125rem; opacity: 0.9; }
+    .mc-pills { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: 0.5rem; }
+    .mc-pills > span { font-size: 0.75rem; font-weight: 700; padding: 0.3rem 0.7rem; border-radius: 999px; background: rgb(255 255 255 / 0.18); white-space: nowrap; }
+    .mc-bt { margin-top: 0.875rem; padding: 0.55rem 1rem; border-radius: 999px; background: #fff; color: #1e3a9f; font-size: 0.8125rem; font-weight: 700; white-space: nowrap; }
+    /* Uma categoria só: faixa larga, número à esquerda e botão à direita. */
+    @media (min-width: 768px) {
+      .mc--largo { flex-direction: row; align-items: center; gap: 1.5rem; padding: 1.5rem 1.625rem; }
+      .mc--largo .mc-num { font-size: 4rem; margin: 0; }
+      .mc--largo .mc-corpo { flex: 1; }
+      .mc--largo .mc-titulo { font-size: 1.375rem; }
+      .mc--largo .mc-desc { font-size: 0.875rem; }
+      .mc--largo .mc-bt { margin: 0; padding: 0.7rem 1.25rem; font-size: 0.875rem; }
+    }
   `,
 })
 export class MaterialCardComponent {
-  categoria = input.required<MaterialCategoria>();
-  abrir = output<MaterialCategoria>();
-
-  protected readonly arrowIcon = ArrowRight;
-  protected readonly radialHighlights = RADIAL_HIGHLIGHTS;
-
-  protected readonly icone = computed(
-    () => ICON_MAP[this.categoria().icone] ?? BookOpen,
-  );
+  readonly categoria = input.required<MaterialCategoria>();
+  readonly total = input(0);
+  readonly porPeriodo = input<ContagemPeriodo[]>([]);
+  /** true quando é a única categoria: ocupa a linha toda. */
+  readonly largo = input(false);
+  readonly abrir = output<MaterialCategoria>();
 }

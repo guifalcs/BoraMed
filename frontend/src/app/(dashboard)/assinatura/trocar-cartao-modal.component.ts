@@ -9,7 +9,8 @@ import {
   signal,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { X, type LucideIconData } from 'lucide-angular';
+import { type LucideIconData } from 'lucide-angular';
+import { X } from '../../shared/icons/bm-icons';
 import { AuthService } from '../../core/services/auth.service';
 import { CheckoutService } from '../../core/services/checkout.service';
 import { MercadoPagoSdkService, SDK_ERRO_CARREGAMENTO } from '../../core/services/mercado-pago-sdk.service';

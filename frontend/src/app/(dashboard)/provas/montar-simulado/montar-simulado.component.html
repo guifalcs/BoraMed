@@ -47,7 +47,7 @@
 
     <!-- Formato -->
     <section class="mb-8">
-      <h2 class="mb-3 text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">Formato da prova</h2>
+      <h2 class="mb-3 text-sm font-semibold text-[var(--color-text-muted)]">Formato da prova</h2>
       <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
         @for (f of formatos; track f.value) {
           <button
@@ -57,7 +57,7 @@
             [attr.aria-busy]="isRecarregandoFormato() && formatoSelecionado() === f.value"
             [class]="formatoSelecionado() === f.value
               ? 'flex flex-col gap-1 rounded-xl border-2 border-[var(--color-primary)] bg-[var(--color-primary)]/5 px-4 py-3 text-left bm-press [--press-scale:0.985] disabled:cursor-wait disabled:opacity-80'
-              : 'flex flex-col gap-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-left bm-press [--press-scale:0.985] hover:border-[var(--color-primary)] hover:bg-[var(--color-surface-2)] disabled:cursor-wait disabled:opacity-60'"
+              : 'flex flex-col gap-1 bm-cartao overflow-hidden px-4 py-3 text-left bm-press [--press-scale:0.985] hover:border-[var(--color-primary)] hover:bg-[var(--color-surface-2)] disabled:cursor-wait disabled:opacity-60'"
           >
             <span class="text-sm font-semibold" [class]="formatoSelecionado() === f.value ? 'text-[var(--color-primary)]' : 'text-[var(--color-text)]'">
               {{ f.label }}
@@ -76,7 +76,7 @@
 
     <!-- Formato das questões -->
     <section class="mb-8">
-      <h2 class="mb-3 text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">Formato das questões</h2>
+      <h2 class="mb-3 text-sm font-semibold text-[var(--color-text-muted)]">Formato das questões</h2>
       <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
         @for (fq of formatosQuestao; track fq.value) {
           <button
@@ -85,7 +85,7 @@
             (click)="selecionarFormatoQuestao(fq.value)"
             [class]="formatoQuestaoSelecionado() === fq.value
               ? 'flex flex-col gap-1 rounded-xl border-2 border-[var(--color-primary)] bg-[var(--color-primary)]/5 px-4 py-3 text-left bm-press [--press-scale:0.985]'
-              : 'flex flex-col gap-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-left bm-press [--press-scale:0.985] hover:border-[var(--color-primary)] hover:bg-[var(--color-surface-2)]'"
+              : 'flex flex-col gap-1 bm-cartao overflow-hidden px-4 py-3 text-left bm-press [--press-scale:0.985] hover:border-[var(--color-primary)] hover:bg-[var(--color-surface-2)]'"
           >
             <span class="text-sm font-semibold" [class]="formatoQuestaoSelecionado() === fq.value ? 'text-[var(--color-primary)]' : 'text-[var(--color-text)]'">
               {{ fq.label }}
@@ -98,7 +98,7 @@
 
     <!-- Quantidade -->
     <section class="mb-8">
-      <h2 class="mb-3 text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">Quantidade de questões</h2>
+      <h2 class="mb-3 text-sm font-semibold text-[var(--color-text-muted)]">Quantidade de questões</h2>
       <div class="flex flex-wrap gap-2">
         @for (qtd of opcoesQtd; track qtd) {
           <button
@@ -117,7 +117,7 @@
     <!-- Temas -->
     <section class="mb-8">
       <div class="mb-3 flex items-center justify-between">
-        <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
+        <h2 class="text-xs font-semibold text-[var(--color-text-muted)]">
           <app-ui-icon [icon]="filterIcon" [size]="12" class="mr-1 inline-block opacity-70" />
           Filtrar por temas
           @if (!isLoadingTemas()) {
@@ -174,7 +174,7 @@
       }
 
       @if (isLoadingTemas()) {
-        <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)]" aria-live="polite" aria-busy="true">
+        <div class="bm-cartao overflow-hidden" aria-live="polite" aria-busy="true">
           <div class="flex items-center gap-2 border-b border-[var(--color-border)] px-4 py-3 text-sm font-medium text-[var(--color-text)]">
             <app-ui-icon [icon]="loaderIcon" [size]="16" class="animate-spin text-[var(--color-primary)]" />
             {{ loadingTemasLabel() }}
@@ -190,16 +190,16 @@
           </div>
         </div>
       } @else if (temas().length === 0 && !loadError()) {
-        <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 text-center text-sm text-[var(--color-text-muted)]">
+        <div class="bm-cartao overflow-hidden p-4 text-center text-sm text-[var(--color-text-muted)]">
           Nenhum tema com questões cadastradas para este formato.
         </div>
       } @else {
-        <div class="max-h-64 overflow-y-auto overscroll-contain rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)]">
+        <div class="max-h-64 overflow-y-auto overscroll-contain bm-cartao overflow-hidden">
           @if (temasFiltrados().length === 0) {
             <p class="px-4 py-3 text-sm text-[var(--color-text-muted)]">Nenhum tema encontrado.</p>
           }
           @for (grupo of temasAgrupados(); track grupo.periodo) {
-            <div class="sticky top-0 z-10 border-b border-[var(--color-border)] bg-[var(--color-surface-2)] px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--color-text-muted)]">
+            <div class="sticky top-0 z-10 border-b border-[var(--color-border)] bg-[var(--color-surface-2)] px-4 py-1.5 text-xs font-semibold text-[var(--color-text-muted)]">
               {{ grupo.label }}
             </div>
             @for (tema of grupo.temas; track tema.id) {
@@ -236,7 +236,7 @@
 
     <!-- Modo -->
     <section class="mb-8">
-      <h2 class="mb-3 text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">Como você quer resolver?</h2>
+      <h2 class="mb-3 text-sm font-semibold text-[var(--color-text-muted)]">Como você quer resolver?</h2>
       <app-modo-selector
         [modo]="modoSelecionado()"
         (modoChange)="onModoChange($event)"

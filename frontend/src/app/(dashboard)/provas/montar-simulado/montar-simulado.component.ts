@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Shuffle, Filter, LoaderCircle } from 'lucide-angular';
+import { Filter, LoaderCircle, Shuffle } from '../../../shared/icons/bm-icons';
 import { TentativaService } from '../../../core/services/tentativa.service';
 import { TemaService } from '../../../core/services/tema.service';
 import { ProfileService } from '../../../core/services/profile.service';

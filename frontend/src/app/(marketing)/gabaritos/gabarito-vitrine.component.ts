@@ -1,3 +1,4 @@
+import { arteTipoProva } from '../../core/models/gabarito-prova';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -10,7 +11,8 @@ import {
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { BadgeCheck, Bell, Calculator, Dumbbell, ListChecks, Lock, Users } from 'lucide-angular';
+import { BadgeCheck } from 'lucide-angular';
+import { Bell, BmNotas as Calculator, Dumbbell, ListChecks, Lock, Users } from '../../shared/icons/bm-icons';
 import { GabaritoProvaService } from '../../core/services/gabarito-prova.service';
 import { AuthService } from '../../core/services/auth.service';
 import { SeoService } from '../../core/seo/seo.service';
@@ -43,6 +45,7 @@ const MAX_CASAS = 40;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GabaritoVitrineComponent {
+  protected readonly arteTipo = arteTipoProva;
   private readonly service = inject(GabaritoProvaService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);

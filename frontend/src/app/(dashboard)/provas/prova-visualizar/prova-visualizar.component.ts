@@ -4,12 +4,14 @@ import {
   OnDestroy,
   PLATFORM_ID,
   computed,
+  effect,
   inject,
   signal,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { ChevronLeft, Printer } from 'lucide-angular';
+import { Printer } from 'lucide-angular';
+import { ChevronLeft } from '../../../shared/icons/bm-icons';
 import { TentativaService } from '../../../core/services/tentativa.service';
 import { AnotacaoQuestaoService } from '../../../core/services/anotacao-questao.service';
 import { GrifoService } from '../../../core/services/grifo.service';
@@ -124,6 +126,16 @@ export class ProvaVisualizarComponent implements OnDestroy {
     this.provaId.set(id);
     if (filtroParam === 'erros') {
       this.filtro.set('erros');
+    }
+
+    // Vindo do mapa do resultado (?questao=<id>): rola até a questão assim que a lista aparece.
+    const alvo = this.route.snapshot.queryParamMap.get('questao');
+    if (alvo) {
+      const rolar = effect(() => {
+        if (!this.questoesFiltradas().some((q) => q.id === alvo)) return;
+        rolar.destroy();
+        setTimeout(() => document.getElementById('questao-' + alvo)?.scrollIntoView({ block: 'start' }));
+      });
     }
 
     // Navega instantaneamente; prova + questões são buscadas aqui, sem bloquear

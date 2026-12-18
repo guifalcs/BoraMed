@@ -15,7 +15,7 @@ import {
 import { isPlatformBrowser } from '@angular/common';
 import { DomSanitizer } from '@angular/platform-browser';
 import type { PDFDocumentLoadingTask, PDFDocumentProxy, RenderTask } from 'pdfjs-dist';
-import { ExternalLink, FileX2, Maximize2, Minimize2, ZoomIn, ZoomOut } from 'lucide-angular';
+import { ExternalLink, FileX2, Maximize2, Minimize2, ZoomIn, ZoomOut } from '../../icons/bm-icons';
 import { UiIconComponent } from '../ui/icon/ui-icon.component';
 
 const ZOOM_MIN = 0.5;

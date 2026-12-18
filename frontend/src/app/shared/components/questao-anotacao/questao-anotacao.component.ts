@@ -8,7 +8,7 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { StickyNote, Trash2 } from 'lucide-angular';
+import { StickyNote, Trash2 } from '../../icons/bm-icons';
 import { UiIconComponent } from '../ui/icon/ui-icon.component';
 
 @Component({

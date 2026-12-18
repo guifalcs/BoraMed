@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ArrowRight, Sparkles } from 'lucide-angular';
+import { ArrowRight, LockOpen } from '../../icons/bm-icons';
 import { UiIconComponent } from '../ui/icon/ui-icon.component';
 
 export type UpgradeCardVariante = 'inline' | 'compacto';
@@ -26,7 +26,7 @@ export class UpgradeCardComponent {
   /** Contexto propagado para /planos ajustar a copy da chegada. */
   origem = input<string | null>(null);
 
-  protected readonly sparklesIcon = Sparkles;
+  protected readonly cadeadoIcon = LockOpen;
   protected readonly arrowRightIcon = ArrowRight;
 
   protected readonly GRADIENTE =

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, HostListener, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { Check, Sparkles, X } from 'lucide-angular';
+import { Check, LockOpen, X } from '../../icons/bm-icons';
 import { UiIconComponent } from '../ui/icon/ui-icon.component';
 import { PaywallService } from '../../../core/services/paywall.service';
 import { PuxadorSheetDirective } from '../../directives/puxador-sheet.directive';
@@ -31,7 +31,7 @@ export class PaywallModalComponent {
 
   protected readonly checkIcon = Check;
   protected readonly closeIcon = X;
-  protected readonly sparklesIcon = Sparkles;
+  protected readonly cadeadoIcon = LockOpen;
 
   protected readonly GRADIENTE =
     'linear-gradient(145deg, #1E40AF 0%, #2451D8 48%, #6427D9 100%)';

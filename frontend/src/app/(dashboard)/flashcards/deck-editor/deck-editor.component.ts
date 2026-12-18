@@ -7,15 +7,8 @@ import {
   signal,
 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import {
-  Plus,
-  Trash2,
-  ChevronLeft,
-  ChevronRight,
-  MoveLeft,
-  MoveRight,
-  LucideIconData,
-} from 'lucide-angular';
+import { LucideIconData } from 'lucide-angular';
+import { ChevronLeft, ChevronRight, MoveLeft, MoveRight, Plus, Trash2 } from '../../../shared/icons/bm-icons';
 import { FlashcardService } from '../../../core/services/flashcard.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { NotificationService } from '../../../core/services/notification.service';

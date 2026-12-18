@@ -6,6 +6,7 @@ import type { Tentativa } from '../../../core/models/tentativa';
 import type { StatusAcesso } from '../../../core/models/subscription.types';
 import { TentativaService } from '../../../core/services/tentativa.service';
 import { SubscriptionService } from '../../../core/services/subscription.service';
+import { HistoricoService } from '../../../core/services/historico.service';
 import { ProvasHomeComponent } from './provas-home.component';
 
 function tentativaFactory(overrides: Partial<Tentativa> = {}): Tentativa {
@@ -84,6 +85,13 @@ describe('ProvasHomeComponent', () => {
             statusAcessoServidor: () => Promise.resolve(status),
           },
         },
+        {
+          provide: HistoricoService,
+          useValue: {
+            listarTentativas: () =>
+              Promise.resolve({ ok: true, data: [{ id: 't1', prova_id: 'p1', modo: 'prova', nota: 74, total_questoes: 10, acertos: 7, finalizada_em: '2026-12-17T10:00:00Z', prova_nome: 'Ciclo Cardíaco', tipo_prova: 'processual', prova_removida: false, favorito: false }] }),
+          },
+        },
       ],
     }).compileComponents();
 
@@ -159,6 +167,13 @@ describe('ProvasHomeComponent', () => {
     await render();
 
     expect(el.textContent).toContain('Ainda dá para fazer 2 treinos nacionais e 1 simulado montado por você.');
+  });
+
+  it('lista os simulados recentes com link para o resultado', async () => {
+    await render();
+    const link = Array.from(el.querySelectorAll('a')).find((a) => a.textContent?.includes('Ciclo Cardíaco'));
+    expect(link?.getAttribute('href')).toBe('/dashboard/simulados/p1/tentativa/t1/resultado');
+    expect(link?.textContent).toContain('7 de 10');
   });
 });
 

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ChevronRight, LucideIconData } from 'lucide-angular';
+import { LucideIconData } from 'lucide-angular';
+import { ChevronRight } from '../../icons/bm-icons';
 import { UiIconComponent } from '../ui/icon/ui-icon.component';
 
 export interface Breadcrumb {
@@ -74,6 +75,10 @@ export interface Breadcrumb {
       color: var(--color-text);
       line-height: 1.3;
     }
+    .page-header--raiz .page-title {
+      font-size: 2rem;
+      line-height: 1.15;
+    }
     .page-subtitle {
       margin-top: 0.25rem;
       font-size: 0.875rem;
@@ -89,7 +94,6 @@ export interface Breadcrumb {
          ocupava 7 linhas e empurrava o card para fora da tela. */
       .page-header--raiz .page-title {
         font-size: 1.75rem;
-        font-weight: 800;
         line-height: 1.2;
       }
       .page-subtitle {

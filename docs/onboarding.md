@@ -6,30 +6,40 @@ Guiar o aluno novo até o primeiro momento de valor: entender onde escolher um t
 
 O onboarding não é um tutorial longo. É uma camada curta de ativação dentro do dashboard.
 
-## Fluxo MVP
+## Fluxo atual (2027.1)
 
-Fluxo ativo: `dashboard_intro` v1.
+Fluxo ativo: `dashboard_intro` v1. É uma apresentação da plataforma em 4 telas curtas: o que tem e onde fica. Cada item usa o nome e o ícone do menu, para o aluno reconhecer depois.
 
-Passos:
+1. **Boas-vindas** (`welcome`): saudação pelo nome e os três blocos (Treine, Estude, Acompanhe).
+2. **Treine** (`treinar`): Simulados, Montar simulado, Competitivo.
+3. **Estude** (`estudar`): Materiais, Flashcards, Caderno de Erros.
+4. **Acompanhe** (`acompanhar`): Histórico, Minhas notas, Gabaritos. O botão final leva para `/dashboard/simulados`.
 
-1. Welcome institucional com Poloca e CTA para conhecer o BoraMed.
-2. Início: panorama do dia, progresso, recomendações e desafio diário.
-3. Simulados: entrada principal para provas e treinos personalizados.
-4. Competitivo: XP, ranking, desafio diário e privacidade.
-5. Histórico: revisão de tentativas, notas e temas fracos.
-6. Perfil/Suporte: dados pessoais, privacidade competitiva e ajuda.
-7. Final: CTA para o início do módulo de simulados, onde o aluno escolhe o caminho.
+Por plano (mesma regra do menu lateral):
+
+- **Gratuito:** a saudação diz "Você começa com 3 simulados grátis"; Materiais, Flashcards e Caderno de Erros levam o selo PRO; Montar simulado leva "1 grátis".
+- **Essencial:** Materiais, Flashcards e Montar simulado levam o selo PRO.
+- **Avançado** (ou plano ainda não carregado): nenhum selo.
+
+Ao criar uma área nova no menu, incluir no passo correspondente (`PASSOS` em `onboarding-tour.component.ts`).
+
+Descartado em 17/12/2026 (decisão do Guilherme): onboarding com questão de exemplo para responder e escolha de objetivo. O onboarding serve para apresentar a plataforma.
 
 ## Regras de Produto
 
 - Deve aparecer somente para usuário autenticado sem onboarding concluído ou pulado.
-- Deve ser pulável a qualquer momento.
+- Deve ser pulável a qualquer momento ("Pular" no topo ou Esc).
 - Deve persistir estado por usuário, chave de fluxo e versão.
 - Não concede XP, conquista ou qualquer recompensa competitiva.
 - Não bloqueia o uso da plataforma se o Supabase falhar; nesse caso o dashboard continua normal.
-- No desktop usa spotlight/popover quando o alvo esta visivel.
-- No mobile usa bottom sheet para evitar popovers apertados.
-- Se o alvo não existir na rota atual, usa fallback central.
+- A versão do fluxo continua 1 de propósito: quem já concluiu ou pulou o tour antigo não vê o novo. Quem parou no meio do tour antigo recomeça do passo 1 (passo salvo desconhecido volta para o primeiro).
+- Não há mascote nem ilustração: o destaque visual é o campo da logo (`.bm-campo`).
+
+## UX
+
+- No celular é uma folha que sobe da base da tela; do `sm` para cima, um modal centralizado. Entrada e saída vêm de `.bm-modal` / `.bm-sheet-card`.
+- Cada passo tem a altura do próprio conteúdo (título no campo da logo + 3 itens): o painel azul nunca é esticado para preencher espaço.
+- Só `transform`, `opacity` e cor animam. Sem imagens, sem ouvintes de rolagem ou de redimensionamento.
 
 ## Dados
 
@@ -48,13 +58,6 @@ Campos principais:
 Chave primária: `(user_id, flow_key, flow_version)`.
 
 RLS: usuário autenticado só lê, insere e atualiza o próprio estado. `anon` sem acesso.
-
-## UX
-
-- Poloca aparece apenas no welcome e no final.
-- Coachmarks usam texto curto e orientado à ação.
-- O CTA final leva para `/dashboard/simulados`.
-- O fluxo deve manter no máximo 7 passos na v1.
 
 ## Evolução Futura
 

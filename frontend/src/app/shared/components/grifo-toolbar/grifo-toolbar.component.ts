@@ -8,7 +8,8 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { Eraser, Highlighter, Trash2 } from 'lucide-angular';
+import { Eraser, Highlighter } from 'lucide-angular';
+import { Trash2 } from '../../icons/bm-icons';
 import { FocoModoService } from '../../../core/services/foco-modo.service';
 import { GrifoService } from '../../../core/services/grifo.service';
 import {

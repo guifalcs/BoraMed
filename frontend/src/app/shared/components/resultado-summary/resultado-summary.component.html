@@ -1,60 +1,45 @@
-<div class="mx-auto max-w-2xl space-y-6 py-8 px-4">
-  <!-- Nota principal — hero card limpo -->
-  <div class="animate-rise-in rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-8 text-center shadow-sm">
-    <p class="text-sm font-medium text-[var(--color-text-muted)] mb-1">Sua nota</p>
-    <p class="text-6xl font-extrabold tracking-tight tabular-nums" [class]="notaClass()">{{ formatarNota(nota()) }}%</p>
-    @if (deltaNota() !== null) {
-      <p class="mt-1 text-sm font-medium"
-        [class.text-[var(--color-success)]]="deltaNota()! > 0"
-        [class.text-[var(--color-danger)]]="deltaNota()! < 0"
-        [class.text-[var(--color-text-muted)]]="deltaNota()! === 0"
-      >
-        @if (deltaNota()! > 0) {
-          ↑ {{ formatarNota(deltaNota()!) }}%<span class="sm:hidden"> vs. anterior</span><span class="hidden sm:inline"> em relação à tentativa anterior</span>
-        } @else if (deltaNota()! < 0) {
-          ↓ {{ formatarNota(-deltaNota()!) }}%<span class="sm:hidden"> vs. anterior</span><span class="hidden sm:inline"> em relação à tentativa anterior</span>
-        } @else {
-          = mesma nota<span class="hidden sm:inline"> da tentativa anterior</span>
-        }
-      </p>
-    }
-    <p class="mt-2 text-sm text-[var(--color-text-muted)]">{{ notaMensagem() }}</p>
-
-    <!-- Barra de progresso -->
-    <div class="mt-5 h-3 w-full overflow-hidden rounded-full bg-[var(--color-surface-2)]">
-      <div
-        class="animate-shimmer-bar animate-bar-reveal h-full rounded-full"
-        [class.bg-[var(--color-success)]]="nota() >= 70"
-        [class.bg-[var(--color-warning)]]="nota() >= 50 && nota() < 70"
-        [class.bg-[var(--color-danger)]]="nota() < 50"
-        [style.width.%]="nota()"
-      ></div>
-    </div>
-  </div>
-
-  <!-- Stats secundários -->
-  <div class="animate-rise-in grid grid-cols-3 gap-3" style="--i: 1">
-    <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-4 text-center"
-      [class.border-l-4]="true"
-      [class.border-l-[var(--color-success)]]="nota() >= 70"
-      [class.border-l-[var(--color-warning)]]="nota() >= 50 && nota() < 70"
-      [class.border-l-[var(--color-danger)]]="nota() < 50"
-    >
-      <p class="text-2xl font-bold" [class]="notaClass()">{{ acertos() }}<span class="text-base font-normal text-[var(--color-text-muted)]">/{{ total() }}</span></p>
-      <p class="mt-1 text-xs text-[var(--color-text-muted)]">{{ temDiscursivas() ? 'Aproveitamento (≥70)' : 'Acertos' }}</p>
-    </div>
-    @if (resultado().tentativa.modo !== 'visualizar' && resultado().tentativa.tempo_acumulado_segundos > 0) {
-      <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-4 text-center">
-        <p class="text-2xl font-bold text-[var(--color-text)]">{{ tempoFormatado() }}</p>
-        <p class="mt-1 text-xs text-[var(--color-text-muted)]">Tempo total</p>
-      </div>
-      @if (tempoMedioPorQuestao()) {
-        <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-4 text-center">
-          <p class="text-2xl font-bold text-[var(--color-text)]">{{ tempoMedioPorQuestao() }}</p>
-          <p class="mt-1 text-xs text-[var(--color-text-muted)]">Média por questão</p>
-        </div>
+<div class="mx-auto max-w-5xl space-y-4 px-4 py-6 md:space-y-5 md:py-8">
+  <!-- Nota: anel na cor da nota, placar e tempos -->
+  <div class="animate-rise-in bm-cartao flex flex-col items-center gap-6 p-6 md:flex-row md:gap-8 md:p-8">
+    <app-anel-nota class="max-md:!h-[132px] max-md:!w-[132px] max-md:[--anel:132px]" [valor]="nota()" [texto]="formatarNota(nota()) + '%'" [tamanho]="168" />
+    <div class="min-w-0 flex-1 text-center md:text-left">
+      @if (resultado().tentativa.finalizada_em; as fim) {
+        <p class="text-sm text-[var(--color-text-muted)]">Simulado de {{ dataCurta(fim) }}</p>
       }
-    }
+      <h1 class="mt-1 font-display text-3xl font-semibold leading-tight text-[var(--color-text)]">
+        @if (temDiscursivas()) {
+          {{ acertos() }} de {{ total() }} com 70 ou mais
+        } @else {
+          Você acertou {{ acertos() }} de {{ total() }}
+        }
+      </h1>
+      <p class="mt-3 flex flex-wrap items-center justify-center gap-2 md:justify-start">
+        @if (deltaNota() !== null) {
+          <span
+            class="rounded-full px-2.5 py-1 text-xs font-bold tabular-nums"
+            [class]="deltaNota()! > 0 ? 'bg-emerald-50 text-emerald-700' : deltaNota()! < 0 ? 'bg-red-50 text-red-700' : 'bg-[var(--color-surface-2)] text-[var(--color-text-muted)]'"
+          >
+            @if (deltaNota()! > 0) {
+              ↑ {{ formatarNota(deltaNota()!) }} p.p. em relação à tentativa anterior
+            } @else if (deltaNota()! < 0) {
+              ↓ {{ formatarNota(-deltaNota()!) }} p.p. em relação à tentativa anterior
+            } @else {
+              Mesma nota da tentativa anterior
+            }
+          </span>
+        }
+        <span class="text-sm text-[var(--color-text-muted)]">{{ notaMensagem() }}</span>
+      </p>
+    </div>
+    <dl class="grid w-full shrink-0 gap-2.5 md:w-64">
+      @if (resultado().tentativa.modo !== 'visualizar' && resultado().tentativa.tempo_acumulado_segundos > 0) {
+        <div class="dado"><dt>Tempo total</dt><dd>{{ tempoFormatado() }}</dd></div>
+        @if (tempoMedioPorQuestao()) {
+          <div class="dado"><dt>Média por questão</dt><dd>{{ tempoMedioPorQuestao() }}</dd></div>
+        }
+      }
+      <div class="dado"><dt>Para revisar</dt><dd>{{ questoesErradas() }}</dd></div>
+    </dl>
   </div>
 
   <!-- Aviso de questões anuladas (fora da nota) -->
@@ -68,139 +53,131 @@
     </p>
   }
 
-  <!-- Distribuição por tema -->
-  @if (resultado().distribuicao_temas.length > 0) {
-    <div class="animate-rise-in rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6" style="--i: 2">
-      <h3 class="mb-4 text-sm font-semibold text-[var(--color-text)]">Desempenho por tema</h3>
-      <ul class="space-y-3">
-        @for (d of resultado().distribuicao_temas; track d.tema.id) {
+  <!-- Questão por questão: onde acertou e onde errou -->
+  @if (mapa().length > 0) {
+    <div class="animate-rise-in bm-cartao p-6" style="--i: 1">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="font-display text-base font-semibold text-[var(--color-text)]">Questão por questão</h2>
+        <p class="flex gap-3.5 text-xs text-[var(--color-text-muted)]">
+          <span class="flex items-center gap-1.5"><i class="h-2 w-2 rounded-full bg-emerald-500"></i>Acertou</span>
+          <span class="flex items-center gap-1.5"><i class="h-2 w-2 rounded-full bg-red-500"></i>Errou</span>
+        </p>
+      </div>
+      <ol class="mt-3 grid grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] gap-2">
+        @for (m of mapa(); track m.id) {
           <li>
-            <div class="mb-1 flex items-center justify-between text-sm">
-              <span class="text-[var(--color-text)]">{{ d.tema.nome }}</span>
-              <span
-                [class.text-[var(--color-success)]]="d.total > 0 && (d.acertos / d.total) >= 0.7"
-                [class.text-[var(--color-warning)]]="d.total > 0 && (d.acertos / d.total) >= 0.5 && (d.acertos / d.total) < 0.7"
-                [class.text-[var(--color-danger)]]="d.total === 0 || (d.acertos / d.total) < 0.5"
-                class="font-medium"
-              >{{ d.acertos }}/{{ d.total }}</span>
-            </div>
-            <div class="h-2 w-full overflow-hidden rounded-full bg-[var(--color-surface-2)]">
-              <div
-                class="h-full rounded-full"
-                [class.bg-[var(--color-success)]]="d.total > 0 && (d.acertos / d.total) >= 0.7"
-                [class.bg-[var(--color-warning)]]="d.total > 0 && (d.acertos / d.total) >= 0.5 && (d.acertos / d.total) < 0.7"
-                [class.bg-[var(--color-danger)]]="d.total === 0 || (d.acertos / d.total) < 0.5"
-                [style.width.%]="d.total > 0 ? (d.acertos / d.total) * 100 : 0"
-              ></div>
-            </div>
+            @if (provaRemovida()) {
+              <span class="celula" [class]="'celula-' + m.estado" [attr.aria-label]="'Questão ' + m.numero + ': ' + m.rotulo">{{ m.numero }}</span>
+            } @else {
+              <a
+                class="celula bm-press"
+                [class]="'celula-' + m.estado"
+                [routerLink]="['/dashboard/simulados', provaId(), 'tentativa', resultado().tentativa.id, 'revisao']"
+                [queryParams]="{ questao: m.id }"
+                [state]="{ fromResultado: true }"
+                [attr.aria-label]="'Questão ' + m.numero + ': ' + m.rotulo"
+                >{{ m.numero }}</a
+              >
+            }
+          </li>
+        }
+      </ol>
+      @if (!provaRemovida()) {
+        <p class="mt-3 text-xs text-[var(--color-text-muted)]">Toque em um número para abrir a questão comentada.</p>
+      }
+    </div>
+  }
+
+  <!-- Próximos passos: revisar e imprimir em destaque, o resto em cartões iguais -->
+  @if (provaRemovida()) {
+    <p class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-2)] px-4 py-3 text-center text-sm text-[var(--color-text-muted)]">
+      Esta prova não está mais disponível no catálogo, mas seu resultado e seu desempenho continuam salvos aqui.
+    </p>
+  } @else {
+    <div class="animate-rise-in grid gap-3 sm:grid-cols-2 md:gap-4" style="--i: 2">
+      <a
+        class="acao acao-principal bm-press"
+        [routerLink]="['/dashboard/simulados', provaId(), 'tentativa', resultado().tentativa.id, 'revisao']"
+        [state]="{ fromResultado: true }"
+      >
+        <span><b>Revisar e anotar</b><small>Todas as questões, com gabarito comentado.</small></span><i aria-hidden="true">→</i>
+      </a>
+      @if (impressaoBloqueada()) {
+        <button type="button" class="acao acao-imprimir bm-press text-left" aria-label="Imprimir com gabarito (recurso de assinante)" (click)="impressaoBloqueadaClick.emit()">
+          <app-ui-icon [icon]="printerIcon" [size]="22" />
+          <span><b>Imprimir com gabarito</b><small>Leve a prova e o gabarito para o papel.</small></span><app-upgrade-badge />
+        </button>
+      } @else {
+        <a class="acao acao-imprimir bm-press" [routerLink]="['/imprimir/simulado', provaId()]" [queryParams]="{ gabarito: 1 }">
+          <app-ui-icon [icon]="printerIcon" [size]="22" />
+          <span><b>Imprimir com gabarito</b><small>Leve a prova e o gabarito para o papel.</small></span><i aria-hidden="true">→</i>
+        </a>
+      }
+    </div>
+  }
+  <div class="animate-rise-in grid gap-3 sm:grid-cols-2 md:gap-4 lg:grid-flow-col lg:auto-cols-fr lg:grid-cols-none" style="--i: 3">
+    @if (temQuestoesErradas() && !provaRemovida()) {
+      <a
+        class="acao bm-cartao bm-press"
+        [routerLink]="['/dashboard/simulados', provaId(), 'tentativa', resultado().tentativa.id, 'revisao']"
+        [queryParams]="{ filtro: 'erros' }"
+        [state]="{ fromResultado: true }"
+      >
+        <span>
+          <b>Revisar erros</b>
+          <small>
+            @if (questoesErradas() === 1) {
+              Revise diretamente a questão em que você errou.
+            } @else {
+              Revise diretamente as {{ questoesErradas() }} questões em que você errou.
+            }
+          </small>
+        </span>
+        <i aria-hidden="true">→</i>
+      </a>
+    }
+    @if (temaPrioritarioParaRevisar(); as tema) {
+      <a class="acao bm-cartao bm-press" routerLink="/dashboard/simulados/montar" [queryParams]="queryParamsTreinoPrioritario()" [title]="tituloTemasPrioritarios()">
+        <span><b>{{ labelTreinoPrioritario() }}</b><small>{{ rotuloTemasPrioritarios() }} · {{ descricaoTreinoPrioritario() }}</small></span><i aria-hidden="true">→</i>
+      </a>
+    }
+    @if (!provaRemovida()) {
+      <a class="acao bm-cartao bm-press" [routerLink]="rotaRefazerEstudo()" [queryParams]="queryParamsRefazerEstudo()">
+        <span>
+          <b>{{ labelRefazerEstudo() }}</b>
+          <small>{{ modoOposto() === 'estudo' ? 'Refaça com gabarito visível e foco em fixação.' : 'Refaça sem gabarito, como em uma prova real.' }}</small>
+        </span>
+        <i aria-hidden="true">→</i>
+      </a>
+    }
+  </div>
+
+  <!-- Desempenho por tema: em duas colunas, para não esticar a tela nem os botões -->
+  @if (resultado().distribuicao_temas.length > 0) {
+    <div class="animate-rise-in bm-cartao p-6" style="--i: 4">
+      <div class="flex items-baseline justify-between gap-3">
+        <h2 class="font-display text-base font-semibold text-[var(--color-text)]">Desempenho por tema</h2>
+        <span class="text-xs text-[var(--color-text-muted)]">Neste simulado</span>
+      </div>
+      <ul class="mt-2 grid gap-x-10 md:grid-cols-2">
+        @for (d of resultado().distribuicao_temas; track d.tema.id) {
+          @let taxa = d.total > 0 ? (d.acertos / d.total) * 100 : 0;
+          <li class="min-w-0 py-2">
+            <p class="flex items-baseline justify-between gap-3">
+              <span class="min-w-0 truncate text-sm font-semibold text-[var(--color-text)]">{{ d.tema.nome }}</span>
+              <span class="text-sm font-extrabold tabular-nums" [style.color]="corDaNota(taxa)">{{ inteiro(taxa) }}%</span>
+            </p>
+            <p class="my-1.5 h-[7px] overflow-hidden rounded-full bg-[var(--color-surface-2)]" aria-hidden="true">
+              <span class="block h-full rounded-full" [style.width.%]="taxa > 2 ? taxa : 2" [style.background]="corDaNota(taxa)"></span>
+            </p>
+            <p class="text-xs tabular-nums text-[var(--color-text-muted)]">{{ d.acertos }} de {{ d.total }} {{ d.total === 1 ? 'questão' : 'questões' }}</p>
           </li>
         }
       </ul>
     </div>
   }
 
-  <!-- Próximos passos -->
-  <div class="animate-rise-in space-y-4" style="--i: 3">
-    <div class="grid grid-cols-1 gap-3 md:grid-flow-col md:auto-cols-fr">
-      @if (temQuestoesErradas() && !provaRemovida()) {
-        <a
-          class="rounded-xl border border-rose-100 bg-rose-50 p-4 text-left text-rose-800 bm-press [--press-scale:0.985] hover:bg-rose-100"
-          [routerLink]="['/dashboard/simulados', provaId(), 'tentativa', resultado().tentativa.id, 'revisao']"
-          [queryParams]="{ filtro: 'erros' }"
-          [state]="{ fromResultado: true }"
-        >
-          <p class="text-sm font-semibold">Revisar erros</p>
-          <p class="mt-1 hidden text-xs leading-5 text-rose-700 sm:block">
-            @if (questoesErradas() === 1) {
-              Revise diretamente a questão em que você errou.
-            } @else {
-              Revise diretamente as {{ questoesErradas() }} questões em que você errou.
-            }
-          </p>
-        </a>
-      }
-
-      @if (!provaRemovida()) {
-        <a
-          class="rounded-xl border border-emerald-100 bg-emerald-50 p-4 text-left text-emerald-800 bm-press [--press-scale:0.985] hover:bg-emerald-100"
-          [routerLink]="rotaRefazerEstudo()"
-          [queryParams]="queryParamsRefazerEstudo()"
-        >
-          <p class="text-sm font-semibold">{{ labelRefazerEstudo() }}</p>
-          <p class="mt-1 hidden text-xs leading-5 text-emerald-700 sm:block">
-            @if (modoOposto() === 'estudo') {
-              Refaça com gabarito visível e foco em fixação.
-            } @else {
-              Refaça sem gabarito, como em uma prova real.
-            }
-          </p>
-        </a>
-      }
-
-      @if (temaPrioritarioParaRevisar(); as tema) {
-        <a
-          class="rounded-xl border border-blue-100 bg-blue-50 p-4 text-left text-blue-800 bm-press [--press-scale:0.985] hover:bg-blue-100"
-          routerLink="/dashboard/simulados/montar"
-          [queryParams]="queryParamsTreinoPrioritario()"
-        >
-          <p class="text-sm font-semibold">{{ labelTreinoPrioritario() }}</p>
-          <p class="mt-1 hidden text-xs leading-5 text-blue-700 sm:block">
-            {{ descricaoTreinoPrioritario() }}
-          </p>
-          <span
-            class="mt-3 block max-w-full truncate rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-blue-700"
-            [title]="tituloTemasPrioritarios()"
-          >
-            {{ rotuloTemasPrioritarios() }}
-          </span>
-        </a>
-      }
-    </div>
-  </div>
-
-  <div class="flex flex-col gap-3">
-    @if (provaRemovida()) {
-      <p class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-2)] px-4 py-3 text-center text-sm text-[var(--color-text-muted)]">
-        Esta prova não está mais disponível no catálogo, mas seu resultado e seu desempenho continuam salvos aqui.
-      </p>
-    } @else {
-      <div class="flex flex-col gap-3 sm:flex-row">
-        @if (impressaoBloqueada()) {
-          <div class="flex-1">
-            <app-ui-button
-              label="Imprimir com gabarito"
-              variant="secondary"
-              [bloqueado]="true"
-              ariaLabel="Imprimir com gabarito (recurso de assinante)"
-              (buttonClick)="impressaoBloqueadaClick.emit()"
-            />
-          </div>
-        } @else {
-          <a
-            class="flex-1"
-            [routerLink]="['/imprimir/simulado', provaId()]"
-            [queryParams]="{ gabarito: 1 }"
-          >
-            <app-ui-button label="Imprimir com gabarito" variant="secondary" />
-          </a>
-        }
-        <a
-          class="flex-1"
-          [routerLink]="['/dashboard/simulados', provaId(), 'tentativa', resultado().tentativa.id, 'revisao']"
-          [state]="{ fromResultado: true }"
-        >
-          <app-ui-button label="Revisar e anotar" variant="primary" />
-        </a>
-      </div>
-    }
-
-    <div class="text-center">
-      <a
-        [routerLink]="backRota()"
-        class="text-sm text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-primary)]"
-      >
-        ← {{ backLabel() }}
-      </a>
-    </div>
+  <div class="text-center">
+    <a [routerLink]="backRota()" class="text-sm text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-primary)]">← {{ backLabel() }}</a>
   </div>
 </div>

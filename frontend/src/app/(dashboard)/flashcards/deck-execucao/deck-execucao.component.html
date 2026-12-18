@@ -1,5 +1,13 @@
 <div class="exec">
-  <app-page-header [titulo]="deckTitulo() || 'Estudar deck'" [breadcrumbs]="breadcrumbs" />
+  <div class="exec-topo">
+    <button type="button" class="exec-voltar" (click)="voltar()">← Flashcards</button>
+    @if (!carregando() && !erro() && cards().length && !finalizado()) {
+      <button type="button" class="exec-pill" (click)="pedirEmbaralhar()">
+        <app-ui-icon [icon]="shuffleIcon" [size]="15" />Embaralhar
+      </button>
+    }
+  </div>
+  <h1 class="exec-titulo">{{ deckTitulo() || 'Estudar deck' }}</h1>
   @if (carregando()) {
     <p class="exec-state" role="status">Carregando seu deck…</p>
   } @else if (erro()) {
@@ -26,38 +34,33 @@
       <app-ui-button label="Voltar aos flashcards" [fullWidth]="false" (buttonClick)="voltar()" />
     </section>
   } @else if (!finalizado()) {
-    <div class="exec-toolbar">
-      <button type="button" class="exec-secondary" (click)="voltar()">
-        <app-ui-icon [icon]="voltarIcon" [size]="16" />Voltar
-      </button>
-      <div class="exec-scores">
-        <span class="exec-score exec-score--ok" aria-label="Acertos na sessão"
-          ><app-ui-icon [icon]="checkIcon" [size]="15" />{{ acertos() }} <span>acertos</span></span
-        ><span class="exec-score" aria-label="Erros na sessão"
-          ><app-ui-icon [icon]="xIcon" [size]="15" />{{ erros() }} <span>erros</span></span
-        >
-      </div>
-      <button type="button" class="exec-secondary" (click)="pedirEmbaralhar()">
-        <app-ui-icon [icon]="shuffleIcon" [size]="16" />Embaralhar
-      </button>
-    </div>
     @if (reforco()) {
       <p class="exec-reinforce">Rodada de reforço · somente os cards que você errou</p>
     }
-    <div class="exec-progress-label">
-      <span>{{ progresso() }}</span
-      ><span>{{ progressoPct() }}% avaliados</span>
+    <div class="exec-prog">
+      <div
+        class="exec-segs"
+        role="progressbar"
+        aria-label="Cards avaliados nesta rodada"
+        aria-valuemin="0"
+        [attr.aria-valuemax]="cards().length"
+        [attr.aria-valuenow]="acertos() + erros()"
+      >
+        @if (segmentos(); as segs) {
+          @for (s of segs; track $index) {
+            <i [class]="'exec-seg exec-seg--' + s"></i>
+          }
+        } @else {
+          <span class="exec-barra"><span [style.width.%]="progressoPct()"></span></span>
+        }
+      </div>
+      <span class="exec-pills">
+        <span class="exec-pill exec-pill--estatico">{{ progresso() }}</span
+        ><span class="exec-pill exec-pill--ok" aria-label="Acertos na sessão">✓ {{ acertos() }}</span
+        ><span class="exec-pill exec-pill--erro" aria-label="Erros na sessão">✗ {{ erros() }}</span>
+      </span>
     </div>
-    <div
-      class="exec-progress"
-      role="progressbar"
-      aria-label="Cards avaliados nesta rodada"
-      aria-valuemin="0"
-      [attr.aria-valuemax]="cards().length"
-      [attr.aria-valuenow]="acertos() + erros()"
-    >
-      <span [style.width.%]="progressoPct()"></span>
-    </div>
+    <div class="exec-pilha">
     <div
       class="exec-card"
       [class.exec-card--alto]="cardAlto()"
@@ -78,86 +81,78 @@
         />
       }
     </div>
+    </div>
     <div class="exec-answer" aria-label="Sua avaliação do card">
       @if (virado()) {
         <button type="button" class="exec-answer-wrong bm-press" (click)="responder('errou')">
-          <app-ui-icon [icon]="xIcon" [size]="19" />Errei</button
+          ✗ Errei <kbd class="exec-kbd" aria-hidden="true">1</kbd></button
         ><button type="button" class="exec-answer-right bm-press" (click)="responder('acertou')">
-          <app-ui-icon [icon]="checkIcon" [size]="19" />Acertei
+          ✓ Acertei <kbd class="exec-kbd" aria-hidden="true">2</kbd>
         </button>
       } @else {
-        <button type="button" class="exec-reveal" (click)="mostrarResposta($event)">
-          Mostrar resposta
+        <button type="button" class="exec-reveal bm-press" (click)="mostrarResposta($event)">
+          Mostrar resposta <kbd class="exec-kbd" aria-hidden="true">Espaço</kbd>
         </button>
       }
     </div>
     <div class="exec-navigation">
       <button
         type="button"
-        class="exec-secondary"
+        class="exec-link"
         [disabled]="indiceAtual() === 0"
         (click)="irParaCard(indiceAtual() - 1)"
       >
         ← Anterior</button
-      ><span>Sem marcar resposta</span
       ><button
         type="button"
-        class="exec-secondary"
+        class="exec-link"
         [disabled]="indiceAtual() >= cards().length - 1"
         (click)="irParaCard(indiceAtual() + 1)"
       >
         Próximo →
       </button>
     </div>
-    <p class="exec-session-note">
-      Sua avaliação vale só para esta rodada. O resultado não é salvo no histórico.
-    </p>
+    <p class="exec-session-note">Sua avaliação vale só para esta rodada.</p>
   } @else {
-    <section class="exec-result" aria-label="Resultado desta rodada">
-      <span class="exec-result-icon" aria-hidden="true"
-        ><app-ui-icon [icon]="festaIcon" [size]="26"
-      /></span>
-      <h2 id="flashcards-resultado" tabindex="-1">Sessão concluída!</h2>
-      <p class="exec-result-pct">{{ percentualAcerto() }}<span>%</span></p>
-      <p class="exec-result-summary">
-        {{ acertos() }} {{ acertos() === 1 ? 'acerto' : 'acertos' }} · {{ erros() }}
-        {{ erros() === 1 ? 'erro' : 'erros' }} · {{ percentualAcerto() }}% de aproveitamento
-      </p>
-      <p class="exec-session-note">
-        Autoavaliação desta rodada. O resultado não é salvo no histórico.
-      </p>
+    <div class="exec-fim" [class.exec-fim--so]="cardsErrados().length === 0">
+      <section class="exec-cartao exec-placar" aria-label="Resultado desta rodada">
+        <app-anel-nota [valor]="percentualAcerto()" [tamanho]="128" [cor]="corDaNota(percentualAcerto())" />
+        <h2 id="flashcards-resultado" tabindex="-1">Rodada concluída</h2>
+        <span class="exec-pills">
+          <span class="exec-pill exec-pill--ok">{{ acertos() }} {{ acertos() === 1 ? 'acerto' : 'acertos' }}</span
+          ><span class="exec-pill exec-pill--erro">{{ erros() }} {{ erros() === 1 ? 'erro' : 'erros' }}</span>
+        </span>
+        @if (cardsErrados().length === 0) {
+          <p class="exec-revisit-ok">Você acertou todos os cards desta rodada.</p>
+          <button type="button" class="exec-acao exec-acao--marca exec-acao--largo bm-press" (click)="refazer()">
+            Refazer o deck inteiro
+          </button>
+        }
+      </section>
       @if (cardsErrados().length > 0) {
-        <div class="exec-revisit">
+        <section class="exec-cartao exec-revisit">
           <h3>Vale revisar</h3>
           <ul>
             @for (card of cardsErrados(); track card.id) {
-              <li>{{ card.frente || 'Card com imagem' }}</li>
+              <li>
+                <i aria-hidden="true"></i><span class="exec-revisit-txt">{{ card.frente || 'Card com imagem' }}</span
+                ><span class="exec-revisit-n">Card {{ numeroDoCard(card) }}</span>
+              </li>
             }
           </ul>
-        </div>
+          <div class="exec-result-actions">
+            <button type="button" class="exec-acao exec-acao--marca bm-press" (click)="refazerErrados()">
+              Revisar {{ cardsErrados().length === 1 ? 'o que errei' : 'os ' + cardsErrados().length + ' que errei' }} →
+            </button>
+            <button type="button" class="exec-acao bm-press" (click)="refazer()">Refazer o deck inteiro</button>
+          </div>
+        </section>
       }
-      <div class="exec-result-actions">
-        @if (cardsErrados().length > 0) {
-          <app-ui-button
-            [label]="
-              'Revisar ' +
-              cardsErrados().length +
-              (cardsErrados().length === 1 ? ' card' : ' cards')
-            "
-            (buttonClick)="refazerErrados()"
-          />
-        }
-        <app-ui-button
-          label="Refazer deck completo"
-          [variant]="cardsErrados().length ? 'secondary' : 'primary'"
-          (buttonClick)="refazer()"
-        /><app-ui-button
-          label="Voltar aos flashcards"
-          variant="secondary"
-          (buttonClick)="voltar()"
-        />
-      </div>
-    </section>
+    </div>
+    <p class="exec-voltar-fim">
+      <button type="button" class="exec-voltar" (click)="voltar()">Voltar aos flashcards</button>
+      <span class="exec-session-note">Autoavaliação desta rodada. Não vai para o histórico.</span>
+    </p>
     @if (sugestoes().length > 0) {
       <section class="exec-suggestions">
         <h3>Continue estudando</h3>
