@@ -42,7 +42,7 @@
               {{ periodo() ? 'Do seu período' : 'Para começar' }}
             </h2>
             @if (verTodos(); as v) {
-              <a [routerLink]="['/dashboard/materiais', v.slug]" class="text-sm font-semibold text-[var(--color-action)]">Ver todos os {{ v.total }} →</a>
+              <a [routerLink]="['/dashboard/materiais', v.slug]" class="bm-alvo text-sm font-semibold text-[var(--color-action)]">Ver todos os {{ v.total }} →</a>
             }
           </div>
           <div class="grid gap-3.5 lg:grid-cols-2">

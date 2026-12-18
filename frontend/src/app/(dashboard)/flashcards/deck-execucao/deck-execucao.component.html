@@ -1,8 +1,8 @@
 <div class="exec">
   <div class="exec-topo">
-    <button type="button" class="exec-voltar" (click)="voltar()">← Flashcards</button>
+    <button type="button" class="exec-voltar bm-alvo" (click)="voltar()">← Flashcards</button>
     @if (!carregando() && !erro() && cards().length && !finalizado()) {
-      <button type="button" class="exec-pill" (click)="pedirEmbaralhar()">
+      <button type="button" class="exec-pill bm-alvo" (click)="pedirEmbaralhar()">
         <app-ui-icon [icon]="shuffleIcon" [size]="15" />Embaralhar
       </button>
     }
@@ -150,7 +150,7 @@
       }
     </div>
     <p class="exec-voltar-fim">
-      <button type="button" class="exec-voltar" (click)="voltar()">Voltar aos flashcards</button>
+      <button type="button" class="exec-voltar bm-alvo" (click)="voltar()">Voltar aos flashcards</button>
       <span class="exec-session-note">Autoavaliação desta rodada. Não vai para o histórico.</span>
     </p>
     @if (sugestoes().length > 0) {

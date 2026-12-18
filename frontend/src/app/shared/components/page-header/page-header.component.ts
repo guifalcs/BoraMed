@@ -19,7 +19,7 @@ export interface Breadcrumb {
         <nav class="breadcrumbs" aria-label="Navegação de contexto">
           @for (crumb of breadcrumbs(); track crumb.label; let last = $last) {
             @if (crumb.route) {
-              <a [routerLink]="crumb.route" class="breadcrumb-link">{{ crumb.label }}</a>
+              <a [routerLink]="crumb.route" class="breadcrumb-link bm-alvo">{{ crumb.label }}</a>
             } @else {
               <span class="breadcrumb-current" [attr.aria-current]="last ? 'page' : null">{{ crumb.label }}</span>
             }

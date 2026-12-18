@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { signal } from '@angular/core';
 import { provideRouter } from '@angular/router';
-import { PerfilComponent } from './perfil.component';
+import { PerfilComponent, conquistasParaMostrar } from './perfil.component';
 import { ProfileService } from '../../core/services/profile.service';
 import { AuthService } from '../../core/services/auth.service';
 import { NotificationService } from '../../core/services/notification.service';
@@ -583,5 +583,22 @@ describe('PerfilComponent', () => {
       await vi.runAllTimersAsync();
       expect((component as any).isAvatarLoading()).toBe(false);
     });
+  });
+
+  // ── Conquistas ─────────────────────────────────────────────────────────────
+
+  it('conquistas: desbloqueadas primeiro e, fechada, a grade para na próxima dezena', () => {
+    const c = (id: number, aberta: boolean) => ({
+      id: String(id), nome: `C${id}`, descricao: '', icone: 'award', categoria: 'x', xp_recompensa: 10,
+      desbloqueada_em: aberta ? '2026-12-01' : null,
+    });
+    // 47 conquistas, desbloqueadas espalhadas (ids 3, 20 e 40)
+    const todas = Array.from({ length: 47 }, (_, i) => c(i, [3, 20, 40].includes(i)));
+    const fechada = conquistasParaMostrar(todas, false);
+    expect(fechada).toHaveLength(10);
+    expect(fechada.slice(0, 3).map((x) => x.id)).toEqual(['3', '20', '40']);
+    expect(conquistasParaMostrar(todas, true)).toHaveLength(47);
+    // 10 desbloqueadas: completa a dezena seguinte (20), não para em 10
+    expect(conquistasParaMostrar(todas.map((x, i) => ({ ...x, desbloqueada_em: i < 10 ? 'd' : null })), false)).toHaveLength(20);
   });
 });

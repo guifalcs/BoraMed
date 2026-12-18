@@ -315,6 +315,22 @@
   margin-top: 1rem;
 }
 
+.perfil-conquistas-mais {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: 0.75rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--color-surface-2);
+  color: var(--color-action);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 /* ── Conquista card (desbloqueada) ─────────────────── */
 
 .perfil-conquista-card {
@@ -776,6 +792,16 @@
   .perfil-competitivo-grid,
   .perfil-conquistas-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Sem a linha de detalhe (escondida abaixo), a altura mínima só sobrava em
+     branco; e o terceiro cartão ocupa a linha toda em vez de ficar sozinho. */
+  .perfil-competitivo-card {
+    min-height: 0;
+  }
+
+  .perfil-competitivo-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
   /* Terceira linha dos cards, parágrafo de privacidade e helper do e-mail:

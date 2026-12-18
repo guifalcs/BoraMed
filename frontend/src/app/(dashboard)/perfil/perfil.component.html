@@ -362,7 +362,7 @@
             </div>
 
             <div class="perfil-conquistas-grid">
-              @for (conquista of conquistas(); track conquista.id) {
+              @for (conquista of conquistasVisiveis(); track conquista.id) {
                 <div
                   class="perfil-conquista-card"
                   [class.perfil-conquista-card--locked]="!conquista.desbloqueada_em"
@@ -385,6 +385,16 @@
                 </div>
               }
             </div>
+            @if (conquistas().length > conquistasVisiveis().length || verTodasConquistas()) {
+              <button
+                type="button"
+                class="perfil-conquistas-mais bm-press"
+                [attr.aria-expanded]="verTodasConquistas()"
+                (click)="verTodasConquistas.set(!verTodasConquistas())"
+              >
+                {{ verTodasConquistas() ? 'Mostrar menos' : 'Ver todas as ' + conquistas().length + ' conquistas' }}
+              </button>
+            }
           </div>
         }
       </section>

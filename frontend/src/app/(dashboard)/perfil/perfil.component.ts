@@ -11,6 +11,7 @@ import { updateProfileSchema, changePasswordSchema } from '../../core/models/pro
 import { ProfileService } from '../../core/services/profile.service';
 import { AuthService } from '../../core/services/auth.service';
 import { GamificacaoService } from '../../core/services/gamificacao.service';
+import type { ConquistaUsuario } from '../../core/models/gamificacao';
 import { ConquistaService } from '../../core/services/conquista.service';
 import { NotificationService } from '../../core/services/notification.service';
 import type { TipoUsuario } from '../../core/models/auth.types';
@@ -26,6 +27,19 @@ type FormStatus = 'idle' | 'loading' | 'success' | 'error';
 const TIPO_USUARIO_OPTIONS: SelectOption<string>[] = [
   { value: 'estudante_medicina', label: 'Estudante de Medicina' },
 ];
+
+/**
+ * Desbloqueadas primeiro; fechada, a grade mostra só até completar a próxima
+ * dezena (as 47 passavam de 4.000px no celular). Dezena porque fecha as
+ * linhas tanto na grade de 2 colunas (celular) quanto na de 5 (tablet e
+ * desktop): nunca sobra um cartão sozinho na última linha.
+ */
+export function conquistasParaMostrar(todas: readonly ConquistaUsuario[], verTodas: boolean): ConquistaUsuario[] {
+  const ordenadas = [...todas.filter((c) => c.desbloqueada_em), ...todas.filter((c) => !c.desbloqueada_em)];
+  if (verTodas) return ordenadas;
+  const desbloqueadas = todas.length - ordenadas.filter((c) => !c.desbloqueada_em).length;
+  return ordenadas.slice(0, Math.ceil((desbloqueadas + 1) / 10) * 10);
+}
 
 @Component({
   selector: 'app-perfil',
@@ -68,6 +82,10 @@ export class PerfilComponent {
   protected readonly conquistas = this.conquistaService.conquistas;
   protected readonly conquistasDesbloqueadas = computed(
     () => this.conquistas().filter(c => c.desbloqueada_em).length,
+  );
+  protected readonly verTodasConquistas = signal(false);
+  protected readonly conquistasVisiveis = computed(() =>
+    conquistasParaMostrar(this.conquistas(), this.verTodasConquistas()),
   );
   protected readonly progressoNivel = computed(() => {
     const stats = this.gamificacaoStats();

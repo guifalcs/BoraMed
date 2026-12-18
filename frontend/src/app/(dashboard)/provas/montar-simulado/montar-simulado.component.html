@@ -105,8 +105,8 @@
             type="button"
             (click)="setQuantidade(qtd)"
             [class]="quantidade() === qtd
-              ? 'bm-press rounded-lg bg-[var(--color-primary)] px-4 py-2 text-sm font-semibold text-white shadow-sm'
-              : 'bm-press rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-sm font-medium text-[var(--color-text)] hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]'"
+              ? 'bm-press min-h-11 rounded-lg bg-[var(--color-primary)] px-4 py-2 text-sm font-semibold text-white shadow-sm'
+              : 'bm-press min-h-11 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-sm font-medium text-[var(--color-text)] hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]'"
           >
             {{ qtd }}
           </button>
@@ -129,7 +129,7 @@
             <button
               type="button"
               (click)="selecionarTodosComQuestoes()"
-              class="text-xs text-[var(--color-primary)] hover:underline"
+              class="bm-alvo text-xs text-[var(--color-primary)] hover:underline"
             >
               Selecionar com questões
             </button>
@@ -156,7 +156,7 @@
           placeholder="Pesquisar tema..."
           [value]="buscaTema()"
           (input)="buscaTema.set($any($event.target).value)"
-          class="mb-2 w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-primary)] focus:outline-none"
+          class="mb-2 min-h-11 w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-primary)] focus:outline-none"
         />
       }
 

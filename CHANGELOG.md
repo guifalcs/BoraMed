@@ -7,6 +7,14 @@
 - **Comissão:** conta só sobre as cobranças dentro do período do cupom. Pix e semestral não mudam.
 - **Correção:** aplicar o cupom logo que o checkout abria podia deixar dois formulários de Pix na tela.
 - Docs: `docs/asaas-assinatura.md`, `docs/business-rules.md`.
+## 2026-12-18 | Melhoria | Celular e iPad: toque, larguras e telas mais enxutas
+
+- **iPad em pé:** até 1023px a navegação passa a ser a do celular (barra de baixo + menu do avatar). Com a barra lateral sobravam 580px de conteúdo e o resultado do simulado, o histórico e Simulados espremiam texto em colunas de uma palavra. A aba de suporte e o estojo do marca-texto sobem acima da barra nessa faixa.
+- **Histórico:** gráfico e "Desempenho por tema" empilham até 1279px (no iPad deitado a coluna de temas tinha ~300px). **Simulados:** o nome dos últimos simulados quebra em até duas linhas em vez de ser cortado, e as três colunas só a partir de 1024px.
+- **Alvos de toque:** classe nova `bm-alvo` (44px de área sem mudar o desenho) no sino, no avatar, em links de voltar e "Ver …", no breadcrumb, em "Selecionar com questões", "Adicionar anotação" e Embaralhar. Quantidade de questões, busca de tema, nome da prova, Imprimir da revisão e a grade questão por questão do resultado sobem para 44px.
+- **Retorno ao toque:** link e botão que só tinham `hover:` passam a apagar ao toque (regra global em `styles.css`).
+- **Perfil:** conquistas mostram as desbloqueadas e completam a dezena, com "Ver todas as N conquistas" (6.214px → 2.869px no celular); o cartão de Protetores ocupa a linha toda em vez de ficar sozinho.
+- Docs: `docs/design-system.md` (Toque e Navegação).
 
 ## 2026-12-18 | Feature | Conecte sua IA: o aluno Avançado usa o BoraMed dentro do ChatGPT, do Claude ou de outra IA
 

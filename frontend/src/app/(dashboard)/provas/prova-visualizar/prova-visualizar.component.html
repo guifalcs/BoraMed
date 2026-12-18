@@ -1,7 +1,7 @@
 <div class="mx-auto max-w-3xl px-4 py-6">
   <a
     [routerLink]="backRoute()"
-    class="mb-6 flex items-center gap-1 text-sm text-[var(--color-text-muted)] hover:text-[var(--color-primary)]"
+    class="bm-alvo mb-6 flex w-fit items-center gap-1 text-sm text-[var(--color-text-muted)] hover:text-[var(--color-primary)]"
   >
     <app-ui-icon [icon]="chevronLeftIcon" [size]="16" />
     {{ tentativaId() ? 'Voltar para o resultado' : 'Voltar para a prova' }}
@@ -18,7 +18,7 @@
         <button
           type="button"
           aria-label="Imprimir (recurso de assinante)"
-          class="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-[var(--color-border)] px-3 py-1.5 text-sm font-medium text-[var(--color-text-muted)] opacity-70 transition-opacity hover:opacity-100"
+          class="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-[var(--color-border)] px-3 py-2.5 text-sm font-medium text-[var(--color-text-muted)] opacity-70 transition-opacity hover:opacity-100"
           (click)="abrirPaywallImpressao()"
         >
           <app-ui-icon [icon]="printerIcon" [size]="16" />
@@ -29,7 +29,7 @@
         <a
           [routerLink]="['/imprimir/simulado', provaId()]"
           [queryParams]="{ gabarito: 1 }"
-          class="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-[var(--color-border)] px-3 py-1.5 text-sm font-medium text-[var(--color-text-muted)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+          class="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-[var(--color-border)] px-3 py-2.5 text-sm font-medium text-[var(--color-text-muted)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
         >
           <app-ui-icon [icon]="printerIcon" [size]="16" />
           Imprimir

@@ -25,7 +25,7 @@ interface TemaPrioritario {
     .dado { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-radius: 1rem; background: var(--color-surface-2); padding: 12px 16px; }
     .dado dt { font-size: 0.8125rem; color: var(--color-text-muted); }
     .dado dd { font-family: Gabarito, sans-serif; font-size: 1.125rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--color-text); }
-    .celula { display: block; border-radius: 0.6rem; padding: 8px 0; text-align: center; font-size: 0.8125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .celula { display: block; border-radius: 0.6rem; padding: 12px 0; text-align: center; font-size: 0.8125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
     .celula-certa { background: #e3f7ec; color: #0e7a4b; }
     .celula-errada { background: #fde8e8; color: #c81e1e; }
     .celula-neutra { background: var(--color-surface-2); color: var(--color-text-muted); }
