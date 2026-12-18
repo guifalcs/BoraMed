@@ -1,7 +1,7 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { MaterialService } from '../../../core/services/material.service';
 import { NotificationService } from '../../../core/services/notification.service';
 import { ProfileService } from '../../../core/services/profile.service';
@@ -38,7 +38,9 @@ async function montar(categorias: MaterialCategoria[], arquivos: MaterialArquivo
   const f = TestBed.createComponent(MateriaisHomeComponent);
   f.detectChanges();
   await f.whenStable();
-  // ngOnInit encadeia promessas que o whenStable (sem zone) não acompanha.
+  // ngOnInit encadeia promessas que o whenStable (sem zone) não acompanha. Relógio real: um
+  // spec anterior no mesmo worker pode ter deixado o falso ligado.
+  vi.useRealTimers();
   await new Promise((r) => setTimeout(r));
   f.detectChanges();
   return f.nativeElement as HTMLElement;
