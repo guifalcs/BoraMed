@@ -5,14 +5,14 @@ import { withOAuthProtectedResource, withSupabase } from 'npm:@supabase/server@1
 import type { createClient } from 'npm:@supabase/supabase-js@2'
 import { z } from 'npm:zod@^4.3.6'
 import {
-  linkRevisao, linkTentativa, mensagemErro, MSG_BANIDO, MSG_FLAG_FECHADA, MSG_PLANO, passaPelaFlag, PESOS, SITE,
+  cabeNaCota, decidirAcesso, linkRevisao, mensagemErro, mensagemLimite, montarPayloadDeck, PESOS, resumirSimulado, SITE,
   type ErroRpc, type Ferramenta,
 } from './cota.ts'
 import type { Database } from './database.types.ts'
 
 // MCP do aluno ("Conecte sua IA"). Diferente do MCP de conteúdo (admin), aqui NÃO existe service role:
 // toda leitura/escrita usa o token do próprio aluno, então RLS e as RPCs SECURITY DEFINER decidem.
-// Plano Avançado, banimento e cota diária são reforçados no banco (mcp_aluno_autorizar).
+// Plano Avançado e banimento são reforçados no banco (mcp_aluno_autorizar e mcp_revisar_tentativa); a cota diária só passa por aqui.
 
 type Db = ReturnType<typeof createClient<Database>>
 
@@ -45,10 +45,8 @@ Deno.serve(pipeline(
     ])
     const profile = profileRes.data as { papel?: string | null; banido?: boolean | null } | null
     if (profileRes.error || nivelRes.error || !profile) return Response.json({ error: 'Não foi possível validar a sua conta agora.' }, { status: 500 })
-    if (profile.banido) return forbidden(MSG_BANIDO)
-    // Flag no servidor: fechada = só admin. Quem decide o resto é o plano (nivel_acesso já conta admin como avançado).
-    if (!passaPelaFlag(Deno.env.get('MCP_ALUNO_ABERTO'), profile.papel)) return forbidden(MSG_FLAG_FECHADA)
-    if (nivelRes.data !== 'avancado') return forbidden(MSG_PLANO)
+    const acesso = decidirAcesso({ banido: profile.banido, papel: profile.papel, nivel: nivelRes.data, flag: Deno.env.get('MCP_ALUNO_ABERTO') })
+    if (!acesso.ok) return forbidden(acesso.mensagem)
 
     const rpc = async (nome: string, args?: Record<string, unknown>): Promise<unknown> => {
       const { data, error } = await db.rpc(nome, args as never)
@@ -59,7 +57,8 @@ Deno.serve(pipeline(
     const handler = createMcpHandler(() => {
       const server = new McpServer({ name: 'BoraMed', version: '1.0.0' })
 
-      // Todas as ferramentas passam por aqui: cobra o peso (e revalida plano/banimento/limite no banco) antes de executar.
+      // Todas as ferramentas passam por aqui: confere (sem debitar) se o peso cabe, executa e só cobra se deu certo,
+      // então ferramenta que falha não gasta ponto do aluno.
       function ferramenta<S extends z.ZodObject>(
         nome: Ferramenta,
         config: { description: string; inputSchema: S; annotations?: { readOnlyHint?: boolean; destructiveHint?: boolean } },
@@ -67,9 +66,18 @@ Deno.serve(pipeline(
       ) {
         // shortcut: cast para never porque o overload do SDK não infere o tipo do schema genérico; o input já é tipado por S.
         server.registerTool(nome, config as never, (async (input: z.infer<S>) => {
-          const { error } = await db.rpc('mcp_aluno_autorizar', { p_peso: PESOS[nome] } as never)
-          if (error) fail(mensagemErro(error as ErroRpc))
-          return result(await fn(input))
+          const peso = PESOS[nome]
+          const { data: uso, error: erroUso } = await db.rpc('mcp_aluno_uso_hoje')
+          if (erroUso) fail(mensagemErro(erroUso as ErroRpc))
+          const cota = cabeNaCota(uso as { usado?: unknown; limite?: unknown } | null, peso)
+          if (!cota.cabe) fail(mensagemLimite(cota.limite))
+
+          const resposta = await fn(input)
+
+          // shortcut: corrida no limite pode passar 1 chamada, aceitável; upgrade: débito+execução numa RPC só
+          const { error: erroDebito } = await db.rpc('mcp_aluno_autorizar', { p_peso: peso } as never)
+          if (erroDebito && erroDebito.code !== 'P0030') fail(mensagemErro(erroDebito as ErroRpc))
+          return result(resposta)
         }) as never)
       }
 
@@ -81,7 +89,8 @@ Deno.serve(pipeline(
         o_que_o_servidor_faz: [
           'Todas as consultas rodam com a conta do próprio aluno: só aparecem dados dele e o conteúdo liberado para o plano.',
           'O sorteio de questões é feito no servidor do BoraMed (gerar_simulado). A IA não escolhe nem vê as questões do simulado; o aluno resolve na plataforma pelo link devolvido.',
-          'Não existe busca de questões nem gabarito de questão que o aluno não respondeu. A revisão (revisar_tentativa) só abre tentativas já finalizadas e mostra gabarito e explicação das questões que o aluno respondeu naquela tentativa.',
+          'Não existe busca de questões nem gabarito de questão avulsa. A revisão (revisar_tentativa) só abre tentativas já finalizadas do próprio aluno e traz todas as questões daquele simulado (respondidas ou não), com gabarito, explicação e a resposta dele.',
+          'gabaritos_publicados lista os gabaritos extraoficiais de provas que já são públicos no site do BoraMed.',
           'Materiais em PDF não passam por aqui.',
         ],
         como_ajudar_o_aluno: [
@@ -128,30 +137,26 @@ Deno.serve(pipeline(
         const data = await rpc('gerar_simulado_personalizado', {
           p_tema_ids: tema_ids && tema_ids.length > 0 ? tema_ids : null,
           p_qtd: quantidade, p_modo: modo, p_tipo_questao: tipo ?? null, p_formato: tipo ?? null, p_formato_questao: formato_questao,
-        }) as { prova_id: string; tentativa: { id: string }; questoes?: Array<{ temas?: Array<{ nome?: string }> }> }
-        const temas = [...new Set((data.questoes ?? []).flatMap((q) => (q.temas ?? []).map((t) => t.nome ?? '')).filter(Boolean))]
-        return {
-          prova_id: data.prova_id, tentativa_id: data.tentativa.id, quantidade: data.questoes?.length ?? quantidade, temas,
-          link: linkTentativa(data.prova_id, data.tentativa.id),
-          instrucao: 'Entregue o link ao aluno para resolver na plataforma. Depois de finalizar, use revisar_tentativa com o tentativa_id.',
-        }
+        }) as Parameters<typeof resumirSimulado>[0]
+        return resumirSimulado(data, quantidade)
       })
 
       ferramenta('listar_minhas_tentativas', {
         description: 'Lista as tentativas já finalizadas do aluno (mais recentes primeiro) com nota, acertos e o tentativa_id para usar em revisar_tentativa.',
         inputSchema: z.object({ limite: z.number().int().min(1).max(30).default(10) }), annotations: { readOnlyHint: true },
       }, async ({ limite }) => {
+        // string solta de propósito: o tipador de selects do PostgREST não aguenta o `->>` (TS2589).
+        const colunas: string = 'id, prova_id, modo, nota, total_questoes, acertos, finalizada_em, snapshot_nome:prova_snapshot->>nome, prova:prova_id(nome, tipo, formato)'
         const { data, error } = await db.from('tentativa')
-          .select('id, prova_id, modo, nota, total_questoes, acertos, finalizada_em, prova_snapshot, prova:prova_id(nome, tipo, formato)')
+          .select(colunas)
           .eq('user_id', user.id).eq('status', 'finalizada').neq('modo', 'visualizar')
           .order('finalizada_em', { ascending: false }).limit(limite)
         if (error) fail(mensagemErro(error as ErroRpc))
         return {
           tentativas: ((data ?? []) as unknown as Array<Record<string, unknown>>).map((t) => {
             const prova = t['prova'] as { nome?: string; tipo?: string; formato?: string } | null
-            const snapshot = t['prova_snapshot'] as { nome?: string } | null
             return {
-              tentativa_id: t['id'], prova_id: t['prova_id'], nome: prova?.nome ?? snapshot?.nome ?? 'Simulado personalizado',
+              tentativa_id: t['id'], prova_id: t['prova_id'], nome: prova?.nome ?? (t['snapshot_nome'] as string | null) ?? 'Simulado personalizado',
               tipo: prova?.tipo ?? null, formato: prova?.formato ?? null, modo: t['modo'], nota: t['nota'], acertos: t['acertos'],
               total_questoes: t['total_questoes'], finalizada_em: t['finalizada_em'],
               link_revisao: t['prova_id'] ? linkRevisao(String(t['prova_id']), String(t['id'])) : null,
@@ -180,7 +185,7 @@ Deno.serve(pipeline(
           cards: z.array(z.object({ frente: z.string().min(1).max(2000), verso: z.string().min(1).max(2000) })).min(1).max(200),
         }),
       }, async ({ titulo, descricao, cards }) => {
-        const id = await rpc('flashcards_criar_deck', { p_titulo: titulo, p_descricao: descricao ?? null, p_publico: false, p_cards: cards })
+        const id = await rpc('flashcards_criar_deck', montarPayloadDeck(titulo, descricao, cards))
         if (typeof id !== 'string') fail('Não foi possível criar o deck.')
         return { deck_id: id, titulo, quantidade_cards: cards.length, privado: true, link: `${SITE}/dashboard/flashcards` }
       })
@@ -194,9 +199,13 @@ Deno.serve(pipeline(
         description: 'Gabaritos extraoficiais já publicados no BoraMed. Sem slug, lista os gabaritos (filtre por periodo 1 a 12); com slug, traz o gabarito completo daquela prova.',
         inputSchema: z.object({ slug: z.string().min(1).max(200).optional(), periodo: z.number().int().min(1).max(12).optional() }),
         annotations: { readOnlyHint: true },
-      }, async ({ slug, periodo }) => slug
-        ? { gabarito: await rpc('get_gabarito_prova', { p_slug: slug }) }
-        : { gabaritos: await rpc('listar_gabaritos_provas', { p_periodo: periodo ?? null }) })
+      }, async ({ slug, periodo }) => {
+        if (!slug) return { gabaritos: await rpc('listar_gabaritos_provas', { p_periodo: periodo ?? null }) }
+        const gabarito = await rpc('get_gabarito_prova', { p_slug: slug })
+        // Como a página pública: conta a visualização; best-effort, nunca derruba a ferramenta.
+        if (gabarito) await db.rpc('registrar_visualizacao_gabarito_prova', { p_slug: slug } as never).then(() => undefined, () => undefined)
+        return { gabarito }
+      })
 
       return server
     })

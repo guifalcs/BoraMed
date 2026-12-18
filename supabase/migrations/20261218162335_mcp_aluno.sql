@@ -57,7 +57,8 @@ begin
   returning u.pontos into v_usado;
 
   if v_usado is null then
-    raise exception 'mcp_aluno_limite_diario' using errcode = 'P0030';
+    -- detail leva o teto para a mensagem ao aluno não depender de número fixo no código
+    raise exception 'mcp_aluno_limite_diario' using errcode = 'P0030', detail = v_limite::text;
   end if;
 
   return jsonb_build_object('nivel', v_nivel, 'usado', v_usado, 'limite', v_limite);
@@ -117,12 +118,19 @@ begin
   if public.is_banned(v_uid) then
     raise exception 'mcp_aluno_banido' using errcode = 'P0009';
   end if;
+  -- Plano também aqui: a RPC é chamável direto pelo PostgREST, sem passar pela Edge Function.
+  if public.nivel_acesso(v_uid) is distinct from 'avancado' then
+    raise exception 'mcp_aluno_plano_avancado' using errcode = 'P0011';
+  end if;
 
   select * into v_t from public.tentativa t where t.id = p_tentativa_id and t.user_id = v_uid;
   if not found then
     raise exception 'mcp_tentativa_nao_encontrada' using errcode = 'P0002';
   end if;
-  if v_t.status <> 'finalizada' or v_t.modo = 'visualizar' then
+  if v_t.modo = 'visualizar' then
+    raise exception 'mcp_tentativa_visualizar' using errcode = 'P0031';
+  end if;
+  if v_t.status <> 'finalizada' then
     raise exception 'mcp_tentativa_nao_finalizada' using errcode = 'P0005';
   end if;
 

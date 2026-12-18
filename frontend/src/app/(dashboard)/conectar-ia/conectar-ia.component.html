@@ -41,7 +41,7 @@
             (click)="copiar('pedido')"
           >
             <app-ui-icon [icon]="copiado() === 'pedido' ? iconeOk : iconeCopiar" [size]="18" />
-            <span aria-live="polite">{{ copiado() === 'pedido' ? 'Copiado' : 'Copiar pedido' }}</span>
+            <span>{{ copiado() === 'pedido' ? 'Copiado' : 'Copiar pedido' }}</span>
           </button>
           <button
             type="button"
@@ -49,9 +49,10 @@
             (click)="copiar('url')"
           >
             <app-ui-icon [icon]="copiado() === 'url' ? iconeOk : iconeCopiar" [size]="18" />
-            <span aria-live="polite">{{ copiado() === 'url' ? 'Copiado' : 'Copiar só o endereço' }}</span>
+            <span>{{ copiado() === 'url' ? 'Copiado' : 'Copiar só o endereço' }}</span>
           </button>
         </div>
+        <p class="sr-only" role="status" aria-live="polite">{{ avisoCopia() }}</p>
       </section>
 
       <div class="animate-rise-in grid gap-4 sm:grid-cols-2 md:gap-5" style="--i: 3">
@@ -70,9 +71,9 @@
             class="mt-4 h-1.5 overflow-hidden rounded-full bg-[var(--color-surface-2)]"
             role="progressbar"
             aria-label="Uso diário"
-            [attr.aria-valuenow]="usoHoje() ?? 0"
+            [attr.aria-valuenow]="usoHoje()"
             aria-valuemin="0"
-            [attr.aria-valuemax]="limiteDiario()"
+            [attr.aria-valuemax]="usoHoje() === null ? null : limiteDiario()"
           >
             <div class="h-full rounded-full bg-blue-600" [style.width.%]="percentualUso()"></div>
           </div>
@@ -129,6 +130,7 @@
                   type="button"
                   class="inline-flex min-h-11 shrink-0 items-center rounded-full bg-[var(--color-surface-2)] px-4 text-sm font-semibold text-[var(--color-text)] transition-transform active:scale-95"
                   [disabled]="revogando()"
+                  [attr.aria-label]="'Revogar acesso do ' + conexao.nome"
                   (click)="conexaoParaRevogar.set(conexao)"
                 >
                   Revogar acesso

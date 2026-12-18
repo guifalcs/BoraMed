@@ -10,4 +10,6 @@ export const environment = {
   assinaturaCartaoAsaas: false,
   // MCP do aluno (Conecte sua IA). Desligado: só admin vê.
   mcpAluno: false,
+  // Endereço do servidor que o aluno cola na IA (Edge Function boramed-mcp-aluno).
+  mcpAlunoUrl: 'http://127.0.0.1:54321/functions/v1/boramed-mcp-aluno',
 };

@@ -11,11 +11,13 @@
 --   4. a cota é por aluno: o uso de um não aparece nem consome o de outro;
 --   5. mcp_aluno_uso_hoje reflete o uso do dia do próprio aluno;
 --   6. mcp_revisar_tentativa: só a tentativa FINALIZADA do próprio aluno
---      (P0002 para outra pessoa, P0005 para não finalizada, P0009 banido,
---      P0001 sem login), com erradas antes das certas e paginação por offset.
+--      (P0002 para outra pessoa, P0005 para não finalizada, P0031 para modo
+--      'visualizar', P0009 banido, P0011 plano que não é Avançado, P0001 sem
+--      login), com erradas antes das certas e paginação por offset.
 --
 -- Roda dentro de transação com ROLLBACK: não deixa resíduo no banco. A parte
--- 6 usa 6 questões já existentes (seed); sem elas, é pulada com WARNING.
+-- 6 cria as próprias 6 questões (não depende de seed) e falha alto se algo
+-- não for criado.
 --
 -- COMO RODAR (stack local):
 --   docker exec -i supabase_db_ProjetoMed psql -U postgres -v ON_ERROR_STOP=1 \
@@ -107,7 +109,7 @@ end $$;
 
 -- ─── 3) Cota diária de 200 pontos ───────────────────────────────────────────
 do $$
-declare r jsonb;
+declare r jsonb; v_detail text;
 begin
   perform pg_temp.como('9ab0d000-0000-0000-0000-00000000d003');
   r := mcp_aluno_autorizar(5);
@@ -121,6 +123,12 @@ begin
   r := mcp_aluno_autorizar(5);
   if (r->>'usado')::int <> 200 then raise exception 'FALHA: 195 + 5 = 200 (limite exato) deveria passar, veio %', r; end if;
   if pg_temp.erro_de('select mcp_aluno_autorizar(1)') <> 'P0030' then raise exception 'FALHA: 201 deveria dar P0030'; end if;
+  begin
+    perform mcp_aluno_autorizar(1);
+  exception when sqlstate 'P0030' then
+    get stacked diagnostics v_detail = pg_exception_detail;
+    if v_detail is distinct from '200' then raise exception 'FALHA: P0030 deveria levar o teto (200) no detail, veio %', v_detail; end if;
+  end;
   if pg_temp.erro_de('select mcp_aluno_autorizar(0)') <> 'ok' then raise exception 'FALHA: peso 0 (quickstart) deveria passar mesmo com a cota cheia'; end if;
 end $$;
 
@@ -145,22 +153,31 @@ reset role;
 
 do $$
 declare
-  v_questoes uuid[];
+  v_questoes uuid[] := array(select gen_random_uuid() from generate_series(1, 6));
   v_t_final uuid := '9ab0d000-0000-0000-0000-0000000000f1';
   v_t_aberta uuid := '9ab0d000-0000-0000-0000-0000000000f2';
+  v_t_visualizar uuid := '9ab0d000-0000-0000-0000-0000000000f3';
 begin
-  select array_agg(id) into v_questoes from (select id from public.questao order by id limit 6) q;
-  if coalesce(array_length(v_questoes, 1), 0) < 6 then
-    raise warning 'PULADO: menos de 6 questões no banco, parte 6 (mcp_revisar_tentativa) não rodou';
-    return;
+  -- 6 questões próprias, cada uma com 2 alternativas (a A é a correta)
+  insert into public.questao (id, enunciado, formato)
+  select q, 'Enunciado de teste ' || i, 'multipla_escolha' from unnest(v_questoes) with ordinality as t(q, i);
+  insert into public.alternativa (questao_id, letra, texto, ordem, correta)
+  select q, l, 'Alternativa ' || l, o, l = 'A' from unnest(v_questoes) q, (values ('A', 1), ('B', 2)) v(l, o);
+  if (select count(*) from public.questao where id = any (v_questoes)) <> 6
+     or (select count(*) from public.alternativa where questao_id = any (v_questoes)) <> 12 then
+    raise exception 'FALHA: fixture de questões/alternativas não foi criada';
   end if;
 
   insert into public.tentativa (id, user_id, modo, status, total_questoes, acertos, finalizada_em) values
     (v_t_final, '9ab0d000-0000-0000-0000-00000000d003', 'simulado', 'finalizada', 6, 3, now()),
-    (v_t_aberta, '9ab0d000-0000-0000-0000-00000000d003', 'simulado', 'em_andamento', 6, 0, null);
+    (v_t_aberta, '9ab0d000-0000-0000-0000-00000000d003', 'simulado', 'em_andamento', 6, 0, null),
+    (v_t_visualizar, '9ab0d000-0000-0000-0000-00000000d003', 'visualizar', 'finalizada', 0, 0, now());
   -- ordem 1..6; certas nas ordens 1, 2, 3 e erradas em 4, 5, 6
   insert into public.tentativa_resposta (tentativa_id, questao_id, correta, ordem_na_tentativa)
   select v_t_final, v_questoes[i], i <= 3, i from generate_series(1, 6) i;
+  if (select count(*) from public.tentativa_resposta where tentativa_id = v_t_final) <> 6 then
+    raise exception 'FALHA: fixture de respostas não foi criada';
+  end if;
 end $$;
 
 set local role authenticated;
@@ -170,12 +187,13 @@ declare
   r jsonb;
   v_t_final uuid := '9ab0d000-0000-0000-0000-0000000000f1';
   v_t_aberta uuid := '9ab0d000-0000-0000-0000-0000000000f2';
+  v_t_visualizar uuid := '9ab0d000-0000-0000-0000-0000000000f3';
 begin
-  if not exists (select 1 from public.tentativa_resposta where tentativa_id = v_t_final) then return; end if; -- pulado acima
-
   perform pg_temp.como('9ab0d000-0000-0000-0000-00000000d003');
   if pg_temp.erro_de(format('select mcp_revisar_tentativa(%L)', v_t_aberta)) <> 'P0005' then
     raise exception 'FALHA: tentativa não finalizada deveria dar P0005'; end if;
+  if pg_temp.erro_de(format('select mcp_revisar_tentativa(%L)', v_t_visualizar)) <> 'P0031' then
+    raise exception 'FALHA: modo visualizar deveria dar P0031'; end if;
   if pg_temp.erro_de(format('select mcp_revisar_tentativa(%L)', gen_random_uuid())) <> 'P0002' then
     raise exception 'FALHA: tentativa inexistente deveria dar P0002'; end if;
 
@@ -197,6 +215,21 @@ begin
   perform pg_temp.como('9ab0d000-0000-0000-0000-00000000d004');
   if pg_temp.erro_de(format('select mcp_revisar_tentativa(%L)', v_t_final)) <> 'P0009' then
     raise exception 'FALHA: banido deveria dar P0009'; end if;
+
+  -- Plano: a RPC é chamável direto pelo PostgREST, então ela mesma recusa quem não é Avançado,
+  -- mesmo sendo dono de uma tentativa finalizada (vira essencial / gratuito no meio do caminho).
+  reset role;
+  update public.tentativa set user_id = '9ab0d000-0000-0000-0000-00000000d002' where id = v_t_final;
+  set local role authenticated;
+  perform pg_temp.como('9ab0d000-0000-0000-0000-00000000d002');
+  if pg_temp.erro_de(format('select mcp_revisar_tentativa(%L)', v_t_final)) <> 'P0011' then
+    raise exception 'FALHA: essencial deveria dar P0011 na revisão (dono da tentativa)'; end if;
+  reset role;
+  update public.tentativa set user_id = '9ab0d000-0000-0000-0000-00000000d001' where id = v_t_final;
+  set local role authenticated;
+  perform pg_temp.como('9ab0d000-0000-0000-0000-00000000d001');
+  if pg_temp.erro_de(format('select mcp_revisar_tentativa(%L)', v_t_final)) <> 'P0011' then
+    raise exception 'FALHA: gratuito deveria dar P0011 na revisão (dono da tentativa)'; end if;
 
   perform pg_temp.como(null);
   if pg_temp.erro_de(format('select mcp_revisar_tentativa(%L)', v_t_final)) <> 'P0001' then

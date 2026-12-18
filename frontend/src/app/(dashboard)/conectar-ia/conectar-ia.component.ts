@@ -6,6 +6,7 @@ import { UiIconComponent } from '../../shared/components/ui/icon/ui-icon.compone
 import { LOGOS_IA } from '../../shared/components/conectar-ia-card/conectar-ia-card.component';
 import { McpAlunoService } from '../../core/services/mcp-aluno.service';
 import { NotificationService } from '../../core/services/notification.service';
+import { environment } from '../../../environments/environment';
 
 interface ConexaoIa {
   id: string;
@@ -35,8 +36,7 @@ const BENEFICIOS: readonly Beneficio[] = [
   { icone: TrendingUp, titulo: 'Saiba onde focar', texto: 'Ela lê seu desempenho e suas notas e monta seu plano.' },
 ];
 
-
-const URL_SERVIDOR = 'https://gakvktwtdunljojghpff.supabase.co/functions/v1/boramed-mcp-aluno';
+const URL_SERVIDOR = environment.mcpAlunoUrl;
 
 /** A própria IA ensina o caminho: os menus dela mudam com frequência, então o pedido manda conferir a ajuda oficial. */
 const PEDIDO_IA = `Quero conectar o BoraMed a você. Me ensine, passo a passo e de forma simples, a adicionar um conector personalizado (servidor MCP remoto) com este endereço:
@@ -92,6 +92,11 @@ export class ConectarIaComponent implements OnInit {
   protected readonly pedidoIa = PEDIDO_IA;
 
   protected readonly copiado = signal<'url' | 'pedido' | null>(null);
+  /** Texto da região de status (leitor de tela); vazio quando nada foi copiado. */
+  protected readonly avisoCopia = computed(() => {
+    const qual = this.copiado();
+    return qual === 'pedido' ? 'Pedido copiado' : qual === 'url' ? 'Endereço copiado' : '';
+  });
   protected readonly conexaoParaRevogar = signal<ConexaoIa | null>(null);
 
   private timerCopiado: ReturnType<typeof setTimeout> | undefined;
@@ -133,7 +138,9 @@ export class ConectarIaComponent implements OnInit {
     try {
       await navigator.clipboard.writeText(qual === 'url' ? this.urlServidor : this.pedidoIa);
     } catch {
-      return; // Sem permissão da área de transferência: não finge que copiou.
+      // Sem API ou sem permissão da área de transferência: não finge que copiou.
+      this.toast.error('Não deu para copiar. Selecione o texto e copie manualmente.');
+      return;
     }
     this.copiado.set(qual);
     clearTimeout(this.timerCopiado);

@@ -76,7 +76,7 @@ test.describe('Conecte sua IA: plano Avançado', () => {
     await ia.copiarEndereco.click();
 
     const copiado = await ia.textoCopiado();
-    expect(copiado).toMatch(/^https:\/\/\S+\/functions\/v1\/boramed-mcp-aluno$/);
+    expect(copiado).toMatch(/^https?:\/\/\S+\/functions\/v1\/boramed-mcp-aluno$/);
   });
 
   test('lista a conexão autorizada e revoga depois da confirmação', async ({ page }) => {
