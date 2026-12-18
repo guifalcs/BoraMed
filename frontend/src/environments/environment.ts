@@ -7,4 +7,7 @@ export const environment = {
   // Public key do Mercado Pago (frontend-safe). Não usada no checkout por
   // redirect; reservada para uma futura migração a CardForm/Bricks.
   mercadoPagoPublicKey: 'TEST-aef365d1-0442-4174-8e02-3da444226cab',
+  // Assinatura mensal no cartão pela página do Asaas (em vez do Brick do MP).
+  // Só ligar em produção quando a conta real do Asaas estiver aprovada.
+  assinaturaCartaoAsaas: false,
 };

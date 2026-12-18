@@ -213,3 +213,41 @@ Deno.test('gerenciar trocar_cartao: cartão novo recusado (4xx) → 200 card_upd
   assertEquals(out.card_updated, false);
   assertEquals(find(db, 'assinatura', (r) => r.id === 'a1')?.status, 'authorized');
 });
+
+// ---------- Assinatura do Asaas ----------
+
+const ASAAS_ENV = { ASAAS_API_KEY: '$aact_hmlg_x', ASAAS_API_URL: 'https://asaas.test/v3' };
+const asaasDb = () =>
+  new FakeDb({
+    assinatura: [{ id: 'a2', user_id: 'user-1', asaas_subscription_id: 'sub_1', status: 'authorized', criado_em: '2026-12-01T00:00:00.000Z' }],
+  });
+
+Deno.test('gerenciar (Asaas): cancelar remove a assinatura no Asaas e cancela aqui', async () => {
+  const db = asaasDb();
+  const fetch = fakeFetch([{ match: '/subscriptions/sub_1', body: { deleted: true } }]);
+  const res = await handleGerenciarAssinatura(
+    request({ acao: 'cancelar' }),
+    makeDeps({ db, fetch, now: NOW, env: ASAAS_ENV, caller: { id: 'user-1' } }),
+  );
+  assertEquals(res.status, 200);
+  assertEquals(find(db, 'assinatura', (r) => r.id === 'a2')?.status, 'cancelled');
+});
+
+Deno.test('gerenciar (Asaas): falha no Asaas → 502 e assinatura segue ativa', async () => {
+  const db = asaasDb();
+  const fetch = fakeFetch([{ match: '/subscriptions/sub_1', status: 500, body: {} }]);
+  const res = await handleGerenciarAssinatura(
+    request({ acao: 'cancelar' }),
+    makeDeps({ db, fetch, now: NOW, env: ASAAS_ENV, caller: { id: 'user-1' } }),
+  );
+  assertEquals(res.status, 502);
+  assertEquals(find(db, 'assinatura', (r) => r.id === 'a2')?.status, 'authorized');
+});
+
+Deno.test('gerenciar (Asaas): pausar não é suportado → 400', async () => {
+  const res = await handleGerenciarAssinatura(
+    request({ acao: 'pausar' }),
+    makeDeps({ db: asaasDb(), now: NOW, env: ASAAS_ENV, caller: { id: 'user-1' } }),
+  );
+  assertEquals(res.status, 400);
+});

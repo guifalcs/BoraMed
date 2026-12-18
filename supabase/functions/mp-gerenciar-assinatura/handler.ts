@@ -1,4 +1,5 @@
 import type { Deps } from '../_shared/deps.ts';
+import { asaas } from '../_shared/asaas-api.ts';
 import { corsHeaders, json } from '../_shared/cors.ts';
 import { mpPut } from '../_shared/mp-api.ts';
 
@@ -52,14 +53,39 @@ export async function handleGerenciarAssinatura(req: Request, deps: Deps): Promi
   // Pega a assinatura do usuário (a mais recente não cancelada)
   const { data: assin, error: assinError } = await admin
     .from('assinatura')
-    .select('id, mp_preapproval_id, status')
+    .select('id, mp_preapproval_id, asaas_subscription_id, status')
     .eq('user_id', user.id)
     .neq('status', 'cancelled')
     .order('criado_em', { ascending: false })
     .limit(1)
     .maybeSingle();
-  if (assinError || !assin || !assin.mp_preapproval_id) {
+  if (assinError || !assin || (!assin.mp_preapproval_id && !assin.asaas_subscription_id)) {
     return reply({ error: 'assinatura não encontrada' }, 404);
+  }
+
+  // Assinatura do Asaas: só cancelar (o Asaas não tem troca de cartão hospedada;
+  // para trocar, o aluno cancela e assina de novo). O período pago continua valendo.
+  if (assin.asaas_subscription_id) {
+    if (acao !== 'cancelar') {
+      return reply({
+        error: acao === 'trocar_cartao'
+          ? 'Para trocar o cartão, cancele a assinatura e assine de novo quando o acesso atual terminar.'
+          : 'Esta assinatura não pode ser pausada. Você pode cancelar quando quiser e o acesso segue até o fim do período pago.',
+      }, 400);
+    }
+    const res = await asaas(deps, 'DELETE', `/subscriptions/${assin.asaas_subscription_id}`);
+    // 404 = já removida no Asaas: segue e cancela aqui.
+    if (!res || (!res.ok && res.status !== 404)) {
+      console.error('Asaas DELETE subscription error:', res?.status);
+      return reply({
+        error: 'Não foi possível cancelar agora. Tente de novo em alguns minutos ou fale com o suporte.',
+      }, 502);
+    }
+    await admin
+      .from('assinatura')
+      .update({ status: 'cancelled', cancelada_em: deps.now().toISOString() })
+      .eq('id', assin.id);
+    return reply({ status: 'cancelled' });
   }
 
   const mp = { fetch: deps.fetch, token: mpToken };

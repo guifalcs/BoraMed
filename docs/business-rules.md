@@ -493,6 +493,9 @@ dela e mantém o contrato antigo (NULL para quem não paga).
   - A tela de status em análise pede para manter a página aberta (~1 min),
     reconsulta ao voltar para a aba e, depois de 2 min, libera o aluno para
     fechar. A última intenção recusada vira banner no próximo checkout.
+* **Mensal no cartão via Asaas (implementado, desligado em produção)**: com
+  `assinaturaCartaoAsaas` ligado, o cartão do mensal sai do Mercado Pago e vai
+  para a página do Asaas; Pix e semestral não mudam. Ver `docs/asaas-assinatura.md`.
 * **Mensal = assinatura no cartão + Pix avulso** (desde 17/12/2026; foi
   pagamento único de 07/2026 a 12/2026). Os dois planos mensais têm
   `plano.recorrente = true`:

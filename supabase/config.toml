@@ -426,6 +426,14 @@ verify_jwt = true
 [functions.mp-webhook]
 verify_jwt = false
 
+# Asaas (assinatura mensal no cartão): cria a página de pagamento hospedada.
+[functions.asaas-criar-checkout]
+verify_jwt = true
+
+# Webhook do Asaas (sem JWT); valida o header asaas-access-token internamente.
+[functions.asaas-webhook]
+verify_jwt = false
+
 # Redirecionador da back_url (dev): MP -> cloud -> localhost. Público.
 [functions.mp-retorno]
 verify_jwt = false

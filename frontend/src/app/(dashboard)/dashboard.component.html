@@ -27,7 +27,7 @@
           >
             <app-ui-icon [icon]="item.icon" [size]="20" />
             <span>{{ item.label }}</span>
-            <app-upgrade-badge />
+            <app-upgrade-badge label="Avançado" [comIcone]="false" />
           </button>
         } @else {
           <a
@@ -146,7 +146,7 @@
               >
                 <app-ui-icon [icon]="item.icon" [size]="18" />
                 <span>{{ item.label }}</span>
-                <app-upgrade-badge />
+                <app-upgrade-badge label="Avançado" [comIcone]="false" />
               </button>
             } @else {
               <a

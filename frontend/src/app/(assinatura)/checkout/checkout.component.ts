@@ -1,4 +1,5 @@
 import {
+  HostListener,
   ChangeDetectionStrategy,
   Component,
   ElementRef,
@@ -28,6 +29,7 @@ import type {
   ProcessarPagamentoResponse,
 } from '../../core/models/checkout.types';
 import type { Plano } from '../../core/models/subscription.types';
+import { environment } from '../../../environments/environment';
 
 const BRICK_CONTAINER_ID = 'payment-brick-container';
 
@@ -264,6 +266,25 @@ const JANELA_CARTAO_EM_ANALISE_MS = 15 * 60 * 1000;
             </p>
           }
 
+          @if (cartaoViaAsaas()) {
+            <button
+              type="button"
+              (click)="assinarNoAsaas()"
+              [disabled]="abrindoAsaas()"
+              [attr.aria-busy]="abrindoAsaas()"
+              class="bm-press mt-4 inline-flex w-full items-center justify-center rounded-xl bg-blue-600 px-4 py-3.5 text-base font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
+              data-testid="assinar-cartao-asaas"
+            >
+              {{ abrindoAsaas() ? 'Abrindo o pagamento…' : 'Assinar com cartão' }}
+            </button>
+            <p class="mt-2 text-center text-xs text-gray-500">
+              Você conclui na página segura do Asaas, que pede CPF, celular e endereço. Se o
+              cartão for recusado, tente outro na mesma página. Depois de pagar, toque em
+              "Acompanhar meu pedido" para voltar: seu acesso já estará liberado.
+            </p>
+            <p class="mt-5 text-sm font-medium text-gray-700">Ou pague 1 mês com Pix:</p>
+          }
+
           <!-- Container do Payment Brick (campos de cartão em iframes PCI do MP) -->
           <div class="mt-4 rounded-2xl border border-gray-200 bg-white p-2 sm:p-4">
             @if (montandoBrick()) {
@@ -279,9 +300,14 @@ const JANELA_CARTAO_EM_ANALISE_MS = 15 * 60 * 1000;
           <p class="mt-4 flex items-start gap-1.5 text-xs leading-relaxed text-gray-400">
             <app-ui-icon [icon]="escudoIcon" [size]="14" class="mt-0.5 shrink-0" />
             <span>
-              Pagamento processado pelo Mercado Pago. Os dados do cartão são digitados em campos
-              seguros e criptografados do próprio Mercado Pago e nunca passam pelos servidores do
-              BoraMed.
+              @if (cartaoViaAsaas()) {
+                Cartão processado pelo Asaas e Pix pelo Mercado Pago. Os dados do cartão são
+                digitados na página do Asaas e nunca passam pelos servidores do BoraMed.
+              } @else {
+                Pagamento processado pelo Mercado Pago. Os dados do cartão são digitados em campos
+                seguros e criptografados do próprio Mercado Pago e nunca passam pelos servidores do
+                BoraMed.
+              }
             </span>
           </p>
         }
@@ -313,6 +339,7 @@ export class CheckoutComponent implements OnInit, OnDestroy {
   readonly recusa = signal<RecusaAviso | null>(null);
   readonly pendente = signal<PendenteAviso | null>(null);
   readonly gerandoPix = signal(false);
+  readonly abrindoAsaas = signal(false);
   /** Todos os planos ativos (para sugerir o mensal quando falta limite). */
   private readonly planos = signal<Plano[]>([]);
 
@@ -390,6 +417,9 @@ export class CheckoutComponent implements OnInit, OnDestroy {
    * ser APROVADO depois: pagar de novo agora arrisca cobrança dupla.
    */
   private avisoPendente(intencao: PagamentoIntencao): PendenteAviso | null {
+    // Página do Asaas aberta e não concluída não é pagamento em análise: dizer
+    // "aguarde antes de pagar de novo" travaria quem só desistiu e voltou.
+    if (intencao.asaas_checkout_id) return null;
     const agora = Date.now();
     if (ehMetodoCartao(intencao.metodo)) {
       if (agora - new Date(intencao.criado_em).getTime() > JANELA_CARTAO_EM_ANALISE_MS) return null;
@@ -473,6 +503,12 @@ export class CheckoutComponent implements OnInit, OnDestroy {
     }
   }
 
+  /** Voltar do Asaas pelo cache do navegador (Safari) traria o botão preso em "Abrindo…". */
+  @HostListener('window:pageshow')
+  aoVoltarParaAPagina(): void {
+    this.abrindoAsaas.set(false);
+  }
+
   ngOnDestroy(): void {
     this.brick?.unmount();
     this.brick = null;
@@ -480,6 +516,33 @@ export class CheckoutComponent implements OnInit, OnDestroy {
 
   recarregar(): void {
     window.location.reload();
+  }
+
+  /** Mensal sem cupom com o Asaas ligado: o cartão sai do Brick e vai para a página do Asaas. */
+  cartaoViaAsaas(): boolean {
+    return environment.assinaturaCartaoAsaas && !!this.plano()?.recorrente && !this.cupomAplicado();
+  }
+
+  async assinarNoAsaas(): Promise<void> {
+    const plano = this.plano();
+    if (!plano || this.abrindoAsaas()) return;
+    this.recusa.set(null);
+    this.abrindoAsaas.set(true);
+    const res = await this.checkout.criarCheckoutAsaas(plano.slug);
+    if (res.ok) {
+      window.location.href = res.link; // segue "Abrindo…" até a página trocar
+      return;
+    }
+    this.abrindoAsaas.set(false);
+    // 409 = já tem acesso (ou assinatura pausada): não é o caso de oferecer Pix.
+    const jaTemAcesso = res.status === 409;
+    const semCobranca = 'Nenhum valor foi cobrado.';
+    this.mostrarRecusa({
+      titulo: jaTemAcesso ? 'Você já tem acesso' : 'Não conseguimos abrir o pagamento com cartão',
+      mensagem: jaTemAcesso || res.error.includes(semCobranca) ? res.error : `${res.error} ${semCobranca}`,
+      ofertaPix: !jaTemAcesso,
+      ofertaMensal: false,
+    });
   }
 
   rotuloPix(): string {
@@ -638,8 +701,9 @@ export class CheckoutComponent implements OnInit, OnDestroy {
     // Mensal (recorrente): cartão assina em 1x e o Pix paga 1 mês avulso. Com
     // cupom só o Pix aparece — a assinatura cobra sempre o preço cheio.
     // Semestral: cartão + Pix + boleto, em até 3x.
+    const soPix = this.cupomAplicado() || this.cartaoViaAsaas();
     const paymentMethods = plano.recorrente
-      ? this.cupomAplicado()
+      ? soPix
         ? { bankTransfer: 'all' }
         : { creditCard: 'all', bankTransfer: 'all', maxInstallments: 1 }
       : {
@@ -666,7 +730,7 @@ export class CheckoutComponent implements OnInit, OnDestroy {
                 }
               : {},
             // Com cupom o mensal só tem Pix: já abre selecionado (um toque a menos).
-            ...(plano.recorrente && this.cupomAplicado() ? { defaultPaymentOption: { bankTransferForm: true } } : {}),
+            ...(plano.recorrente && soPix ? { defaultPaymentOption: { bankTransferForm: true } } : {}),
             style: {
               customVariables: {
                 baseColor: '#2451D8',

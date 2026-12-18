@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-17 | Melhoria | Selo de recurso bloqueado usa o nome do plano
+
+- O selo "PRO" não correspondia a nenhum plano. No menu, Materiais e Flashcards mostram "Avançado"; nos demais recursos pagos, "Assinante".
+
+## 2026-12-17 | Funcionalidade | Assinatura mensal no cartão pelo Asaas (desligada em produção)
+
+- **Por quê:** o produto de assinatura do Mercado Pago recusa quase todo cartão na validação (1 aprovada em 17 tentativas desde julho), e ele não permite cobrar cartão salvo sem o código de segurança.
+- **O que muda quando ligar:** no plano mensal, o botão "Assinar com cartão" leva o aluno à página de pagamento do Asaas; ao pagar, a assinatura nasce no BoraMed pelo aviso do Asaas e renova todo mês. Pix e semestral continuam no Mercado Pago.
+- **Minha assinatura:** assinaturas do Asaas mostram próxima cobrança e podem ser canceladas; para trocar o cartão, o aluno cancela e assina de novo.
+- **Proteções contra cobrança indevida** (bateria de testes de 17/12): quem paga já tendo acesso recebe o estorno automático e mantém o plano vigente; abrir outra página de pagamento cancela a anterior; assinatura superada por outra compra é encerrada no Asaas ou no Mercado Pago, não só no banco; estorno de um mês antigo não derruba o mês atual.
+- **Renovação recusada:** "Minha assinatura" mostra "Pagamento recusado", o prazo do acesso e o botão "Pagar fatura pendente"; o aluno recebe um aviso no sino.
+- **Avisos do Asaas ao aluno (e-mail/SMS) são desligados** quando a assinatura nasce.
+- **Correções de tela:** desistir da página do Asaas não mostra mais "pagamento em análise"; a tela de retorno reconhece recusa; datas sempre no fuso de Brasília; botão não trava em rede ruim.
+- **Rede de segurança para aviso perdido:** a rotina horária de reconciliação relê no Asaas as cobranças confirmadas dos últimos 3 dias e libera o acesso de quem pagou e não foi registrado.
+- **Termos de uso e política de privacidade** passam a citar o Asaas como processador da assinatura mensal no cartão.
+- **Estado:** ligado só no ambiente local (`assinaturaCartaoAsaas`). Entra em produção quando a conta real do Asaas estiver aprovada.
+- Docs: `docs/asaas-assinatura.md`, `docs/business-rules.md`.
+
 ## 2026-12-17 | Melhoria | Início entra com hierarquia
 
 - Na primeira visita da sessão, a saudação entra primeiro e com mais destaque; progresso e evolução das notas vêm logo depois; o resto chega junto, só esmaecendo. Tudo assenta em 0,45s (antes 0,6s).

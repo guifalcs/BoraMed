@@ -27,6 +27,7 @@ function fakeAssinatura(overrides: Partial<Assinatura> = {}): Assinatura {
     user_id: 'user-abc',
     plano_id: 'plano-1',
     mp_preapproval_id: 'preapp-1',
+    asaas_subscription_id: null,
     mp_payment_id: null,
     status: 'authorized',
     data_inicio: new Date().toISOString(),

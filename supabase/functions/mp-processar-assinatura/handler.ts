@@ -1,4 +1,5 @@
 import type { Deps } from "../_shared/deps.ts";
+import { encerrarAsaasDoUsuario } from "../_shared/asaas-api.ts";
 import { hasActiveAccess } from "../_shared/access.ts";
 import { corsHeaders, json } from "../_shared/cors.ts";
 import { mpPost } from "../_shared/mp-api.ts";
@@ -317,6 +318,7 @@ export async function handleProcessarAssinatura(
   // 9. Upsert da assinatura com o status retornado (webhook confirma depois).
   // B5: se autorizada, supera outras 'authorized' antes (máx. 1 ativa).
   if (status === "authorized") {
+    await encerrarAsaasDoUsuario(deps, user.id);
     await admin
       .from("assinatura")
       .update({ status: "cancelled", cancelada_em: deps.now().toISOString() })

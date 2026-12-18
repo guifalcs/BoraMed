@@ -74,7 +74,7 @@ export const SemTemas: Story = {
   },
 };
 
-/** Plano gratuito: impressão visível com o selo PRO, sem navegar. */
+/** Plano gratuito: impressão visível com o selo do plano, sem navegar. */
 export const ImpressaoBloqueada: Story = {
   args: {
     impressaoBloqueada: true,

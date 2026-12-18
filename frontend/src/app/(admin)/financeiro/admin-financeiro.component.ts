@@ -332,7 +332,7 @@ export class AdminFinanceiroComponent implements OnInit {
     if (!f) return [];
     return [
       { label: 'Receita no mês (bruto)', value: this.brl(f.receita_mes_centavos), sub: `${f.pagamentos_aprovados} pagamentos aprovados` },
-      { label: 'Líquido no mês', value: this.brl(f.receita_liquida_mes_centavos), sub: 'após taxas do Mercado Pago' },
+      { label: 'Líquido no mês', value: this.brl(f.receita_liquida_mes_centavos), sub: 'após taxas de pagamento' },
       { label: 'MRR', value: this.brl(f.mrr_centavos), sub: 'receita recorrente mensal' },
       { label: 'Previsão 30 dias', value: this.brl(f.previsao_30d_centavos), sub: 'renovações previstas' },
       { label: 'Receita total (bruto)', value: this.brl(f.receita_total_centavos), sub: 'desde o início' },

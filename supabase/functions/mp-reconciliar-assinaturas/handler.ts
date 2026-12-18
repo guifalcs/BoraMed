@@ -1,4 +1,5 @@
 import type { Deps } from "../_shared/deps.ts";
+import { reconciliarAsaas } from "../asaas-webhook/handler.ts";
 import { json } from "../_shared/cors.ts";
 import { mpGet, mpPut } from "../_shared/mp-api.ts";
 import { syncAcessoUnicoPayment } from "../_shared/mp-payment-sync.ts";
@@ -60,6 +61,8 @@ export interface ReconciliacaoResumo {
   acesso_unico_verificados: number;
   /** Dessas, as que o MP já tinha resolvido (aprovada/expirada/recusada). */
   acesso_unico_resolvidos: number;
+  /** Cobranças do Asaas confirmadas lá e sem registro aqui (aviso perdido). */
+  asaas_recuperadas: number;
 }
 
 export async function handleReconciliarAssinaturas(
@@ -127,9 +130,17 @@ export async function handleReconciliarAssinaturas(
     erros: 0,
     acesso_unico_verificados: 0,
     acesso_unico_resolvidos: 0,
+    asaas_recuperadas: 0,
   };
 
-  await reconciliarAcessoUnico(admin, mp, deps.now(), resumo);
+  await reconciliarAcessoUnico(admin, mp, deps.now(), resumo, deps);
+  // Asaas (assinatura mensal no cartão): nunca derruba a rodada do MP.
+  try {
+    resumo.asaas_recuperadas = await reconciliarAsaas(deps);
+  } catch (e) {
+    console.error("reconciliação Asaas: falhou", (e as Error).message);
+    resumo.erros++;
+  }
 
   for (const assin of pendentes) {
     const preId = assin.mp_preapproval_id as string;
@@ -322,6 +333,7 @@ async function reconciliarAcessoUnico(
   mp: { fetch: typeof fetch; token: string },
   now: Date,
   resumo: ReconciliacaoResumo,
+  deps: Pick<Deps, "env" | "fetch">,
 ): Promise<void> {
   const corte = new Date(now.getTime() - JANELA_INTENCAO_PENDENTE_MS)
     .toISOString();
@@ -360,6 +372,7 @@ async function reconciliarAcessoUnico(
       { ...pay, id: paymentId },
       now,
       mp,
+      deps,
     );
     if (!r.handled || r.status === "pending" || r.status === "in_process") {
       continue;

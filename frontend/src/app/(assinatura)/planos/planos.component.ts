@@ -13,6 +13,7 @@ import {
 import { Location, isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ArrowLeft, Check, LogOut, ShieldCheck, Sparkles, X, type LucideIconData } from 'lucide-angular';
+import { environment } from '../../../environments/environment';
 import { AuthService } from '../../core/services/auth.service';
 import { ProfileService } from '../../core/services/profile.service';
 import { SubscriptionService } from '../../core/services/subscription.service';
@@ -369,9 +370,16 @@ function calcularPercentualEconomia(mensal: Plano, semestral: Plano): number {
           <div class="flex max-w-xl flex-col items-center gap-2 md:flex-row md:items-start md:gap-2.5">
             <app-ui-icon [icon]="shieldIcon" [size]="16" class="shrink-0 text-gray-400 md:mt-0.5" />
             <p class="text-center text-xs leading-relaxed text-gray-400 md:text-left">
-              Pague sem sair da plataforma. Os dados do seu cartão são digitados em campos
-              seguros do <span class="font-medium text-gray-500">Mercado&nbsp;Pago</span> e nunca
-              passam pelos servidores do BoraMed.
+              @if (cartaoViaAsaas) {
+                Os dados do seu cartão são digitados em páginas seguras do
+                <span class="font-medium text-gray-500">Asaas</span> (assinatura mensal) ou do
+                <span class="font-medium text-gray-500">Mercado&nbsp;Pago</span> (Pix e semestral)
+                e nunca passam pelos servidores do BoraMed.
+              } @else {
+                Pague sem sair da plataforma. Os dados do seu cartão são digitados em campos
+                seguros do <span class="font-medium text-gray-500">Mercado&nbsp;Pago</span> e nunca
+                passam pelos servidores do BoraMed.
+              }
             </p>
           </div>
           <div
@@ -419,6 +427,7 @@ export class PlanosComponent implements OnInit {
   readonly xIcon: LucideIconData = X;
   readonly logoutIcon: LucideIconData = LogOut;
   readonly shieldIcon: LucideIconData = ShieldCheck;
+  readonly cartaoViaAsaas = environment.assinaturaCartaoAsaas;
   readonly sparklesIcon: LucideIconData = Sparkles;
   readonly ano = new Date().getFullYear();
 

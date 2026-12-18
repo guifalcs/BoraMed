@@ -82,6 +82,8 @@ export interface PagamentoIntencao {
   plano_id: string | null;
   tipo: 'acesso_unico' | 'assinatura';
   mp_payment_id: string | null;
+  /** Página de pagamento do Asaas (assinatura mensal no cartão). */
+  asaas_checkout_id: string | null;
   valor_centavos: number;
   desconto_centavos: number;
   cupom_id: string | null;
