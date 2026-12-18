@@ -679,6 +679,16 @@ cupom aparece na aba Comissões sem ninguém pedir. O ciclo de vida fica em
 * **O repasse continua sendo despesa manual**: fechar ou marcar como paga não
   lança nada no financeiro (ver abaixo).
 
+### MRR e previsão de 30 dias
+
+* **MRR conta só assinatura com cobrança automática**: status `authorized`,
+  não cortesia, plano recorrente, ainda dentro do período e com
+  `mp_preapproval_id` ou `asaas_subscription_id`. Compra avulsa do mensal (Pix,
+  ou o mensal de pagamento único de out-nov/2026) não entra, porque acaba sem
+  renovar. Semestral também não entra (não renova).
+* **Previsão de 30 dias** usa o mesmo critério, para as renovações que vencem
+  nos próximos 30 dias.
+
 ### Despesas e resultado
 
 * **Toda despesa é lançamento manual** em `/admin/financeiro/despesas` (menu
