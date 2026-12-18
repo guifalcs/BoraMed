@@ -11,7 +11,7 @@ export const environment = {
   // Ligada em 18/12/2026, com a conta real do Asaas aprovada.
   assinaturaCartaoAsaas: true,
   // MCP do aluno (Conecte sua IA). Desligado: só admin vê.
-  mcpAluno: false,
+  mcpAluno: true,
   // Endereço do servidor que o aluno cola na IA (Edge Function boramed-mcp-aluno).
   mcpAlunoUrl: 'https://www.boramedoficial.com.br/ia',
 };
