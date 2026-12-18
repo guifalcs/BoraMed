@@ -3,7 +3,7 @@ import { AuthService } from '../../core/services/auth.service';
 import { SupabaseService } from '../../core/services/supabase.service';
 import type { OAuthGrant } from '@supabase/supabase-js';
 
-const MCP_URL = 'https://gakvktwtdunljojghpff.supabase.co/functions/v1/boramed-mcp';
+const MCP_URL = 'https://www.boramedoficial.com.br/ia-conteudo';
 
 @Component({
   selector: 'app-admin-mcp',
