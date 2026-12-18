@@ -6,7 +6,7 @@ export class CompetitivoUiPage {
   readonly confirmar: Locator;
   constructor(readonly page: Page) {
     this.desafio = page.getByRole('region', { name: 'Desafio de hoje' });
-    this.ranking = page.getByRole('region', { name: 'Ranking de estudo' });
+    this.ranking = page.getByRole('region', { name: 'Ranking', exact: true });
     this.confirmar = page.getByRole('button', { name: 'Confirmar resposta', exact: true });
   }
   alternativa(letra: string): Locator {
