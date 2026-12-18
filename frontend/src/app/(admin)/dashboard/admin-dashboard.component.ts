@@ -90,10 +90,10 @@ export class AdminDashboardComponent implements OnInit {
     const f = this.fin();
     if (!f) return [] as { label: string; value: string; sub: string; icon: LucideIconData; tone: AdminKpi['tone'] }[];
     return [
-      { label: 'Receita no mês', value: this.brl(f.receita_mes_centavos), sub: `${this.formatNumber(f.pagamentos_aprovados)} aprovados`, icon: DollarSign, tone: 'emerald' as const },
-      { label: 'MRR', value: this.brl(f.mrr_centavos), sub: 'recorrente mensal', icon: Wallet, tone: 'blue' as const },
-      { label: 'Previsão 30 dias', value: this.brl(f.previsao_30d_centavos), sub: 'renovações previstas', icon: CalendarClock, tone: 'violet' as const },
-      { label: 'Assinaturas ativas', value: this.formatNumber(f.assinaturas_ativas), sub: `+${this.formatNumber(f.novas_no_mes)} no mês`, icon: CreditCard, tone: 'cyan' as const },
+      { label: 'Receita no mês', value: this.brl(f.receita_mes_centavos), sub: `${this.formatNumber(f.pagamentos_aprovados_mes)} aprovados no mês`, icon: DollarSign, tone: 'emerald' as const },
+      { label: 'MRR', value: this.brl(f.mrr_centavos), sub: 'Recorrente mensal', icon: Wallet, tone: 'blue' as const },
+      { label: 'Previsão 30 dias', value: this.brl(f.previsao_30d_centavos), sub: 'Renovações previstas', icon: CalendarClock, tone: 'violet' as const },
+      { label: 'Alunos pagantes', value: this.formatNumber(f.assinaturas_ativas), sub: `+${this.formatNumber(f.novas_no_mes)} novos no mês`, icon: CreditCard, tone: 'cyan' as const },
     ];
   });
 
@@ -119,7 +119,7 @@ export class AdminDashboardComponent implements OnInit {
       {
         label: 'Rascunhos',
         value: s.questoes_rascunho,
-        sub: 'aguardando revisão',
+        sub: 'Aguardando revisão',
         icon: ClipboardList,
         tone: 'amber',
       },
