@@ -126,7 +126,7 @@
       <!-- sino renderizado fora do header via classe mobile-notif-float -->
     </div>
     <div class="mobile-avatar-wrapper">
-      <button class="mobile-avatar-btn" type="button" [attr.aria-label]="gabaritoNovoMobile() ? 'Menu do perfil (novo gabarito publicado)' : 'Menu do perfil'" (click)="toggleMenu()">
+      <button class="mobile-avatar-btn bm-alvo" type="button" [attr.aria-label]="gabaritoNovoMobile() ? 'Menu do perfil (novo gabarito publicado)' : 'Menu do perfil'" (click)="toggleMenu()">
         <app-ui-avatar
           [name]="profile()?.nome_completo ?? user()?.email ?? 'Usuário'"
           [avatarUrl]="profile()?.avatar_url ?? null"

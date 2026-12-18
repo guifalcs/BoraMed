@@ -186,6 +186,38 @@ a,
   transform: scale(var(--press-scale, 0.97));
 }
 
+/* ── Alvo de toque ───────────────────────────────────── */
+
+/* Link de texto e botão pequeno ganham área de toque de pelo menos 44px (o
+   mínimo do iOS) sem mudar o desenho nem o espaço que ocupam: a área extra é
+   um ::after invisível centrado no elemento. Não usar em elementos vizinhos a
+   menos de 44px um do outro (as áreas se sobrepõem). */
+.bm-alvo {
+  position: relative;
+}
+
+.bm-alvo::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
+
+/* ── Toque sem retorno ───────────────────────────────── */
+
+/* No toque não existe hover: link e botão que só mudam no hover (classe
+   `hover:` do Tailwind) e não têm `bm-press` nem `active:` próprio ficavam
+   mudos ao toque. Apagam enquanto o dedo está em cima, como o botão de texto
+   do iOS. Quem já tem retorno próprio fica de fora pelo :not. */
+@media (hover: none) {
+  :where(a[href], button:not(:disabled))[class*='hover:']:not([class*='bm-press'], [class*='active:']):active {
+    opacity: 0.6;
+  }
+}
+
 /* ── Popover que nasce do gatilho ────────────────────── */
 
 /* Menus, dropdowns e selects crescem a partir do botão que os abriu: o

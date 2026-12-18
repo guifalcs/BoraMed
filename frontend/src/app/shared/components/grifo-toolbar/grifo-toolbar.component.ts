@@ -129,10 +129,9 @@ export class GrifoToolbarComponent {
    *
    * A altura sai da posição do suporte, que muda de breakpoint sozinho:
    * `bottom: 2rem` (≈2.75rem de altura) no desktop e `bottom: 5.5rem` até
-   * 480px, onde ele já sobe para escapar da barra de navegação de 64px. Os
-   * 5,5rem do desktop também passam por cima dessa barra na faixa de 481px a
-   * 767px, em que ela existe e o suporte ainda está lá embaixo. No modo foco
-   * suporte e barra somem, e o dock desce para o rodapé.
+   * 1023px, onde ele sobe para escapar da barra de navegação de 64px (ela
+   * existe no celular e no iPad em pé). No modo foco suporte e barra somem,
+   * e o dock desce para o rodapé.
    */
   protected readonly classesDock = computed(() => {
     // Guardado, o estojo encosta na borda (sem padding à direita) para poder
@@ -143,7 +142,7 @@ export class GrifoToolbarComponent {
     const base = `pointer-events-none fixed inset-x-0 bottom-0 z-[60] flex flex-col items-end gap-2 ${lado}`;
     return this.foco.ativo()
       ? `${base} pb-[calc(1rem+env(safe-area-inset-bottom))]`
-      : `${base} pb-[calc(5.5rem+env(safe-area-inset-bottom))] max-[480px]:pb-[calc(9rem+env(safe-area-inset-bottom))]`;
+      : `${base} pb-[calc(5.5rem+env(safe-area-inset-bottom))] max-[1023px]:pb-[calc(9rem+env(safe-area-inset-bottom))]`;
   });
 
   /**
