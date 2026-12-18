@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, PLATFORM_ID, computed, inject, signal, viewChild } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { BmConectarIa, Check, ChevronLeft, ChevronRight, Copy, EyeOff } from '../../shared/icons/bm-icons';
+import { BmConectarIa, Check, ChevronLeft, ChevronRight, Copy, BmSimulados, GraduationCap, TrendingUp } from '../../shared/icons/bm-icons';
 import { PageHeaderComponent, type Breadcrumb } from '../../shared/components/page-header/page-header.component';
 import { UiConfirmDialogComponent } from '../../shared/components/ui/confirm-dialog/ui-confirm-dialog.component';
 import { UiIconComponent } from '../../shared/components/ui/icon/ui-icon.component';
@@ -66,18 +66,15 @@ const PASSOS_TUTORIAL: Record<`${Ia}-${Aparelho}`, PassoTutorial[]> = {
 };
 
 interface Beneficio {
+  icone: typeof BmSimulados;
   titulo: string;
-  /** O que a pessoa digita no chat (aparece entre aspas). */
-  exemplo: string;
-  resultado: string;
+  texto: string;
 }
 
 const BENEFICIOS: readonly Beneficio[] = [
-  { titulo: 'Descubra seus pontos fracos', exemplo: 'Onde estou mais fraco?', resultado: 'A IA lê seu desempenho por tema e monta um plano de estudo.' },
-  { titulo: 'Simulado sob medida', exemplo: 'Monta um simulado de 20 questões de cardiologia', resultado: 'O simulado aparece pronto aqui no BoraMed.' },
-  { titulo: 'Revisão com quem explica', exemplo: 'Revisa comigo o simulado de ontem', resultado: 'Explica cada questão que você errou.' },
-  { titulo: 'Flashcards em segundos', exemplo: 'Transforma esse resumo em flashcards', resultado: 'O deck aparece nos seus Flashcards.' },
-  { titulo: 'Conta de notas sem planilha', exemplo: 'Quanto eu preciso tirar na N2?', resultado: 'Consulta suas notas e os gabaritos publicados.' },
+  { icone: BmSimulados, titulo: 'Faça simulados pelo chat', texto: 'Peça o tema e a quantidade: o simulado fica pronto no BoraMed.' },
+  { icone: GraduationCap, titulo: 'Estude a fundo', texto: 'A IA revisa com você cada questão que você errou.' },
+  { icone: TrendingUp, titulo: 'Saiba onde focar', texto: 'Ela lê seu desempenho e suas notas e monta seu plano.' },
 ];
 
 
@@ -110,14 +107,8 @@ export class ConectarIaComponent {
   protected readonly iconeAnterior = ChevronLeft;
   protected readonly iconeProximo = ChevronRight;
   protected readonly logosHero = LOGOS_IA;
-  protected readonly iconeNaoVe = EyeOff;
 
   protected readonly beneficios = BENEFICIOS;
-
-  protected readonly naoVe: readonly string[] = [
-    'O banco de questões e os gabaritos de questões que você ainda não respondeu',
-    'Dados de outros alunos',
-  ];
 
   // mock: trocar na integração (Etapa 4)
   protected readonly usoHoje = signal(36);
