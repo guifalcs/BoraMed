@@ -16,7 +16,7 @@ export function isSegmento(valor: unknown): valor is Segmento {
   return typeof valor === 'string' && (SEGMENTOS as readonly string[]).includes(valor);
 }
 
-/** Mesma forma exigida pelo campo `to` do Resend — sem nome, só o endereço. */
+/** Mesma forma exigida pelo campo `to` do MillionSend — sem nome, só o endereço. */
 const EMAIL_REGEX = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
 
 export function emailValido(email: string): boolean {
@@ -25,7 +25,7 @@ export function emailValido(email: string): boolean {
 
 /**
  * Teto do segmento 'lista_manual'. Acima disso é caso de segmento de verdade,
- * não de "mandar para pessoas específicas" — e o Resend batch já limita 100
+ * não de "mandar para pessoas específicas" — e o MillionSend batch já limita 100
  * por lote de qualquer forma.
  */
 export const MAX_LISTA_MANUAL = 200;
@@ -109,7 +109,7 @@ export type Destinatario = {
   readonly email_token: string;
 };
 
-/** Lote máximo aceito pelo endpoint `/emails/batch` do Resend. */
+/** Lote máximo aceito pelo endpoint `/emails/batch` do MillionSend. */
 export const TAMANHO_LOTE = 100;
 
 /**
@@ -186,6 +186,11 @@ export function primeiroNome(nomeCompleto: string | null, fallback = 'Tudo bem')
 export function linkDescadastro(appUrl: string, token: string): string {
   const base = appUrl.replace(/\/$/, '');
   return `${base}/descadastrar?token=${encodeURIComponent(token)}`;
+}
+
+/** URL do header List-Unsubscribe: a edge function de descadastro em um clique. */
+export function linkDescadastroUmClique(functionsUrl: string, token: string): string {
+  return `${functionsUrl.replace(/\/$/, '')}/descadastrar-email?token=${encodeURIComponent(token)}`;
 }
 
 export type DadosPersonalizacao = {
@@ -365,7 +370,7 @@ export function dividirEmLotes<T>(itens: readonly T[], tamanho = TAMANHO_LOTE): 
 
 /**
  * Valida o formato "Nome <email@dominio>" ou "email@dominio" exigido pelo
- * campo `from` do Resend. Erro aqui é 400 na hora, não 100 e-mails perdidos.
+ * campo `from` do MillionSend. Erro aqui é 400 na hora, não 100 e-mails perdidos.
  */
 export function remetenteValido(remetente: string): boolean {
   const limpo = remetente.trim();
@@ -374,7 +379,7 @@ export function remetenteValido(remetente: string): boolean {
   return comNome.test(limpo) || simples.test(limpo);
 }
 
-export type EmailResend = {
+export type EmailLote = {
   readonly from: string;
   readonly to: readonly string[];
   readonly subject: string;
@@ -397,8 +402,10 @@ export function montarEmail(
     appUrl: string;
     /** Host público dos assets do e-mail (logo). Default: `appUrl`. */
     assetsUrl?: string;
+    /** Base das edge functions (`{SUPABASE_URL}/functions/v1`): hospeda o descadastro em um clique. */
+    functionsUrl: string;
   },
-): EmailResend {
+): EmailLote {
   const urlDescadastro = linkDescadastro(opcoes.appUrl, destinatario.email_token);
   const dados = {
     nomeCompleto: destinatario.nome_completo,
@@ -415,17 +422,12 @@ export function montarEmail(
       dados,
     ),
     headers: {
-      // Gmail/Outlook usam este header para mostrar "Cancelar inscrição" no topo
-      // da mensagem; o clique abre a URL no browser, onde a página de opt-out
-      // faz o trabalho. Pesa na reputação do domínio.
-      //
-      // SEM `List-Unsubscribe-Post`: aquele header declara que a URL processa um
-      // POST (RFC 8058, um-clique). A nossa é uma página do SPA — um POST nela
-      // devolve 200 e não grava nada, então o provedor avisaria a pessoa que ela
-      // saiu da lista enquanto o opt-out não seria registrado. Ela receberia a
-      // campanha seguinte e marcaria como spam. Prometer o um-clique sem
-      // endpoint é pior do que não prometer.
-      'List-Unsubscribe': `<${urlDescadastro}>`,
+      // Gmail/Outlook mostram "Cancelar inscrição" no topo da mensagem e, com o
+      // `-Post` (RFC 8058), fazem um POST na URL sem abrir o browser. A URL é a
+      // edge function `descadastrar-email`, que grava o opt-out no POST e só
+      // redireciona para a página no GET. O MillionSend exige os dois juntos.
+      'List-Unsubscribe': `<${linkDescadastroUmClique(opcoes.functionsUrl, destinatario.email_token)}>`,
+      'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
     },
   };
 }

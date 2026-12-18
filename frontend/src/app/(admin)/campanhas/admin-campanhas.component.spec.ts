@@ -300,7 +300,7 @@ describe('AdminCampanhasComponent', () => {
     await comp.dispararAgora();
 
     expect(toast.error).toHaveBeenCalledWith(
-      'Nenhum e-mail saiu — confira a chave do Resend e o domínio do remetente.',
+      'Nenhum e-mail saiu — confira a chave do MillionSend e o domínio do remetente.',
     );
     expect(toast.success).not.toHaveBeenCalled();
   });

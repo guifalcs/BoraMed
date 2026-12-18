@@ -8,7 +8,7 @@
 // ============================================================
 import { escaparHtml } from './campanha-email.ts';
 
-/** Teto de e-mails por gabarito (cota diária do Resend). A RPC também limita. */
+/** Teto de e-mails por gabarito (cota diária do MillionSend). A RPC também limita. */
 export const MAX_EMAILS_GABARITO = 50;
 
 export type GabaritoParaEmail = {

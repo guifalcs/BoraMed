@@ -845,7 +845,7 @@ export interface AdminCampanhaEmail {
 /**
  * E-mail renderizado pela edge function no modo `previa` — os tokens já
  * substituídos, o rodapé de descadastro já anexado. É a MESMA saída de
- * `montarEmail()` que iria para o Resend, por isso o preview não divirge do
+ * `montarEmail()` que iria para o MillionSend, por isso o preview não divirge do
  * envio real.
  */
 export interface PreviaCampanhaEmail {
@@ -2291,7 +2291,7 @@ export class AdminService {
     return { ok: true, data: (data ?? []) as AdminNotificacao[] };
   }
 
-  // ---- Campanhas de e-mail (Resend) ----
+  // ---- Campanhas de e-mail (MillionSend) ----
 
   /**
    * Prévia do público. Usa a MESMA função SQL que a edge function usa para
@@ -2357,7 +2357,7 @@ export class AdminService {
   /**
    * Renderiza o e-mail sem enviar nada. Roda na edge function (e não no
    * frontend) de propósito: o preview sai do mesmo `montarEmail()` do disparo,
-   * então o que o admin vê na tela é byte a byte o que o Resend receberia.
+   * então o que o admin vê na tela é byte a byte o que o MillionSend receberia.
    */
   async previaCampanhaEmail(
     assunto: string,

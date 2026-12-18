@@ -165,7 +165,7 @@
   color: var(--color-text-inverse);
 }
 
-/* Erro do Resend: uma linha, cortado — o texto inteiro fica no title. */
+/* Erro do MillionSend: uma linha, cortado — o texto inteiro fica no title. */
 .dest-erro {
   display: block;
   max-width: 260px;
