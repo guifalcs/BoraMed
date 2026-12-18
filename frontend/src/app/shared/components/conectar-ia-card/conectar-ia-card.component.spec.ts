@@ -19,7 +19,7 @@ describe('ConectarIaCardComponent', () => {
   describe('liberado (plano Avançado)', () => {
     beforeEach(() => fixture.detectChanges());
 
-    it('renderiza um link para a página, sem botão nem selo PRO', () => {
+    it('renderiza um link para a página, sem botão nem selo do plano', () => {
       const link = el.querySelector('a');
 
       expect(link?.getAttribute('href')).toBe('/dashboard/conectar-ia');
@@ -41,12 +41,12 @@ describe('ConectarIaCardComponent', () => {
       fixture.detectChanges();
     });
 
-    it('renderiza um botão com selo PRO, sem link navegável', () => {
+    it('renderiza um botão com selo do plano, sem link navegável', () => {
       const botao = el.querySelector('button');
 
       expect(botao?.getAttribute('aria-label')).toBe('Conecte sua IA (recurso do plano Avançado)');
       expect(el.querySelector('a')).toBeNull();
-      expect(el.querySelector('app-upgrade-badge')?.textContent).toContain('PRO');
+      expect(el.querySelector('app-upgrade-badge')?.textContent).toContain('Avançado');
     });
 
     it('emite bloqueadoClick uma vez ao clicar', () => {

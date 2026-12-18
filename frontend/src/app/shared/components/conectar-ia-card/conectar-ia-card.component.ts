@@ -12,7 +12,7 @@ export const LOGOS_IA: readonly { nome: string; d: string }[] = [
 
 /**
  * Cartão de vidro da sidebar (desktop) que leva a "Conecte sua IA". Bloqueado
- * (fora do plano Avançado) vira botão com selo PRO e o clique abre o paywall.
+ * (fora do plano Avançado) vira botão com selo do plano e o clique abre o paywall.
  */
 @Component({
   selector: 'app-conectar-ia-card',

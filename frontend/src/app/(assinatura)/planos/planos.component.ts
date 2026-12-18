@@ -25,7 +25,6 @@ import {
   UiSegmentedToggleComponent,
   type SegmentedToggleOption,
 } from '../../shared/components/ui/segmented-toggle/ui-segmented-toggle.component';
-import { environment } from '../../../environments/environment';
 import type { Plano, PlanoTier } from '../../core/models/subscription.types';
 
 type Ciclo = 'mensal' | 'semestral';

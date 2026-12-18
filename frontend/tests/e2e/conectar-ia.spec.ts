@@ -102,12 +102,12 @@ test.describe('Conecte sua IA: plano Avançado', () => {
 
 test.describe('Conecte sua IA: sem o plano Avançado', () => {
   for (const nivel of ['essencial', 'gratuito'] as const) {
-    test(`${nivel}: o cartão vira botão com selo PRO e o clique abre o paywall`, async ({ page }) => {
+    test(`${nivel}: o cartão vira botão com selo do plano e o clique abre o paywall`, async ({ page }) => {
       const ia = new ConectarIaPage(page);
       await setupTierMocks(page, '/dashboard', { nivel });
 
       await expect(ia.cartaoBloqueado).toBeVisible({ timeout: 10_000 });
-      await expect(ia.cartaoBloqueado).toContainText('PRO');
+      await expect(ia.cartaoBloqueado).toContainText('Avançado');
       await expect(ia.cartaoLink).toHaveCount(0);
 
       await ia.cartaoBloqueado.click();
