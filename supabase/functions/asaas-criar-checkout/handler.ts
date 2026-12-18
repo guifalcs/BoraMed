@@ -15,6 +15,9 @@ const UUID_RE =
 const RATE_LIMIT_MAX = 10;
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
 
+const dataBrasilia = (d: Date, locale: string) =>
+  new Intl.DateTimeFormat(locale, { timeZone: "America/Sao_Paulo" }).format(d);
+
 export async function handleCriarCheckoutAsaas(
   req: Request,
   deps: Deps,
@@ -78,7 +81,15 @@ export async function handleCriarCheckoutAsaas(
       deps.now().getTime(),
     )
   ) {
-    return reply({ error: "Você já tem um acesso ativo no momento." }, 409);
+    const carencia = linhas.find((a) => a.status === "cancelled" && a.proxima_cobranca);
+    const ativa = linhas.some((a) => a.status === "authorized");
+    return reply({
+      error: !ativa && carencia
+        ? `Sua assinatura foi cancelada e o acesso segue até ${
+          dataBrasilia(new Date(carencia.proxima_cobranca!), "pt-BR")
+        }. Depois dessa data você pode assinar de novo.`
+        : "Você já tem um acesso ativo. Não é preciso pagar de novo.",
+    }, 409);
   }
   if (linhas.some((a) => a.status === "paused")) {
     return reply({
@@ -100,6 +111,23 @@ export async function handleCriarCheckoutAsaas(
     return reply({
       error: "Muitas tentativas em pouco tempo. Aguarde alguns minutos.",
     }, 429);
+  }
+
+  // Uma página viva por aluno: as anteriores são canceladas, para ninguém
+  // pagar duas (aba esquecida, voltar e clicar de novo).
+  const { data: abertas } = await admin
+    .from("pagamento_intencao")
+    .select("id, asaas_checkout_id")
+    .eq("user_id", user.id)
+    .eq("status", "pendente");
+  for (const i of abertas ?? []) {
+    if (!i.asaas_checkout_id) continue;
+    await asaas(deps, "POST", `/checkouts/${i.asaas_checkout_id}/cancel`);
+    await admin
+      .from("pagamento_intencao")
+      .update({ status: "cancelada", status_detail: "substituida" })
+      .eq("id", i.id)
+      .eq("status", "pendente");
   }
 
   const { data: intencao, error: intencaoError } = await admin
@@ -146,7 +174,9 @@ export async function handleCriarCheckoutAsaas(
     }],
     subscription: {
       cycle: "MONTHLY",
-      nextDueDate: deps.now().toISOString().slice(0, 10),
+      // Hoje em Brasília: em UTC, quem paga depois das 21h cairia em "amanhã"
+      // e o Asaas não cobraria na hora.
+      nextDueDate: dataBrasilia(deps.now(), "en-CA"),
     },
   });
   const checkoutId = res?.body["id"];

@@ -1,4 +1,5 @@
 import type { Deps } from "../_shared/deps.ts";
+import { encerrarAsaasDoUsuario } from "../_shared/asaas-api.ts";
 import {
   classifyMpSignature,
   mapAuthorizedPaymentStatus,
@@ -223,6 +224,7 @@ export async function handleWebhook(
           // porque o acesso único (semestral) permanece 'authorized' após
           // expirar; sem isto, o índice único bloquearia a nova concessão.
           if (status === "authorized") {
+            await encerrarAsaasDoUsuario(deps, userId);
             await admin
               .from("assinatura")
               .update({
@@ -384,6 +386,7 @@ export async function handleWebhook(
             fetch: deps.fetch,
             token: mpToken,
           },
+          deps,
         );
         if (r.concessaoPendente) {
           // Payment approved cuja concessão falhou (ex.: recorrente 'authorized'

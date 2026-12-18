@@ -110,6 +110,8 @@ export interface Pagamento {
   moeda: string;
   status: PagamentoStatus;
   metodo_pagamento: string | null;
+  /** Fatura no Asaas: onde se paga, com outro cartão, uma renovação recusada. */
+  asaas_invoice_url?: string | null;
   processado_em: string | null;
   criado_em: string;
   plano_nome: string | null;

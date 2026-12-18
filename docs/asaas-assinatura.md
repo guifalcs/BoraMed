@@ -42,14 +42,47 @@ Pelo checkout o Asaas **não** propaga o `externalReference`. Ele devolve
 
 Idempotência: `mp_webhook_evento` com a chave `asaas:<id do evento>`.
 
+## Regras de proteção
+
+- **Uma página viva por aluno**: criar outra cancela a anterior
+  (`POST /checkouts/{id}/cancel`).
+- **1ª cobrança de quem já tem acesso** (duas páginas pagas, ou comprou outro
+  plano com a página aberta): estorno automático (`POST /payments/{id}/refund`),
+  assinatura nova removida, plano vigente intacto, aviso no sino. Se o Asaas
+  recusar o estorno (4xx), o pagamento fica `approved` com
+  `status_detail = acesso_ja_ativo_sem_estorno` para devolução manual.
+- **Assinatura superada** (a anterior estava `authorized` mas vencida): é
+  encerrada no provedor de origem antes de virar `cancelled`. Vale também quando
+  uma compra no Mercado Pago supera uma assinatura do Asaas.
+- **Estorno/contestação**: só derruba o acesso se for da cobrança mais recente;
+  se o Asaas não remover a assinatura, o webhook responde 500 para ele reenviar.
+- **Erro de banco** em qualquer escrita do webhook vira 500 (reenvio), nunca 200.
+- **`nextDueDate`** é a data de hoje em Brasília, não em UTC.
+- **`processado_em`** do pagamento é a data da confirmação; o `PAYMENT_RECEIVED`
+  (crédito, ~32 dias depois) não a altera.
+
+## Renovação recusada
+
+O Asaas tenta o cartão de novo por até 2 dias após o vencimento e depois
+desiste; o aluno precisa pagar a fatura com outro cartão. O BoraMed grava
+`pagamento.asaas_invoice_url`, avisa no sino (uma vez por cobrança) e mostra em
+"Minha assinatura" o estado "Pagamento recusado" com o botão "Pagar fatura
+pendente". O acesso segue até `proxima_cobranca` e volta quando a fatura é paga.
+Os e-mails/SMS do Asaas ao aluno são desligados (`notificationDisabled`) na
+1ª cobrança: custam R$ 0,99 por cobrança paga e confundem.
+
 ## Limites conhecidos
 
 - A página do Asaas exige e-mail, nome, CPF, celular e endereço completo. Só
   dá para pré-preencher enviando **todos** esses dados, que o BoraMed não tem.
 - Não há troca de cartão hospedada: o aluno cancela e assina de novo.
 - Pausar/reativar não existe para assinaturas do Asaas.
-- O que o Asaas faz numa renovação recusada (novas tentativas) não está
-  documentado; só foi validado o caminho feliz e o cancelamento.
+- A sequência real de avisos numa renovação recusada não foi observada (o
+  sandbox não adianta o tempo); o tratamento segue a documentação do Asaas.
+- Não há rotina de conferência para aviso perdido do Asaas (a do Mercado Pago
+  não cobre). O Asaas pausa a fila após 15 falhas e avisa por e-mail na 5ª e 10ª.
+- Estorno que chega antes da confirmação da mesma cobrança é ignorado.
+- Termos de uso e política de privacidade ainda citam só o Mercado Pago.
 - O callback precisa ser https público. Em dev, `ASAAS_RETORNO_URL` aponta para
   `mp-retorno` atrás de um túnel.
 
@@ -61,7 +94,9 @@ Idempotência: `mp_webhook_evento` com a chave `asaas:<id do evento>`.
 3. Deploy de `asaas-criar-checkout`, `asaas-webhook` e `mp-gerenciar-assinatura`.
 4. Webhook no Asaas apontando para `.../functions/v1/asaas-webhook`, com o
    mesmo token e os eventos da tabela acima.
-5. `assinaturaCartaoAsaas: true` em `environment.prod.ts` e atualizar os e2e do
+5. Incluir o Asaas nos termos de uso e na política de privacidade (ele recebe
+   CPF, celular, endereço e cartão).
+6. `assinaturaCartaoAsaas: true` em `environment.prod.ts` e atualizar os e2e do
    mensal no cartão, que hoje cobrem o fluxo do Mercado Pago.
 
 ## Sandbox

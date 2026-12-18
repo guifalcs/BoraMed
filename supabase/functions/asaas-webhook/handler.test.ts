@@ -30,20 +30,62 @@ Deno.test("asaas-webhook: token errado ou ausente → 401", async () => {
   assertEquals((await handleAsaasWebhook(hook({ id: "e", event: "X" }, null), deps)).status, 401);
 });
 
-Deno.test("asaas-webhook: 1ª cobrança confirmada cria a assinatura, o pagamento e aprova a intenção", async () => {
-  const db = dbComIntencao({ assinatura: [{ id: "velha", user_id: "user-1", status: "authorized", mp_preapproval_id: "P" }] });
-  const res = await run(db, { id: "evt_1", event: "PAYMENT_CONFIRMED", payment: payment() });
+// fetch que anota as chamadas e responde 200, salvo as rotas em `falhas`.
+const gravador = (falhas: Record<string, number> = {}) => {
+  const chamadas: string[] = [];
+  // deno-lint-ignore no-explicit-any
+  const fetch = (url: any, init: any) => {
+    chamadas.push(`${init?.method} ${String(url).replace(/^https:\/\/[^/]+(\/v3)?/, "")}`);
+    const status = Object.entries(falhas).find(([m]) => String(url).includes(m))?.[1] ?? 200;
+    return Promise.resolve({ ok: status < 300, status, json: () => Promise.resolve({}) } as Response);
+  };
+  return { chamadas, fetch };
+};
+const VENCIDA = "2026-12-01T02:59:59.000Z";
+
+Deno.test("asaas-webhook: 1ª cobrança cria a assinatura, encerra a vencida no provedor e desliga os avisos do Asaas", async () => {
+  const db = dbComIntencao({
+    assinatura: [{ id: "velha", user_id: "user-1", status: "authorized", mp_preapproval_id: "P", proxima_cobranca: VENCIDA }],
+  });
+  const g = gravador();
+  const res = await handleAsaasWebhook(
+    hook({ id: "evt_1", event: "PAYMENT_CONFIRMED", payment: payment({ customer: "cus_1" }) }),
+    makeDeps({ db, env: { ...ENV, MP_ACCESS_TOKEN: "mp" }, now: NOW, fetch: g.fetch }),
+  );
   assertEquals(res.status, 200);
   const nova = db.rows("assinatura").find((a) => a.asaas_subscription_id === "sub_1")!;
-  assertEquals(nova.status, "authorized");
-  assertEquals(nova.user_id, "user-1");
-  assertEquals(nova.plano_id, "pl-m");
-  assertEquals(nova.proxima_cobranca, "2027-01-18T02:59:59.000Z");
+  assertEquals([nova.status, nova.user_id, nova.plano_id, nova.proxima_cobranca],
+    ["authorized", "user-1", "pl-m", "2027-01-18T02:59:59.000Z"]);
   assertEquals(db.rows("assinatura").find((a) => a.id === "velha")!.status, "cancelled");
+  assertEquals(g.chamadas, ["PUT /preapproval/P", "PUT /customers/cus_1"]);
   const pag = db.rows("pagamento")[0];
   assertEquals([pag.asaas_payment_id, pag.status, pag.valor_centavos, pag.liquido_centavos, pag.metodo_pagamento, pag.intencao_id],
     ["pay_1", "approved", 2390, 2294, "visa", "int-1"]);
   assertEquals(db.rows("pagamento_intencao")[0].status, "aprovada");
+});
+
+Deno.test("asaas-webhook: quem já tem acesso recebe o estorno e mantém o plano vigente", async () => {
+  const db = dbComIntencao({
+    assinatura: [{ id: "semestral", user_id: "user-1", status: "authorized", plano_id: "pl-avancado", mp_payment_id: "9", proxima_cobranca: "2027-06-01T00:00:00.000Z" }],
+  });
+  const g = gravador();
+  const res = await run(db, { id: "evt_1", event: "PAYMENT_CONFIRMED", payment: payment() }, g.fetch);
+  assertEquals(res.status, 200);
+  assertEquals(g.chamadas, ["POST /payments/pay_1/refund", "DELETE /subscriptions/sub_1"]);
+  assertEquals(db.rows("assinatura").map((a) => [a.id, a.status]), [["semestral", "authorized"]]);
+  assertEquals([db.rows("pagamento")[0].status, db.rows("pagamento")[0].status_detail], ["refunded", "acesso_ja_ativo"]);
+  assertEquals(db.rows("pagamento_intencao")[0].status, "cancelada");
+  assertEquals(db.rows("notificacoes").length, 1);
+});
+
+Deno.test("asaas-webhook: estorno indisponível → 500 para o Asaas reenviar, sem conceder nada", async () => {
+  const db = dbComIntencao({
+    assinatura: [{ id: "ativa", user_id: "user-1", status: "authorized", proxima_cobranca: "2027-06-01T00:00:00.000Z" }],
+  });
+  const res = await run(db, { id: "evt_1", event: "PAYMENT_CONFIRMED", payment: payment() }, gravador({ "/refund": 500 }).fetch);
+  assertEquals(res.status, 500);
+  assertEquals(db.rows("assinatura").length, 1);
+  assertEquals(db.rows("mp_webhook_evento").length, 0);
 });
 
 Deno.test("asaas-webhook: evento repetido não reprocessa; CONFIRMED + RECEIVED não duplicam pagamento", async () => {
@@ -111,4 +153,50 @@ Deno.test("asaas-webhook: página expirada marca a intenção; cobrança sem ví
 Deno.test("proximaCobranca: fim do dia (Brasília) do vencimento seguinte", () => {
   assertEquals(proximaCobranca("2026-12-17"), "2027-01-18T02:59:59.000Z");
   assertEquals(proximaCobranca("2026-12-31"), "2027-02-01T02:59:59.000Z");
+});
+
+Deno.test("asaas-webhook: RECEIVED não mexe na data do pagamento já confirmado", async () => {
+  const db = dbComIntencao();
+  const g = gravador();
+  await run(db, { id: "evt_1", event: "PAYMENT_CONFIRMED", payment: payment() }, g.fetch);
+  await handleAsaasWebhook(
+    hook({ id: "evt_2", event: "PAYMENT_RECEIVED", payment: payment() }),
+    makeDeps({ db, env: ENV, now: new Date("2027-01-18T12:00:00.000Z"), fetch: g.fetch }),
+  );
+  assertEquals(db.rows("pagamento")[0].processado_em, NOW.toISOString());
+});
+
+Deno.test("asaas-webhook: renovação recusada avisa o aluno uma vez e guarda o link da fatura", async () => {
+  const db = new FakeDb({
+    assinatura: [{ id: "a1", user_id: "user-1", status: "authorized", asaas_subscription_id: "sub_1", proxima_cobranca: "2027-01-18T02:59:59.000Z" }],
+  });
+  const p = payment({ id: "pay_2", checkoutSession: null, invoiceUrl: "https://asaas.test/i/2" });
+  await run(db, { id: "evt_a", event: "PAYMENT_CREDIT_CARD_CAPTURE_REFUSED", payment: p });
+  await run(db, { id: "evt_b", event: "PAYMENT_OVERDUE", payment: p });
+  assertEquals(db.rows("notificacoes").length, 1);
+  assertEquals([db.rows("pagamento")[0].asaas_invoice_url, db.rows("pagamento")[0].liquido_centavos], ["https://asaas.test/i/2", null]);
+});
+
+Deno.test("asaas-webhook: estorno de um mês antigo não derruba o mês atual", async () => {
+  const db = new FakeDb({
+    assinatura: [{ id: "a1", user_id: "user-1", status: "authorized", asaas_subscription_id: "sub_1", proxima_cobranca: "2027-02-18T02:59:59.000Z" }],
+    pagamento: [
+      { id: "p1", assinatura_id: "a1", asaas_payment_id: "pay_1", status: "approved", processado_em: "2026-12-17T15:00:00.000Z" },
+      { id: "p2", assinatura_id: "a1", asaas_payment_id: "pay_2", status: "approved", processado_em: "2027-01-17T15:00:00.000Z" },
+    ],
+  });
+  const g = gravador();
+  await run(db, { id: "evt_r", event: "PAYMENT_REFUNDED", payment: payment({ checkoutSession: null }) }, g.fetch);
+  assertEquals(db.rows("pagamento").find((p) => p.id === "p1")!.status, "refunded");
+  assertEquals(db.rows("assinatura")[0].status, "authorized");
+  assertEquals(g.chamadas, []);
+});
+
+Deno.test("asaas-webhook: estorno com o Asaas fora do ar → 500 (não deixa cobrando quem perdeu o acesso)", async () => {
+  const db = new FakeDb({
+    assinatura: [{ id: "a1", user_id: "user-1", status: "authorized", asaas_subscription_id: "sub_1", proxima_cobranca: "2027-01-18T02:59:59.000Z" }],
+    pagamento: [{ id: "p1", assinatura_id: "a1", asaas_payment_id: "pay_1", status: "approved", processado_em: "2026-12-17T15:00:00.000Z" }],
+  });
+  const res = await run(db, { id: "evt_r", event: "PAYMENT_REFUNDED", payment: payment({ checkoutSession: null }) }, gravador({ "/subscriptions/": 500 }).fetch);
+  assertEquals(res.status, 500);
 });

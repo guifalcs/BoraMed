@@ -67,13 +67,19 @@ export async function handleGerenciarAssinatura(req: Request, deps: Deps): Promi
   // para trocar, o aluno cancela e assina de novo). O período pago continua valendo.
   if (assin.asaas_subscription_id) {
     if (acao !== 'cancelar') {
-      return reply({ error: 'Para trocar o cartão, cancele e assine de novo.' }, 400);
+      return reply({
+        error: acao === 'trocar_cartao'
+          ? 'Para trocar o cartão, cancele a assinatura e assine de novo quando o acesso atual terminar.'
+          : 'Esta assinatura não pode ser pausada. Você pode cancelar quando quiser e o acesso segue até o fim do período pago.',
+      }, 400);
     }
     const res = await asaas(deps, 'DELETE', `/subscriptions/${assin.asaas_subscription_id}`);
     // 404 = já removida no Asaas: segue e cancela aqui.
     if (!res || (!res.ok && res.status !== 404)) {
       console.error('Asaas DELETE subscription error:', res?.status);
-      return reply({ error: 'falha ao cancelar a assinatura' }, 502);
+      return reply({
+        error: 'Não foi possível cancelar agora. Tente de novo em alguns minutos ou fale com o suporte.',
+      }, 502);
     }
     await admin
       .from('assinatura')

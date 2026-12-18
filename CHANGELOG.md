@@ -5,6 +5,10 @@
 - **Por quê:** o produto de assinatura do Mercado Pago recusa quase todo cartão na validação (1 aprovada em 17 tentativas desde julho), e ele não permite cobrar cartão salvo sem o código de segurança.
 - **O que muda quando ligar:** no plano mensal, o botão "Assinar com cartão" leva o aluno à página de pagamento do Asaas; ao pagar, a assinatura nasce no BoraMed pelo aviso do Asaas e renova todo mês. Pix e semestral continuam no Mercado Pago.
 - **Minha assinatura:** assinaturas do Asaas mostram próxima cobrança e podem ser canceladas; para trocar o cartão, o aluno cancela e assina de novo.
+- **Proteções contra cobrança indevida** (bateria de testes de 17/12): quem paga já tendo acesso recebe o estorno automático e mantém o plano vigente; abrir outra página de pagamento cancela a anterior; assinatura superada por outra compra é encerrada no Asaas ou no Mercado Pago, não só no banco; estorno de um mês antigo não derruba o mês atual.
+- **Renovação recusada:** "Minha assinatura" mostra "Pagamento recusado", o prazo do acesso e o botão "Pagar fatura pendente"; o aluno recebe um aviso no sino.
+- **Avisos do Asaas ao aluno (e-mail/SMS) são desligados** quando a assinatura nasce.
+- **Correções de tela:** desistir da página do Asaas não mostra mais "pagamento em análise"; a tela de retorno reconhece recusa; datas sempre no fuso de Brasília; botão não trava em rede ruim.
 - **Estado:** ligado só no ambiente local (`assinaturaCartaoAsaas`). Entra em produção quando a conta real do Asaas estiver aprovada.
 - Docs: `docs/asaas-assinatura.md`, `docs/business-rules.md`.
 

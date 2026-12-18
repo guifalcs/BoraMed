@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, PLATFORM_ID, inj
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
+import { CheckoutService } from '../../core/services/checkout.service';
 import { PENDING_PREAPPROVAL_KEY, SubscriptionService } from '../../core/services/subscription.service';
 
 // Landing do back_url do Mercado Pago. A confirmação do pagamento chega pelo
@@ -22,7 +23,7 @@ import { PENDING_PREAPPROVAL_KEY, SubscriptionService } from '../../core/service
           <h1 class="text-xl font-bold text-gray-900">Confirmando seu pagamento…</h1>
           <p class="mt-2 text-gray-600">Isso costuma levar só alguns segundos.</p>
         } @else if (estado() === 'ok') {
-          <h1 class="text-xl font-bold text-green-700">Assinatura ativada! 🎉</h1>
+          <h1 class="text-xl font-bold text-green-700">Assinatura ativada!</h1>
           <p class="mt-2 text-gray-600">Redirecionando para o painel…</p>
         } @else if (estado() === 'rejeitado') {
           <h1 class="text-xl font-bold text-gray-900">Pagamento não aprovado</h1>
@@ -48,12 +49,17 @@ import { PENDING_PREAPPROVAL_KEY, SubscriptionService } from '../../core/service
             </button>
           </div>
         } @else {
-          <h1 class="text-xl font-bold text-gray-900">Pagamento em processamento</h1>
+          <h1 class="text-xl font-bold text-gray-900">Ainda não recebemos a confirmação</h1>
           <p class="mt-2 text-gray-600">
-            Se você pagou com <b>cartão</b>, normalmente leva segundos. Com <b>Pix</b> pode levar
-            alguns minutos e com <b>boleto</b>, até alguns dias úteis. Você receberá o acesso
-            <b>automaticamente</b> assim que o pagamento for confirmado — não precisa pagar de novo.
+            No <b>cartão</b> a confirmação costuma levar segundos, mas às vezes o banco demora
+            alguns minutos. O acesso é liberado <b>sozinho</b> assim que o pagamento for
+            confirmado. Você não precisa pagar de novo.
           </p>
+          @if (aindaNao()) {
+            <p class="mt-3 text-sm font-medium text-amber-700" role="status">
+              Ainda não confirmado. Tente de novo em 1 minuto.
+            </p>
+          }
           <div class="mt-6 flex flex-col items-center gap-3">
             <button
               type="button"
@@ -78,6 +84,7 @@ import { PENDING_PREAPPROVAL_KEY, SubscriptionService } from '../../core/service
 })
 export class AssinaturaRetornoComponent implements OnInit, OnDestroy {
   private readonly subscription = inject(SubscriptionService);
+  private readonly checkout = inject(CheckoutService);
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
@@ -85,6 +92,8 @@ export class AssinaturaRetornoComponent implements OnInit, OnDestroy {
 
   readonly estado = signal<'processando' | 'ok' | 'timeout' | 'rejeitado'>('processando');
   readonly verificando = signal(false);
+  /** "Verificar de novo" rodou e nada mudou: sem isso o clique parecia não fazer nada. */
+  readonly aindaNao = signal(false);
   private timer: ReturnType<typeof setTimeout> | null = null;
   private tentativas = 0;
   private readonly maxTentativas = 12;
@@ -128,6 +137,10 @@ export class AssinaturaRetornoComponent implements OnInit, OnDestroy {
 
   private async poll(): Promise<void> {
     if (await this.confirmou()) return;
+    if (await this.recusadoNoAsaas()) {
+      this.estado.set('rejeitado');
+      return;
+    }
     this.tentativas++;
     if (this.tentativas >= this.maxTentativas) {
       this.estado.set('timeout');
@@ -147,9 +160,26 @@ export class AssinaturaRetornoComponent implements OnInit, OnDestroy {
     return ativa;
   }
 
+  /**
+   * O Asaas volta sem parâmetros: a recusa só aparece na intenção (gravada pelo
+   * aviso dele). Só vale para a tentativa de agora, não para uma recusa antiga.
+   */
+  private async recusadoNoAsaas(): Promise<boolean> {
+    const i = await this.checkout.ultimaIntencaoRecente();
+    return (
+      !!i?.asaas_checkout_id &&
+      i.status === 'recusada' &&
+      Date.now() - new Date(i.criado_em).getTime() < 2 * 60 * 60 * 1000
+    );
+  }
+
   async verificarNovamente(): Promise<void> {
     this.verificando.set(true);
-    await this.confirmou();
+    this.aindaNao.set(false);
+    if (!(await this.confirmou())) {
+      if (await this.recusadoNoAsaas()) this.estado.set('rejeitado');
+      else this.aindaNao.set(true);
+    }
     this.verificando.set(false);
   }
 

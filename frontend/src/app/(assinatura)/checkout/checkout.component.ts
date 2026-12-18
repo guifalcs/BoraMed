@@ -1,4 +1,5 @@
 import {
+  HostListener,
   ChangeDetectionStrategy,
   Component,
   ElementRef,
@@ -270,13 +271,15 @@ const JANELA_CARTAO_EM_ANALISE_MS = 15 * 60 * 1000;
               type="button"
               (click)="assinarNoAsaas()"
               [disabled]="abrindoAsaas()"
+              [attr.aria-busy]="abrindoAsaas()"
               class="bm-press mt-4 inline-flex w-full items-center justify-center rounded-xl bg-blue-600 px-4 py-3.5 text-base font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
               data-testid="assinar-cartao-asaas"
             >
               {{ abrindoAsaas() ? 'Abrindo o pagamento…' : 'Assinar com cartão' }}
             </button>
             <p class="mt-2 text-center text-xs text-gray-500">
-              Você conclui na página segura do Asaas e volta para o BoraMed.
+              Você conclui na página segura do Asaas, que pede CPF, celular e endereço. O acesso
+              é liberado assim que o pagamento é aprovado.
             </p>
             <p class="mt-5 text-sm font-medium text-gray-700">Ou pague 1 mês com Pix:</p>
           }
@@ -413,6 +416,9 @@ export class CheckoutComponent implements OnInit, OnDestroy {
    * ser APROVADO depois: pagar de novo agora arrisca cobrança dupla.
    */
   private avisoPendente(intencao: PagamentoIntencao): PendenteAviso | null {
+    // Página do Asaas aberta e não concluída não é pagamento em análise: dizer
+    // "aguarde antes de pagar de novo" travaria quem só desistiu e voltou.
+    if (intencao.asaas_checkout_id) return null;
     const agora = Date.now();
     if (ehMetodoCartao(intencao.metodo)) {
       if (agora - new Date(intencao.criado_em).getTime() > JANELA_CARTAO_EM_ANALISE_MS) return null;
@@ -496,6 +502,12 @@ export class CheckoutComponent implements OnInit, OnDestroy {
     }
   }
 
+  /** Voltar do Asaas pelo cache do navegador (Safari) traria o botão preso em "Abrindo…". */
+  @HostListener('window:pageshow')
+  aoVoltarParaAPagina(): void {
+    this.abrindoAsaas.set(false);
+  }
+
   ngOnDestroy(): void {
     this.brick?.unmount();
     this.brick = null;
@@ -521,10 +533,13 @@ export class CheckoutComponent implements OnInit, OnDestroy {
       return;
     }
     this.abrindoAsaas.set(false);
-    this.recusa.set({
-      titulo: 'Não conseguimos abrir o pagamento com cartão',
-      mensagem: `${res.error} Nenhum valor foi cobrado.`,
-      ofertaPix: true,
+    // 409 = já tem acesso (ou assinatura pausada): não é o caso de oferecer Pix.
+    const jaTemAcesso = res.status === 409;
+    const semCobranca = 'Nenhum valor foi cobrado.';
+    this.mostrarRecusa({
+      titulo: jaTemAcesso ? 'Você não precisa pagar de novo' : 'Não conseguimos abrir o pagamento com cartão',
+      mensagem: res.error.includes(semCobranca) ? res.error : `${res.error} ${semCobranca}`,
+      ofertaPix: !jaTemAcesso,
       ofertaMensal: false,
     });
   }

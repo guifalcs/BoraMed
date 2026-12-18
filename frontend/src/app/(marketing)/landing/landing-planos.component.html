@@ -125,7 +125,11 @@
       </li>
       <li data-r style="--i: 1">
         <b>Pix, boleto ou cartão em até 3x</b>
-        <p>Você paga dentro da plataforma, em campos seguros do Mercado Pago.</p>
+        @if (cartaoViaAsaas) {
+          <p>Você paga em ambientes seguros do Mercado Pago e do Asaas.</p>
+        } @else {
+          <p>Você paga dentro da plataforma, em campos seguros do Mercado Pago.</p>
+        }
       </li>
       <li data-r style="--i: 2">
         <b>Comunidade no WhatsApp</b>

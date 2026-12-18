@@ -129,7 +129,7 @@ export async function handleReconciliarAssinaturas(
     acesso_unico_resolvidos: 0,
   };
 
-  await reconciliarAcessoUnico(admin, mp, deps.now(), resumo);
+  await reconciliarAcessoUnico(admin, mp, deps.now(), resumo, deps);
 
   for (const assin of pendentes) {
     const preId = assin.mp_preapproval_id as string;
@@ -322,6 +322,7 @@ async function reconciliarAcessoUnico(
   mp: { fetch: typeof fetch; token: string },
   now: Date,
   resumo: ReconciliacaoResumo,
+  deps: Pick<Deps, "env" | "fetch">,
 ): Promise<void> {
   const corte = new Date(now.getTime() - JANELA_INTENCAO_PENDENTE_MS)
     .toISOString();
@@ -360,6 +361,7 @@ async function reconciliarAcessoUnico(
       { ...pay, id: paymentId },
       now,
       mp,
+      deps,
     );
     if (!r.handled || r.status === "pending" || r.status === "in_process") {
       continue;

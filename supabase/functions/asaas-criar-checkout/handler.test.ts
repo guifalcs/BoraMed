@@ -90,3 +90,34 @@ Deno.test("asaas-criar-checkout: sem JWT → 401", async () => {
   );
   assertEquals(res.status, 401);
 });
+
+Deno.test("asaas-criar-checkout: 1ª cobrança é hoje em Brasília, mesmo depois das 21h (já amanhã em UTC)", async () => {
+  let corpo: Record<string, unknown> = {};
+  const fetch = ((_url: string, init: RequestInit) => {
+    corpo = JSON.parse(String(init.body));
+    return Promise.resolve(new Response(JSON.stringify({ id: "ck-1", link: "https://asaas.test/c/ck-1" })));
+  }) as unknown as typeof globalThis.fetch;
+  await handleCriarCheckoutAsaas(
+    request({ attempt_id: ATTEMPT, plano_slug: "essencial-mensal" }),
+    makeDeps({ db: baseDb(), fetch, env: ENV, now: new Date("2026-12-18T01:30:00.000Z"), caller: { id: "user-1", email: "a@b.com" } }),
+  );
+  assertEquals((corpo.subscription as { nextDueDate: string }).nextDueDate, "2026-12-17");
+});
+
+Deno.test("asaas-criar-checkout: abrir outra página cancela a anterior (uma página viva por aluno)", async () => {
+  const db = baseDb({
+    pagamento_intencao: [{ id: "int-0", user_id: "user-1", status: "pendente", asaas_checkout_id: "ck-0", criado_em: "2026-12-17T14:59:00.000Z" }],
+  });
+  const urls: string[] = [];
+  const fetch = ((url: string) => {
+    urls.push(url);
+    return Promise.resolve(new Response(JSON.stringify({ id: "ck-1", link: "https://asaas.test/c/ck-1" })));
+  }) as unknown as typeof globalThis.fetch;
+  const res = await handleCriarCheckoutAsaas(
+    request({ attempt_id: ATTEMPT, plano_slug: "essencial-mensal" }),
+    makeDeps({ db, fetch, env: ENV, caller: { id: "user-1", email: "a@b.com" } }),
+  );
+  assertEquals(res.status, 200);
+  assertEquals(urls[0], "https://asaas.test/v3/checkouts/ck-0/cancel");
+  assertEquals(db.rows("pagamento_intencao").find((i) => i.id === "int-0")!.status, "cancelada");
+});

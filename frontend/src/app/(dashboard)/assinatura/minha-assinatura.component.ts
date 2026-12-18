@@ -24,7 +24,7 @@ const STATUS_PAGAMENTO_LABEL: Record<string, string> = {
   rejected: 'Recusado',
   refunded: 'Reembolsado',
   cancelled: 'Cancelado',
-  charged_back: 'Estornado',
+  charged_back: 'Contestado',
 };
 
 const METODO_PAGAMENTO_LABEL: Record<string, string> = {
@@ -108,7 +108,9 @@ const METODO_PAGAMENTO_LABEL: Record<string, string> = {
             <span class="text-sm text-gray-500">Status</span>
             <span
               class="rounded-full px-3 py-1 text-xs font-semibold"
-              [ngClass]="acessoAtivo() ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600'"
+              [ngClass]="renovacaoRecusada()
+                ? 'bg-red-100 text-red-700'
+                : acessoAtivo() ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600'"
             >
               {{ statusTexto() }}
             </span>
@@ -143,7 +145,20 @@ const METODO_PAGAMENTO_LABEL: Record<string, string> = {
           @if (emCarencia()) {
             <p class="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-700">
               Assinatura cancelada. Você continua com acesso até
-              {{ data(assinatura()!.proxima_cobranca) }} e não haverá nova cobrança.
+              {{ data(assinatura()!.proxima_cobranca) }} e não haverá nova cobrança. Depois dessa
+              data você pode assinar de novo.
+            </p>
+          }
+          @if (renovacaoRecusada()) {
+            <p class="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">
+              @if (acessoAtivo()) {
+                Não conseguimos cobrar seu cartão. Seu acesso vai até
+                {{ data(assinatura()!.proxima_cobranca) }}. Para não perder o acesso, pague a
+                fatura pendente com outro cartão.
+              } @else {
+                Seu acesso terminou porque a renovação foi recusada pelo cartão. Pague a fatura
+                pendente com outro cartão para voltar a estudar.
+              }
             </p>
           }
           @if (acessoUnicoAtivo()) {
@@ -172,6 +187,17 @@ const METODO_PAGAMENTO_LABEL: Record<string, string> = {
 
           <div class="mt-6 flex flex-wrap gap-3">
             @if (recorrente() && assinatura()!.status === 'authorized') {
+              @if (faturaPendenteUrl(); as fatura) {
+                <a
+                  [href]="fatura"
+                  target="_blank"
+                  rel="noopener"
+                  class="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+                  data-testid="pagar-fatura"
+                >
+                  Pagar fatura pendente
+                </a>
+              }
               <!-- Asaas não tem troca de cartão: o aluno cancela e assina de novo. -->
               @if (gerenciavelNoMp()) {
                 <button
@@ -211,9 +237,16 @@ const METODO_PAGAMENTO_LABEL: Record<string, string> = {
               </button>
             }
           </div>
-          @if (recorrente() && assinatura()!.status === 'authorized') {
+          @if (erro()) {
+            <p class="mt-3 text-sm text-red-600" role="alert">{{ erro() }}</p>
+          }
+          @if (recorrente() && assinatura()!.status === 'authorized' && !renovacaoRecusada()) {
             <p class="mt-2 text-xs text-gray-500">
               Ao cancelar, você mantém o acesso até a data da próxima cobrança.
+              @if (!gerenciavelNoMp()) {
+                Precisa trocar o cartão? Cancele a assinatura e assine de novo com o cartão novo
+                quando o acesso atual terminar.
+              }
             </p>
           }
         </div>
@@ -244,25 +277,28 @@ const METODO_PAGAMENTO_LABEL: Record<string, string> = {
         }
       }
 
-      @if (erro()) {
-        <p class="mt-4 text-sm text-red-600">{{ erro() }}</p>
-      }
-
       <div class="relative mt-10 space-y-1.5 pl-6 text-xs leading-relaxed text-gray-400">
         <app-ui-icon [icon]="segurancaIcon" [size]="14" class="absolute left-0 top-0.5 text-gray-400" />
-        <p>
-          Pague sem sair da plataforma: os dados do cartão são digitados em campos seguros e
-          criptografados do <span class="font-medium text-gray-500">Mercado Pago</span> e nunca
-          passam pelos servidores do BoraMed.
-        </p>
-        <p>
-        @if (recorrente()) {
+        @if (assinatura()?.asaas_subscription_id) {
+          <p>
+            Seu cartão foi cadastrado na página segura do
+            <span class="font-medium text-gray-500">Asaas</span>, que processa a assinatura mensal.
+            Os dados do cartão nunca passam pelos servidores do BoraMed.
+          </p>
+        } @else {
+          <p>
+            Pague sem sair da plataforma: os dados do cartão são digitados em campos seguros e
+            criptografados do <span class="font-medium text-gray-500">Mercado Pago</span> e nunca
+            passam pelos servidores do BoraMed.
+          </p>
+        }
+        @if (recorrente() && assinatura()?.status === 'authorized') {
           <p>
             Sua assinatura é <span class="font-medium text-gray-500">mensal no cartão</span>: a cobrança
             se repete todo mês e você pode cancelar quando quiser. O acesso continua até o fim do
             período já pago.
           </p>
-        } @else {
+        } @else if (!recorrente()) {
           <p>
             Seu plano é um <span class="font-medium text-gray-500">pagamento único</span>: libera acesso
             por {{ periodoAcessoTexto() }} e não renova sozinho. Quando expirar, você renova só se quiser.
@@ -446,7 +482,26 @@ export class MinhaAssinaturaComponent implements OnInit {
     );
   }
 
+  /**
+   * Renovação do Asaas recusada: a cobrança mais recente desta assinatura não
+   * passou. O Asaas tenta por 2 dias e depois só a fatura resolve.
+   */
+  renovacaoRecusada(): boolean {
+    const a = this.assinatura();
+    if (!a?.asaas_subscription_id || a.status !== 'authorized') return false;
+    return this.pagamentos().find((p) => p.assinatura_id === a.id)?.status === 'rejected';
+  }
+
+  /** Link da fatura recusada (só endereços https do Asaas). */
+  faturaPendenteUrl(): string | null {
+    const a = this.assinatura();
+    if (!this.renovacaoRecusada()) return null;
+    const url = this.pagamentos().find((p) => p.assinatura_id === a!.id)?.asaas_invoice_url;
+    return url && /^https:\/\/([a-z0-9-]+\.)*asaas\.com\//.test(url) ? url : null;
+  }
+
   statusTexto(): string {
+    if (this.renovacaoRecusada()) return 'Pagamento recusado';
     if (this.acessoUnicoExpirado()) return 'Expirada';
     return this.statusLabel(this.assinatura()!.status);
   }
@@ -461,6 +516,7 @@ export class MinhaAssinaturaComponent implements OnInit {
     // acessos manuais/cortesia mostram "Acesso até" sem valor.
     return (
       this.recorrente() &&
+      !this.renovacaoRecusada() &&
       this.assinatura()?.status === 'authorized' &&
       !this.emCarencia()
     );
@@ -468,7 +524,9 @@ export class MinhaAssinaturaComponent implements OnInit {
 
   data(iso: string | null): string {
     if (!iso) return '—';
-    return new Date(iso).toLocaleDateString('pt-BR');
+    // Sempre no fuso de Brasília: o fim do período é 23:59 de lá, e em outro
+    // fuso a data apareceria um dia adiantada.
+    return new Date(iso).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
   }
 
   valor(p: Pagamento): string {
@@ -511,6 +569,7 @@ export class MinhaAssinaturaComponent implements OnInit {
   }
 
   async cancelar(): Promise<void> {
+    if (this.processando()) return; // duplo clique no "Sim, cancelar"
     this.erro.set(null);
     this.processando.set(true);
     const res = await this.subscription.cancelar();
