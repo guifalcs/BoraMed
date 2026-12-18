@@ -537,8 +537,8 @@ export class CheckoutComponent implements OnInit, OnDestroy {
     const jaTemAcesso = res.status === 409;
     const semCobranca = 'Nenhum valor foi cobrado.';
     this.mostrarRecusa({
-      titulo: jaTemAcesso ? 'Você não precisa pagar de novo' : 'Não conseguimos abrir o pagamento com cartão',
-      mensagem: res.error.includes(semCobranca) ? res.error : `${res.error} ${semCobranca}`,
+      titulo: jaTemAcesso ? 'Você já tem acesso' : 'Não conseguimos abrir o pagamento com cartão',
+      mensagem: jaTemAcesso || res.error.includes(semCobranca) ? res.error : `${res.error} ${semCobranca}`,
       ofertaPix: !jaTemAcesso,
       ofertaMensal: false,
     });

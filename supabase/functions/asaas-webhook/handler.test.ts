@@ -174,6 +174,8 @@ Deno.test("asaas-webhook: renovação recusada avisa o aluno uma vez e guarda o 
   await run(db, { id: "evt_a", event: "PAYMENT_CREDIT_CARD_CAPTURE_REFUSED", payment: p });
   await run(db, { id: "evt_b", event: "PAYMENT_OVERDUE", payment: p });
   assertEquals(db.rows("notificacoes").length, 1);
+  // O sino só navega por `dados.link`.
+  assertEquals(db.rows("notificacoes")[0].dados, { link: "/dashboard/assinatura" });
   assertEquals([db.rows("pagamento")[0].asaas_invoice_url, db.rows("pagamento")[0].liquido_centavos], ["https://asaas.test/i/2", null]);
 });
 

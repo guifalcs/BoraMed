@@ -208,7 +208,7 @@ export async function processar(
         tipo: "aviso",
         titulo,
         mensagem,
-        dados: { rota: "/dashboard/assinatura" },
+        dados: { link: "/dashboard/assinatura" },
       }),
     );
 
