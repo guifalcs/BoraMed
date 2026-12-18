@@ -8,8 +8,8 @@ export const environment = {
   // para montar o Payment Brick do checkout embutido.
   mercadoPagoPublicKey: 'APP_USR-3e1aeaf2-1669-41a2-ac11-1a81c9ed9f7e',
   // Assinatura mensal no cartão pela página do Asaas (em vez do Brick do MP).
-  // Só ligar em produção quando a conta real do Asaas estiver aprovada.
-  assinaturaCartaoAsaas: false,
+  // Ligada em 18/12/2026, com a conta real do Asaas aprovada.
+  assinaturaCartaoAsaas: true,
   // MCP do aluno (Conecte sua IA). Desligado: só admin vê.
   mcpAluno: false,
   // Endereço do servidor que o aluno cola na IA (Edge Function boramed-mcp-aluno).

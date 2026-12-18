@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-18 | Funcionalidade | Assinatura mensal no cartão passa a ser pelo Asaas
+
+- A conta do Asaas foi aprovada e a assinatura mensal no cartão sai do Mercado Pago: o botão "Assinar com cartão" leva o aluno à página de pagamento do Asaas. Pix e planos semestrais continuam no Mercado Pago.
+- Assinaturas antigas do Mercado Pago seguem como estão até o aluno cancelar.
+- Docs: `docs/asaas-assinatura.md`.
 ## 2026-12-18 | Melhoria | Menu do avatar: logos do ChatGPT e do Claude em "Conecte sua IA"
 
 - O item "Conecte sua IA" do menu do avatar (celular e iPad em pé) troca o ícone de tomada pelos logos oficiais do ChatGPT e do Claude, os mesmos da página.
