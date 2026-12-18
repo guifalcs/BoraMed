@@ -835,11 +835,15 @@
   }
 }
 
-/* Mobile */
-@media (max-width: 480px) {
+/* Onde existe a barra de navegação de baixo (até 1023px), a aba sobe acima dela. */
+@media (max-width: 1023px) {
   .widget-btn {
     bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
   }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
 
   .widget-drawer {
     width: 100vw;

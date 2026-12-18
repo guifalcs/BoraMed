@@ -146,6 +146,8 @@ Autenticação:
 A maioria dos alunos usa iPhone, iPad e Mac: o comportamento de referência é o do iOS, no desktop e no mobile.
 
 * **Feedback no toque:** todo controle responde no instante em que o dedo encosta. Usar a classe `bm-press` (em `styles.css`) no lugar de `transition-colors`/`transition-all`: escala `0.97` em `:active`, 160ms, curva `--ease-out`. Em superfície larga (card, alternativa) somar `[--press-scale:0.985]`. Linha de lista não escala: destaca o fundo com `active:bg-[var(--color-surface-2)]`. `app-ui-button` já tem o feedback embutido.
+* **Alvo de toque de 44px:** link de texto e botão pequeno (voltar, "Ver histórico →", sino, avatar) levam a classe `bm-alvo`, que cria um `::after` invisível de pelo menos 44×44px centrado no elemento, sem mudar desenho nem espaço. Não usar em dois elementos a menos de 44px um do outro (as áreas se sobrepõem). Botões e campos com fundo próprio usam `min-h-11`.
+* **Toque sem retorno:** no toque (`hover: none`), link e botão que têm `hover:` do Tailwind e não têm `bm-press` nem `active:` apagam para 0,6 enquanto o dedo está em cima (regra global em `styles.css`, como o botão de texto do iOS). Elemento novo com retorno próprio deve usar `bm-press` ou `active:`.
 * **Hover só onde existe hover:** o Tailwind está com `future.hoverOnlyWhenSupported`, então `hover:` e `group-hover:` não valem no toque. Em CSS próprio, envolver `:hover` em `@media (hover: hover) and (pointer: fine)`. Nada pode depender só de hover para ser alcançado no celular.
 * **Curva e duração:** `var(--ease-out)` para entradas e respostas, UI abaixo de 300ms, só `transform` e `opacity`. Nunca `ease-in`, nunca `transition: all`, nunca partir de `scale(0)`.
 * **Não animar o que se repete:** ação de teclado (A–E, setas, atalhos) e troca de questão não têm animação. O orçamento de encanto fica nos momentos raros (resultado do simulado: `animate-rise-in` com `--i` para a cascata, `animate-bar-reveal` na barra da nota).
@@ -452,7 +454,7 @@ Itens:
 * Histórico
 * Desempenho
 
-Mobile: bottom navigation com ícones.
+Mobile e iPad em pé (até 1023px): barra de navegação de baixo com ícones, cabeçalho com sino e avatar, e os módulos que não cabem na barra no menu do avatar. A barra lateral (240px) só aparece a partir de 1024px: no iPad em pé ela deixava 580px de conteúdo e as telas que abrem em duas colunas no `md` espremiam texto. Telas com duas colunas lado a lado devem caber em ~780px de conteúdo (iPad em pé) e em ~940px (iPad deitado, com a barra lateral); se a coluna estreita ficar abaixo de ~320px, empilhar.
 
 ## Estados De Loading
 

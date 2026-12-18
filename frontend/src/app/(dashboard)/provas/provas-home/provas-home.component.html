@@ -142,9 +142,9 @@
       <section class="mt-8" aria-labelledby="ultimos-titulo">
         <div class="mb-3 flex items-baseline justify-between gap-3">
           <h2 id="ultimos-titulo" class="font-display text-lg font-bold text-[var(--color-text)]">Seus últimos simulados</h2>
-          <a routerLink="/dashboard/historico" class="text-sm font-semibold text-[var(--color-action)]">Ver histórico →</a>
+          <a routerLink="/dashboard/historico" class="bm-alvo text-sm font-semibold text-[var(--color-action)]">Ver histórico →</a>
         </div>
-        <ul class="grid gap-3 md:grid-cols-3 md:gap-4">
+        <ul class="grid gap-3 lg:grid-cols-3 lg:gap-4">
           @for (t of ultimos(); track t.id) {
             <li class="min-w-0">
               <a
@@ -153,7 +153,7 @@
               >
                 <app-anel-nota [valor]="t.nota" [tamanho]="52" />
                 <span class="min-w-0 flex-1">
-                  <strong class="block truncate font-display text-[0.9375rem] font-bold text-[var(--color-text)]">{{ t.prova_nome }}</strong>
+                  <strong class="line-clamp-2 font-display text-[0.9375rem] font-bold text-[var(--color-text)]">{{ t.prova_nome }}</strong>
                   <span class="block truncate text-xs text-[var(--color-text-muted)]">{{ tipoLabel[t.tipo_prova] ?? 'Simulado' }} · {{ t.finalizada_em | date: 'dd/MM' }} · {{ t.acertos }} de {{ t.total_questoes }}</span>
                 </span>
                 <span class="shrink-0 text-sm font-semibold text-[var(--color-action)]" aria-hidden="true">→</span>

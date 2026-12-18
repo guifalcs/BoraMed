@@ -104,6 +104,14 @@ input {
   display: flex;
   flex-direction: column;
 }
+/* Até 1279px (iPad deitado com a barra lateral = 940px de conteúdo) a coluna
+   de temas ficava com ~300px e quebrava título e nomes de tema palavra a
+   palavra: gráfico e temas empilham, cada um com a largura toda. */
+@media (max-width: 1279px) {
+  .insights-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .chart-panel,
 .themes-panel {
   padding: 20px;

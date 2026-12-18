@@ -3,7 +3,7 @@
     @if (arquivoSelecionado(); as aberto) {
       <!-- Leitura: o PDF ocupa a largura toda -->
       <div class="mt-topo">
-        <button type="button" class="mt-voltar" (click)="fecharViewer()">← {{ categoria()?.titulo ?? 'Materiais' }}</button>
+        <button type="button" class="mt-voltar bm-alvo" (click)="fecharViewer()">← {{ categoria()?.titulo ?? 'Materiais' }}</button>
         @if (vizinhos().total > 1 && vizinhos().posicao > 0) {
           <span class="mt-chip">{{ vizinhos().posicao }} de {{ vizinhos().total }}</span>
         }
@@ -39,7 +39,7 @@
         </nav>
       }
     } @else {
-      <button type="button" class="mt-voltar mb-3" (click)="voltar()">← Materiais</button>
+      <button type="button" class="mt-voltar bm-alvo mb-3" (click)="voltar()">← Materiais</button>
       <header class="mb-5">
         <h1 class="font-display text-[1.75rem] font-extrabold leading-tight text-[var(--color-text)]">{{ categoria()?.titulo ?? 'Materiais' }}</h1>
         @if (categoria()?.descricao) {
