@@ -135,3 +135,11 @@
     padding: 2rem;
   }
 }
+
+/* Celular e iPad em pé: o cartão fica sozinho na linha, e os 16rem só abriam um
+   vão entre o texto e o botão. A altura passa a ser a do conteúdo. */
+@media (max-width: 1023px) {
+  .hero {
+    min-height: 0;
+  }
+}

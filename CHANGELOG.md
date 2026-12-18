@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-18 | Melhoria | Início: cartão de saudação sem vão no celular e no iPad em pé
+
+- Até 1023px o cartão de saudação deixa a altura mínima de 16rem e fica com a altura do conteúdo (256 → 208px no celular): o botão "Novo simulado" vem logo abaixo do texto. No desktop, onde divide a linha com "Sua semana", nada muda.
+
 ## 2026-12-18 | Correção | MRR do admin conta só assinatura que renova sozinha
 
 - O MRR e a previsão de 30 dias somavam compras de 1 mês do plano mensal (Pix ou o mensal de pagamento único), que acabam sem renovar. Agora contam só assinaturas com cobrança automática no Mercado Pago ou no Asaas.
