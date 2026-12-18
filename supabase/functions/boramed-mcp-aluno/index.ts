@@ -1,7 +1,7 @@
 import 'jsr:@supabase/functions-js/edge-runtime.d.ts'
 import { createMcpHandler, McpServer } from 'npm:@modelcontextprotocol/server@^2.0.0'
 import { pipeline } from 'npm:@supabase/middleware@1'
-import { withOAuthProtectedResource, withSupabase } from 'npm:@supabase/server@1'
+import { fromSupabaseUrl, withOAuthProtectedResource, withSupabase } from 'npm:@supabase/server@1'
 import type { createClient } from 'npm:@supabase/supabase-js@2'
 import { z } from 'npm:zod@^4.3.6'
 import {
@@ -31,8 +31,17 @@ function forbidden(message: string) {
   return Response.json({ error: message }, { status: 403 })
 }
 
+// Em produção o aluno conecta por https://www.boramedoficial.com.br/ia (rewrite da Vercel).
+// A IA confere o `resource` da metadata contra o endereço que usou, então anunciamos o público;
+// o emissor do token continua sendo o Auth do Supabase (sem isso ele viraria {site}/auth/v1).
+const URL_PUBLICA = Deno.env.get('MCP_ALUNO_URL_PUBLICA')
+const SUPABASE_URL = Deno.env.get('SUPABASE_URL')
+const recursoOAuth = URL_PUBLICA && SUPABASE_URL
+  ? withOAuthProtectedResource({ resourceServer: URL_PUBLICA, authorizationServer: fromSupabaseUrl(SUPABASE_URL) })
+  : withOAuthProtectedResource()
+
 Deno.serve(pipeline(
-  [withOAuthProtectedResource(), withSupabase<Database>({ auth: 'user' })],
+  [recursoOAuth, withSupabase<Database>({ auth: 'user' })],
   async (req, { supabase }) => {
     const db = supabase as Db
     const { data: authData, error: authError } = await db.auth.getUser()

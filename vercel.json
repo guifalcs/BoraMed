@@ -6,6 +6,9 @@
     }
   },
   "rewrites": [
+    { "source": "/ia", "destination": "https://gakvktwtdunljojghpff.supabase.co/functions/v1/boramed-mcp-aluno" },
+    { "source": "/ia/:caminho*", "destination": "https://gakvktwtdunljojghpff.supabase.co/functions/v1/boramed-mcp-aluno/:caminho*" },
+    { "source": "/.well-known/oauth-protected-resource/ia", "destination": "https://gakvktwtdunljojghpff.supabase.co/functions/v1/boramed-mcp-aluno/oauth-protected-resource" },
     { "source": "/((?!_vercel/).*)", "destination": "/api/server" }
   ],
   "headers": [
