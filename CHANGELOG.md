@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-18 | Correção | MRR do admin conta só assinatura que renova sozinha
+
+- O MRR e a previsão de 30 dias somavam compras de 1 mês do plano mensal (Pix ou o mensal de pagamento único), que acabam sem renovar. Agora contam só assinaturas com cobrança automática no Mercado Pago ou no Asaas.
+- Docs: `docs/business-rules.md`.
+
 ## 2026-12-18 | Funcionalidade | Conecte sua IA liberado para os alunos do Avançado
 
 O secret `MCP_ALUNO_ABERTO=true` foi ligado no servidor e `mcpAluno: true` em produção, nesta ordem. O cartão no menu, a página "Conecte sua IA" e o item na landing e em /planos aparecem para todos. Quem não tem o Avançado vê a oferta do plano. O aluno conecta a IA em `https://www.boramedoficial.com.br/ia`.
