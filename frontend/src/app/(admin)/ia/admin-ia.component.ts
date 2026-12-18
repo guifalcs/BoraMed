@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Info, Sparkles, Users } from 'lucide-angular';
+import { Info, Users } from 'lucide-angular';
 import {
   AdminService,
   AdminIaAgente,
@@ -11,6 +11,7 @@ import {
 } from '../../core/services/admin.service';
 import { NotificationService } from '../../core/services/notification.service';
 import { UiIconComponent } from '../../shared/components/ui/icon/ui-icon.component';
+import { AuroraBolhaComponent } from '../../shared/components/aurora-bolha/aurora-bolha.component';
 
 /** Estado editável do formulário (só comportamento; conexão fica no código/env). */
 interface FormState {
@@ -52,14 +53,12 @@ function formFrom(a: AdminIaAgente): FormState {
 @Component({
   selector: 'app-admin-ia',
   standalone: true,
-  imports: [CommonModule, FormsModule, UiIconComponent],
+  imports: [CommonModule, FormsModule, UiIconComponent, AuroraBolhaComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="mx-auto max-w-4xl px-4 py-6">
       <header class="mb-6 flex items-start gap-3">
-        <span class="mt-1 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-fuchsia-500 to-indigo-500 text-white">
-          <app-ui-icon [icon]="sparkles" [size]="20" />
-        </span>
+        <app-aurora-bolha class="mt-1" style="--s: 2.5rem" />
         <div>
           <h1 class="text-2xl font-bold text-gray-900">Inteligência Artificial</h1>
           <p class="text-sm text-gray-500">
@@ -384,7 +383,6 @@ export class AdminIaComponent implements OnInit {
   private readonly admin = inject(AdminService);
   private readonly notify = inject(NotificationService);
 
-  protected readonly sparkles = Sparkles;
   protected readonly info = Info;
   protected readonly users = Users;
   protected readonly janelasRanking = JANELAS_RANKING;

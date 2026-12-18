@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-18 | Melhoria | Admin usa a bolha da Aurora
+
+- O item "IA · Aurora" do menu do admin, o cabeçalho da página de IA e o bloco "Gasto com IA (Aurora)" do Financeiro trocam o ícone genérico de brilho (e o ✦) pela bolha da Aurora (`app-aurora-bolha`), a mesma que o aluno vê na correção. No menu roxo ela fica branca com os olhos no roxo da barra.
+
 ## 2026-12-18 | Melhoria | Início: cartão de saudação sem vão no celular e no iPad em pé
 
 - Até 1023px o cartão de saudação deixa a altura mínima de 16rem e fica com a altura do conteúdo (256 → 208px no celular): o botão "Novo simulado" vem logo abaixo do texto. No desktop, onde divide a linha com "Sua semana", nada muda.
