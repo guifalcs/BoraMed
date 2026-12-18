@@ -212,6 +212,14 @@
   color: #16a34a;
 }
 
+/* Logos do ChatGPT e do Claude no item "Conecte sua IA" do menu: 23px de
+   largura numa coluna de ícones de 18px, então avançam 2,5px para cada lado
+   e o texto continua alinhado com o dos outros itens. */
+.logos-ia {
+  flex-shrink: 0;
+  margin-inline: -0.15625rem;
+}
+
 /* Verde oficial do WhatsApp só no glifo; o texto segue o verde do item. */
 .community-icon {
   flex-shrink: 0;
@@ -414,6 +422,10 @@
     top: calc(100% + 0.5rem);
     right: 0;
     min-width: 10rem;
+    /* Ancorado no avatar (32px), o menu encolhia até o min-width e quebrava
+       rótulo maior ("Conecte sua / IA"): largura do maior item, sem passar da tela. */
+    width: max-content;
+    max-width: calc(100vw - 2rem);
     /* Em tela baixa o menu rola, em vez de cortar os últimos itens. */
     max-height: calc(100dvh - var(--bm-topbar, 60px) - 1rem);
     background: var(--color-surface);

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-18 | Melhoria | Menu do avatar: logos do ChatGPT e do Claude em "Conecte sua IA"
+
+- O item "Conecte sua IA" do menu do avatar (celular e iPad em pé) troca o ícone de tomada pelos logos oficiais do ChatGPT e do Claude, os mesmos da página.
+- O menu passa a ter a largura do maior item: ancorado no avatar, ele encolhia até 160px e quebrava "Conecte sua / IA".
+
 ## 2026-12-18 | Melhoria | Celular e iPad: toque, larguras e telas mais enxutas
 
 - **iPad em pé:** até 1023px a navegação passa a ser a do celular (barra de baixo + menu do avatar). Com a barra lateral sobravam 580px de conteúdo e o resultado do simulado, o histórico e Simulados espremiam texto em colunas de uma palavra. A aba de suporte e o estojo do marca-texto sobem acima da barra nessa faixa.

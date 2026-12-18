@@ -149,7 +149,15 @@
                 [attr.aria-label]="item.label + ' (recurso do plano Avançado)'"
                 (click)="abrirPaywall(item)"
               >
-                <app-ui-icon [icon]="item.icon" [size]="18" />
+                @if (item.route === ROTA_CONECTAR_IA) {
+                  <svg class="logos-ia" viewBox="0 0 31 24" width="23" height="18" aria-hidden="true">
+                    <path [attr.d]="LOGO_CHATGPT" fill="currentColor" transform="translate(0 3) scale(0.75)" />
+                    <circle cx="22" cy="12" r="9.9" fill="#fff" />
+                    <path [attr.d]="LOGO_CLAUDE" fill="#d97757" transform="translate(13 3) scale(0.75)" />
+                  </svg>
+                } @else {
+                  <app-ui-icon [icon]="item.icon" [size]="18" />
+                }
                 <span>{{ item.label }}</span>
                 <app-upgrade-badge label="Avançado" [comIcone]="false" />
               </button>
@@ -160,7 +168,15 @@
                 (click)="fecharMenu()"
                 role="menuitem"
               >
-                <app-ui-icon [icon]="item.icon" [size]="18" />
+                @if (item.route === ROTA_CONECTAR_IA) {
+                  <svg class="logos-ia" viewBox="0 0 31 24" width="23" height="18" aria-hidden="true">
+                    <path [attr.d]="LOGO_CHATGPT" fill="currentColor" transform="translate(0 3) scale(0.75)" />
+                    <circle cx="22" cy="12" r="9.9" fill="#fff" />
+                    <path [attr.d]="LOGO_CLAUDE" fill="#d97757" transform="translate(13 3) scale(0.75)" />
+                  </svg>
+                } @else {
+                  <app-ui-icon [icon]="item.icon" [size]="18" />
+                }
                 <span>{{ item.label }}</span>
                 @if (item.novidade && temNovidade(item)) { <span class="nav-novo" title="Gabarito novo publicado nas últimas 24 horas">Novo</span> }
               </a>
