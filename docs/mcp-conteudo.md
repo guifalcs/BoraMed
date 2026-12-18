@@ -1,6 +1,6 @@
 # MCP de conteúdo BoraMed
 
-O endpoint remoto de conteúdo é `https://gakvktwtdunljojghpff.supabase.co/functions/v1/boramed-mcp`. Ele usa MCP Streamable HTTP e OAuth 2.1 com PKCE pelo Supabase Auth. A tela de consentimento fica em `https://www.boramedoficial.com.br/oauth/consent`. A mesma página também serve o MCP do aluno (`boramed-mcp-aluno`, ver `docs/mcp-aluno.md`): a conta admin autorizada abaixo segue com o fluxo e o texto desta integração, e as demais contas passam pelas regras de aluno (Avançado, não banido, flag).
+O endpoint remoto de conteúdo é `https://www.boramedoficial.com.br/ia-conteudo`, um rewrite da Vercel (`vercel.json`, incluindo `/.well-known/oauth-protected-resource/ia-conteudo`) para `https://gakvktwtdunljojghpff.supabase.co/functions/v1/boramed-mcp`, que continua funcionando direto. O secret `MCP_CONTEUDO_URL_PUBLICA=https://www.boramedoficial.com.br/ia-conteudo` faz a metadata OAuth anunciar o endereço público. Ele usa MCP Streamable HTTP e OAuth 2.1 com PKCE pelo Supabase Auth. A tela de consentimento fica em `https://www.boramedoficial.com.br/oauth/consent`. A mesma página também serve o MCP do aluno (`boramed-mcp-aluno`, ver `docs/mcp-aluno.md`): a conta admin autorizada abaixo segue com o fluxo e o texto desta integração, e as demais contas passam pelas regras de aluno (Avançado, não banido, flag).
 
 ## Acesso e autoria
 
@@ -24,7 +24,7 @@ O endpoint remoto de conteúdo é `https://gakvktwtdunljojghpff.supabase.co/func
 Cadastre a URL do endpoint como integração MCP remota com transporte HTTP. Para Claude Code:
 
 ```bash
-claude mcp add --transport http boramed https://gakvktwtdunljojghpff.supabase.co/functions/v1/boramed-mcp
+claude mcp add --transport http boramed https://www.boramedoficial.com.br/ia-conteudo
 ```
 
 Clientes MCP compatíveis descobrem o servidor OAuth e o registro dinâmico de clientes. No navegador, entre com a conta autorizada e aprove o nome do cliente e as permissões exibidas. As conexões podem ser revogadas na seção MCP do admin.

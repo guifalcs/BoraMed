@@ -5,6 +5,10 @@
 - A conta do Asaas foi aprovada e a assinatura mensal no cartão sai do Mercado Pago: o botão "Assinar com cartão" leva o aluno à página de pagamento do Asaas. Pix e planos semestrais continuam no Mercado Pago.
 - Assinaturas antigas do Mercado Pago seguem como estão até o aluno cancelar.
 - Docs: `docs/asaas-assinatura.md`.
+## 2026-12-18 | Melhoria | Menu do avatar: logos do ChatGPT e do Claude em "Conecte sua IA"
+
+- O item "Conecte sua IA" do menu do avatar (celular e iPad em pé) troca o ícone de tomada pelos logos oficiais do ChatGPT e do Claude, os mesmos da página.
+- O menu passa a ter a largura do maior item: ancorado no avatar, ele encolhia até 160px e quebrava "Conecte sua / IA".
 
 ## 2026-12-18 | Funcionalidade | Cupom vale na assinatura mensal no cartão (Asaas)
 

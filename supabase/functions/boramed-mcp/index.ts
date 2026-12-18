@@ -1,7 +1,7 @@
 import 'jsr:@supabase/functions-js/edge-runtime.d.ts'
 import { createMcpHandler, McpServer } from 'npm:@modelcontextprotocol/server@^2.0.0'
 import { pipeline } from 'npm:@supabase/middleware@1'
-import { withOAuthProtectedResource, withSupabase } from 'npm:@supabase/server@1'
+import { fromSupabaseUrl, withOAuthProtectedResource, withSupabase } from 'npm:@supabase/server@1'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { z } from 'npm:zod@^4.3.6'
 import type { Database } from './database.types.ts'
@@ -77,8 +77,16 @@ async function deleteOwned(db: Db, entity: Entity, id: string, ownerId: string):
 
 
 
+// Em produção a IA conecta por https://www.boramedoficial.com.br/ia-conteudo (rewrite da Vercel).
+// A metadata anuncia o endereço público; o emissor do token continua sendo o Auth do Supabase.
+const URL_PUBLICA = Deno.env.get('MCP_CONTEUDO_URL_PUBLICA')
+const SUPABASE_URL = Deno.env.get('SUPABASE_URL')
+const recursoOAuth = URL_PUBLICA && SUPABASE_URL
+  ? withOAuthProtectedResource({ resourceServer: URL_PUBLICA, authorizationServer: fromSupabaseUrl(SUPABASE_URL) })
+  : withOAuthProtectedResource()
+
 Deno.serve(pipeline(
-  [withOAuthProtectedResource(), withSupabase<Database>({ auth: 'user' })],
+  [recursoOAuth, withSupabase<Database>({ auth: 'user' })],
   async (req, { supabase }) => {
     const { data: authData, error: authError } = await supabase.auth.getUser()
     const user = authData.user
