@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 | Melhoria | Selo de recurso bloqueado usa o nome do plano
+
+- O selo "PRO" não correspondia a nenhum plano. No menu, Materiais e Flashcards mostram "Avançado"; nos demais recursos pagos, "Assinante".
+
 ## 2026-12-17 | Funcionalidade | Assinatura mensal no cartão pelo Asaas (desligada em produção)
 
 - **Por quê:** o produto de assinatura do Mercado Pago recusa quase todo cartão na validação (1 aprovada em 17 tentativas desde julho), e ele não permite cobrar cartão salvo sem o código de segurança.

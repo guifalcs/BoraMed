@@ -268,7 +268,7 @@ describe('ResultadoSummaryComponent', () => {
       expect(botoes.slice(-2)).toEqual(['Imprimir com gabarito', 'Revisar e anotar']);
     });
 
-    it('bloqueia a impressão com selo PRO e sem link quando impressaoBloqueada', async () => {
+    it('bloqueia a impressão com selo de assinante e sem link quando impressaoBloqueada', async () => {
       await setup(resultadoFactory());
       fixture.componentRef.setInput('impressaoBloqueada', true);
       fixture.detectChanges();

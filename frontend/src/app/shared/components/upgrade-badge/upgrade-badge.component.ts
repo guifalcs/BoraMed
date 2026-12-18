@@ -16,7 +16,8 @@ export type UpgradeBadgeVariante = 'solido' | 'suave' | 'contorno';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UpgradeBadgeComponent {
-  label = input('PRO');
+  // "Pro" não é nome de plano do BoraMed: o selo diz quem tem o recurso.
+  label = input('Assinante');
   variante = input<UpgradeBadgeVariante>('suave');
   comIcone = input(true);
 

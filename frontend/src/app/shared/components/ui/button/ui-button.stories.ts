@@ -63,7 +63,7 @@ export const Compact: Story = {
   },
 };
 
-/** Recurso pago: botão apagado com o selo PRO, mas ainda clicável (abre o upsell). */
+/** Recurso pago: botão apagado com o selo do plano, mas ainda clicável (abre o upsell). */
 export const Bloqueado: Story = {
   args: {
     label: 'Imprimir',

@@ -57,11 +57,13 @@
   }
 }
 
-/* Recurso pago na sidebar: presente e apagado, com o selo PRO à direita.
+/* Recurso pago na sidebar: presente e apagado, com o selo do plano à direita.
    É <button> em vez de <a>, daí o reset. Segue clicável de propósito: o
    clique é o que abre o paywall com a copy daquele recurso. */
 .nav-item--bloqueado {
   width: 100%;
+  /* O selo "Avançado" é mais largo que o antigo: usa a folga da direita. */
+  padding-right: 0;
   background: none;
   border: none;
   font-family: inherit;
@@ -691,4 +693,8 @@
 /* O item bloqueado já é apagado (0.55): no toque ele apaga mais, não acende. */
 .bottom-nav-item--bloqueado:active {
   opacity: 0.4;
+}
+
+.nav-item--bloqueado app-upgrade-badge {
+  margin-left: -0.25rem;
 }

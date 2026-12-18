@@ -278,8 +278,9 @@ const JANELA_CARTAO_EM_ANALISE_MS = 15 * 60 * 1000;
               {{ abrindoAsaas() ? 'Abrindo o pagamento…' : 'Assinar com cartão' }}
             </button>
             <p class="mt-2 text-center text-xs text-gray-500">
-              Você conclui na página segura do Asaas, que pede CPF, celular e endereço. O acesso
-              é liberado assim que o pagamento é aprovado.
+              Você conclui na página segura do Asaas, que pede CPF, celular e endereço. Se o
+              cartão for recusado, tente outro na mesma página. Depois de pagar, toque em
+              "Acompanhar meu pedido" para voltar: seu acesso já estará liberado.
             </p>
             <p class="mt-5 text-sm font-medium text-gray-700">Ou pague 1 mês com Pix:</p>
           }
