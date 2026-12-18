@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-18 | Melhoria | E-mails passam do Resend para o MillionSend
+
+- **Por quê:** o MillionSend tem a mesma API do Resend e um plano Starter de US$ 9/mês, mais barato que o primeiro plano pago do Resend. A assinatura começa em 2027.
+- **Campanhas e e-mail de gabarito:** a edge function `enviar-campanha-email` envia por `https://api.millionsend.com/emails/batch`. Secrets novos: `MILLIONSEND_API_KEY` e `MILLIONSEND_FROM` (substituem `RESEND_API_KEY` e `RESEND_FROM`). Lotes, retomada, opt-out e List-Unsubscribe não mudam.
+- **Cadastro e recuperação de senha:** o SMTP do Supabase Auth passa para `smtp.millionsend.com:587` (STARTTLS), usuário `millionsend`, senha = chave `ms_`.
+- **Descadastro em um clique:** o "Cancelar inscrição" do Gmail/Outlook agora descadastra direto, sem abrir o site. Nova edge function pública `descadastrar-email`: o POST grava o opt-out e o GET leva à página `/descadastrar`. O MillionSend recusa campanhas sem isso.
+- **No ar em 18/12:** domínio verificado no MillionSend (DKIM e DMARC novos no DNS da Vercel), secrets em produção, as duas functions publicadas e o SMTP do Auth trocado. Testado com envio pela API e com recuperação de senha real, ambos entregues.
+- A coluna `resend_id` manteve o nome e agora guarda o id do MillionSend.
+- Docs: `docs/campanhas-email.md`, `docs/architecture.md` (ADR-033).
+
 ## 2026-12-17 | Melhoria | Selo de recurso bloqueado usa o nome do plano
 
 - O selo "PRO" não correspondia a nenhum plano. No menu, Materiais e Flashcards mostram "Avançado"; nos demais recursos pagos, "Assinante".

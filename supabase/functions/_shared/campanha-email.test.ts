@@ -128,7 +128,7 @@ Deno.test('linkDescadastro: normaliza barra final e codifica o token', () => {
   );
 });
 
-Deno.test('dividirEmLotes: respeita o limite de 100 do Resend', () => {
+Deno.test('dividirEmLotes: respeita o limite de 100 do MillionSend', () => {
   const itens = Array.from({ length: 250 }, (_, i) => i);
   const lotes = dividirEmLotes(itens, TAMANHO_LOTE);
   assertEquals(lotes.length, 3);
@@ -137,7 +137,7 @@ Deno.test('dividirEmLotes: respeita o limite de 100 do Resend', () => {
   assertEquals(dividirEmLotes([], TAMANHO_LOTE).length, 0);
 });
 
-Deno.test('remetenteValido: aceita os dois formatos do Resend e rejeita lixo', () => {
+Deno.test('remetenteValido: aceita os dois formatos do MillionSend e rejeita lixo', () => {
   assert(remetenteValido('BoraMed <contato@boramed.com.br>'));
   assert(remetenteValido('contato@boramed.com.br'));
   assert(!remetenteValido('contato@localhost'));
@@ -152,7 +152,7 @@ Deno.test('isSegmento: só aceita os segmentos do CHECK da migration', () => {
   assert(!isSegmento(null));
 });
 
-Deno.test('emailValido: formato mínimo aceito pelo Resend', () => {
+Deno.test('emailValido: formato mínimo aceito pelo MillionSend', () => {
   assert(emailValido('maria@exemplo.com'));
   assert(!emailValido('maria@'));
   assert(!emailValido('maria'));
@@ -180,7 +180,7 @@ Deno.test('normalizarPeriodos: dedup e descarta fora de 1..12', () => {
   assertEquals(normalizarPeriodos([]), []);
 });
 
-Deno.test('montarEmail: um destinatário por envio, com List-Unsubscribe', () => {
+Deno.test('montarEmail: um destinatário por envio, com List-Unsubscribe em um clique', () => {
   const email = montarEmail(
     {
       user_id: 'u1',
@@ -193,6 +193,7 @@ Deno.test('montarEmail: um destinatário por envio, com List-Unsubscribe', () =>
       assunto: '{{primeiro_nome}}, sua conta está parada',
       htmlBase: '<p>Oi {{primeiro_nome}}</p>',
       appUrl: 'https://boramed.com.br',
+      functionsUrl: 'https://ref.supabase.co/functions/v1/',
     },
   );
 
@@ -207,12 +208,11 @@ Deno.test('montarEmail: um destinatário por envio, com List-Unsubscribe', () =>
   assert(!email.html.includes('/descadastrar?token=tok-1'));
   // O {{email}} do rodapé continua resolvido.
   assertStringIncludes(email.html, 'maria@exemplo.com');
+  // Um clique (RFC 8058): a URL é a edge function que grava o opt-out no POST.
+  // O MillionSend recusa List-Unsubscribe sem o -Post.
   assertEquals(
     email.headers['List-Unsubscribe'],
-    '<https://boramed.com.br/descadastrar?token=tok-1>',
+    '<https://ref.supabase.co/functions/v1/descadastrar-email?token=tok-1>',
   );
-  // NÃO declaramos um-clique: a URL é uma página do SPA e um POST nela não
-  // grava o opt-out. Prometer e não cumprir gera "descadastrei e continuo
-  // recebendo" — e a próxima ação da pessoa é marcar spam.
-  assertEquals(email.headers['List-Unsubscribe-Post'], undefined);
+  assertEquals(email.headers['List-Unsubscribe-Post'], 'List-Unsubscribe=One-Click');
 });

@@ -91,7 +91,7 @@ código uma vez (commit `e458fe8`).
 1. Colar o HTML, conferir a prévia no desktop e no celular.
 2. **Enviar teste** para si mesmo — a prévia não é palavra final de layout.
 3. Conferir a contagem do público ao lado do seletor.
-4. Se a base for grande e o domínio ainda estiver novo no Resend, disparar em
+4. Se a base for grande e o domínio ainda estiver novo no MillionSend, disparar em
    ondas (cota do plano gratuito: 100/dia, 3.000/mês).
 
 ### Decisões da copy
