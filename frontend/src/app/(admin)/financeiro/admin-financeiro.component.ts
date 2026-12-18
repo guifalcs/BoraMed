@@ -328,16 +328,16 @@ export class AdminFinanceiroComponent implements OnInit {
     const f = this.fin();
     if (!f) return [];
     return [
-      { label: 'Receita no mês (bruto)', value: this.brl(f.receita_mes_centavos), sub: `${f.pagamentos_aprovados} pagamentos aprovados` },
-      { label: 'Líquido no mês', value: this.brl(f.receita_liquida_mes_centavos), sub: 'após taxas de pagamento' },
-      { label: 'MRR', value: this.brl(f.mrr_centavos), sub: 'receita recorrente mensal' },
-      { label: 'Previsão 30 dias', value: this.brl(f.previsao_30d_centavos), sub: 'renovações previstas' },
-      { label: 'Receita total (bruto)', value: this.brl(f.receita_total_centavos), sub: 'desde o início' },
-      { label: 'Líquido total', value: this.brl(f.receita_liquida_total_centavos), sub: 'já descontadas as taxas' },
-      { label: 'Assinaturas ativas', value: String(f.assinaturas_ativas), sub: `${f.novas_no_mes} novas no mês (pagantes)` },
-      { label: 'Acessos cortesia', value: String(f.cortesias_ativas), sub: 'grátis — fora do financeiro' },
-      { label: 'Cancelamentos no mês', value: String(f.cancelamentos_no_mes), sub: `${f.assinaturas_canceladas} canceladas no total` },
-      { label: 'Pagamentos recusados', value: String(f.pagamentos_recusados), sub: 'no histórico' },
+      { label: 'Receita no mês (bruto)', value: this.brl(f.receita_mes_centavos), sub: `${f.pagamentos_aprovados_mes} pagamentos aprovados no mês` },
+      { label: 'Líquido no mês', value: this.brl(f.receita_liquida_mes_centavos), sub: 'Após taxas de pagamento' },
+      { label: 'MRR', value: this.brl(f.mrr_centavos), sub: 'Receita recorrente mensal' },
+      { label: 'Previsão 30 dias', value: this.brl(f.previsao_30d_centavos), sub: 'Renovações previstas' },
+      { label: 'Receita total (bruto)', value: this.brl(f.receita_total_centavos), sub: 'Desde o início' },
+      { label: 'Líquido total', value: this.brl(f.receita_liquida_total_centavos), sub: 'Já descontadas as taxas' },
+      { label: 'Alunos pagantes', value: String(f.assinaturas_ativas), sub: `Com acesso pago agora · ${f.novas_no_mes} novos no mês` },
+      { label: 'Acessos cortesia', value: String(f.cortesias_ativas), sub: 'Grátis — fora do financeiro' },
+      { label: 'Saídas no mês', value: String(f.saidas_no_mes), sub: `Acesso terminou sem renovar · ${f.cancelamentos_no_mes} cancelaram a renovação` },
+      { label: 'Pagamentos recusados', value: String(f.pagamentos_recusados), sub: 'No histórico' },
     ];
   });
 

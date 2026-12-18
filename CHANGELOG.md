@@ -3,6 +3,14 @@
 ## 2026-12-18 | Melhoria | Admin usa a bolha da Aurora
 
 - O item "IA · Aurora" do menu do admin, o cabeçalho da página de IA e o bloco "Gasto com IA (Aurora)" do Financeiro trocam o ícone genérico de brilho (e o ✦) pela bolha da Aurora (`app-aurora-bolha`), a mesma que o aluno vê na correção. No menu roxo ela fica branca com os olhos no roxo da barra.
+## 2026-12-18 | Correção | Financeiro do admin com contagens coerentes
+
+- O mês do financeiro passa a ser o de Brasília: venda depois das 21h do último dia não cai mais no mês seguinte.
+- "Assinaturas ativas" virou "Alunos pagantes" e passa a contar quem cancelou a renovação mas ainda tem acesso pago.
+- "Novos no mês" conta só a primeira compra do aluno; recompra do mensal avulso não conta mais como nova.
+- "Cancelamentos no mês" virou "Saídas no mês": inclui quem deixou o acesso acabar sem renovar (Pix, semestral), que antes nunca aparecia.
+- A legenda da receita do mês mostra os pagamentos do mês, e não mais o total histórico.
+- Docs: `docs/business-rules.md`.
 
 ## 2026-12-18 | Melhoria | Início: cartão de saudação sem vão no celular e no iPad em pé
 

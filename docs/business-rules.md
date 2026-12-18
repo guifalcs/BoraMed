@@ -689,6 +689,23 @@ cupom aparece na aba Comissões sem ninguém pedir. O ciclo de vida fica em
 * **Previsão de 30 dias** usa o mesmo critério, para as renovações que vencem
   nos próximos 30 dias.
 
+### Contagens do financeiro
+
+* **Mês é o de Brasília** em todo o financeiro (receita do mês, série mensal,
+  lucro). O banco roda em UTC; sem isso, venda depois das 21h do último dia
+  caía no mês seguinte.
+* **Alunos pagantes**: alunos distintos com acesso pago agora, inclusive quem
+  cancelou a renovação e ainda está no período pago. Cortesia não conta.
+* **Novos no mês**: alunos cuja primeira compra aprovada foi neste mês.
+  Recompra do mensal avulso não conta como nova.
+* **Saídas no mês**: alunos cujo acesso pago terminou neste mês sem outro
+  acesso pago agora. Cobre quem não renova sozinho (Pix de 1 mês, semestral,
+  mensal de pagamento único), que nunca aparece como "cancelamento".
+* **Cancelaram a renovação** (legenda das saídas): ex-pagantes que cancelaram
+  a assinatura automática no mês.
+* **Pagamentos aprovados no mês** fica embaixo da receita do mês; o total
+  histórico segue na própria função (`pagamentos_aprovados`).
+
 ### Despesas e resultado
 
 * **Toda despesa é lançamento manual** em `/admin/financeiro/despesas` (menu
