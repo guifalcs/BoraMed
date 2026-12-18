@@ -2,7 +2,7 @@
   <div class="mx-auto max-w-5xl">
     <app-page-header
       titulo="Conecte sua IA"
-      subtitulo="Use o Claude, o ChatGPT ou qualquer cliente MCP para estudar com os seus dados do BoraMed."
+      subtitulo="Use o Claude, o ChatGPT ou qualquer IA compatível para estudar com os seus dados do BoraMed."
       [breadcrumbs]="breadcrumbs"
     />
 
@@ -57,25 +57,44 @@
       <div class="animate-rise-in grid gap-4 sm:grid-cols-2 md:gap-5" style="--i: 3">
         <section class="bm-cartao p-6" aria-labelledby="uso-titulo">
           <h2 id="uso-titulo" class="text-sm font-semibold text-[var(--color-text-muted)]">Uso de hoje</h2>
-          <p class="font-display mt-1 text-4xl font-extrabold leading-none tabular-nums text-[var(--color-text)]">
-            {{ usoHoje() }} <span class="text-xl font-bold text-[var(--color-text-muted)]">de {{ limiteDiario }}</span>
-          </p>
+          @if (usoHoje() !== null) {
+            <p class="font-display mt-1 text-4xl font-extrabold leading-none tabular-nums text-[var(--color-text)]">
+              {{ usoHoje() }} <span class="text-xl font-bold text-[var(--color-text-muted)]">de {{ limiteDiario() }}</span>
+            </p>
+          } @else if (erroUso()) {
+            <p class="font-display mt-1 text-4xl font-extrabold leading-none tabular-nums text-[var(--color-text)]">—</p>
+          } @else {
+            <div class="mt-1 h-9 w-28 animate-pulse rounded-lg bg-[var(--color-surface-2)]" aria-hidden="true"></div>
+          }
           <div
             class="mt-4 h-1.5 overflow-hidden rounded-full bg-[var(--color-surface-2)]"
             role="progressbar"
             aria-label="Uso diário"
-            [attr.aria-valuenow]="usoHoje()"
+            [attr.aria-valuenow]="usoHoje() ?? 0"
             aria-valuemin="0"
-            [attr.aria-valuemax]="limiteDiario"
+            [attr.aria-valuemax]="limiteDiario()"
           >
             <div class="h-full rounded-full bg-blue-600" [style.width.%]="percentualUso()"></div>
           </div>
-          <p class="mt-2 text-sm text-[var(--color-text-muted)]">Renova à meia-noite</p>
+          @if (erroUso()) {
+            <p class="mt-2 text-sm text-[var(--color-text-muted)]">
+              Não deu para carregar o uso.
+              <button type="button" class="font-semibold text-[var(--color-action)]" (click)="carregarUso()">Tentar de novo</button>
+            </p>
+          } @else {
+            <p class="mt-2 text-sm text-[var(--color-text-muted)]">Renova à meia-noite</p>
+          }
         </section>
 
         <section class="bm-cartao p-6" aria-labelledby="ativas-titulo">
           <h2 id="ativas-titulo" class="text-sm font-semibold text-[var(--color-text-muted)]">Conexões ativas</h2>
-          <p class="font-display mt-1 text-4xl font-extrabold leading-none tabular-nums text-[var(--color-text)]">{{ conexoes().length }}</p>
+          @if (conexoes(); as lista) {
+            <p class="font-display mt-1 text-4xl font-extrabold leading-none tabular-nums text-[var(--color-text)]">{{ lista.length }}</p>
+          } @else if (erroConexoes()) {
+            <p class="font-display mt-1 text-4xl font-extrabold leading-none tabular-nums text-[var(--color-text)]">—</p>
+          } @else {
+            <div class="mt-1 h-9 w-12 animate-pulse rounded-lg bg-[var(--color-surface-2)]" aria-hidden="true"></div>
+          }
           <p class="mt-2 text-sm text-[var(--color-text-muted)]">Você pode revogar quando quiser</p>
         </section>
       </div>
@@ -83,7 +102,15 @@
       <section class="bm-cartao animate-rise-in p-6" style="--i: 4" aria-labelledby="conexoes-titulo">
         <h2 id="conexoes-titulo" class="text-xl font-bold text-[var(--color-text)]">Conexões autorizadas</h2>
 
-        @if (conexoes().length === 0) {
+        @if (erroConexoes()) {
+          <p class="mt-4 text-sm text-[var(--color-text-muted)]">
+            Não deu para carregar suas conexões agora.
+            <button type="button" class="font-semibold text-[var(--color-action)]" (click)="carregarConexoes()">Tentar de novo</button>
+          </p>
+        } @else if (conexoes() === null) {
+          <!-- Mesma altura de uma linha real (py-3 + botão min-h-11): sem salto quando os dados chegam. -->
+          <div class="mt-2 py-3" aria-hidden="true"><div class="h-11 animate-pulse rounded-xl bg-[var(--color-surface-2)]"></div></div>
+        } @else if (conexoes()!.length === 0) {
           <p class="mt-4 text-sm text-[var(--color-text-muted)]">Nenhuma IA conectada ainda</p>
         } @else {
           <ul class="mt-2">
@@ -101,6 +128,7 @@
                 <button
                   type="button"
                   class="inline-flex min-h-11 shrink-0 items-center rounded-full bg-[var(--color-surface-2)] px-4 text-sm font-semibold text-[var(--color-text)] transition-transform active:scale-95"
+                  [disabled]="revogando()"
                   (click)="conexaoParaRevogar.set(conexao)"
                 >
                   Revogar acesso

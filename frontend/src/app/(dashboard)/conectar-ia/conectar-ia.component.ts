@@ -1,9 +1,11 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { BmConectarIa, Check, Copy, BmSimulados, GraduationCap, TrendingUp } from '../../shared/icons/bm-icons';
 import { PageHeaderComponent, type Breadcrumb } from '../../shared/components/page-header/page-header.component';
 import { UiConfirmDialogComponent } from '../../shared/components/ui/confirm-dialog/ui-confirm-dialog.component';
 import { UiIconComponent } from '../../shared/components/ui/icon/ui-icon.component';
 import { LOGOS_IA } from '../../shared/components/conectar-ia-card/conectar-ia-card.component';
+import { McpAlunoService } from '../../core/services/mcp-aluno.service';
+import { NotificationService } from '../../core/services/notification.service';
 
 interface ConexaoIa {
   id: string;
@@ -16,6 +18,15 @@ interface Beneficio {
   icone: typeof BmSimulados;
   titulo: string;
   texto: string;
+}
+
+/** "Hoje", "Ontem", "Há N dias" por dia de calendário (não por blocos de 24h). */
+export function quandoRelativo(iso: string, agora = new Date()): string {
+  const dia = (d: Date) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+  const dias = Math.max(0, Math.round((dia(agora) - dia(new Date(iso))) / 86_400_000));
+  if (dias === 0) return 'Hoje';
+  if (dias === 1) return 'Ontem';
+  return `Há ${dias} dias`;
 }
 
 const BENEFICIOS: readonly Beneficio[] = [
@@ -41,7 +52,10 @@ A autenticação é OAuth: no fim eu entro na minha conta do BoraMed e autorizo.
   templateUrl: './conectar-ia.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ConectarIaComponent {
+export class ConectarIaComponent implements OnInit {
+  private readonly mcp = inject(McpAlunoService);
+  private readonly toast = inject(NotificationService);
+
   protected readonly breadcrumbs: Breadcrumb[] = [
     { label: 'Início', route: '/dashboard' },
     { label: 'Conecte sua IA' },
@@ -62,19 +76,18 @@ export class ConectarIaComponent {
 
   protected readonly beneficios = BENEFICIOS;
 
-  // mock: trocar na integração (Etapa 4)
-  protected readonly usoHoje = signal(36);
-  // mock: trocar na integração (Etapa 4)
-  protected readonly limiteDiario = 200;
-  // mock: trocar na integração (Etapa 4)
-  protected readonly conexoes = signal<ConexaoIa[]>([
-    { id: 'mock-claude', nome: 'Claude', quando: 'Há 2 dias' },
-    { id: 'mock-chatgpt', nome: 'ChatGPT', quando: 'Hoje' },
-  ]);
+  /** `null` enquanto carrega (a tela mostra esqueleto na altura final). */
+  protected readonly usoHoje = signal<number | null>(null);
+  protected readonly limiteDiario = signal(0);
+  protected readonly conexoes = signal<ConexaoIa[] | null>(null);
+  protected readonly erroUso = signal(false);
+  protected readonly erroConexoes = signal(false);
+  protected readonly revogando = signal(false);
 
-  protected readonly percentualUso = computed(() =>
-    Math.min(100, Math.round((this.usoHoje() / this.limiteDiario) * 100)),
-  );
+  protected readonly percentualUso = computed(() => {
+    const limite = this.limiteDiario();
+    return limite > 0 ? Math.min(100, Math.round(((this.usoHoje() ?? 0) / limite) * 100)) : 0;
+  });
 
   protected readonly pedidoIa = PEDIDO_IA;
 
@@ -85,6 +98,35 @@ export class ConectarIaComponent {
 
   constructor() {
     inject(DestroyRef).onDestroy(() => clearTimeout(this.timerCopiado));
+  }
+
+  ngOnInit(): void {
+    // Independentes: falha de uma metade não derruba a outra.
+    void this.carregarUso();
+    void this.carregarConexoes();
+  }
+
+  protected async carregarUso(): Promise<void> {
+    this.erroUso.set(false);
+    try {
+      const uso = await this.mcp.usoHoje();
+      this.limiteDiario.set(uso.limite);
+      this.usoHoje.set(uso.usado);
+    } catch {
+      this.erroUso.set(true);
+    }
+  }
+
+  protected async carregarConexoes(): Promise<void> {
+    this.erroConexoes.set(false);
+    try {
+      const grants = await this.mcp.listarConexoes();
+      this.conexoes.set(
+        grants.map((g) => ({ id: g.client.id, nome: g.client.name, quando: quandoRelativo(g.granted_at) })),
+      );
+    } catch {
+      this.erroConexoes.set(true);
+    }
   }
 
   protected async copiar(qual: 'url' | 'pedido'): Promise<void> {
@@ -98,9 +140,19 @@ export class ConectarIaComponent {
     this.timerCopiado = setTimeout(() => this.copiado.set(null), 2000);
   }
 
-  protected confirmarRevogacao(): void {
+  protected async confirmarRevogacao(): Promise<void> {
     const alvo = this.conexaoParaRevogar();
-    if (alvo) this.conexoes.update((lista) => lista.filter((c) => c.id !== alvo.id));
     this.conexaoParaRevogar.set(null);
+    if (!alvo || this.revogando()) return;
+    this.revogando.set(true);
+    try {
+      await this.mcp.revogar(alvo.id);
+      this.conexoes.update((lista) => lista?.filter((c) => c.id !== alvo.id) ?? lista);
+      this.toast.success(`Acesso do ${alvo.nome} revogado.`);
+    } catch {
+      this.toast.error('Não foi possível revogar o acesso. Tente novamente.');
+    } finally {
+      this.revogando.set(false);
+    }
   }
 }

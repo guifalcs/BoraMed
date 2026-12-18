@@ -25,6 +25,7 @@ import {
   UiSegmentedToggleComponent,
   type SegmentedToggleOption,
 } from '../../shared/components/ui/segmented-toggle/ui-segmented-toggle.component';
+import { environment } from '../../../environments/environment';
 import type { Plano, PlanoTier } from '../../core/models/subscription.types';
 
 type Ciclo = 'mensal' | 'semestral';
@@ -89,10 +90,14 @@ const ESSENCIAL_BENEFICIOS: readonly string[] = [
   'Suporte 24h',
 ];
 
+// Atrás da flag `environment.mcpAluno` até a abertura do recurso.
+const CONECTE_SUA_IA = 'Conecte sua IA: use o BoraMed no ChatGPT e no Claude';
+
 const ESSENCIAL_NAO_INCLUSO: readonly string[] = [
   'Montar simulado por tema (processual e laboratório)',
   'Materiais de estudo',
   'Flashcards',
+  ...(environment.mcpAluno ? [CONECTE_SUA_IA] : []),
 ];
 
 const AVANCADO_BENEFICIOS: readonly string[] = [
@@ -100,6 +105,7 @@ const AVANCADO_BENEFICIOS: readonly string[] = [
   'Montar simulados sem limite (processual e laboratório) até o 2º período, com impressão em PDF',
   'Materiais de estudo',
   'Flashcards',
+  ...(environment.mcpAluno ? [CONECTE_SUA_IA] : []),
 ];
 
 // Percentual de economia do plano semestral em relação ao mensal, usado no
