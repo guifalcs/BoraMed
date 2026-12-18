@@ -5,6 +5,13 @@
 - O item "Conecte sua IA" do menu do avatar (celular e iPad em pé) troca o ícone de tomada pelos logos oficiais do ChatGPT e do Claude, os mesmos da página.
 - O menu passa a ter a largura do maior item: ancorado no avatar, ele encolhia até 160px e quebrava "Conecte sua / IA".
 
+## 2026-12-18 | Funcionalidade | Cupom vale na assinatura mensal no cartão (Asaas)
+
+- Com o Asaas ligado, o aluno que aplica um cupom no plano mensal pode assinar no cartão: paga o valor com desconto pelo período do cupom e depois a assinatura segue no preço cheio. O checkout avisa isso antes do pagamento.
+- **Período do cupom configurável:** novo campo "Meses com desconto" em Gestão → Cupons (padrão 1 mês, até 12).
+- **Comissão:** conta só sobre as cobranças dentro do período do cupom. Pix e semestral não mudam.
+- **Correção:** aplicar o cupom logo que o checkout abria podia deixar dois formulários de Pix na tela.
+- Docs: `docs/asaas-assinatura.md`, `docs/business-rules.md`.
 ## 2026-12-18 | Melhoria | Celular e iPad: toque, larguras e telas mais enxutas
 
 - **iPad em pé:** até 1023px a navegação passa a ser a do celular (barra de baixo + menu do avatar). Com a barra lateral sobravam 580px de conteúdo e o resultado do simulado, o histórico e Simulados espremiam texto em colunas de uma palavra. A aba de suporte e o estojo do marca-texto sobem acima da barra nessa faixa.
@@ -109,7 +116,6 @@ A área logada passa a falar a mesma língua visual da landing nova.
 - **Gabaritos** (lista e detalhe, também na versão pública): cartões sem borda com sombra macia, filtros e botões em pílula.
 - Textos que começavam com minúscula corrigidos ("Ver curtidas", "Nível 3", datas relativas em comentários e curtidas); ícone do "Montar simulado" solto, sem ficha de fundo.
 - Regras em `docs/design-system.md` ("Superfícies e padrão de cartão", "Vidro", "Tipografia").
-
 ## 2026-12-17 | Melhoria | Selo de recurso bloqueado usa o nome do plano
 
 - O selo "PRO" não correspondia a nenhum plano. No menu, Materiais e Flashcards mostram "Avançado"; nos demais recursos pagos, "Assinante".

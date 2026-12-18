@@ -2,6 +2,7 @@ import type { Deps } from "../_shared/deps.ts";
 import { hasActiveAccess } from "../_shared/access.ts";
 import { corsHeaders, json } from "../_shared/cors.ts";
 import { asaas } from "../_shared/asaas-api.ts";
+import { cupomErro } from "../mp-processar-pagamento/handler.ts";
 
 // Assinatura MENSAL no cartão via Asaas: cria a página de pagamento hospedada
 // (POST /checkouts, RECURRENT) e devolve o link. O aluno digita o cartão na
@@ -38,7 +39,7 @@ export async function handleCriarCheckoutAsaas(
   }
   const user = callerData.user;
 
-  let body: { attempt_id?: string; plano_slug?: string };
+  let body: { attempt_id?: string; plano_slug?: string; cupom_codigo?: string };
   try {
     body = await req.json();
   } catch {
@@ -130,6 +131,36 @@ export async function handleCriarCheckoutAsaas(
       .eq("status", "pendente");
   }
 
+  // Cupom: o desconto vale nas N primeiras cobranças (cupom.meses_desconto);
+  // o asaas-webhook sobe a assinatura para o preço cheio depois da N-ésima.
+  let cupomId: string | null = null;
+  let desconto = 0;
+  let meses = 1;
+  const cupomCodigo = typeof body.cupom_codigo === "string" ? body.cupom_codigo.trim() : "";
+  if (cupomCodigo) {
+    const { data: cupData, error: cupError } = await admin.rpc("validar_cupom", {
+      p_codigo: cupomCodigo,
+      p_plano_slug: body.plano_slug,
+      p_user_id: user.id,
+    });
+    const cup = Array.isArray(cupData) ? cupData[0] : cupData;
+    if (cupError || !cup?.valido) return reply({ error: cupomErro(cup?.motivo) }, 400);
+    cupomId = (cup.cupom_id as string | null) ?? null;
+    desconto = Math.min(Number(cup.desconto_centavos) || 0, plano.preco_centavos);
+    const { data: c } = await admin
+      .from("cupom")
+      .select("meses_desconto")
+      .eq("id", cupomId)
+      .maybeSingle();
+    meses = Number(c?.meses_desconto) || 1;
+  }
+  const valor = plano.preco_centavos - desconto;
+  // O Asaas não cobra menos de R$ 5,00 no cartão.
+  if (valor < 500) {
+    return reply({ error: "Este cupom não pode ser usado na assinatura no cartão. Use o Pix." }, 400);
+  }
+  const cheio = (plano.preco_centavos / 100).toFixed(2).replace(".", ",");
+
   const { data: intencao, error: intencaoError } = await admin
     .from("pagamento_intencao")
     .insert({
@@ -137,7 +168,9 @@ export async function handleCriarCheckoutAsaas(
       plano_id: plano.id,
       tipo: "assinatura",
       idempotency_key: attemptId,
-      valor_centavos: plano.preco_centavos,
+      valor_centavos: valor,
+      desconto_centavos: desconto,
+      cupom_id: cupomId,
       metodo: "credit_card",
       parcelas: 1,
       status: "criada",
@@ -168,9 +201,11 @@ export async function handleCriarCheckoutAsaas(
     // name tem limite de 30 caracteres no Asaas.
     items: [{
       name: `BoraMed ${plano.nome}`.slice(0, 30),
-      description: "Assinatura mensal, cancele quando quiser",
+      description: desconto
+        ? `${meses === 1 ? "1º mês" : `${meses} primeiros meses`} com desconto, depois R$ ${cheio} por mês`
+        : "Assinatura mensal, cancele quando quiser",
       quantity: 1,
-      value: plano.preco_centavos / 100,
+      value: valor / 100,
     }],
     subscription: {
       cycle: "MONTHLY",
