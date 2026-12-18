@@ -9,6 +9,8 @@
 - **Renovação recusada:** "Minha assinatura" mostra "Pagamento recusado", o prazo do acesso e o botão "Pagar fatura pendente"; o aluno recebe um aviso no sino.
 - **Avisos do Asaas ao aluno (e-mail/SMS) são desligados** quando a assinatura nasce.
 - **Correções de tela:** desistir da página do Asaas não mostra mais "pagamento em análise"; a tela de retorno reconhece recusa; datas sempre no fuso de Brasília; botão não trava em rede ruim.
+- **Rede de segurança para aviso perdido:** a rotina horária de reconciliação relê no Asaas as cobranças confirmadas dos últimos 3 dias e libera o acesso de quem pagou e não foi registrado.
+- **Termos de uso e política de privacidade** passam a citar o Asaas como processador da assinatura mensal no cartão.
 - **Estado:** ligado só no ambiente local (`assinaturaCartaoAsaas`). Entra em produção quando a conta real do Asaas estiver aprovada.
 - Docs: `docs/asaas-assinatura.md`, `docs/business-rules.md`.
 

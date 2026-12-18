@@ -71,6 +71,17 @@ pendente". O acesso segue até `proxima_cobranca` e volta quando a fatura é pag
 Os e-mails/SMS do Asaas ao aluno são desligados (`notificationDisabled`) na
 1ª cobrança: custam R$ 0,99 por cobrança paga e confundem.
 
+## Aviso perdido (reconciliação)
+
+`mp-reconciliar-assinaturas` (pg_cron, de hora em hora) chama `reconciliarAsaas`:
+lista no Asaas as cobranças `CONFIRMED` com vencimento nos últimos 3 dias
+(`GET /payments?status=CONFIRMED&dueDate[ge]=`), ignora as que já têm
+`pagamento` e reaplica as demais como se o aviso tivesse chegado. Cobre a 1ª
+cobrança e as renovações. Não cobre recusa, estorno nem cancelamento perdidos.
+O Asaas pausa a fila após 15 falhas seguidas e avisa por e-mail na 5ª e na 10ª;
+para reativar: `POST /webhooks/{id}/removeBackoff`. O filtro `checkoutSession`
+da API não funciona (testado no sandbox), por isso a busca é por data.
+
 ## Limites conhecidos
 
 - A página do Asaas exige e-mail, nome, CPF, celular e endereço completo. Só
@@ -79,10 +90,7 @@ Os e-mails/SMS do Asaas ao aluno são desligados (`notificationDisabled`) na
 - Pausar/reativar não existe para assinaturas do Asaas.
 - A sequência real de avisos numa renovação recusada não foi observada (o
   sandbox não adianta o tempo); o tratamento segue a documentação do Asaas.
-- Não há rotina de conferência para aviso perdido do Asaas (a do Mercado Pago
-  não cobre). O Asaas pausa a fila após 15 falhas e avisa por e-mail na 5ª e 10ª.
 - Estorno que chega antes da confirmação da mesma cobrança é ignorado.
-- Termos de uso e política de privacidade ainda citam só o Mercado Pago.
 - O callback precisa ser https público. Em dev, `ASAAS_RETORNO_URL` aponta para
   `mp-retorno` atrás de um túnel.
 
@@ -94,9 +102,7 @@ Os e-mails/SMS do Asaas ao aluno são desligados (`notificationDisabled`) na
 3. Deploy de `asaas-criar-checkout`, `asaas-webhook` e `mp-gerenciar-assinatura`.
 4. Webhook no Asaas apontando para `.../functions/v1/asaas-webhook`, com o
    mesmo token e os eventos da tabela acima.
-5. Incluir o Asaas nos termos de uso e na política de privacidade (ele recebe
-   CPF, celular, endereço e cartão).
-6. `assinaturaCartaoAsaas: true` em `environment.prod.ts` e atualizar os e2e do
+5. `assinaturaCartaoAsaas: true` em `environment.prod.ts` e atualizar os e2e do
    mensal no cartão, que hoje cobrem o fluxo do Mercado Pago.
 
 ## Sandbox

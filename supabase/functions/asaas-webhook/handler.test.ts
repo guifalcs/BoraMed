@@ -1,5 +1,5 @@
 import { assertEquals } from "@std/assert";
-import { handleAsaasWebhook, proximaCobranca } from "./handler.ts";
+import { handleAsaasWebhook, proximaCobranca, reconciliarAsaas } from "./handler.ts";
 import { FakeDb, makeDeps } from "../_shared/test/fake.ts";
 
 const TOKEN = "tok_0123456789abcdef0123456789abcdef";
@@ -199,4 +199,22 @@ Deno.test("asaas-webhook: estorno com o Asaas fora do ar → 500 (não deixa cob
   });
   const res = await run(db, { id: "evt_r", event: "PAYMENT_REFUNDED", payment: payment({ checkoutSession: null }) }, gravador({ "/subscriptions/": 500 }).fetch);
   assertEquals(res.status, 500);
+});
+
+Deno.test("reconciliação Asaas: recupera a cobrança cujo aviso se perdeu e ignora as já registradas", async () => {
+  const db = dbComIntencao({
+    pagamento: [{ id: "p0", asaas_payment_id: "pay_0", status: "approved" }],
+  });
+  // deno-lint-ignore no-explicit-any
+  const fetch = ((url: any) => {
+    const data = String(url).includes("/payments?")
+      ? [{ id: "pay_0", subscription: "sub_0" }, payment({ customer: "cus_1" }), { id: "pay_x", subscription: "sub_alheia" }]
+      : [];
+    return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({ data }) } as Response);
+  }) as typeof globalThis.fetch;
+  const n = await reconciliarAsaas(makeDeps({ db, env: ENV, now: NOW, fetch }));
+  assertEquals(n, 1);
+  assertEquals(db.rows("assinatura").map((a) => [a.asaas_subscription_id, a.status]), [["sub_1", "authorized"]]);
+  assertEquals(db.rows("pagamento_intencao")[0].status, "aprovada");
+  assertEquals(db.rows("pagamento").length, 2);
 });

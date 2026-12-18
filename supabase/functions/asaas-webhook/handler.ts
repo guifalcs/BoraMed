@@ -94,7 +94,8 @@ async function ok<T = any>(q: PromiseLike<{ data: T; error: unknown }>): Promise
   return data;
 }
 
-async function processar(
+/** Trata um aviso do Asaas. Exportado para a reconciliação reaplicar um aviso perdido. */
+export async function processar(
   evento: string,
   body: Record<string, unknown>,
   deps: Deps,
@@ -397,4 +398,48 @@ async function processar(
       throw new Error("assinatura estornada segue viva no Asaas");
     }
   }
+}
+
+/**
+ * Rede de segurança para aviso perdido (fila do Asaas pausada, 500 nosso):
+ * relê no Asaas as cobranças confirmadas dos últimos dias e reaplica as que o
+ * BoraMed não registrou. Devolve quantas recuperou.
+ */
+export async function reconciliarAsaas(deps: Deps): Promise<number> {
+  const desde = new Date(deps.now().getTime() - 3 * 24 * 60 * 60 * 1000)
+    .toISOString().slice(0, 10);
+  // shortcut: uma página de 100; paginar quando passar de ~30 assinaturas/dia.
+  const res = await asaas(
+    deps,
+    "GET",
+    `/payments?status=CONFIRMED&limit=100&dueDate%5Bge%5D=${desde}`,
+  );
+  if (!res?.ok) {
+    if (res) console.error("reconciliação Asaas: falha ao listar cobranças", res.status);
+    return 0;
+  }
+  const cobrancas = (res.body["data"] ?? []) as Array<Record<string, unknown>>;
+  const ids = cobrancas.map((c) => String(c["id"]));
+  if (!ids.length) return 0;
+  const conhecidas = new Set(
+    (await ok(
+      deps.admin().from("pagamento").select("asaas_payment_id").in("asaas_payment_id", ids),
+    ) as Array<{ asaas_payment_id: string }>).map((p) => p.asaas_payment_id),
+  );
+  let recuperadas = 0;
+  for (const payment of cobrancas) {
+    if (conhecidas.has(String(payment["id"]))) continue;
+    try {
+      await processar("PAYMENT_CONFIRMED", { payment }, deps);
+      const { data } = await deps.admin().from("pagamento").select("id")
+        .eq("asaas_payment_id", String(payment["id"])).maybeSingle();
+      if (data) {
+        recuperadas++;
+        console.error("reconciliação Asaas: aviso perdido recuperado", payment["id"]);
+      }
+    } catch (e) {
+      console.error("reconciliação Asaas: erro", payment["id"], (e as Error).message);
+    }
+  }
+  return recuperadas;
 }
