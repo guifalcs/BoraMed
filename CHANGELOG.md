@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-18 | Feature | Conecte sua IA: o aluno Avançado usa o BoraMed dentro do ChatGPT, do Claude ou de outra IA
+
+- **O que o aluno faz:** conecta a própria IA à conta (OAuth, autorização na tela de consentimento no visual novo) e, pelo chat, consulta desempenho e notas, gera simulados (sorteio no servidor, a IA recebe só o link), revisa um simulado finalizado por vez com gabarito e explicação, cria decks de flashcards privados e lê os gabaritos extraoficiais já publicados. Materiais ficam de fora.
+- **Página "Conecte sua IA":** benefícios no topo, pedido copiável para a própria IA ensinar a conectar (sem tutorial com prints, que envelhece), uso do dia e conexões autorizadas com "Revogar acesso". Entrada por um cartão de vidro na sidebar, acima de Notificações; fora do Avançado o cartão abre a oferta do plano.
+- **Servidor:** edge function nova `boramed-mcp-aluno` com o token do próprio aluno (nunca service role), 9 ferramentas, cota de 200 pontos por dia (renova à meia-noite de Brasília) cobrada só quando a ferramenta dá certo. Migration `20261218162335_mcp_aluno.sql`: tabela `mcp_aluno_uso` (RLS), `mcp_aluno_autorizar`, `mcp_aluno_uso_hoje` e `mcp_revisar_tentativa` (só a tentativa finalizada do próprio aluno, plano checado no banco).
+- **Atrás de flag:** `environment.mcpAluno` (tela, landing e /planos) e o secret `MCP_ALUNO_ABERTO` (servidor). Desligadas, só admin usa. Abrir: primeiro o secret, depois a flag da tela.
+- **Testes:** unitários (página, cartão, serviço, consentimento, guard, flag em /planos e landing), Deno (porta de acesso, cota, payloads), SQL (`supabase/tests/mcp_aluno_test.sql`) e e2e `conectar-ia.spec.ts` (roda com a flag ligada).
+- Docs: `docs/mcp-aluno.md`, `docs/architecture.md` (ADR-045), `docs/business-rules.md`.
+- Último commit: `d08d58f`.
+
 ## 2026-12-18 | Melhoria | E-mails passam do Resend para o MillionSend
 
 - **Por quê:** o MillionSend tem a mesma API do Resend e um plano Starter de US$ 9/mês, mais barato que o primeiro plano pago do Resend. A assinatura começa em 2027.

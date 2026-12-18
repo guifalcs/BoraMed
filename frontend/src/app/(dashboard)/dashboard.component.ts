@@ -3,7 +3,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { LucideIconData, Settings } from 'lucide-angular';
 import { CreditCard, LogOut, User } from '../shared/icons/bm-icons';
-import { BmCadernoErros, BmCompetitivo, BmFlashcards, BmGabaritos, BmHistorico, BmInicio, BmMateriais, BmNotas, BmSimulados } from '../shared/icons/bm-icons';
+import { BmCadernoErros, BmCompetitivo, BmConectarIa, BmFlashcards, BmGabaritos, BmHistorico, BmInicio, BmMateriais, BmNotas, BmSimulados } from '../shared/icons/bm-icons';
 import { UiIconComponent } from '../shared/components/ui/icon/ui-icon.component';
 import { UiAvatarComponent } from '../shared/components/ui/avatar/ui-avatar.component';
 import { OnboardingTourComponent } from '../shared/components/onboarding-tour/onboarding-tour.component';
@@ -25,6 +25,7 @@ import { ImageViewerComponent } from '../shared/components/image-viewer/image-vi
 import { FocoModoService } from '../core/services/foco-modo.service';
 import { PaywallService } from '../core/services/paywall.service';
 import { GabaritoProvaService } from '../core/services/gabarito-prova.service';
+import { environment } from '../../environments/environment';
 import { consumirDestinoPosLogin } from '../core/utils/destino-pos-login.util';
 
 /** Gabarito publicado há menos disso acende a bolinha de novidade no menu. */
@@ -32,6 +33,7 @@ const JANELA_NOVIDADE_GABARITO_MS = 24 * 60 * 60 * 1000;
 import { AcessoService } from '../core/services/acesso.service';
 import { PaywallModalComponent } from '../shared/components/paywall-modal/paywall-modal.component';
 import { DadosObrigatoriosModalComponent } from '../shared/components/dados-obrigatorios-modal/dados-obrigatorios-modal.component';
+import { ConectarIaCardComponent } from '../shared/components/conectar-ia-card/conectar-ia-card.component';
 import { UpgradeBadgeComponent } from '../shared/components/upgrade-badge/upgrade-badge.component';
 import { UpgradeCardComponent } from '../shared/components/upgrade-card/upgrade-card.component';
 import type { PaywallContexto } from '../core/models/paywall.types';
@@ -61,6 +63,10 @@ interface NavItem {
    * quando há gabarito publicado nas últimas 24h.
    */
   novidade?: 'gabaritos';
+  /** Atrás da flag `environment.mcpAluno`: com ela desligada, só admin vê o item. */
+  atrasDaFlagMcp?: boolean;
+  /** Na sidebar do desktop aparece como cartão de vidro (fora da lista); no mobile segue como item do menu do perfil. */
+  cartaoNaSidebar?: boolean;
 }
 
 /** NavItem já resolvido contra o nível de acesso do usuário. */
@@ -72,7 +78,7 @@ interface NavItemEstado extends NavItem {
   selector: 'app-dashboard',
   standalone: true,
   host: { '(document:keydown.escape)': 'fecharMenu()' },
-  imports: [RetomaSaidaDirective, RouterOutlet, RouterLink, RouterLinkActive, UiIconComponent, UiAvatarComponent, OnboardingTourComponent, ImpersonationBannerComponent, AvisoModalComponent, PesquisaModalComponent, NotificacoesSinoComponent, SuporteWidgetComponent, ImageViewerComponent, PaywallModalComponent, DadosObrigatoriosModalComponent, UpgradeBadgeComponent, UpgradeCardComponent],
+  imports: [RetomaSaidaDirective, RouterOutlet, RouterLink, RouterLinkActive, UiIconComponent, UiAvatarComponent, OnboardingTourComponent, ImpersonationBannerComponent, AvisoModalComponent, PesquisaModalComponent, NotificacoesSinoComponent, SuporteWidgetComponent, ImageViewerComponent, PaywallModalComponent, DadosObrigatoriosModalComponent, UpgradeBadgeComponent, UpgradeCardComponent, ConectarIaCardComponent],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -155,13 +161,17 @@ export class DashboardComponent {
     const nivel = this.nivel();
     const bloqueiaAvancado = nivel !== null && nivel !== 'avancado';
     const bloqueiaPago = nivel === 'gratuito';
-    return this.navItems.map((item) => ({
+    const mostraMcp = environment.mcpAluno || this.isAdmin();
+    return this.navItems.filter((item) => !item.atrasDaFlagMcp || mostraMcp).map((item) => ({
       ...item,
       bloqueado:
         (item.requerAvancado === true && bloqueiaAvancado) ||
         (item.requerPago === true && bloqueiaPago),
     }));
   });
+
+  /** Item que vira cartão na sidebar do desktop (Conecte sua IA), já resolvido contra nível e flag. */
+  protected readonly cartaoIa = computed(() => this.navItens().find((i) => i.cartaoNaSidebar) ?? null);
 
   /** Só o plano gratuito tem contador de tentativas para exibir. */
   protected readonly mostrarUpgradeCard = computed(() => {
@@ -261,6 +271,7 @@ export class DashboardComponent {
     { label: 'Gabaritos', icon: BmGabaritos, route: '/dashboard/gabaritos', ocultoNaBarraMobile: true, novidade: 'gabaritos' },
     { label: 'Histórico', icon: BmHistorico, route: '/dashboard/historico', ocultoNaBarraMobile: true },
     { label: 'Caderno de Erros', icon: BmCadernoErros, route: '/dashboard/caderno-de-erros', ocultoNaBarraMobile: true, requerPago: true, paywall: 'recurso-pago' },
+    { label: 'Conecte sua IA', icon: BmConectarIa, route: '/dashboard/conectar-ia', ocultoNaBarraMobile: true, requerAvancado: true, paywall: 'conectar-ia', atrasDaFlagMcp: true, cartaoNaSidebar: true },
   ];
 
   // No mobile, módulos com `ocultoNaBarraMobile` saem da barra inferior — ela

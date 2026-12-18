@@ -1,6 +1,6 @@
 # MCP de conteúdo BoraMed
 
-O endpoint remoto de conteúdo é `https://gakvktwtdunljojghpff.supabase.co/functions/v1/boramed-mcp`. Ele usa MCP Streamable HTTP e OAuth 2.1 com PKCE pelo Supabase Auth. A tela de consentimento fica em `https://www.boramedoficial.com.br/oauth/consent`.
+O endpoint remoto de conteúdo é `https://gakvktwtdunljojghpff.supabase.co/functions/v1/boramed-mcp`. Ele usa MCP Streamable HTTP e OAuth 2.1 com PKCE pelo Supabase Auth. A tela de consentimento fica em `https://www.boramedoficial.com.br/oauth/consent`. A mesma página também serve o MCP do aluno (`boramed-mcp-aluno`, ver `docs/mcp-aluno.md`): a conta admin autorizada abaixo segue com o fluxo e o texto desta integração, e as demais contas passam pelas regras de aluno (Avançado, não banido, flag).
 
 ## Acesso e autoria
 

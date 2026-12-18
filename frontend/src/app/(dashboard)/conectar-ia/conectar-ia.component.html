@@ -1,0 +1,156 @@
+<div class="px-4 py-8 md:px-8 lg:px-12 xl:px-16">
+  <div class="mx-auto max-w-5xl">
+    <app-page-header
+      titulo="Conecte sua IA"
+      subtitulo="Use o Claude, o ChatGPT ou qualquer IA compatível para estudar com os seus dados do BoraMed."
+      [breadcrumbs]="breadcrumbs"
+    />
+
+    <div class="flex flex-col gap-4 md:gap-5">
+      <!-- Único destaque da tela: o porquê de conectar, antes do como. -->
+      <section class="bm-campo animate-rise-in p-6 md:p-7" style="--i: 0" aria-labelledby="ganha-titulo">
+        <div class="flex items-center gap-3 text-white/90" aria-hidden="true">
+          @for (marca of logosHero; track marca.nome) {
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" focusable="false"><path [attr.d]="marca.d" /></svg>
+          }
+        </div>
+        <h2 id="ganha-titulo" class="mt-3 text-2xl font-extrabold leading-tight text-white">Use o BoraMed dentro da sua IA</h2>
+        <p class="mt-1 text-sm text-white/80">Converse com o Claude, o ChatGPT ou outra IA como de costume.</p>
+
+        <ul class="mt-5 grid gap-3 md:grid-cols-3">
+          @for (item of beneficios; track item.titulo) {
+            <li class="bm-vidro rounded-2xl px-4 py-4">
+              <app-ui-icon [icon]="item.icone" [size]="22" class="text-white" />
+              <p class="mt-2 text-base font-bold leading-snug text-white">{{ item.titulo }}</p>
+              <p class="mt-1 text-sm font-medium leading-snug text-white/80">{{ item.texto }}</p>
+            </li>
+          }
+        </ul>
+      </section>
+
+      <section class="bm-cartao animate-rise-in p-6" style="--i: 2" aria-labelledby="como-titulo">
+        <h2 id="como-titulo" class="text-xl font-bold text-[var(--color-text)]">Como conectar</h2>
+        <p class="mt-1 text-sm text-[var(--color-text-muted)]">Copie o pedido abaixo e cole no chat da sua IA. Ela mesma te guia até o fim.</p>
+
+        <pre class="mt-4 whitespace-pre-wrap break-words rounded-2xl bg-[var(--color-surface-2)] px-4 py-3 font-sans text-sm leading-6 text-[var(--color-text)]">{{ pedidoIa }}</pre>
+
+        <div class="mt-4 flex flex-wrap gap-3">
+          <button
+            type="button"
+            class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--color-action)] px-5 text-sm font-semibold text-white shadow-[0_8px_16px_-8px_rgba(37,84,220,0.7)] transition-transform active:scale-95"
+            (click)="copiar('pedido')"
+          >
+            <app-ui-icon [icon]="copiado() === 'pedido' ? iconeOk : iconeCopiar" [size]="18" />
+            <span>{{ copiado() === 'pedido' ? 'Copiado' : 'Copiar pedido' }}</span>
+          </button>
+          <button
+            type="button"
+            class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--color-surface-2)] px-5 text-sm font-semibold text-[var(--color-text)] transition-transform active:scale-95"
+            (click)="copiar('url')"
+          >
+            <app-ui-icon [icon]="copiado() === 'url' ? iconeOk : iconeCopiar" [size]="18" />
+            <span>{{ copiado() === 'url' ? 'Copiado' : 'Copiar só o endereço' }}</span>
+          </button>
+        </div>
+        <p class="sr-only" role="status" aria-live="polite">{{ avisoCopia() }}</p>
+      </section>
+
+      <div class="animate-rise-in grid gap-4 sm:grid-cols-2 md:gap-5" style="--i: 3">
+        <section class="bm-cartao p-6" aria-labelledby="uso-titulo">
+          <h2 id="uso-titulo" class="text-sm font-semibold text-[var(--color-text-muted)]">Uso de hoje</h2>
+          @if (usoHoje() !== null) {
+            <p class="font-display mt-1 text-4xl font-extrabold leading-none tabular-nums text-[var(--color-text)]">
+              {{ usoHoje() }} <span class="text-xl font-bold text-[var(--color-text-muted)]">de {{ limiteDiario() }}</span>
+            </p>
+          } @else if (erroUso()) {
+            <p class="font-display mt-1 text-4xl font-extrabold leading-none tabular-nums text-[var(--color-text)]">—</p>
+          } @else {
+            <div class="mt-1 h-9 w-28 animate-pulse rounded-lg bg-[var(--color-surface-2)]" aria-hidden="true"></div>
+          }
+          <div
+            class="mt-4 h-1.5 overflow-hidden rounded-full bg-[var(--color-surface-2)]"
+            role="progressbar"
+            aria-label="Uso diário"
+            [attr.aria-valuenow]="usoHoje()"
+            aria-valuemin="0"
+            [attr.aria-valuemax]="usoHoje() === null ? null : limiteDiario()"
+          >
+            <div class="h-full rounded-full bg-blue-600" [style.width.%]="percentualUso()"></div>
+          </div>
+          @if (erroUso()) {
+            <p class="mt-2 text-sm text-[var(--color-text-muted)]">
+              Não deu para carregar o uso.
+              <button type="button" class="font-semibold text-[var(--color-action)]" (click)="carregarUso()">Tentar de novo</button>
+            </p>
+          } @else {
+            <p class="mt-2 text-sm text-[var(--color-text-muted)]">Renova à meia-noite</p>
+          }
+        </section>
+
+        <section class="bm-cartao p-6" aria-labelledby="ativas-titulo">
+          <h2 id="ativas-titulo" class="text-sm font-semibold text-[var(--color-text-muted)]">Conexões ativas</h2>
+          @if (conexoes(); as lista) {
+            <p class="font-display mt-1 text-4xl font-extrabold leading-none tabular-nums text-[var(--color-text)]">{{ lista.length }}</p>
+          } @else if (erroConexoes()) {
+            <p class="font-display mt-1 text-4xl font-extrabold leading-none tabular-nums text-[var(--color-text)]">—</p>
+          } @else {
+            <div class="mt-1 h-9 w-12 animate-pulse rounded-lg bg-[var(--color-surface-2)]" aria-hidden="true"></div>
+          }
+          <p class="mt-2 text-sm text-[var(--color-text-muted)]">Você pode revogar quando quiser</p>
+        </section>
+      </div>
+
+      <section class="bm-cartao animate-rise-in p-6" style="--i: 4" aria-labelledby="conexoes-titulo">
+        <h2 id="conexoes-titulo" class="text-xl font-bold text-[var(--color-text)]">Conexões autorizadas</h2>
+
+        @if (erroConexoes()) {
+          <p class="mt-4 text-sm text-[var(--color-text-muted)]">
+            Não deu para carregar suas conexões agora.
+            <button type="button" class="font-semibold text-[var(--color-action)]" (click)="carregarConexoes()">Tentar de novo</button>
+          </p>
+        } @else if (conexoes() === null) {
+          <!-- Mesma altura de uma linha real (py-3 + botão min-h-11): sem salto quando os dados chegam. -->
+          <div class="mt-2 py-3" aria-hidden="true"><div class="h-11 animate-pulse rounded-xl bg-[var(--color-surface-2)]"></div></div>
+        } @else if (conexoes()!.length === 0) {
+          <p class="mt-4 text-sm text-[var(--color-text-muted)]">Nenhuma IA conectada ainda</p>
+        } @else {
+          <ul class="mt-2">
+            @for (conexao of conexoes(); track conexao.id) {
+              <li class="flex items-center gap-3 border-gray-100 py-3 [&:not(:first-child)]:border-t">
+                @if (logo(conexao.nome); as d) {
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" class="shrink-0" [class.text-[#D97757]]="conexao.nome.toLowerCase().includes('claude')"><path [attr.d]="d" /></svg>
+                } @else {
+                  <app-ui-icon [icon]="iconeIa" [size]="22" class="shrink-0 text-blue-600" />
+                }
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-sm font-semibold text-[var(--color-text)]">{{ conexao.nome }}</p>
+                  <p class="text-sm text-[var(--color-text-muted)]">Autorizado: {{ conexao.quando.toLowerCase() }}</p>
+                </div>
+                <button
+                  type="button"
+                  class="inline-flex min-h-11 shrink-0 items-center rounded-full bg-[var(--color-surface-2)] px-4 text-sm font-semibold text-[var(--color-text)] transition-transform active:scale-95"
+                  [disabled]="revogando()"
+                  [attr.aria-label]="'Revogar acesso do ' + conexao.nome"
+                  (click)="conexaoParaRevogar.set(conexao)"
+                >
+                  Revogar acesso
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    </div>
+  </div>
+</div>
+
+@if (conexaoParaRevogar(); as alvo) {
+  <app-ui-confirm-dialog
+    titulo="Revogar acesso?"
+    [mensagem]="'O ' + alvo.nome + ' perde o acesso à sua conta no BoraMed. Você pode conectar de novo quando quiser.'"
+    labelConfirmar="Revogar acesso"
+    variante="danger"
+    (confirmar)="confirmarRevogacao()"
+    (cancelar)="conexaoParaRevogar.set(null)"
+  />
+}

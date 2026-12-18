@@ -93,6 +93,18 @@ const LINHAS: readonly Linha[] = [
     essencial: false,
     avancado: true,
   },
+  // Atrás da flag `environment.mcpAluno` até a abertura do recurso.
+  ...(environment.mcpAluno
+    ? [
+        {
+          nome: 'Conecte sua IA',
+          detalhe: 'use o BoraMed no ChatGPT e no Claude',
+          gratis: false,
+          essencial: false,
+          avancado: true,
+        },
+      ]
+    : []),
 ];
 
 const COLUNAS: readonly {

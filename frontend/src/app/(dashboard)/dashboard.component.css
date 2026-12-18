@@ -778,3 +778,8 @@
 .nav-item--bloqueado app-upgrade-badge {
   margin-left: -0.25rem;
 }
+
+/* Cartão "Conecte sua IA" (vidro) logo acima da divisória do rodapé da sidebar. */
+.sidebar-cartao-ia {
+  margin: 0 0.25rem 1rem;
+}
