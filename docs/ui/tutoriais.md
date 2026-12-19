@@ -11,7 +11,7 @@ Cada módulo da área logada tem um vídeo curto, de 30 s a 1 min, que ensina a 
   - Fecha pelo X, pelo Esc ou tocando fora. Ao fechar, o vídeo pausa e o foco volta para o link.
   - O título do modal é "Como usar <módulo>", com a duração acima.
 - **Carregamento:** nada baixa antes do clique (`preload="none"`; a capa só entra ao abrir).
-  - O AV1 (webm) vai para quem suporta e o H.264 (mp4) para o resto, como o Safari/iPhone.
+  - O H.264 (mp4) vem primeiro e é o que todo navegador comum toca. O AV1 (webm) fica de reserva para quem não tem H.264, como o Chromium ou o Firefox de algumas distros Linux. Ele nunca vem primeiro: o iPhone com AV1 por hardware escolhia o webm e o vídeo travava em 00:00.
   - O `play()` é chamado dentro do clique, então o vídeo toca com som.
 - **Gabaritos:** o link fica no banner azul, ao lado do contador de visualizações (variante `class="tv--escuro"`). Só aparece dentro do app, não na página pública.
 

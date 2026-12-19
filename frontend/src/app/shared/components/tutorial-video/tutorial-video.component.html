@@ -20,9 +20,10 @@
       <app-ui-icon [icon]="xIcon" [size]="18" />
     </button>
   </header>
-  <!-- AV1 onde o aparelho decodifica; H.264 no resto (Safari sem AV1 por hardware). -->
+  <!-- H.264 primeiro: o iPhone com AV1 por hardware escolhia o webm e o vídeo travava em 00:00.
+       O AV1 fica de reserva para navegador sem H.264 (Chromium/Firefox de algumas distros Linux). -->
   <video #video class="tv-video" controls playsinline preload="none">
-    <source [src]="webm()" type='video/webm; codecs="av01.0.09M.08, opus"' />
     <source [src]="mp4()" type="video/mp4" />
+    <source [src]="webm()" type='video/webm; codecs="av01.0.09M.08, opus"' />
   </video>
 </dialog>

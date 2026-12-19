@@ -50,7 +50,7 @@ describe('TutorialVideoComponent', () => {
     expect(video().getAttribute('poster')).toBeNull();
     expect(dialogo().hasAttribute('open')).toBe(false);
     const fontes = [...el.querySelectorAll('source')].map((s) => s.getAttribute('src'));
-    expect(fontes).toEqual(['/video/tutorial-simulados-v1-1080.webm', '/video/tutorial-simulados-v1-1080.mp4']);
+    expect(fontes).toEqual(['/video/tutorial-simulados-v1-1080.mp4', '/video/tutorial-simulados-v1-1080.webm']);
   });
 
   it('abre o diálogo, põe a capa e toca no próprio clique', () => {
