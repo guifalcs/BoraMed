@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-19 | Correção | Tutorial em vídeo travado no iPhone
+
+- No iPhone, o "Como usar" abria e o vídeo ficava parado em 00:00 sem começar. Agora o H.264 (mp4) vem primeiro, e o AV1 (webm) fica só de reserva para navegador sem H.264.
+  - Provável causa: o iPhone com AV1 por hardware escolhia o webm, que o Safari não tocou.
+
 ## 2026-12-19 | Funcionalidade | Tutoriais em vídeo em cada módulo
 
 - Simulados, Treinos nacionais, Flashcards, Materiais, Minhas notas, Caderno de Erros, Histórico, Gabaritos, Competitivo e Conecte sua IA ganharam um link discreto "▶ Como usar" abaixo do título.
