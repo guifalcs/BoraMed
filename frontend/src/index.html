@@ -58,19 +58,33 @@
     <!-- Ícone da tela inicial no Android / PWA -->
     <link rel="manifest" href="manifest.webmanifest" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://gakvktwtdunljojghpff.supabase.co" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Gabarito:wght@400..900&family=Hanken+Grotesk:wght@400..800&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preconnect" href="https://gakvktwtdunljojghpff.supabase.co" crossorigin />
     <style>
+      /* Mesmos WOFF2 variáveis latinos do Google Fonts, com licença em /fonts.
+         Cada página baixa apenas as famílias que usa. */
+      @font-face {
+        font-family: 'Inter';
+        font-weight: 400 800;
+        font-display: swap;
+        src: url('/fonts/inter-v21.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Gabarito';
+        font-weight: 400 900;
+        font-display: swap;
+        src: url('/fonts/gabarito-v9.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Hanken Grotesk';
+        font-weight: 400 800;
+        font-display: swap;
+        src: url('/fonts/hankengrotesk-v12.woff2') format('woff2');
+      }
       /* Fica no index.html, não no styles.css: o CSS crítico embutido pelo build
          descarta @font-face, e a família de reserva só existiria depois que a
          folha completa chegasse, tarde demais para segurar o primeiro texto. */
       /* ── Fontes de reserva com as medidas das fontes web ─────
-         Enquanto as fontes chegam do Google Fonts, o texto aparece numa
+         Enquanto as fontes carregam, o texto aparece numa
          fonte do sistema ajustada para ocupar o mesmo espaço: a troca muda o
          desenho das letras, não a quebra de linha. Um ajuste por peso, porque a
          Inter alarga mais que a Arial conforme engrossa. Valores das métricas dos

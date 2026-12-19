@@ -86,7 +86,9 @@ Para medir de novo: build de produção, `tests/layout-shift/proxy-gzip.mjs` na 
 
 ## Imagens
 
-Em `frontend/public/landing-page/`. As gravuras usadas em CSS (`mascara-*.webp`) são **máscaras alfa**: branco com a transparência no lugar da tinta, pintadas com a cor do CSS (`mask: url(…)`). O alfa tem 16 níveis, o que basta para pontilhado e mantém a pasta em cerca de 361 kB. As duas do hero (`gravura-coracao.webp`, `gravura-cerebro.webp`) seguem em tons de cinza porque quem as lê é o canvas, não o CSS. Navegador sem `mask` não mostra as gravuras (regra `@supports` no fim de `landing-celular.css`).
+Em `frontend/public/landing-page/`, as gravuras de CSS (`mascara-*.webp`) são máscaras alfa de 16 níveis, pintadas com a cor do CSS. Navegadores sem `mask` ocultam essas gravuras pela regra `@supports` de `landing-celular.css`.
+
+O canvas do hero lê `gravura-coracao-190.webp` e `gravura-cerebro-190.webp` em tons de cinza, na resolução da grade de 190 × 190. As duas juntas ocupam 15 kB. Os logos têm versões menores para a largura de exibição e originais para telas de maior densidade. Veja como [gerar os arquivos e medir o carregamento](performance.md).
 
 **Nunca usar `mask-mode: luminance`.** A primeira versão usava (gravura em tons de cinza, arquivo menor) e a arte dos gabaritos virou um quadrado lilás no iPhone: no Safari do iOS a máscara de luminância deixa de valer quando a imagem passa de 512×512 px de tela, e o elemento aparece inteiro na cor de fundo ([bug 282530 do WebKit](https://bugs.webkit.org/show_bug.cgi?id=282530), aberto). Chrome, Firefox e o WebKit de teste do Playwright não reproduzem. Para converter uma gravura nova: alfa = luminância, RGB branco, WebP sem perdas.
 

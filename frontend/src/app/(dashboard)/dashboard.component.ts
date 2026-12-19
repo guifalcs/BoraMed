@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, PLATFORM_ID, computed, effect, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, PLATFORM_ID, computed, effect, inject, signal, untracked } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { LucideIconData, Settings } from 'lucide-angular';
@@ -91,11 +91,11 @@ export class DashboardComponent {
   private readonly tentativaService = inject(TentativaService);
   private readonly router = inject(Router);
   protected readonly onboarding = inject(OnboardingService);
-  private readonly avisoService = inject(AvisoService);
-  private readonly pesquisaService = inject(PesquisaService);
+  protected readonly avisoService = inject(AvisoService);
+  protected readonly pesquisaService = inject(PesquisaService);
   private readonly notifService = inject(AppNotificacaoService);
   protected readonly focoMode = inject(FocoModoService);
-  private readonly paywall = inject(PaywallService);
+  protected readonly paywall = inject(PaywallService);
   private readonly gabaritoService = inject(GabaritoProvaService);
 
   /** Publicação mais recente de gabarito (selo de novidade no menu). */
@@ -199,20 +199,30 @@ export class DashboardComponent {
 
   constructor() {
     if (isPlatformBrowser(inject(PLATFORM_ID))) {
+      // O boot depende apenas da identidade. Leituras internas dos serviços
+      // (como a tentativa ativa) não devem repetir todas as consultas.
+      const identidade = computed(() => this.auth.user()?.id);
       effect(() => {
-        if (this.auth.user() && !this.auth.impersonando()) {
+        const id = identidade();
+        const impersonando = !!this.auth.impersonando();
+        if (!id) return;
+        untracked(() => {
+          // O authGuard já aguardou o perfil na entrada normal.
+          if (this.profile()?.id !== id) void this.profileService.loadProfile();
+          void this.tentativaService.hidratarTentativaAtiva();
+          void this.subscriptionService.statusAcessoServidor().then((s) => this.nivel.set(s.nivel));
+          // O sino desktop e o mobile compartilham a mesma lista e contagem.
+          void this.notifService.carregar();
+          if (impersonando) return;
           // Só fora de impersonação: durante o suporte o IP é o do admin e
           // poluiria o monitoramento de contas compartilhadas.
           this.acesso.iniciar();
-          void this.profileService.loadProfile();
           void this.onboarding.load();
-          void this.tentativaService.hidratarTentativaAtiva();
           // Encadeado de propósito: a pesquisa só é buscada se não houver
           // aviso na fila (ver PesquisaService.verificar).
           void this.avisoService
             .verificarAvisos()
             .then(() => this.pesquisaService.verificar());
-          void this.notifService.carregar();
           void this.gabaritoService.ultimoPublicadoEm().then((iso) => this.ultimoGabaritoEm.set(iso));
           // Veio da vitrine de um gabarito (cadastro + confirmação de e-mail
           // sempre caem em /dashboard): abre o gabarito que a pessoa foi buscar.
@@ -220,12 +230,7 @@ export class DashboardComponent {
           if (destino && this.router.url.split('?')[0] !== destino) {
             void this.router.navigateByUrl(destino, { replaceUrl: true });
           }
-          void this.subscriptionService.statusAcessoServidor().then((s) => this.nivel.set(s.nivel));
-        } else if (this.auth.user() && this.auth.impersonando()) {
-          void this.profileService.loadProfile();
-          void this.tentativaService.hidratarTentativaAtiva();
-          void this.subscriptionService.statusAcessoServidor().then((s) => this.nivel.set(s.nivel));
-        }
+        });
       });
     }
   }

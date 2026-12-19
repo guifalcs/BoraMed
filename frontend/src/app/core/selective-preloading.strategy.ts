@@ -20,9 +20,14 @@ export class SelectivePreloadingStrategy implements PreloadingStrategy {
 
   preload(route: Route, load: () => Observable<unknown>): Observable<unknown> {
     if (route.data?.['preload'] !== true || !this.navegador) return of(null);
+    const prefixo: unknown = route.data['preloadFrom'];
+    const caminho = this.doc.location.pathname;
+    if (typeof prefixo === 'string' && caminho !== prefixo && !caminho.startsWith(prefixo + '/')) {
+      return of(null);
+    }
     const perto =
       temSessaoGuardada(this.doc.cookie) ||
-      /^\/(login|cadastro)(\/|$)/.test(this.doc.location.pathname);
+      /^\/(login|cadastro)(\/|$)/.test(caminho);
     return perto ? load() : of(null);
   }
 }

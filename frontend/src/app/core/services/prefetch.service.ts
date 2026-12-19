@@ -30,10 +30,5 @@ export class PrefetchService {
       void import('../../(dashboard)/inicio/inicio.component');
       void import('../../(dashboard)/provas/provas.routes');
     });
-
-    idle(() => {
-      void import('../../(dashboard)/historico/historico.component');
-      void import('../../(dashboard)/perfil/perfil.component');
-    });
   }
 }

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-18 | Melhoria | Carregamento da landing e da área logada
+
+- A landing usa fontes locais, gravuras ajustadas ao canvas e logos responsivos. O navegador pode reutilizar arquivos versionados entre visitas.
+- O painel reaproveita o perfil e as notificações, antecipa o download dos módulos de entrada e carrega suporte, conversas e modais conforme o uso. A execução de simulados só é pré-carregada na seção de simulados.
+- A separação de estilos dos gabaritos e a redução das importações de validação e monitoramento diminuem os arquivos enviados ao navegador.
+- Na [medição móvel local](docs/ui/performance.md), o volume de dados caiu 20% na landing e 32% no painel. O painel passou de 30 para 17 chamadas REST. A medição inclui login, simulados e histórico e pode ser repetida com Playwright.
+
 ## 2026-12-18 | Funcionalidade | Cidades no Competitivo
 
 Novo painel "BoraMed pelo Brasil" abaixo do "Desafio de hoje": total de cidades e ranking pela taxa de acerto nos simulados finalizados (as 5 melhores, com barra e selo "Sua cidade"; cidade do aluno fora do top 5 aparece com a posição real). A cidade só entra com ao menos 2 estudantes e 50 questões respondidas; as demais aparecem em chips. Nenhuma quantidade de estudantes ou de questões é exibida. Nova RPC `get_ranking_cidades()` (migration `20261218230000_ranking_cidades.sql`) que devolve só agregados e códigos de cidade. Docs: `docs/business-rules.md` e `docs/ui/competitivo.md`.

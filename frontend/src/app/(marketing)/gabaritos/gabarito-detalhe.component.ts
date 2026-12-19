@@ -48,7 +48,7 @@ const STORAGE_CADERNO = 'bm-gabarito-caderno:';
   standalone: true,
   imports: [FormsModule, RouterLink, UiIconComponent, GabaritosTopoComponent, GabaritosAvisoComponent],
   templateUrl: './gabarito-detalhe.component.html',
-  styleUrl: './gabaritos.css',
+  styleUrls: ['./gabaritos.css', './gabarito-detalhe.component.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GabaritoDetalheComponent {

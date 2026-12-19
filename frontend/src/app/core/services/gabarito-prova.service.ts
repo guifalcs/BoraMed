@@ -1,7 +1,8 @@
 import { Injectable, PLATFORM_ID, PendingTasks, TransferState, inject, makeStateKey } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { SupabaseService } from './supabase.service';
-import { lerErroFunction, type ServiceResult } from './admin.service';
+import { lerErroFunction } from '../utils/ler-erro-function';
+import type { ServiceResult } from './admin.service';
 import type {
   AdminGabaritoProva,
   GabaritoProva,

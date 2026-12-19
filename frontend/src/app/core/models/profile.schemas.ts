@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from 'zod';
 import { TIPO_USUARIO_VALUES } from './auth.types';
 import { FACULDADE_UNIDADE_VALUES } from './faculdade-unidade';
 import { PERIODO_MAX, PERIODO_MIN } from './periodo';

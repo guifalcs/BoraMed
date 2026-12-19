@@ -1,0 +1,379 @@
+@if (aberto()) {
+  <!-- Backdrop -->
+  <div class="widget-backdrop bm-modal" animate.leave="bm-modal-sai" (click)="fechar()" aria-hidden="true"></div>
+
+  <!-- Drawer -->
+  <div class="widget-drawer bm-gaveta" animate.leave="bm-gaveta-sai" role="dialog" aria-modal="true" aria-label="Suporte">
+    <div class="drawer-header">
+      <div class="drawer-header-info">
+        <app-ui-icon [icon]="iconLifeBuoy" [size]="20" />
+        <span>Suporte</span>
+      </div>
+      <button class="drawer-close" type="button" (click)="fechar()" aria-label="Fechar">
+        <app-ui-icon [icon]="iconX" [size]="18" />
+      </button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="drawer-tabs">
+      <button
+        class="drawer-tab"
+        [class.drawer-tab--active]="abaAtiva() === 'nova'"
+        type="button"
+        (click)="setAba('nova')"
+      >
+        Nova solicitação
+      </button>
+      <button
+        class="drawer-tab"
+        [class.drawer-tab--active]="abaAtiva() === 'solicitacoes'"
+        type="button"
+        (click)="setAba('solicitacoes')"
+      >
+        Minhas solicitações
+      </button>
+      <button
+        class="drawer-tab"
+        [class.drawer-tab--active]="abaAtiva() === 'faq'"
+        type="button"
+        (click)="setAba('faq')"
+      >
+        FAQ
+      </button>
+    </div>
+
+    <div class="drawer-body">
+
+      <!-- ABA: Nova solicitação -->
+      @if (abaAtiva() === 'nova') {
+        @if (sucessoEnvio()) {
+          <div class="sucesso-state">
+            <div class="sucesso-icon">&#10003;</div>
+            <h3 class="sucesso-titulo">Solicitação enviada!</h3>
+            <p class="sucesso-texto">Você receberá uma resposta em breve. Acompanhe em "Minhas solicitações".</p>
+            @if (avisoEnvio()) {
+              <p class="sucesso-aviso">{{ avisoEnvio() }}</p>
+            }
+            <button class="btn-primary" type="button" (click)="novaForm()">Nova solicitação</button>
+            <button class="btn-ghost" type="button" (click)="setAba('solicitacoes')">Ver minhas solicitações</button>
+          </div>
+        } @else {
+          <form class="nova-form" (ngSubmit)="enviarSolicitacao()">
+            <div class="field">
+              <label class="field-label" for="sw-categoria">Categoria</label>
+              <select
+                id="sw-categoria"
+                class="field-select"
+                [ngModel]="novaCategoria()"
+                (ngModelChange)="novaCategoria.set($event)"
+                name="categoria"
+              >
+                <option value="">Selecione uma categoria...</option>
+                @for (cat of categorias; track cat.value) {
+                  <option [value]="cat.value">{{ cat.label }}</option>
+                }
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="sw-titulo">Título</label>
+              <input
+                id="sw-titulo"
+                class="field-input"
+                type="text"
+                placeholder="Descreva brevemente o problema..."
+                [ngModel]="novaTitulo()"
+                (ngModelChange)="novaTitulo.set($event)"
+                name="titulo"
+                maxlength="120"
+              />
+              <span class="field-hint">{{ novaTitulo().length }}/120 caracteres</span>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="sw-descricao">Descrição</label>
+              <textarea
+                id="sw-descricao"
+                class="field-textarea"
+                placeholder="Explique com detalhes o que aconteceu..."
+                [ngModel]="novaDescricao()"
+                (ngModelChange)="novaDescricao.set($event)"
+                name="descricao"
+                rows="4"
+                maxlength="2000"
+              ></textarea>
+              <div class="field-footer">
+                <span class="field-hint-min" [class.field-hint-min--ok]="novaDescricao().trim().length >= 10">
+                  Mínimo 10 caracteres
+                </span>
+                <span class="field-hint">{{ novaDescricao().length }}/2000</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label">Anexos</span>
+              <label
+                class="upload-trigger"
+                [class.upload-trigger--disabled]="enviando()"
+                for="sw-anexos"
+              >
+                <app-ui-icon [icon]="iconPaperclip" [size]="16" />
+                <span>Anexar foto ou vídeo</span>
+              </label>
+              <input
+                id="sw-anexos"
+                class="file-input"
+                type="file"
+                multiple
+                [accept]="anexosAccept"
+                [disabled]="enviando()"
+                (change)="onNovosAnexosChange($event)"
+              />
+              @if (novosAnexos().length > 0) {
+                <ul class="selected-files">
+                  @for (arquivo of novosAnexos(); track arquivo.name + arquivo.size + $index) {
+                    <li class="selected-file" [class.selected-file--uploading]="enviando()">
+                      <app-ui-icon [icon]="anexoEhVideo(arquivo) ? iconFileVideo : iconFileImage" [size]="15" />
+                      <span class="selected-file-name">{{ arquivo.name }}</span>
+                      <span class="selected-file-size">{{ formatarTamanhoArquivo(arquivo.size) }}</span>
+                      @if (!enviando()) {
+                        <button type="button" class="selected-file-remove" (click)="removerNovoAnexo($index)" aria-label="Remover anexo">
+                          <app-ui-icon [icon]="iconX" [size]="14" />
+                        </button>
+                      }
+                    </li>
+                  }
+                </ul>
+              }
+              <span class="field-hint-min">Até {{ maxAnexos }} arquivos por mensagem.</span>
+              @if (enviando() && novosAnexos().length > 0) {
+                <div class="upload-progress" role="status" aria-live="polite">
+                  <span class="file-spinner" aria-hidden="true"></span>
+                  <span>Enviando anexos...</span>
+                </div>
+              }
+              @if (erroAnexos()) {
+                <p class="erro-envio">{{ erroAnexos() }}</p>
+              }
+            </div>
+
+            @if (erroEnvio()) {
+              <p class="erro-envio">{{ erroEnvio() }}</p>
+            }
+
+            <button
+              class="btn-primary"
+              type="submit"
+              [disabled]="!podeSalvar() || enviando()"
+            >
+              @if (enviando()) {
+                {{ novosAnexos().length > 0 ? 'Enviando anexos...' : 'Enviando...' }}
+              } @else {
+                Enviar solicitação
+              }
+            </button>
+          </form>
+        }
+      }
+
+      <!-- ABA: Minhas solicitações -->
+      @if (abaAtiva() === 'solicitacoes') {
+        @if (buscandoTickets()) {
+          <p role="status">Carregando solicitações…</p>
+        } @else if (tickets().length === 0) {
+          <div class="empty-state">
+            <app-ui-icon [icon]="iconMessage" [size]="32" />
+            <p>Você não tem solicitações ainda.</p>
+          </div>
+        } @else {
+          <ul class="tickets-list">
+            @for (ticket of tickets(); track ticket.id) {
+              <li class="ticket-item">
+                <button
+                  class="ticket-header"
+                  type="button"
+                  (click)="toggleTicket(ticket.id)"
+                >
+                  <div class="ticket-info">
+                    <span class="ticket-titulo">{{ ticket.titulo }}</span>
+                    <span class="ticket-meta">
+                      {{ categoriaLabels[ticket.categoria] }} &middot; {{ formatarData(ticket.criado_em) }}
+                    </span>
+                  </div>
+                  <div class="ticket-right">
+                    <span class="badge" [ngClass]="statusClass(ticket.status)">
+                      {{ statusLabels[ticket.status] }}
+                    </span>
+                    <app-ui-icon
+                      [icon]="iconDown"
+                      [size]="16"
+                      class="bm-chevron"
+                      [class.bm-chevron-aberto]="ticketExpandido() === ticket.id"
+                    />
+                  </div>
+                </button>
+
+                @if (ticketExpandido() === ticket.id) {
+                  @if (buscandoMensagens().has(ticket.id)) {
+                    <p role="status">Carregando mensagens…</p>
+                  } @else {
+                    <div class="ticket-thread">
+                      @for (msg of ticket.mensagens; track msg.id) {
+                        <div class="mensagem" [class.mensagem--admin]="!msg.is_admin">
+                          <div class="mensagem-origem">
+                            {{ msg.is_admin ? 'Suporte BoraMed' : 'Você' }}
+                          </div>
+                          <div class="mensagem-bubble">
+                            <span>{{ msg.mensagem }}</span>
+                            @if (msg.anexos.length > 0) {
+                              <div class="message-attachments">
+                                @for (anexo of msg.anexos; track anexo.id) {
+                                  @if (anexo.url_assinada) {
+                                    <a
+                                      class="attachment-link"
+                                      [href]="anexo.url_assinada"
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                    >
+                                      <app-ui-icon [icon]="anexoEhVideo(anexo) ? iconFileVideo : iconFileImage" [size]="15" />
+                                      <span>{{ anexo.nome_arquivo }}</span>
+                                      <small>{{ formatarTamanhoArquivo(anexo.tamanho_bytes) }}</small>
+                                    </a>
+                                  } @else {
+                                    <span class="attachment-link attachment-link--disabled">
+                                      <app-ui-icon [icon]="anexoEhVideo(anexo) ? iconFileVideo : iconFileImage" [size]="15" />
+                                      <span>{{ anexo.nome_arquivo }}</span>
+                                    </span>
+                                  }
+                                }
+                              </div>
+                            }
+                          </div>
+                          <div class="mensagem-data">{{ formatarData(msg.criado_em) }}</div>
+                        </div>
+                      }
+
+                      @if (ticket.status !== 'resolvido') {
+                        <div class="reply-box">
+                          <div class="reply-compose">
+                            <textarea
+                              class="reply-input"
+                              placeholder="Responder..."
+                              [ngModel]="novaMensagem()"
+                              (ngModelChange)="novaMensagem.set($event)"
+                              name="reply"
+                              rows="2"
+                            ></textarea>
+                            <div class="reply-toolbar">
+                              <label
+                                class="attach-icon-btn"
+                                [class.attach-icon-btn--disabled]="enviandoMensagem()"
+                                [attr.for]="'sw-reply-anexos-' + ticket.id"
+                                aria-label="Anexar arquivo"
+                              >
+                                <app-ui-icon [icon]="iconPaperclip" [size]="15" />
+                              </label>
+                              @if (erroMensagem()) {
+                                <span class="reply-error">{{ erroMensagem() }}</span>
+                              }
+                            </div>
+                            <input
+                              [id]="'sw-reply-anexos-' + ticket.id"
+                              class="file-input"
+                              type="file"
+                              multiple
+                              [accept]="anexosAccept"
+                              [disabled]="enviandoMensagem()"
+                              (change)="onRespostaAnexosChange($event)"
+                            />
+                            @if (respostaAnexos().length > 0) {
+                              <ul class="selected-files selected-files--compact">
+                                @for (arquivo of respostaAnexos(); track arquivo.name + arquivo.size + $index) {
+                                  <li class="selected-file" [class.selected-file--uploading]="enviandoMensagem()">
+                                    <app-ui-icon [icon]="anexoEhVideo(arquivo) ? iconFileVideo : iconFileImage" [size]="14" />
+                                    <span class="selected-file-name">{{ arquivo.name }}</span>
+                                    @if (!enviandoMensagem()) {
+                                      <button type="button" class="selected-file-remove" (click)="removerRespostaAnexo($index)" aria-label="Remover anexo">
+                                        <app-ui-icon [icon]="iconX" [size]="13" />
+                                      </button>
+                                    }
+                                  </li>
+                                }
+                              </ul>
+                            }
+                            @if (enviandoMensagem() && respostaAnexos().length > 0) {
+                              <div class="upload-progress upload-progress--compact" role="status" aria-live="polite">
+                                <span class="file-spinner" aria-hidden="true"></span>
+                                <span>Enviando anexos...</span>
+                              </div>
+                            }
+                          </div>
+                          <button
+                            class="reply-btn"
+                            [class.reply-btn--loading]="enviandoMensagem() && respostaAnexos().length > 0"
+                            type="button"
+                            [disabled]="(!novaMensagem().trim() && respostaAnexos().length === 0) || enviandoMensagem()"
+                            (click)="enviarMensagem(ticket.id)"
+                          >
+                            <app-ui-icon [icon]="iconSend" [size]="16" />
+                          </button>
+                        </div>
+                      } @else {
+                        <div class="reopen-box">
+                          <p class="reopen-text">Este chamado está encerrado. Caso ainda precise de ajuda, abra uma nova solicitação.</p>
+                        </div>
+                      }
+                    </div>
+                  }
+                }
+              </li>
+            }
+          </ul>
+        }
+      }
+
+      <!-- ABA: FAQ -->
+      @if (abaAtiva() === 'faq') {
+        @if (buscandoFaq()) {
+          <p role="status">Carregando perguntas…</p>
+        }
+        <ul class="faq-list">
+          @for (item of faqItems(); track item.id) {
+            <li class="faq-item">
+              <button
+                class="faq-question"
+                type="button"
+                (click)="toggleFaq(item.id)"
+                [attr.aria-expanded]="faqExpandido() === item.id"
+              >
+                <span>{{ item.pergunta }}</span>
+                <app-ui-icon
+                  [icon]="iconDown"
+                  [size]="16"
+                  class="bm-chevron"
+                  [class.bm-chevron-aberto]="faqExpandido() === item.id"
+                />
+              </button>
+              @if (faqExpandido() === item.id) {
+                <div class="faq-answer">{{ item.resposta }}</div>
+              }
+            </li>
+          }
+        </ul>
+      }
+
+    </div>
+
+    <div class="drawer-footer">
+      <p class="drawer-footer-text">
+        Problema ainda sem solução?
+        <a
+          class="drawer-footer-whatsapp"
+          href="https://wa.me/5531994422569"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Fale conosco pelo WhatsApp</a>
+      </p>
+    </div>
+  </div>
+}

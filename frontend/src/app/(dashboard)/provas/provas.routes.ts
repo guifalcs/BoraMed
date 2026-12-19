@@ -46,7 +46,7 @@ export const provasRoutes: Routes = [
   {
     path: ':provaId/tentativa/:tentativaId',
     title: 'Simulado em andamento',
-    data: { preload: true },
+    data: { preload: true, preloadFrom: '/dashboard/simulados' },
     loadComponent: () =>
       import('./tentativa-exec/tentativa-exec.component').then(
         (m) => m.TentativaExecComponent,

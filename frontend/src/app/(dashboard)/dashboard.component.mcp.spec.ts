@@ -39,7 +39,15 @@ describe('DashboardComponent: item "Conecte sua IA" (flag mcpAluno)', () => {
 
   // Só a lógica de menu (computed): sem detectChanges, o template e os filhos nem são renderizados.
   function criar(): Internos {
-    TestBed.configureTestingModule({
+    return TestBed.createComponent(DashboardComponent).componentInstance as unknown as Internos;
+  }
+
+  beforeEach(async () => {
+    environment.mcpAluno = false;
+    papel = signal<string | null>('aluno');
+    paywallAbrir = vi.fn();
+    await TestBed.configureTestingModule({
+      imports: [DashboardComponent],
       providers: [
         provideRouter([]),
         { provide: AuthService, useValue: { user: signal(null), impersonando: signal(null) } },
@@ -56,14 +64,7 @@ describe('DashboardComponent: item "Conecte sua IA" (flag mcpAluno)', () => {
         { provide: GabaritoProvaService, useValue: {} },
         { provide: AcessoService, useValue: {} },
       ],
-    });
-    return TestBed.createComponent(DashboardComponent).componentInstance as unknown as Internos;
-  }
-
-  beforeEach(() => {
-    environment.mcpAluno = false;
-    papel = signal<string | null>('aluno');
-    paywallAbrir = vi.fn();
+    }).compileComponents();
   });
 
   it('com a flag desligada, aluno não vê o item', () => {

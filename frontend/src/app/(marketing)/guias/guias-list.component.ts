@@ -15,7 +15,7 @@ import { GUIAS } from './guias.data';
       <header class="border-b border-gray-100 bg-white sticky top-0 z-10">
         <div class="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
           <a routerLink="/" aria-label="BoraMed - início">
-            <img src="/brand/logo.webp" alt="BoraMed" class="h-7 w-auto" />
+            <img src="/brand/logo.webp" srcset="/brand/logo-200.webp 200w, /brand/logo.webp 400w" sizes="88px" alt="BoraMed" class="h-7 w-auto" width="400" height="128" />
           </a>
           <a
             routerLink="/cadastro"
