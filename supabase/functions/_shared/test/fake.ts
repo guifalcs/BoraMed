@@ -35,6 +35,8 @@ const UNIQUE_SPECS: UniqueSpec[] = [
     cols: ['user_id'],
     where: (r) => r['status'] === 'authorized',
   },
+  // PK da tabela de idempotência dos webhooks (MP e Asaas): é o que aciona o atalho de replay.
+  { name: 'mp_webhook_evento_pkey', table: 'mp_webhook_evento', cols: ['id'] },
 ];
 
 /** Banco em memória: `tables` é um mapa tabela → linhas. */
@@ -361,6 +363,9 @@ export async function signedWebhookRequest(opts: {
   dataId: string;
   requestId?: string;
   ts?: string;
+  /** Campos do corpo do webhook moderno: action e id da notificação. */
+  action?: string;
+  notificacaoId?: string;
 }): Promise<Request> {
   const requestId = opts.requestId ?? 'req-123';
   const ts = opts.ts ?? '1700000000';
@@ -372,7 +377,12 @@ export async function signedWebhookRequest(opts: {
       'x-signature': signature,
       'x-request-id': requestId,
     },
-    body: JSON.stringify({ type: opts.type, data: { id: opts.dataId } }),
+    body: JSON.stringify({
+      type: opts.type,
+      data: { id: opts.dataId },
+      action: opts.action,
+      id: opts.notificacaoId,
+    }),
   });
 }
 

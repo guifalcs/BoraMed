@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-19 | Correção | Estorno de Pix não tirava o acesso
+
+- Quando um pagamento por Pix era estornado no Mercado Pago, o BoraMed ignorava o aviso e o aluno continuava com acesso até o fim do período.
+  - O aviso de estorno chega com o mesmo tipo do aviso de aprovação (`payment.updated`), e o webhook o tratava como repetido.
+  - Agora o webhook diferencia os avisos pelo identificador de cada notificação. Reenvios do mesmo aviso continuam ignorados.
+- Detalhes em [`docs/architecture.md`](docs/architecture.md) (decisão sobre os dois canais de notificação do `mp-webhook`).
+
 ## 2026-12-19 | Correção | Tutorial em vídeo travado no iPhone
 
 - No iPhone, o "Como usar" abria e o vídeo ficava parado em 00:00 sem começar. Agora o H.264 (mp4) vem primeiro, e o AV1 (webm) fica só de reserva para navegador sem H.264.

@@ -61,12 +61,15 @@ export async function handleWebhook(
         String(body["topic"] ?? url.searchParams.get("topic") ?? ""),
       ),
   );
-  // `action` (ex.: "payment.created", "payment.updated") distingue eventos
-  // distintos do MP para o MESMO recurso (dataId); reentregas do mesmo evento
-  // repetem a mesma action, então entram na chave de idempotência.
+  // `action` (ex.: "payment.created", "payment.updated") e o `id` do corpo (o
+  // da NOTIFICAÇÃO, não do recurso) formam a chave de idempotência. A action
+  // sozinha não basta: a aprovação de um Pix e o estorno posterior chegam
+  // ambos como "payment.updated" e o estorno era descartado como replay.
+  // Reentregas da mesma notificação repetem o mesmo `id`.
   const action = String(
     body["action"] ?? url.searchParams.get("action") ?? "",
   );
+  const notificacaoId = String(body["id"] ?? "");
 
   // Validar assinatura HMAC
   const assinatura = await classifyMpSignature(req, dataId, webhookSecret);
@@ -99,7 +102,9 @@ export async function handleWebhook(
   // e só a primeira seria processada — exatamente o que precisamos evitar.
   // Por isso ele registra o evento para auditoria mas NUNCA usa o atalho de
   // replay: o estado real vem do GET no MP e o sync é idempotente.
-  const idempotencyKey = `${type}:${dataId}:${assinado ? action : "ipn"}`;
+  const idempotencyKey = `${type}:${dataId}:${
+    assinado ? `${action}:${notificacaoId}` : "ipn"
+  }`;
   const { error: idempotencyError } = await admin
     .from("mp_webhook_evento")
     .insert({ id: idempotencyKey, payload: body });
