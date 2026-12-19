@@ -19,7 +19,9 @@
 .gb-hero__title { margin: 0; font-size: clamp(1.9rem, 4.5vw, 2.75rem); font-weight: 800; line-height: 1.05; }
 .gb-hero__title span { color: #c7d2fe; }
 .gb-hero__lead { margin: 0.9rem 0 0; max-width: 34rem; font-size: 1rem; line-height: 1.55; color: rgba(255, 255, 255, 0.88); }
-.gb-hero__stat { display: inline-flex; align-items: center; gap: 0.4rem; margin: 1rem 0 0; padding: 0.35rem 0.75rem; border-radius: 999px; background: rgba(255, 255, 255, 0.14); font-size: 0.8125rem; font-weight: 600; }
+.gb-hero__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 1rem; }
+.gb-hero__acoes:empty { display: none; }
+.gb-hero__stat { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0; padding: 0.35rem 0.75rem; border-radius: 999px; background: rgba(255, 255, 255, 0.14); font-size: 0.8125rem; font-weight: 600; }
 
 .gb-hero__art { display: flex; justify-content: center; }
 .gb-mini {

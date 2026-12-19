@@ -1,0 +1,225 @@
+:host {
+  display: block;
+}
+
+/* Link discreto: pílula de contorno fino, cor de texto secundário; só o play leva a cor da marca. */
+.tv-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding: 0.25rem 0.75rem 0.25rem 0.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--color-border);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.tv-play {
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: #fff;
+}
+
+/* O triângulo do play tem o peso à esquerda: meio pixel para a direita para parecer centrado. */
+.tv-play app-ui-icon {
+  translate: 0.5px 0;
+}
+
+.tv-dur {
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.tv-dur::before {
+  content: '·';
+  margin-right: 0.5rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tv-link:hover {
+    background: var(--color-surface-2);
+    color: var(--color-text);
+  }
+}
+
+.tv-link:focus-visible,
+.tv-fechar:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Sobre o fundo da marca (hero dos Gabaritos): a mesma pílula, em branco translúcido. */
+:host(.tv--escuro) .tv-link {
+  margin-top: 0;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.4);
+  color: #fff;
+}
+
+:host(.tv--escuro) .tv-play {
+  background: #fff;
+  color: var(--color-primary);
+}
+
+:host(.tv--escuro) .tv-link:focus-visible {
+  outline-color: #fff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :host(.tv--escuro) .tv-link:hover {
+    background: rgb(255 255 255 / 0.14);
+    color: #fff;
+  }
+}
+
+/* ── Diálogo ─────────────────────────────────────────── */
+
+.tv {
+  width: min(60rem, calc(100% - 3rem));
+  max-width: none;
+  max-height: calc(100dvh - 3rem);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 30px 80px -20px rgb(15 23 42 / 0.45);
+  opacity: 0;
+  scale: 0.96;
+  transition:
+    opacity var(--dur-modal-out) var(--ease-out),
+    scale var(--dur-modal-out) var(--ease-out),
+    translate var(--dur-modal-out) var(--ease-out),
+    overlay var(--dur-modal-out) allow-discrete,
+    display var(--dur-modal-out) allow-discrete;
+}
+
+.tv[open] {
+  opacity: 1;
+  scale: 1;
+  transition-duration: var(--dur-modal-in);
+}
+
+@starting-style {
+  .tv[open] {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+.tv::backdrop {
+  background: rgb(15 23 42 / 0);
+  backdrop-filter: blur(0);
+  transition:
+    background var(--dur-modal-out) var(--ease-out),
+    backdrop-filter var(--dur-modal-out) var(--ease-out),
+    overlay var(--dur-modal-out) allow-discrete,
+    display var(--dur-modal-out) allow-discrete;
+}
+
+.tv[open]::backdrop {
+  background: rgb(15 23 42 / 0.55);
+  backdrop-filter: blur(6px);
+  transition-duration: var(--dur-modal-in);
+}
+
+@starting-style {
+  .tv[open]::backdrop {
+    background: rgb(15 23 42 / 0);
+    backdrop-filter: blur(0);
+  }
+}
+
+.tv-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1rem 1rem 1.5rem;
+}
+
+.tv-rotulo {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.tv-titulo {
+  margin-top: 0.125rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.tv-fechar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-surface-2);
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tv-fechar:hover {
+    color: var(--color-text);
+  }
+}
+
+.tv-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0a1033;
+}
+
+/* Celular: sheet que sobe da base, vídeo de ponta a ponta. */
+@media (max-width: 639px) {
+  .tv {
+    width: 100%;
+    max-height: 100dvh;
+    margin: auto 0 0;
+    border-radius: 20px 20px 0 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    opacity: 1;
+    scale: 1;
+    translate: 0 100%;
+    transition:
+      translate 280ms var(--ease-drawer),
+      overlay 280ms allow-discrete,
+      display 280ms allow-discrete;
+  }
+
+  .tv[open] {
+    translate: 0 0;
+    transition-duration: 320ms;
+  }
+
+  @starting-style {
+    .tv[open] {
+      opacity: 1;
+      scale: 1;
+      translate: 0 100%;
+    }
+  }
+
+  .tv-topo {
+    padding: 0.75rem 0.75rem 0.75rem 1.25rem;
+  }
+}

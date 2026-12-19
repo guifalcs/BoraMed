@@ -1,0 +1,28 @@
+<button type="button" class="tv-link bm-press bm-alvo" aria-haspopup="dialog" (click)="abrir()">
+  <span class="tv-play" aria-hidden="true"><app-ui-icon [icon]="playIcon" [size]="11" /></span>
+  Como usar
+  <span class="tv-dur">{{ info().duracao }}</span>
+</button>
+
+<dialog
+  #caixa
+  class="tv"
+  aria-labelledby="tv-titulo"
+  (close)="aoFechar()"
+  (click)="clicarFundo($event)"
+>
+  <header class="tv-topo">
+    <div>
+      <p class="tv-rotulo">Tutorial · {{ info().duracao }}</p>
+      <h2 id="tv-titulo" class="tv-titulo">Como usar {{ info().titulo }}</h2>
+    </div>
+    <button type="button" class="tv-fechar bm-press" aria-label="Fechar tutorial" (click)="fechar()">
+      <app-ui-icon [icon]="xIcon" [size]="18" />
+    </button>
+  </header>
+  <!-- AV1 onde o aparelho decodifica; H.264 no resto (Safari sem AV1 por hardware). -->
+  <video #video class="tv-video" controls playsinline preload="none">
+    <source [src]="webm()" type='video/webm; codecs="av01.0.09M.08, opus"' />
+    <source [src]="mp4()" type="video/mp4" />
+  </video>
+</dialog>

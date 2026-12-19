@@ -25,6 +25,7 @@ import { currentWeekRange } from '../../shared/utils/current-week-range';
 import { progressoNivel } from '../../core/utils/nivel.util';
 import { RankingCidadesComponent } from '../../shared/components/ranking-cidades/ranking-cidades.component';
 import { AnelNotaComponent } from '../../shared/components/anel-nota/anel-nota.component';
+import { TutorialVideoComponent } from '../../shared/components/tutorial-video/tutorial-video.component';
 
 
 type RankingTab = 'global' | 'semana';
@@ -33,6 +34,7 @@ type RankingTab = 'global' | 'semana';
   selector: 'app-competir-hub',
   standalone: true,
   imports: [
+    TutorialVideoComponent,
     RouterLink,
     AnelNotaComponent,
     RankingCidadesComponent,

@@ -20,13 +20,14 @@ import { EmptyStateComponent } from '../../../shared/components/empty-state/empt
 import { UiMultiselectComponent } from '../../../shared/components/ui/multiselect/ui-multiselect.component';
 import type { SelectOption } from '../../../shared/components/ui/select/ui-select.component';
 import { PageHeaderComponent, type Breadcrumb } from '../../../shared/components/page-header/page-header.component';
+import { TutorialVideoComponent } from '../../../shared/components/tutorial-video/tutorial-video.component';
 
 const POR_PAGINA = 15;
 
 @Component({
   selector: 'app-provas-afya',
   standalone: true,
-  imports: [ProvaCardComponent, EmptyStateComponent, UiMultiselectComponent, PageHeaderComponent],
+  imports: [TutorialVideoComponent, ProvaCardComponent, EmptyStateComponent, UiMultiselectComponent, PageHeaderComponent],
   templateUrl: './provas-afya.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

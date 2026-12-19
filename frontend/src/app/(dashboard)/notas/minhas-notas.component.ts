@@ -22,6 +22,7 @@ import { UiSelectComponent } from '../../shared/components/ui/select/ui-select.c
 import { UiConfirmDialogComponent } from '../../shared/components/ui/confirm-dialog/ui-confirm-dialog.component';
 import { COR_NIVEL, NotasDimensaoComponent, STATUS_DIMENSAO, type SalvarNotaEvento } from './notas-dimensao.component';
 import { AnelNotaComponent } from '../../shared/components/anel-nota/anel-nota.component';
+import { TutorialVideoComponent } from '../../shared/components/tutorial-video/tutorial-video.component';
 
 const TITULO_DIM = { cognitiva: 'Teoria', habilidades: 'Prática', unica: 'Nota única' } as const;
 const STATUS_EIXO: Record<SituacaoEixo, string> = {
@@ -35,7 +36,7 @@ const STATUS_EIXO: Record<SituacaoEixo, string> = {
 @Component({
   selector: 'app-minhas-notas',
   standalone: true,
-  imports: [RouterLink, UiIconComponent, UiSelectComponent, UiConfirmDialogComponent, NotasDimensaoComponent, AnelNotaComponent],
+  imports: [TutorialVideoComponent, RouterLink, UiIconComponent, UiSelectComponent, UiConfirmDialogComponent, NotasDimensaoComponent, AnelNotaComponent],
   templateUrl: './minhas-notas.component.html',
   styleUrl: './minhas-notas.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

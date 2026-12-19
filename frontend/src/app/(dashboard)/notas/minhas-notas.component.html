@@ -67,6 +67,7 @@
           <h1 class="mn-titulo">Minhas notas</h1>
           <p class="mn-sub">Acompanhe o que já conquistou e quanto falta para passar.</p>
           @if (reg.titulo) { <p class="mn-reg-titulo">{{ reg.titulo }}</p> }
+          <app-tutorial-video tutorial="notas" />
         </div>
         <span class="mn-periodo">{{ reg.periodo }}º período <span aria-hidden="true">·</span> {{ reg.semestre }}</span>
       </header>

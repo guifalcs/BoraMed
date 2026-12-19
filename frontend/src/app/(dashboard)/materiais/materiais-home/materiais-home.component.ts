@@ -8,13 +8,14 @@ import { MaterialCardComponent, type ContagemPeriodo } from '../../../shared/com
 import { MaterialArquivoCardComponent } from '../../../shared/components/material-arquivo-card/material-arquivo-card.component';
 import { UiIconComponent } from '../../../shared/components/ui/icon/ui-icon.component';
 import type { MaterialArquivo, MaterialCategoria } from '../../../core/models/material';
+import { TutorialVideoComponent } from '../../../shared/components/tutorial-video/tutorial-video.component';
 
 const SUGERIDOS = 6;
 
 @Component({
   selector: 'app-materiais-home',
   standalone: true,
-  imports: [MaterialCardComponent, MaterialArquivoCardComponent, UiIconComponent, RouterLink],
+  imports: [TutorialVideoComponent, MaterialCardComponent, MaterialArquivoCardComponent, UiIconComponent, RouterLink],
   templateUrl: './materiais-home.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

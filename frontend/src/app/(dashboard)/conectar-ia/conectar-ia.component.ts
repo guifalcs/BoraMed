@@ -7,6 +7,7 @@ import { LOGOS_IA } from '../../shared/components/conectar-ia-card/conectar-ia-c
 import { McpAlunoService } from '../../core/services/mcp-aluno.service';
 import { NotificationService } from '../../core/services/notification.service';
 import { environment } from '../../../environments/environment';
+import { TutorialVideoComponent } from '../../shared/components/tutorial-video/tutorial-video.component';
 
 interface ConexaoIa {
   id: string;
@@ -48,7 +49,7 @@ A autenticação é OAuth: no fim eu entro na minha conta do BoraMed e autorizo.
 @Component({
   selector: 'app-conectar-ia',
   standalone: true,
-  imports: [PageHeaderComponent, UiConfirmDialogComponent, UiIconComponent],
+  imports: [TutorialVideoComponent, PageHeaderComponent, UiConfirmDialogComponent, UiIconComponent],
   templateUrl: './conectar-ia.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

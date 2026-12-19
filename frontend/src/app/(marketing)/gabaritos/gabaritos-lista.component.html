@@ -12,12 +12,17 @@
         <span>O gabarito sai aqui primeiro.</span>
       </h1>
       <p class="gb-hero__lead">Gabaritos extraoficiais para conferir respostas e calcular sua nota.</p>
-      @if (!carregando() && gabaritos().length) {
-        <p class="gb-hero__stat">
-          <app-ui-icon [icon]="iconEye" [size]="15" />
-          {{ numero(totalVisualizacoes()) }} visualizações até agora
-        </p>
-      }
+      <div class="gb-hero__acoes">
+        @if (!carregando() && gabaritos().length) {
+          <p class="gb-hero__stat">
+            <app-ui-icon [icon]="iconEye" [size]="15" />
+            {{ numero(totalVisualizacoes()) }} visualizações até agora
+          </p>
+        }
+        @if (embutido) {
+          <app-tutorial-video class="tv--escuro" tutorial="gabaritos" />
+        }
+      </div>
     </div>
 
     @if (!embutido) {

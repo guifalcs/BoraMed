@@ -28,6 +28,7 @@ import { EmptyStateComponent } from '../../../shared/components/empty-state/empt
 import { UiIconComponent } from '../../../shared/components/ui/icon/ui-icon.component';
 import { UiMultiselectComponent } from '../../../shared/components/ui/multiselect/ui-multiselect.component';
 import type { SelectOption } from '../../../shared/components/ui/select/ui-select.component';
+import { TutorialVideoComponent } from '../../../shared/components/tutorial-video/tutorial-video.component';
 
 const ONDE_MAIS_ERRA: Record<string, string> = { Nacional: 'provas nacionais', Processual: 'simulados processuais', Laboratório: 'laboratório' };
 
@@ -74,6 +75,7 @@ const ROTULO_SECAO: Record<'tipo' | 'disciplina' | 'tema', string> = {
   selector: 'app-caderno-erros-home',
   standalone: true,
   imports: [
+    TutorialVideoComponent,
     RouterLink,
     NgTemplateOutlet,
     EmptyStateComponent,
