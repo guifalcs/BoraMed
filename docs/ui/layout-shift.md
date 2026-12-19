@@ -33,8 +33,9 @@ a Vercel (que comprime) quase não tem. Meça através do proxy:
 
 ## Fontes
 
-Inter (app), Hanken Grotesk e Gabarito (landing) vêm do Google Fonts
-com `display=swap`: até chegarem, o texto aparece numa fonte do sistema. Se
+Hanken Grotesk, Gabarito e Inter são servidas pelo próprio
+site em WOFF2 variável, com o subconjunto latino e `font-display: swap`.
+Até chegarem, o texto aparece numa fonte do sistema. Se
 essa fonte tem outra largura, a quebra de linha muda quando a web font chega
 e tudo abaixo pula — era o maior pulo da landing (título de 4 para 3 linhas)
 e o do cabeçalho do Competitivo (o botão "Fazer simulado" caía para a linha

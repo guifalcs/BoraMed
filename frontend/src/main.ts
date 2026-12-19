@@ -2,6 +2,7 @@ import { bootstrapApplication } from '@angular/platform-browser';
 import { environment } from './environments/environment';
 import { browserConfig } from './app/app.config.browser';
 import { AppComponent } from './app/app.component';
+import { temSessaoGuardada } from './app/core/utils/sessao-guardada.util';
 import { sentry } from './app/core/sentry';
 
 if (environment.sentryDsn) {
@@ -15,10 +16,19 @@ if (environment.sentryDsn) {
   else addEventListener('load', liga, { once: true });
 }
 
-bootstrapApplication(AppComponent, browserConfig)
-  .then(() => {
-    if (environment.production) {
-      void import('@vercel/analytics').then(({ inject }) => inject());
-    }
-  })
-  .catch((err) => console.error(err));
+// Em entrada direta no painel, baixa o guard e as rotas enquanto o Angular
+// inicia. A navegação continua passando por todas as verificações do router.
+if (/^\/dashboard(?:\/|$)/.test(location.pathname) && temSessaoGuardada(document.cookie)) {
+  // Nenhuma consulta ou instanciação antes do guard. Os módulos importados
+  // aqui são reutilizados pelo roteador. Em falha, ele trata a navegação.
+  void Promise.allSettled([
+    import('./app/core/guards/auth.guard'),
+    import('./app/(dashboard)/dashboard.routes'),
+    import('./app/(dashboard)/dashboard.component'),
+    ...(/^\/dashboard\/?$/.test(location.pathname)
+      ? [import('./app/(dashboard)/inicio/inicio.component')]
+      : []),
+  ]);
+}
+
+bootstrapApplication(AppComponent, browserConfig).catch((err) => console.error(err));

@@ -132,18 +132,18 @@ export class SuporteService {
     return { ok: true, data: ticket };
   }
 
-  async carregarMeusTickets(): Promise<void> {
+  async carregarMeusTickets(): Promise<boolean> {
     const { data, error } = await this.supabase.rpc('buscar_meus_tickets');
-    if (!error && data) {
-      // Carrega cada ticket com suas mensagens
-      const comMensagens = await Promise.all(
-        (data as SuporteTicket[]).map(async (t) => {
-          const msgs = await this.buscarMensagens(t.id);
-          return { ...t, mensagens: msgs } as SuporteTicketComMensagens;
-        })
-      );
-      this.tickets.set(comMensagens);
-    }
+    if (error || !data) return false;
+    // A lista precisa apenas do resumo. Mensagens e anexos assinados são
+    // consultados ao expandir o chamado, evitando duas RPCs por item fechado.
+    this.tickets.set((data as SuporteTicket[]).map(t => ({ ...t, mensagens: [] })));
+    return true;
+  }
+
+  async carregarMensagens(ticketId: string): Promise<void> {
+    const mensagens = await this.buscarMensagens(ticketId);
+    this.tickets.update(lista => lista.map(t => t.id === ticketId ? { ...t, mensagens } : t));
   }
 
   async buscarMensagens(ticketId: string): Promise<SuporteMensagem[]> {
@@ -199,11 +199,11 @@ export class SuporteService {
     return { ok: true, data: atualizado };
   }
 
-  async carregarFaq(): Promise<void> {
+  async carregarFaq(): Promise<boolean> {
     const { data, error } = await this.supabase.rpc('buscar_faq');
-    if (!error && data) {
-      this.faqItems.set(data as SuporteFaq[]);
-    }
+    if (error || !data) return false;
+    this.faqItems.set(data as SuporteFaq[]);
+    return true;
   }
 
   // ─── Admin ────────────────────────────────────────────────────────────────

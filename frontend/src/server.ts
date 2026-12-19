@@ -8,6 +8,7 @@ import express from 'express';
 import { join } from 'node:path';
 import { parse, serialize } from 'cookie';
 import { createServerClient } from '@supabase/ssr';
+import { temSessaoGuardada } from './app/core/utils/sessao-guardada.util';
 import { environment } from './environments/environment';
 import type { Request, Response } from 'express';
 import type { CookieOptionsWithName } from '@supabase/ssr';
@@ -27,7 +28,15 @@ const angularApp = new AngularNodeAppEngine({ trustProxyHeaders: true });
  */
 app.use(
   express.static(browserDistFolder, {
-    maxAge: '1y',
+    // Só conteúdo versionado é imutável. HTML, sitemap e worker sem
+    // hash devem revalidar no próximo acesso depois de um deploy.
+    setHeaders: (res, path) => {
+      if (/-[A-Z0-9]{8}\.(js|css)$|\/fonts\/[a-z]+-v\d+\.woff2$/.test(path)) {
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      } else if (/\.(webp|avif|png)$/.test(path)) {
+        res.setHeader('Cache-Control', 'public, max-age=86400');
+      }
+    },
     index: false,
     redirect: false,
   }),
@@ -39,7 +48,7 @@ app.use(
  * pelo Angular para trocar o `code` antes dessa decisão.
  */
 app.get('/', async (req: Request, res: Response, next) => {
-  if (req.query['code'] || req.query['error']) {
+  if (req.query['code'] || req.query['error'] || !temSessaoGuardada(req.headers.cookie ?? '')) {
     next();
     return;
   }

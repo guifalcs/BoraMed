@@ -34,7 +34,7 @@ interface GrupoSemestre {
   standalone: true,
   imports: [RouterLink, UiIconComponent, GabaritosTopoComponent, GabaritosAvisoComponent],
   templateUrl: './gabaritos-lista.component.html',
-  styleUrl: './gabaritos.css',
+  styleUrls: ['./gabaritos.css', './gabaritos-lista.component.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GabaritosListaComponent {

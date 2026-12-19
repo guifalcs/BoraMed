@@ -1,10 +1,12 @@
-<div class="shell" [class.shell--foco]="focoMode.ativo()">
+<div class="shell" [class.shell--foco]="focoMode.ativo()" [inert]="profileService.precisaDadosObrigatorios()">
 
   <aside class="sidebar">
     <div class="sidebar-top">
       <a routerLink="/dashboard" aria-label="Ir para início">
         <img
           src="brand/logo.webp"
+          srcset="brand/logo-200.webp 200w, brand/logo.webp 400w"
+          sizes="(max-width: 767px) 175px, 113px"
           alt="BoraMed"
           class="sidebar-logo"
           width="400"
@@ -115,6 +117,8 @@
     <a routerLink="/dashboard" aria-label="Ir para início">
       <img
         src="brand/logo.webp"
+        srcset="brand/logo-200.webp 200w, brand/logo.webp 400w"
+        sizes="(max-width: 767px) 175px, 113px"
         alt="BoraMed"
         class="mobile-logo"
         width="400"
@@ -258,33 +262,54 @@
   </nav>
 
   @if (!profileService.precisaDadosObrigatorios()) {
-    <app-onboarding-tour
-      [flow]="onboarding.flow"
-      [activeStep]="onboarding.activeStep()"
-      [progressLabel]="onboarding.progressLabel()"
-      [canGoBack]="onboarding.canGoBack()"
-      [isVisible]="onboarding.isVisible()"
-      [nome]="primeiroNome()"
-      [nivel]="nivelAcesso()"
-      (avancar)="handleOnboardingNext()"
-      (voltar)="handleOnboardingBack()"
-      (pular)="handleOnboardingSkip()"
-      (finalizar)="handleOnboardingComplete()"
-    />
-
-    <app-aviso-modal />
-
-    @if (!onboarding.isVisible()) {
-      <app-pesquisa-modal />
+    @defer (when onboarding.isVisible()) {
+      <app-onboarding-tour
+        [flow]="onboarding.flow"
+        [activeStep]="onboarding.activeStep()"
+        [progressLabel]="onboarding.progressLabel()"
+        [canGoBack]="onboarding.canGoBack()"
+        [isVisible]="onboarding.isVisible()"
+        [nome]="primeiroNome()"
+        [nivel]="nivelAcesso()"
+        (avancar)="handleOnboardingNext()"
+        (voltar)="handleOnboardingBack()"
+        (pular)="handleOnboardingSkip()"
+        (finalizar)="handleOnboardingComplete()"
+      />
     }
 
-    <app-paywall-modal />
-  }
+    @defer (when avisoService.temAvisos()) {
+      <app-aviso-modal />
+    }
 
-  <app-dados-obrigatorios-modal />
+    @if (!onboarding.isVisible()) {
+      @defer (when pesquisaService.temPesquisas()) {
+        <app-pesquisa-modal />
+      }
+    }
+
+    @defer (when paywall.aberto()) {
+      <app-paywall-modal />
+    }
+  }
 
   <app-suporte-widget />
 
   <app-image-viewer />
 
 </div>
+
+<!-- Enquanto o formulário baixa, o painel já está inerte, inclusive para o teclado. -->
+@defer (when profileService.precisaDadosObrigatorios()) {
+  <app-dados-obrigatorios-modal />
+} @loading {
+  <div class="fixed inset-0 z-[9999] grid place-items-center bg-black/50 text-white" role="status">
+    Carregando formulário…
+  </div>
+} @error {
+  @if (profileService.precisaDadosObrigatorios()) {
+    <div class="fixed inset-0 z-[9999] grid place-items-center bg-black/50 text-white" role="alert">
+      <a class="rounded-lg bg-blue-700 p-4" href="/dashboard">Recarregar para completar seus dados</a>
+    </div>
+  }
+}

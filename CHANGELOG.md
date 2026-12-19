@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-18 | Melhoria | Carregamento da landing e da área logada
+
+- A landing usa fontes locais, gravuras ajustadas ao canvas e logos responsivos. O navegador pode reutilizar arquivos versionados entre visitas.
+- O painel reaproveita o perfil e as notificações, antecipa o download dos módulos de entrada e carrega suporte, conversas e modais conforme o uso. A execução de simulados só é pré-carregada na seção de simulados.
+- A separação de estilos dos gabaritos e a redução das importações de validação e monitoramento diminuem os arquivos enviados ao navegador.
+- Na [primeira medição móvel local](docs/ui/performance.md), o volume de dados caiu 20% na landing e 34% no painel. O painel passou de 29 para 16 chamadas REST. A medição inclui login, simulados e histórico e pode ser repetida com Playwright.
+
 ## 2026-12-18 | Melhoria | Admin usa a bolha da Aurora
 
 - O item "IA · Aurora" do menu do admin, o cabeçalho da página de IA e o bloco "Gasto com IA (Aurora)" do Financeiro trocam o ícone genérico de brilho (e o ✦) pela bolha da Aurora (`app-aurora-bolha`), a mesma que o aluno vê na correção. No menu roxo ela fica branca com os olhos no roxo da barra.

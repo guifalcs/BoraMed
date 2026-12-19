@@ -60,6 +60,7 @@ body.na-landing {
   font-size: 15px;
 }
 .lp .nav .logo {
+  width: auto;
   height: 30px;
   margin-right: auto;
 }
@@ -198,6 +199,7 @@ body.na-landing {
   padding: 4px 10px 16px;
 }
 .lp .side .brand img {
+  width: auto;
   height: 24px;
   display: block;
 }

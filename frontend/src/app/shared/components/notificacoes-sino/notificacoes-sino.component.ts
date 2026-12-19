@@ -3,7 +3,6 @@ import {
   Component,
   ElementRef,
   HostListener,
-  OnInit,
   computed,
   inject,
   input,
@@ -57,7 +56,7 @@ const VIEWPORT_MARGIN = 8;
   styleUrl: './notificacoes-sino.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class NotificacoesSinoComponent implements OnInit {
+export class NotificacoesSinoComponent {
   private readonly notifService = inject(AppNotificacaoService);
   private readonly elRef = inject(ElementRef);
   // Opcional: o componente também roda em story sem router.
@@ -96,10 +95,6 @@ export class NotificacoesSinoComponent implements OnInit {
     const n = this.naoLidas();
     return n > 99 ? '99+' : n > 0 ? String(n) : '';
   });
-
-  async ngOnInit(): Promise<void> {
-    await this.notifService.carregar();
-  }
 
   protected toggleAberto(): void {
     if (this.aberto()) {

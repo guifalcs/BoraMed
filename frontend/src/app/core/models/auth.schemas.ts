@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from 'zod';
 import { FACULDADE_UNIDADE_VALUES } from './faculdade-unidade';
 import { PERIODO_MAX, PERIODO_MIN } from './periodo';
 
