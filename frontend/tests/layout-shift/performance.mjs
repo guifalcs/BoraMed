@@ -51,6 +51,16 @@ async function medir(browser, rota, estado) {
   });
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 3 });
   await page.goto(new URL(rota, origem).href, { waitUntil: 'networkidle' });
+  // A hidratação pode iniciar o canvas depois da primeira pausa da rede.
+  if (rota === '/') {
+    await page.waitForFunction(() => {
+      const recursos = performance.getEntriesByType('resource');
+      const gravuras = [...document.querySelectorAll('canvas[data-peca]')];
+      return gravuras.length === 2 && gravuras.every((canvas) =>
+        recursos.some((r) => new URL(r.name).pathname === canvas.dataset.peca && r.encodedBodySize > 0),
+      );
+    });
+  }
   await page.waitForTimeout(650);
   if (new URL(page.url()).pathname !== rota || erros.length) {
     throw new Error('Falha ao abrir ' + rota + ' ' + erros.join(', '));
