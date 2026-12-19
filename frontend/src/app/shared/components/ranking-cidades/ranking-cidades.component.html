@@ -1,0 +1,124 @@
+<section class="panel" aria-labelledby="cidades-titulo" [attr.aria-busy]="carregando()">
+  <header class="cidades-head">
+    <div class="cidades-head-texto">
+      <h2 id="cidades-titulo">BoraMed pelo Brasil</h2>
+      @if (dados() && !erro()) {
+        <p>Aproveitamento dos estudantes de cada cidade nos simulados.</p>
+      }
+    </div>
+    @if (dados() && !erro()) {
+      <p class="cidades-total" aria-hidden="true">
+        <span class="cidades-num">{{ formatar(total()) }}</span>
+        <span class="cidades-total-rotulo">{{ rotuloTotal() }}</span>
+      </p>
+    }
+  </header>
+
+  @if (carregando()) {
+    <div class="cidades-loading" role="status">
+      <span class="sr-only">Carregando cidades…</span>
+      @for (_ of esqueleto; track $index) {
+        <div class="cidades-skel animate-pulse"></div>
+      }
+      <div class="cidades-skel-chips animate-pulse"></div>
+    </div>
+  } @else if (erro()) {
+    <div class="cidades-estado" role="alert">
+      <p class="estado-titulo">{{ erro() }}</p>
+      <button type="button" class="secondary-action" (click)="tentarDeNovo.emit()">Tentar novamente</button>
+    </div>
+  } @else {
+    @if (!temRanking() && chips().length === 0) {
+      <div class="cidades-estado">
+        <p class="estado-titulo">Nenhuma cidade ainda</p>
+      </div>
+    }
+
+    @if (temRanking()) {
+      <ol class="cidades-lista" aria-label="Cidades por aproveitamento nos simulados">
+        @for (c of top(); track c.unidade) {
+          <li class="cidade-row" [class.minha-row]="c.minha">
+            <ng-container *ngTemplateOutlet="linha; context: { $implicit: c }" />
+          </li>
+        }
+        @if (minhaFora(); as c) {
+          <li class="cidade-gap" aria-hidden="true">···</li>
+          <li class="cidade-row minha-row">
+            <ng-container *ngTemplateOutlet="linha; context: { $implicit: c }" />
+          </li>
+        }
+      </ol>
+    } @else if (chips().length > 0) {
+      <p class="cidades-vazio">O ranking aparece quando as cidades tiverem simulados finalizados.</p>
+    }
+
+    @if (chips().length > 0) {
+      <div class="cidades-mais">
+        <p id="cidades-tambem" class="cidades-mais-titulo">E também em</p>
+        <ul class="cidades-chips" aria-labelledby="cidades-tambem">
+          @for (c of chips(); track c.unidade) {
+            <li class="chip" [class.chip--minha]="c.minha">
+              {{ c.nome }}
+              @if (c.uf) {
+                <small>{{ c.uf }}</small>
+              }
+              @if (c.minha) {
+                <span class="chip-minha">Sua cidade</span>
+              }
+            </li>
+          }
+          @if (maisChips() > 0) {
+            <li class="chip chip--mais">Mais {{ formatar(maisChips()) }} {{ maisChips() === 1 ? 'cidade' : 'cidades' }}</li>
+          }
+        </ul>
+      </div>
+    }
+
+    @if (rodape(); as r) {
+      <p class="cidades-aviso">
+        @switch (r.tipo) {
+          @case ('sem-cidade') {
+            Informe a cidade da sua faculdade no perfil para representar sua cidade.
+            <a routerLink="/dashboard/perfil">Ir para o perfil</a>
+          }
+          @case ('qualificada') {
+            {{ r.nome }} acerta {{ r.pct }}% das questões. Cada simulado conta para a sua cidade.
+          }
+          @default {
+            {{ r.nome }} entra no ranking quando tiver 2 estudantes com simulados finalizados.
+          }
+        }
+      </p>
+    }
+  }
+</section>
+
+<ng-template #linha let-c>
+  <span class="cidade-pos" [class]="'pos-' + c.posicao"><span class="sr-only">Posição </span>#{{ c.posicao }}</span>
+  <div class="cidade-avatar" aria-hidden="true">
+    @if (c.posicao === 1) {
+      <app-ui-manto-rei class="pointer-events-none absolute left-[calc(50%-22px)] top-[calc(50%-19px)] z-0" />
+    }
+    @if (c.posicao <= 3) {
+      <app-ui-coroa-podio
+        class="pointer-events-none absolute -top-2.5 left-1/2 z-20 -translate-x-1/2"
+        [posicao]="c.posicao"
+        [size]="18"
+      />
+    }
+    <span class="cidade-inicial" [class]="anelClass(c.posicao)">{{ c.nome.charAt(0) }}</span>
+  </div>
+  <p class="cidade-nome">
+    <span class="cidade-nome-txt">{{ c.nome }}</span>
+    @if (c.uf) {
+      <small>{{ c.uf }}</small>
+    }
+    @if (c.minha) {
+      <span class="you-badge">Sua cidade</span>
+    }
+  </p>
+  <span class="cidade-pct">{{ c.pct }}%<span class="sr-only"> de acerto</span></span>
+  <div class="cidade-barra" aria-hidden="true">
+    <span [style.width.%]="c.pct"></span>
+  </div>
+</ng-template>

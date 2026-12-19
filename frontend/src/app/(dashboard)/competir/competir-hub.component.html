@@ -53,6 +53,8 @@
   </section>
 
   <div class="competition-grid">
+    <!-- Cidades fica na coluna do desafio para equilibrar a altura das duas colunas; no celular segue o desafio. -->
+    <div class="coluna-desafio">
     <section
       class="panel challenge-panel"
       aria-labelledby="desafio-titulo"
@@ -305,6 +307,13 @@
         }
       </div>
     </section>
+    <app-ranking-cidades
+      [dados]="cidades()"
+      [carregando]="isLoadingCidades()"
+      [erro]="cidadesError()"
+      (tentarDeNovo)="loadCidades()"
+    />
+    </div>
 
     <section class="panel ranking-panel" aria-labelledby="ranking-titulo">
       <header class="panel-header ranking-heading">
