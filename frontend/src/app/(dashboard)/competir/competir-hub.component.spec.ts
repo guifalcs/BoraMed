@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { RouterLink, provideRouter } from '@angular/router';
 import { CompetirHubComponent } from './competir-hub.component';
 import { GamificacaoService } from '../../core/services/gamificacao.service';
 import { RankingService } from '../../core/services/ranking.service';
@@ -107,6 +107,7 @@ describe('CompetirHubComponent', () => {
     carregarRankingGlobal: vi.fn().mockResolvedValue({ ok: true }),
     carregarRankingSemana: vi.fn().mockResolvedValue({ ok: true }),
     carregarMinhaPosicao: vi.fn().mockResolvedValue({ ok: true }),
+    getRankingCidades: vi.fn(),
   };
 
   const mockDesafioService = {
@@ -129,11 +130,16 @@ describe('CompetirHubComponent', () => {
     mockRankingService.carregarRankingGlobal.mockResolvedValue({ ok: true });
     mockRankingService.carregarRankingSemana.mockResolvedValue({ ok: true });
     mockRankingService.carregarMinhaPosicao.mockResolvedValue({ ok: true });
+    mockRankingService.getRankingCidades.mockResolvedValue({
+      ok: true,
+      data: { total_cidades: 0, minha_unidade: null, ranking: [], outras: [] },
+    });
     mockDesafioService.carregarDesafio.mockResolvedValue({ ok: true });
 
     await TestBed.configureTestingModule({
       imports: [CompetirHubComponent],
       providers: [
+        provideRouter([]),
         { provide: GamificacaoService, useValue: mockGamificacaoService },
         { provide: RankingService, useValue: mockRankingService },
         { provide: DesafioService, useValue: mockDesafioService },
@@ -396,6 +402,29 @@ describe('CompetirHubComponent', () => {
       const result = comp.rankingXp({ ...item, xp_total: 1500, xp_semana_atual: 200 });
       expect(result).toContain('200');
       expect(result).not.toContain('1.500');
+    });
+  });
+
+  describe('ranking de cidades', () => {
+    it('carrega os dados e renderiza o painel na coluna do desafio, logo abaixo dele', async () => {
+      mockRankingService.getRankingCidades.mockResolvedValue({
+        ok: true,
+        data: {
+          total_cidades: 1,
+          minha_unidade: null,
+          ranking: [{ unidade: 'palmas_to', taxa_acerto: 46.1 }],
+          outras: [],
+        },
+      });
+      fixture = TestBed.createComponent(CompetirHubComponent);
+      fixture.detectChanges();
+      await fixture.whenStable();
+      fixture.detectChanges();
+
+      expect(mockRankingService.getRankingCidades).toHaveBeenCalledWith();
+      const el = fixture.nativeElement as HTMLElement;
+      expect(el.querySelector('app-ranking-cidades')?.textContent).toContain('Palmas');
+      expect(el.querySelector('.challenge-panel')?.nextElementSibling?.tagName).toBe('APP-RANKING-CIDADES');
     });
   });
 });

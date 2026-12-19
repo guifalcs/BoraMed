@@ -1,0 +1,320 @@
+:host {
+  display: block;
+}
+.panel {
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px #0f172a03;
+}
+.cidades-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  min-height: 72px; /* o número chega depois do carregamento: altura fixa evita salto */
+  padding: 18px 20px 12px;
+}
+.cidades-head h2 {
+  font-size: 1rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+.cidades-head p {
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+.cidades-head-texto {
+  min-width: 0;
+}
+/* Mesmo estilo do número dos cartões de progresso (.cx-num do hub). */
+.cidades-total {
+  display: flex;
+  flex: none;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+}
+.cidades-head .cidades-total {
+  margin-top: 0;
+}
+.cidades-num {
+  font-family: Gabarito, 'Hanken Grotesk', sans-serif;
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: transparent;
+  background-image: linear-gradient(135deg, #2f6bff, #9b5cff);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.cidades-total-rotulo {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+.cidades-lista {
+  display: block;
+  border-top: 1px solid var(--color-border);
+}
+.cidade-row {
+  display: grid;
+  grid-template-columns: 28px 32px minmax(0, 1fr) auto;
+  column-gap: 12px;
+  align-items: center;
+  min-height: 56px;
+  padding: 9px 20px;
+}
+.cidade-row + .cidade-row {
+  border-top: 1px solid var(--color-border);
+}
+.cidade-pos {
+  grid-row: 1 / 3;
+  grid-column: 1;
+  font-size: 0.6875rem;
+  font-weight: 750;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+.cidade-avatar {
+  position: relative;
+  grid-row: 1 / 3;
+  grid-column: 2;
+  width: 32px;
+  height: 32px;
+}
+.cidade-inicial {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #eef2ff;
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.cidade-nome {
+  grid-column: 3;
+  grid-row: 1;
+}
+.cidade-pct {
+  grid-column: 4;
+  grid-row: 1;
+}
+/* A barra ocupa a largura toda da linha (colunas 2-3) para que o comprimento compare cidades. */
+.cidade-barra {
+  grid-column: 3 / -1;
+  grid-row: 2;
+}
+.pos-1 {
+  color: #d97706;
+}
+.pos-2 {
+  color: #64748b;
+}
+.pos-3 {
+  color: #c2410c;
+}
+li.cidade-row:has(.pos-1) {
+  background: #fffbeb;
+}
+li.cidade-row:has(.pos-2) {
+  background: #f8fafc;
+}
+li.cidade-row:has(.pos-3) {
+  background: #fff7ed;
+}
+/* Depois do pódio: a cidade do aluno sempre usa o fundo de "minha linha", sem faixa lateral. */
+li.cidade-row.minha-row {
+  background: #eef2ff;
+}
+.cidade-nome {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  line-height: 1.4;
+  min-width: 0;
+}
+.cidade-nome-txt {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cidade-nome small,
+.chip small {
+  flex: none;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+.you-badge {
+  flex: none;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 0.625rem;
+  font-weight: 500;
+  border-radius: 4px;
+  padding: 1px 5px;
+  white-space: nowrap;
+}
+.cidade-barra {
+  height: 4px;
+  margin-top: 5px;
+  border-radius: 999px;
+  background: var(--color-surface-2);
+  overflow: hidden;
+}
+.cidade-barra span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--gradient-brand);
+}
+.cidade-pct {
+  font-family: Gabarito, 'Hanken Grotesk', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+.cidade-gap {
+  padding: 0 20px;
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+  line-height: 20px;
+  letter-spacing: 0.2em;
+  color: var(--color-text-muted);
+}
+.cidades-vazio {
+  padding: 14px 20px 16px;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+.cidades-mais {
+  padding: 14px 20px 16px;
+  border-top: 1px solid var(--color-border);
+}
+.cidades-mais-titulo {
+  margin-bottom: 8px;
+  font-size: 0.75rem;
+  font-weight: 650;
+  color: var(--color-text-muted);
+}
+.cidades-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+/* Mesmo chip das abas do ranking (competir-hub): fundo surface-2, cantos 999px. */
+.chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.chip--minha {
+  background: #eef2ff;
+  color: var(--color-primary);
+  box-shadow: inset 0 0 0 1px #c7d2fe;
+}
+.chip-minha {
+  font-size: 0.625rem;
+  font-weight: 650;
+}
+.chip--mais {
+  color: var(--color-text-muted);
+}
+.cidades-aviso {
+  padding: 12px 20px 14px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg-soft);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+.cidades-aviso a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+/* 5 linhas de 56px + faixa de chips: a altura do esqueleto bate com a do painel cheio. */
+.cidades-loading {
+  display: block;
+  border-top: 1px solid var(--color-border);
+}
+.cidades-skel {
+  height: 56px;
+  margin: 0 20px;
+  border-top: 1px solid var(--color-border);
+  background: linear-gradient(var(--color-surface-2), var(--color-surface-2)) center / 100% 32px no-repeat;
+}
+.cidades-skel:first-of-type {
+  border-top: 0;
+}
+.cidades-skel-chips {
+  height: 84px;
+  margin: 0 20px;
+  border-top: 1px solid var(--color-border);
+  background: linear-gradient(var(--color-surface-2), var(--color-surface-2)) center / 100% 52px no-repeat;
+}
+.cidades-estado {
+  padding: 28px 20px;
+  text-align: center;
+  border-top: 1px solid var(--color-border);
+}
+.estado-titulo {
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.6;
+}
+.secondary-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 14px;
+  padding: 10px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .secondary-action:hover {
+    background: var(--color-bg-soft);
+    border-color: #94a3b8;
+  }
+}
+
+.minha-row .cidade-inicial {
+  background: #fff;
+}

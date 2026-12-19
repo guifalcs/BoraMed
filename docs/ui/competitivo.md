@@ -38,6 +38,18 @@ A interface preserva as coroas e o manto do pódio. Não há animação de entra
 - Imagens são opcionais e mantêm resolução de URL protegida. Zoom é um botão separado da seleção, disponível também na revisão; não há filtragem de questões por imagem.
 - Questão indisponível, zero participantes e erro são estados distintos, todos com orientação para continuar.
 
+## Cidades: "BoraMed pelo Brasil" (18/12/2026)
+
+Componente `shared/components/ranking-cidades` (apresentacional: `dados`, `carregando`, `erro`, `tentarDeNovo`), carregado pelo hub via `RankingService.getRankingCidades()` → RPC `get_ranking_cidades()` (migration `20261218230000_ranking_cidades.sql`). Fica na coluna esquerda, logo abaixo do "Desafio de hoje" (`.coluna-desafio`), para as duas colunas terminarem em alturas parecidas no desktop; no celular a ordem do DOM é Desafio, Cidades, Ranking. A métrica é a **taxa de acerto** da cidade nos simulados finalizados (mínimo 2 estudantes e 50 questões; ver `docs/business-rules.md`). Nunca se mostra quantidade de estudantes ou de questões.
+
+- Cabeçalho: título, subtítulo "Aproveitamento dos estudantes de cada cidade nos simulados." e o total de cidades em número grande (Gabarito, gradiente da marca, mesmo estilo do `.cx-num`) com o rótulo "cidades".
+- Ranking: até 5 linhas na ordem do servidor (maior taxa primeiro). Cada linha: posição (cores de pódio #1–#3), círculo com a inicial da cidade (top 3 com coroa e anel metálico do ranking de pessoas, e manto no #1), cidade com UF em cinza, barra fina cuja largura é a própria taxa (0–100%, não relativa à líder) e a taxa em destaque à direita ("87%", arredondada). A cidade do aluno recebe o selo "Sua cidade" e o fundo de "minha linha" (sem faixa lateral); se ela está no ranking fora do top 5, aparece depois de uma linha "···" com a posição real.
+- "E também em": cidades que ainda não qualificam, como chips (mesmo visual dos chips das abas do ranking), até 12 mais o chip "Mais N cidades". O chip da cidade do aluno é destacado com "Sua cidade" e nunca fica escondido atrás do "Mais N".
+- Sem nenhuma cidade qualificada: só os chips e a linha "O ranking aparece quando as cidades tiverem simulados finalizados."
+- Rodapé: cidade qualificada → "{Cidade} acerta {p}% das questões. Cada simulado conta para a sua cidade."; cidade ainda fora → "{Cidade} entra no ranking quando tiver 2 estudantes com simulados finalizados."; sem cidade no perfil, pede a cidade com link para o Perfil.
+- Estados: carregando (esqueleto de altura fixa), erro com "Tentar novamente" e "Nenhuma cidade ainda".
+- Só agregados trafegam; não há nomes nem ids de estudantes.
+
 ## Auditoria com dados extremos
 
 | Campo | Contrato / caso exercitado | Comportamento |
