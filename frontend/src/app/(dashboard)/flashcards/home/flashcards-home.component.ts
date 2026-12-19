@@ -17,6 +17,7 @@ import {
 } from '../../../shared/components/ui/select/ui-select.component';
 import { NotificationService } from '../../../core/services/notification.service';
 import { DeckLikesModalComponent } from '../deck-likes-modal/deck-likes-modal.component';
+import { TutorialVideoComponent } from '../../../shared/components/tutorial-video/tutorial-video.component';
 
 export type FlashcardsAba = 'oficiais' | 'meus' | 'comunidade';
 
@@ -31,6 +32,7 @@ const ORDENACAO_OPTIONS: SelectOption<OrdenacaoFeedFlashcards>[] = [
   selector: 'app-flashcards-home',
   standalone: true,
   imports: [
+    TutorialVideoComponent,
     DeckCardComponent,
     EmptyStateComponent,
     UiIconComponent,

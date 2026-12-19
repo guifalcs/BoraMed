@@ -34,6 +34,8 @@ export interface Breadcrumb {
         @if (subtitulo()) {
           <p class="page-subtitle">{{ subtitulo() }}</p>
         }
+        <!-- Ex.: <app-tutorial-video tutorial="simulados" /> (segue visível no celular, ao contrário do subtítulo) -->
+        <ng-content />
       </div>
     </div>
   `,

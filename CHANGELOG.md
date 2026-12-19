@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-19 | Funcionalidade | Tutoriais em vídeo em cada módulo
+
+- Simulados, Treinos nacionais, Flashcards, Materiais, Minhas notas, Caderno de Erros, Histórico, Gabaritos, Competitivo e Conecte sua IA ganharam um link discreto "▶ Como usar" abaixo do título.
+  - O link abre um vídeo de 30 s a 1 min que mostra onde clicar e o que acontece.
+  - As telas são reais, com destaque no que está sendo explicado, legenda e trilha.
+- O vídeo abre num modal e já toca. No celular, o modal sobe de baixo como uma folha. Fecha no X, no Esc ou tocando fora, e pausa ao fechar.
+- Nada é baixado antes do clique. Os arquivos (AV1 ou H.264, de 2,5 a 11 MB) são servidos pela CDN da Vercel com cache longo e versionado.
+- Docs: [`docs/ui/tutoriais.md`](docs/ui/tutoriais.md). Para fazer ou alterar um vídeo, use a skill `videos-boramed`.
+
 ## 2026-12-19 | Funcionalidade | Vídeo de apresentação na landing
 
 - Nova seção "O BoraMed em um minuto." logo depois das dores, com o vídeo de apresentação da plataforma. O vídeo tem 60 segundos e roda sem som.

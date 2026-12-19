@@ -29,6 +29,7 @@ import { AnelNotaComponent } from '../../shared/components/anel-nota/anel-nota.c
 import { corDaNota } from '../../shared/components/evolucao-nota-chart/grafico-notas';
 import { tendenciaNotas } from '../inicio/inicio-insights';
 import { NavigationProgressService } from '../../core/services/navigation-progress.service';
+import { TutorialVideoComponent } from '../../shared/components/tutorial-video/tutorial-video.component';
 
 type SectionResult<T> = { ok: true; data: T } | { ok: false; error: string };
 
@@ -48,6 +49,7 @@ type Ordenacao = 'recentes' | 'antigas' | 'maior-nota' | 'menor-nota' | 'nome' |
   selector: 'app-historico',
   standalone: true,
   imports: [
+    TutorialVideoComponent,
     RouterLink,
     DatePipe,
     EvolucaoNotaChartComponent,

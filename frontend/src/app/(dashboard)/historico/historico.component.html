@@ -4,7 +4,9 @@
       titulo="Histórico"
       subtitulo="Veja sua evolução e encontre seu próximo foco de estudo."
       [breadcrumbs]="breadcrumbs"
-    />
+    >
+      <app-tutorial-video tutorial="historico" />
+    </app-page-header>
     <a routerLink="/dashboard/simulados" class="history-primary"
       ><app-ui-icon [icon]="icons.Plus" [size]="16" />Novo simulado</a
     >

@@ -14,6 +14,7 @@ import { GabaritosTopoComponent } from './gabaritos-topo.component';
 import { GabaritosAvisoComponent } from './gabaritos-aviso.component';
 import { nomeGabarito } from '../../core/utils/gabarito-prova.util';
 import type { GabaritoProvaResumo } from '../../core/models/gabarito-prova';
+import { TutorialVideoComponent } from '../../shared/components/tutorial-video/tutorial-video.component';
 
 /** Selo "Novo" some depois de 3 dias no ar. */
 const JANELA_NOVO_MS = 3 * 24 * 60 * 60 * 1000;
@@ -32,7 +33,7 @@ interface GrupoSemestre {
 @Component({
   selector: 'app-gabaritos-lista',
   standalone: true,
-  imports: [RouterLink, UiIconComponent, GabaritosTopoComponent, GabaritosAvisoComponent],
+  imports: [RouterLink, UiIconComponent, GabaritosTopoComponent, GabaritosAvisoComponent, TutorialVideoComponent],
   templateUrl: './gabaritos-lista.component.html',
   styleUrls: ['./gabaritos.css', './gabaritos-lista.component.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,

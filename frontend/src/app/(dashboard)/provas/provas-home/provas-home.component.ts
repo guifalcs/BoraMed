@@ -7,6 +7,7 @@ import { TentativaService } from '../../../core/services/tentativa.service';
 import { SubscriptionService } from '../../../core/services/subscription.service';
 import { UiIconComponent } from '../../../shared/components/ui/icon/ui-icon.component';
 import { PageHeaderComponent, type Breadcrumb } from '../../../shared/components/page-header/page-header.component';
+import { TutorialVideoComponent } from '../../../shared/components/tutorial-video/tutorial-video.component';
 import { LimiteTentativasBannerComponent } from '../../../shared/components/limite-tentativas-banner/limite-tentativas-banner.component';
 import { HistoricoService } from '../../../core/services/historico.service';
 import { AnelNotaComponent } from '../../../shared/components/anel-nota/anel-nota.component';
@@ -16,7 +17,7 @@ import type { NivelAcesso } from '../../../core/models/subscription.types';
 @Component({
   selector: 'app-provas-home',
   standalone: true,
-  imports: [RouterLink, UiIconComponent, PageHeaderComponent, LimiteTentativasBannerComponent, AnelNotaComponent, DatePipe],
+  imports: [RouterLink, UiIconComponent, PageHeaderComponent, TutorialVideoComponent, LimiteTentativasBannerComponent, AnelNotaComponent, DatePipe],
   templateUrl: './provas-home.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

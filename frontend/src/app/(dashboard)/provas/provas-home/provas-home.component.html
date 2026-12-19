@@ -4,7 +4,9 @@
       titulo="Simulados"
       subtitulo="Comece por um treino nacional pronto ou monte uma prática personalizada."
       [breadcrumbs]="breadcrumbs"
-    />
+    >
+      <app-tutorial-video tutorial="simulados" />
+    </app-page-header>
 
     @if (gratuito() && tentativasRestantes() !== null) {
       <div class="mb-5">
