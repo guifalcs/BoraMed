@@ -24,7 +24,12 @@
             [routerLinkActiveOptions]="entry.exact ? { exact: true } : { exact: false }"
             (click)="fecharMenu()"
           >
-            <app-ui-icon [icon]="entry.icon" [size]="18" />
+            @if (entry.route === '/admin/ia') {
+              <!-- A marca da Aurora (a bolha), não um ícone genérico: branca como o texto, olhos no roxo da barra. -->
+              <app-aurora-bolha class="admin-nav-aurora" />
+            } @else {
+              <app-ui-icon [icon]="entry.icon" [size]="18" />
+            }
             <span>{{ entry.label }}</span>
             @if (entry.route === suporteRoute && suporteBadgeLabel()) {
               <span class="admin-nav-badge" aria-label="Chamados novos">{{ suporteBadgeLabel() }}</span>

@@ -35,6 +35,7 @@ import {
 } from 'lucide-angular';
 import { UiIconComponent } from '../shared/components/ui/icon/ui-icon.component';
 import { UiAvatarComponent } from '../shared/components/ui/avatar/ui-avatar.component';
+import { AuroraBolhaComponent } from '../shared/components/aurora-bolha/aurora-bolha.component';
 import { ImageViewerComponent } from '../shared/components/image-viewer/image-viewer.component';
 import { AuthService } from '../core/services/auth.service';
 import { ProfileService } from '../core/services/profile.service';
@@ -61,7 +62,7 @@ type AdminNavEntry =
 @Component({
   selector: 'app-admin',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, UiIconComponent, UiAvatarComponent, ImageViewerComponent],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, UiIconComponent, UiAvatarComponent, ImageViewerComponent, AuroraBolhaComponent],
   templateUrl: './admin.component.html',
   styleUrl: './admin.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

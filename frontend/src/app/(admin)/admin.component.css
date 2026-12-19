@@ -95,6 +95,12 @@
   text-align: center;
 }
 
+.admin-nav-aurora {
+  --s: 18px;
+  --m: currentColor;
+  --o: #6d28d9;
+}
+
 .admin-nav-item--active {
   background: rgba(255, 255, 255, 0.22);
   color: #ffffff;

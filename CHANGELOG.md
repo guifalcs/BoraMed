@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-18 | Melhoria | Admin usa a bolha da Aurora
+
+- O item "IA · Aurora" do menu do admin, o cabeçalho da página de IA e o bloco "Gasto com IA (Aurora)" do Financeiro trocam o ícone genérico de brilho (e o ✦) pela bolha da Aurora (`app-aurora-bolha`), a mesma que o aluno vê na correção. No menu roxo ela fica branca com os olhos no roxo da barra.
 ## 2026-12-18 | Correção | Financeiro do admin com contagens coerentes
 
 - O mês do financeiro passa a ser o de Brasília: venda depois das 21h do último dia não cai mais no mês seguinte.

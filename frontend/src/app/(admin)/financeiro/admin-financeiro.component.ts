@@ -12,6 +12,7 @@ import {
 import { NotificationService } from '../../core/services/notification.service';
 import { formatarCentavos, pagamentoStatusLabel } from '../../shared/utils/admin-labels.util';
 import { AdminPaginationComponent } from '../../shared/components/admin-pagination/admin-pagination.component';
+import { AuroraBolhaComponent } from '../../shared/components/aurora-bolha/aurora-bolha.component';
 
 const PAGE_SIZE = 20;
 
@@ -32,7 +33,7 @@ interface FinKpi {
 @Component({
   selector: 'app-admin-financeiro',
   standalone: true,
-  imports: [CommonModule, RouterLink, AdminPaginationComponent],
+  imports: [CommonModule, RouterLink, AdminPaginationComponent, AuroraBolhaComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="mx-auto max-w-6xl px-4 py-6">
@@ -184,11 +185,7 @@ interface FinKpi {
         <!-- Gasto com IA (Aurora) -->
         <div class="mt-10 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            <span
-              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white shadow-sm"
-              style="background: var(--gradient-brand)"
-              aria-hidden="true"
-            >✦</span>
+            <app-aurora-bolha style="--s: 2.25rem" aria-hidden="true" />
             <div>
               <h2 class="text-lg font-semibold text-gray-900">Gasto com IA (Aurora)</h2>
               <p class="text-xs text-gray-500">Correção de questões discursivas · custo em US$ (OpenRouter)</p>
