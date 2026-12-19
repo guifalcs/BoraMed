@@ -594,6 +594,73 @@ Deno.test("webhook payment acesso_unico refunded: revoga o acesso (proxima_cobra
   );
 });
 
+// Regressão de 19/12/2026: a aprovação do Pix e o estorno posterior chegam
+// ambos como "payment.updated". Com a chave só por action, o estorno caía no
+// atalho de replay e o acesso nunca era revogado.
+Deno.test("webhook payment: estorno com a MESMA action da aprovação é processado (id da notificação na chave)", async () => {
+  const db = new FakeDb({
+    plano: [{ id: "pl-mes", slug: "essencial-mensal" }],
+    assinatura: [],
+    pagamento: [],
+  });
+  const pay = (status: string) => ({
+    match: "/v1/payments/PAY-PIX-EST",
+    body: {
+      id: "PAY-PIX-EST",
+      external_reference: "user-est",
+      status,
+      status_detail: status === "approved" ? "accredited" : "refunded",
+      payment_method_id: "pix",
+      date_approved: "2026-06-24T11:00:00.000Z",
+      transaction_amount: 23.9,
+      metadata: {
+        tipo: "acesso_unico",
+        user_id: "user-est",
+        plano_slug: "essencial-mensal",
+        acesso_meses: 1,
+      },
+    },
+  });
+  const notifica = (notificacaoId: string) =>
+    signedWebhookRequest({
+      secret: SECRET,
+      type: "payment",
+      dataId: "PAY-PIX-EST",
+      action: "payment.updated",
+      notificacaoId,
+    });
+
+  await handleWebhook(
+    await notifica("51117033370187390"),
+    makeDeps({ db, fetch: fakeFetch([pay("approved")]), now: NOW }),
+  );
+  assertEquals(
+    find(db, "assinatura", (r) => r.mp_payment_id === "PAY-PIX-EST")?.status,
+    "authorized",
+  );
+
+  // Reentrega da MESMA notificação continua no atalho de replay (nem consulta o MP).
+  const semMp = fakeFetch([]);
+  const replay = await handleWebhook(
+    await notifica("51117033370187390"),
+    makeDeps({ db, fetch: semMp, now: NOW }),
+  );
+  assertEquals(replay.status, 200);
+
+  // Estorno: nova notificação, mesma action.
+  await handleWebhook(
+    await notifica("51118000000000000"),
+    makeDeps({ db, fetch: fakeFetch([pay("refunded")]), now: NOW }),
+  );
+  const assin = find(db, "assinatura", (r) => r.mp_payment_id === "PAY-PIX-EST");
+  assertEquals(assin?.status, "cancelled");
+  assertEquals(assin?.proxima_cobranca, NOW.toISOString(), "acesso revogado");
+  assertEquals(
+    find(db, "pagamento", (r) => r.mp_payment_id === "PAY-PIX-EST")?.status,
+    "refunded",
+  );
+});
+
 Deno.test("webhook payment sem metadata acesso_unico: ignorado (evita contagem dupla, B3)", async () => {
   const db = new FakeDb({ assinatura: [], pagamento: [] });
   const fetch = fakeFetch([
