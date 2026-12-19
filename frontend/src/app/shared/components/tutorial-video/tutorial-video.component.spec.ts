@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { TutorialVideoComponent } from './tutorial-video.component';
 
 describe('TutorialVideoComponent', () => {
@@ -7,6 +7,19 @@ describe('TutorialVideoComponent', () => {
   let el: HTMLElement;
   let play: ReturnType<typeof vi.fn>;
   let pause: ReturnType<typeof vi.fn>;
+  // Os specs rodam no mesmo ambiente: devolver os protótipos originais, senão o mock vaza para outros arquivos
+  // (o vi.spyOn(video, 'play') do vídeo da landing reaproveitava este vi.fn e somava chamadas).
+  const originais = {
+    showModal: HTMLDialogElement.prototype.showModal,
+    close: HTMLDialogElement.prototype.close,
+    play: HTMLMediaElement.prototype.play,
+    pause: HTMLMediaElement.prototype.pause,
+  };
+
+  afterEach(() => {
+    Object.assign(HTMLDialogElement.prototype, { showModal: originais.showModal, close: originais.close });
+    Object.assign(HTMLMediaElement.prototype, { play: originais.play, pause: originais.pause });
+  });
 
   beforeEach(async () => {
     // JSDOM não implementa o diálogo modal nem a reprodução de mídia.
