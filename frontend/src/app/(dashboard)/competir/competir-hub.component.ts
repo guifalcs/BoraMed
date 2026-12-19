@@ -17,11 +17,13 @@ import { ImagemProtegidaPipe } from '../../shared/pipes/imagem-protegida.pipe';
 import { AsyncPipe } from '@angular/common';
 import type {
   DesafioAlternativa,
+  RankingCidades,
   RankingItem,
   ResponderDesafioResult,
 } from '../../core/models/gamificacao';
 import { currentWeekRange } from '../../shared/utils/current-week-range';
 import { progressoNivel } from '../../core/utils/nivel.util';
+import { RankingCidadesComponent } from '../../shared/components/ranking-cidades/ranking-cidades.component';
 import { AnelNotaComponent } from '../../shared/components/anel-nota/anel-nota.component';
 
 
@@ -33,6 +35,7 @@ type RankingTab = 'global' | 'semana';
   imports: [
     RouterLink,
     AnelNotaComponent,
+    RankingCidadesComponent,
     UiIconComponent,
     UiCoroaPodioComponent,
     UiMantoReiComponent,
@@ -76,6 +79,9 @@ export class CompetirHubComponent {
     global: null,
     semana: null,
   });
+  protected readonly cidades = signal<RankingCidades | null>(null);
+  protected readonly isLoadingCidades = signal(true);
+  protected readonly cidadesError = signal<string | null>(null);
   protected readonly posicaoError = signal<string | null>(null);
   protected readonly desafioError = signal<string | null>(null);
   protected readonly respostaError = signal<string | null>(null);
@@ -150,6 +156,7 @@ export class CompetirHubComponent {
     void this.loadStats();
     void this.loadRanking();
     void this.loadPosicao();
+    void this.loadCidades();
     void this.loadDesafio();
   }
 
@@ -172,6 +179,15 @@ export class CompetirHubComponent {
       semana: semana.ok ? null : semana.error,
     });
     this.isLoadingRanking.set(false);
+  }
+
+  protected async loadCidades(): Promise<void> {
+    this.isLoadingCidades.set(true);
+    this.cidadesError.set(null);
+    const result = await this.rankingService.getRankingCidades();
+    if (result.ok) this.cidades.set(result.data);
+    else this.cidadesError.set(result.error);
+    this.isLoadingCidades.set(false);
   }
 
   protected async loadPosicao(): Promise<void> {

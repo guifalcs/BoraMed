@@ -1,6 +1,6 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { SupabaseService } from './supabase.service';
-import type { MinhaPosicaoRanking, RankingItem } from '../models/gamificacao';
+import type { CidadeRanking, MinhaPosicaoRanking, RankingCidades, RankingItem } from '../models/gamificacao';
 
 type RankingResult<T> = { ok: true; data: T } | { ok: false; error: string };
 
@@ -50,6 +50,46 @@ export class RankingService {
       return { ok: false, error: 'Não foi possível carregar sua posição.' };
     }
   }
+
+  /** Agregado por cidade (sem dados individuais). Sem cache: o componente guarda o resultado. */
+  async getRankingCidades(): Promise<RankingResult<RankingCidades>> {
+    try {
+      const { data, error } = await this.supabase.rpc('get_ranking_cidades');
+      if (error) throw error;
+      return { ok: true, data: parseRankingCidades(data) };
+    } catch {
+      return { ok: false, error: 'Não foi possível carregar o ranking de cidades.' };
+    }
+  }
+}
+
+function parseRankingCidades(value: unknown): RankingCidades {
+  const record = value !== null && typeof value === 'object' && !Array.isArray(value)
+    ? value as Record<string, unknown>
+    : {};
+  const ranking = Array.isArray(record['ranking'])
+    ? record['ranking'].map(parseCidade).filter((c): c is CidadeRanking => c !== null)
+    : [];
+  const outras = Array.isArray(record['outras'])
+    ? record['outras'].filter((c): c is string => typeof c === 'string')
+    : [];
+
+  return {
+    total_cidades: toNumber(record['total_cidades']),
+    minha_unidade: typeof record['minha_unidade'] === 'string' ? record['minha_unidade'] : null,
+    ranking,
+    outras,
+  };
+}
+
+function parseCidade(value: unknown): CidadeRanking | null {
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) return null;
+  const record = value as Record<string, unknown>;
+  if (typeof record['unidade'] !== 'string') return null;
+  return {
+    unidade: record['unidade'],
+    taxa_acerto: toNumber(record['taxa_acerto']),
+  };
 }
 
 function parseRanking(value: unknown): RankingItem[] {

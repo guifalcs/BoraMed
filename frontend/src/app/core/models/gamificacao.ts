@@ -56,6 +56,23 @@ export interface MinhaPosicaoRanking {
   total_semana: number;
 }
 
+export interface CidadeRanking {
+  /** Código de profiles.faculdade_unidade (ex.: 'ipatinga_mg'). */
+  unidade: string;
+  /** Aproveitamento (0-100, uma casa) nos simulados finalizados da cidade. */
+  taxa_acerto: number;
+}
+
+export interface RankingCidades {
+  total_cidades: number;
+  /** Cidade do usuário logado; NULL quando ele não informou no perfil. */
+  minha_unidade: string | null;
+  /** Cidades que atingiram o mínimo de estudantes e questões, da maior taxa para a menor. */
+  ranking: CidadeRanking[];
+  /** Demais cidades (só os códigos, sem contagens), na ordem do servidor. */
+  outras: string[];
+}
+
 export interface DesafioAlternativa {
   id: string;
   letra: string;

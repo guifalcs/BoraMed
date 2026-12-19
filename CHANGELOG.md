@@ -7,6 +7,11 @@
 - A separação de estilos dos gabaritos e a redução das importações de validação e monitoramento diminuem os arquivos enviados ao navegador.
 - Na [medição móvel local](docs/ui/performance.md), o volume de dados caiu 20% na landing e 32% no painel. O painel passou de 30 para 17 chamadas REST. A medição inclui login, simulados e histórico e pode ser repetida com Playwright.
 
+## 2026-12-18 | Funcionalidade | Cidades no Competitivo
+
+Novo painel "BoraMed pelo Brasil" abaixo do "Desafio de hoje": total de cidades e ranking pela taxa de acerto nos simulados finalizados (as 5 melhores, com barra e selo "Sua cidade"; cidade do aluno fora do top 5 aparece com a posição real). A cidade só entra com ao menos 2 estudantes e 50 questões respondidas; as demais aparecem em chips. Nenhuma quantidade de estudantes ou de questões é exibida. Nova RPC `get_ranking_cidades()` (migration `20261218230000_ranking_cidades.sql`) que devolve só agregados e códigos de cidade. Docs: `docs/business-rules.md` e `docs/ui/competitivo.md`.
+- Arte de pódio igual ao ranking de pessoas: coroa e anel no top 3, manto no 1º.
+
 ## 2026-12-18 | Melhoria | Admin usa a bolha da Aurora
 
 - O item "IA · Aurora" do menu do admin, o cabeçalho da página de IA e o bloco "Gasto com IA (Aurora)" do Financeiro trocam o ícone genérico de brilho (e o ✦) pela bolha da Aurora (`app-aurora-bolha`), a mesma que o aluno vê na correção. No menu roxo ela fica branca com os olhos no roxo da barra.
