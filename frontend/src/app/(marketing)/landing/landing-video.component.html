@@ -1,0 +1,64 @@
+<section class="sec" id="video">
+  <div class="wrap">
+    <div class="tq-top">
+      <h2 class="t2">O BoraMed em um minuto.</h2>
+    </div>
+
+    <div class="vd" data-r>
+      <video
+        #video
+        muted
+        loop
+        playsinline
+        preload="none"
+        disablepictureinpicture
+        [attr.poster]="capa()"
+        aria-label="Vídeo de apresentação do BoraMed, sem som"
+        (click)="alterna()"
+        (play)="mudou(true)"
+        (pause)="mudou(false)"
+      >
+        <!-- AV1 onde o aparelho decodifica; H.264 no resto (Safari sem AV1 por hardware). 720p no celular. -->
+        <source
+          src="/video/landing-v1-1080.webm"
+          type='video/webm; codecs="av01.0.09M.08"'
+          media="(min-width: 768px)"
+        />
+        <source src="/video/landing-v1-1080.mp4" type="video/mp4" media="(min-width: 768px)" />
+        <source src="/video/landing-v1-720.webm" type='video/webm; codecs="av01.0.08M.08"' />
+        <source src="/video/landing-v1-720.mp4" type="video/mp4" />
+      </video>
+      <button
+        type="button"
+        class="vd-bt"
+        [class.grande]="!comecou()"
+        [attr.aria-label]="tocando() ? 'Pausar vídeo' : 'Assistir vídeo'"
+        (click)="alterna()"
+      >
+        @if (tocando()) {
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M9 6v12M15 6v12" />
+          </svg>
+        } @else {
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M8 5.5v13l11-6.5z" />
+          </svg>
+        }
+      </button>
+    </div>
+  </div>
+</section>

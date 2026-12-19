@@ -16,14 +16,15 @@ Posicionamento que não muda: plataforma independente, questões autorais no mod
 | 2 | Números | Prova rápida: 7.000+ questões, 1º ao 8º, nota 0 a 100 | shell |
 | 3 | Para quem é (`#para-quem`) | Qualifica: o aluno escolhe o período e vê o que já está pronto para ele | `landing-para-quem` |
 | 4 | Dores (`#dores`) | "Se você sofre com…": seis dores, cada uma leva à seção que resolve | shell |
-| 5 | Questões (`#questoes`) | O principal: quantas questões e de que tipos | `landing-questoes` |
-| 6 | Aurora (`#aurora`) | Correção de discursiva na hora, demonstrada | `landing-aurora` |
-| 7 | Gabaritos (`#gabaritos`) | Gabarito extraoficial grátis no dia da prova | shell |
-| 8 | Ciclo (`#ciclo`) | Treino → diagnóstico → próximo treino | `landing-ciclo` |
-| 9 | Relatos (`#relatos`) | Faixa curta com duas falas de alunos | shell |
-| 10 | Planos (`#planos`) | Tabela comparando Grátis, Essencial e Avançado | `landing-planos` |
-| 11 | Dúvidas (`#duvidas`) | 13 perguntas, 7 à vista | `landing-duvidas` |
-| 12 | Fechamento (`#final`) + rodapé | Última chamada | `landing-final`, shell |
+| 5 | Vídeo (`#video`) | "O BoraMed em um minuto.": visão geral da plataforma antes dos detalhes | `landing-video` |
+| 6 | Questões (`#questoes`) | O principal: quantas questões e de que tipos | `landing-questoes` |
+| 7 | Aurora (`#aurora`) | Correção de discursiva na hora, demonstrada | `landing-aurora` |
+| 8 | Gabaritos (`#gabaritos`) | Gabarito extraoficial grátis no dia da prova | shell |
+| 9 | Ciclo (`#ciclo`) | Treino → diagnóstico → próximo treino | `landing-ciclo` |
+| 10 | Relatos (`#relatos`) | Faixa curta com duas falas de alunos | shell |
+| 11 | Planos (`#planos`) | Tabela comparando Grátis, Essencial e Avançado | `landing-planos` |
+| 12 | Dúvidas (`#duvidas`) | 13 perguntas, 7 à vista | `landing-duvidas` |
+| 13 | Fechamento (`#final`) + rodapé | Última chamada | `landing-final`, shell |
 
 Âncoras antigas que deixaram de existir: `#faq`, `#demo`, `#como-funciona`.
 
@@ -96,13 +97,31 @@ Pixel só no coração e no cérebro do hero (`canvas[data-peca]`), que leem a m
 
 A marca da Afya no título de "Para quem é" é o vetor oficial (só a palavra "Afya"), embutido no template em branco: o magenta original (`#d31c5b`) não tem contraste no fundo roxo. A frase "Plataforma independente, sem vínculo com a Afya" fica logo abaixo e não pode sair dali.
 
+## Vídeo
+
+O vídeo de apresentação (60 s, sem som) fica em `frontend/public/video/` e é servido como arquivo estático pela CDN da Vercel, dentro do plano gratuito (Hobby), que inclui 100 GB de tráfego por mês. Ao passar do limite, a Vercel não cobra, mas pode pausar o projeto inteiro até o mês virar. Por isso o vídeo não baixa nada antes da hora:
+
+- A capa (`landing-v1-capa.webp`, 78 kB) entra só quando a seção chega a uma tela de distância.
+- O vídeo (`preload="none"`) só baixa quando começa a tocar: sozinho e mudo quando 40% dele aparece, ou no clique. Fora da tela, pausa.
+- Com "reduzir movimento" ou economia de dados ligada, não toca sozinho: fica a capa com o play grande.
+- Quem pausa no botão (WCAG 2.2.2) não tem o vídeo retomado sozinho.
+
+| Arquivo | Quem recebe | Tamanho |
+| --- | --- | --- |
+| `landing-v1-1080.webm` (AV1) | Tela a partir de 768px com AV1 | 11,7 MB |
+| `landing-v1-1080.mp4` (H.264) | Tela a partir de 768px sem AV1 (Safari no Mac sem chip M3) | 15,3 MB |
+| `landing-v1-720.webm` (AV1) | Celular com AV1 (Android) | 4,1 MB |
+| `landing-v1-720.mp4` (H.264) | Celular sem AV1 (a maioria dos iPhones) | 7,3 MB |
+
+Os arquivos têm cache de um ano (`immutable`, regra em `vercel.json`). Para trocar o vídeo, use um nome novo (`landing-v2-*`) e não sobrescreva o arquivo, senão quem já visitou continua vendo o antigo. O projeto do vídeo (Remotion) fica fora do repositório, em `~/Documentos/BoraMed-videos`.
+
 ## Fontes
 
 Gabarito (títulos) e Hanken Grotesk (texto), só na landing; o app continua em Inter. As duas têm fontes de reserva calibradas no `index.html` para o texto não pular quando a web font chega: ver "Fontes" em [layout-shift.md](layout-shift.md).
 
 ## Movimento reduzido
 
-Com "reduzir movimento" a página chega pronta: sem paralaxe, sem entradas, constelação parada no primeiro tipo, demo da Aurora já no resultado (sem "Ver de novo"), cartões do ciclo preenchidos, relógio parado.
+Com "reduzir movimento" a página chega pronta: sem paralaxe, sem entradas, vídeo parado na capa com o play, constelação parada no primeiro tipo, demo da Aurora já no resultado (sem "Ver de novo"), cartões do ciclo preenchidos, relógio parado.
 
 A máquina de dev reporta "reduzir movimento" (animações do GNOME desligadas). Para ver o movimento: `http://localhost:4200/?motion=full`. Só existe em modo de desenvolvimento.
 
