@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-19 | Funcionalidade | Vídeo de apresentação na landing
+
+- Nova seção "O BoraMed em um minuto." logo depois das dores, com o vídeo de apresentação da plataforma. O vídeo tem 60 segundos e roda sem som.
+- O vídeo toca sozinho, mudo, enquanto está na tela, e pausa ao sair dela. O botão de pausa fica no canto. Com "reduzir movimento" ou economia de dados ligada, o vídeo espera o clique.
+- Os arquivos são servidos pela CDN da Vercel e só baixam quando o vídeo começa a tocar. Computadores recebem 1080p e celulares recebem 720p (4 a 7 MB), em AV1 quando o aparelho suporta.
+- Docs: [`docs/ui/landing.md`](docs/ui/landing.md#vídeo).
+
 ## 2026-12-18 | Melhoria | Carregamento da landing e da área logada
 
 - A landing usa fontes locais, gravuras ajustadas ao canvas e logos responsivos. O navegador pode reutilizar arquivos versionados entre visitas.

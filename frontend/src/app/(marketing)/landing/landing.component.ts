@@ -25,11 +25,12 @@ import { LandingHeroComponent } from './landing-hero.component';
 import { LandingParaQuemComponent } from './landing-para-quem.component';
 import { LandingPlanosComponent } from './landing-planos.component';
 import { LandingQuestoesComponent } from './landing-questoes.component';
+import { LandingVideoComponent } from './landing-video.component';
 import { LandingVida } from './landing-vida.service';
 
 /**
  * Landing 2027.1. A página é um campo contínuo (do azul ao roxo) com as seções
- * na ordem do funil: hero, números, para quem é, dores, questões, Aurora,
+ * na ordem do funil: hero, números, para quem é, dores, vídeo, questões, Aurora,
  * gabaritos, ciclo, relatos, planos, dúvidas e chamada final.
  *
  * O estilo é um só para a página e seus componentes filhos, sem encapsulamento
@@ -44,6 +45,7 @@ import { LandingVida } from './landing-vida.service';
     RouterLink,
     LandingHeroComponent,
     LandingParaQuemComponent,
+    LandingVideoComponent,
     LandingQuestoesComponent,
     LandingAuroraComponent,
     LandingCicloComponent,

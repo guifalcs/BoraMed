@@ -858,3 +858,65 @@
     translate: 0 8px;
   }
 }
+
+/* vídeo de apresentação: janela em pé com a sombra da demo da Aurora; o campo da logo aparece até a capa chegar */
+.lp .vd {
+  position: relative;
+  max-width: 1040px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #1e40af, #2451d8 50%, #6427d9);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.14),
+    0 2px 6px rgb(5 10 40 / 0.1),
+    0 44px 80px -28px rgb(5 10 40 / 0.65);
+}
+.lp .vd video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+}
+.lp .vd-bt {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  color: #fff;
+  background: rgb(10 16 51 / 0.5);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
+  transition: scale 160ms var(--ease);
+}
+.lp .vd-bt svg {
+  width: 20px;
+  height: 20px;
+}
+.lp .vd-bt:active {
+  scale: 0.94;
+}
+.lp .vd-bt:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+/* antes do primeiro play (movimento reduzido, economia de dados ou autoplay barrado): play grande no meio */
+.lp .vd-bt.grande {
+  right: 50%;
+  bottom: 50%;
+  translate: 50% 50%;
+  width: 84px;
+  height: 84px;
+  background: rgb(255 255 255 / 0.2);
+}
+.lp .vd-bt.grande svg {
+  width: 34px;
+  height: 34px;
+  margin-left: 3px;
+}
