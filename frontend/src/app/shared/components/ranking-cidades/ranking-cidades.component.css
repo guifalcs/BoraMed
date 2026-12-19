@@ -12,6 +12,7 @@
 .cidades-head {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px 16px;
   min-height: 72px; /* o número chega depois do carregamento: altura fixa evita salto */
@@ -28,6 +29,7 @@
   color: var(--color-text-muted);
 }
 .cidades-head-texto {
+  flex: 1 1 12rem;
   min-width: 0;
 }
 /* Mesmo estilo do número dos cartões de progresso (.cx-num do hub). */
