@@ -33,6 +33,10 @@ export class TutorialVideoComponent {
   protected abrir(): void {
     const video = this.video().nativeElement;
     if (!video.poster) video.poster = arquivoTutorial(this.tutorial(), 'capa.webp');
+    // Safari/WebKit: vídeo criado por JS com preload="none" escolhe a fonte só no play(), suspende
+    // pelo "none" e esquece o pedido de tocar (fica em "tocando" em 00:00). Liberar o carregamento
+    // aqui, no clique, mantém o "nada baixa antes do clique".
+    video.preload = 'auto';
     this.caixa().nativeElement.showModal();
     // Sem permissão para tocar com som, o vídeo fica parado na capa com os controles à mostra.
     video.play()?.catch(() => undefined);

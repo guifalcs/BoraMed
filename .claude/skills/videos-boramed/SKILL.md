@@ -62,10 +62,10 @@ Siga TUTORIAIS.md. Em resumo:
    ```bash
    ~/Documentos/BoraMed-videos/web.sh <slug> <N-do-render> <repo>/frontend/public/video <P>
    ```
-   Gera H.264 (mp4, o que toca de fato em quase todo lugar), AV1 (webm, reserva para navegador sem H.264) e a capa. Nunca ponha o webm antes do mp4 no `<video>`: o iPhone com AV1 por hardware escolhia o webm e travava em 00:00. `P` é a versão publicada.
+   Gera H.264 (mp4, o que toca de fato em quase todo lugar), AV1 (webm, reserva para navegador sem H.264) e a capa. Mantenha o mp4 antes do webm no `<video>` (caminho testado no iPhone). `P` é a versão publicada.
 2. **Cache imutável**: a Vercel guarda `/video/*-v<P>-*` por um ano (`vercel.json`). Nunca sobrescreva um arquivo publicado. Vídeo alterado = `P+1`: suba `versao` em `tutoriais.ts` e apague os arquivos da versão antiga.
 3. Tutorial novo: entrada em `TUTORIAIS` (`titulo`, `versao`, `duracao` arredondada, ex. "40 s", "1 min") e `<app-tutorial-video tutorial="<slug>" />` no cabeçalho da página, logo depois do subtítulo. Em página com `app-page-header`, coloque dentro dele (ng-content). Importe o `TutorialVideoComponent`.
-4. Teste: `npx ng test --watch=false --include="**/tutorial-video/*.spec.ts"` e, com o app da PR rodando, `node ~/Documentos/BoraMed-videos/testar-modal.cjs /dashboard/<rota>` (desktop + celular: nada baixa antes do clique, toca ao abrir, Esc fecha e pausa, sem erro no console).
+4. Teste: `npx ng test --watch=false --include="**/tutorial-video/*.spec.ts"` e, com o app da PR rodando, `node ~/Documentos/BoraMed-videos/testar-modal.cjs /dashboard/<rota>` (desktop + celular: nada baixa antes do clique, toca ao abrir, Esc fecha e pausa, sem erro no console). Rode também `node ~/Documentos/BoraMed-videos/testar-modal-webkit.cjs /dashboard/<rota>`, que usa o WebKit, o motor do Safari, e tem que dizer TOCOU. O Chromium escondeu o travamento do iPhone em 19/12. Para preparar o WebKit, veja o cabeçalho do script.
 5. Atualize `docs/ui/tutoriais.md` e o CHANGELOG. Abra a PR e **não faça merge**.
 
 ## Regras de conteúdo (não negociáveis)

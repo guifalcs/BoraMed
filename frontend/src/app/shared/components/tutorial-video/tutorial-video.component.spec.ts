@@ -57,6 +57,8 @@ describe('TutorialVideoComponent', () => {
     el.querySelector<HTMLButtonElement>('.tv-link')!.click();
     expect(dialogo().hasAttribute('open')).toBe(true);
     expect(video().getAttribute('poster')).toBe('/video/tutorial-simulados-v1-capa.webp');
+    // Sem isso o Safari fica em "tocando" em 00:00 sem baixar nada.
+    expect(video().getAttribute('preload')).toBe('auto');
     expect(play).toHaveBeenCalledTimes(1);
     expect(el.querySelector('#tv-titulo')!.textContent).toContain('Como usar Simulados');
   });
