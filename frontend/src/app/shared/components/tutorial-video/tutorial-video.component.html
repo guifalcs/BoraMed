@@ -20,7 +20,7 @@
       <app-ui-icon [icon]="xIcon" [size]="18" />
     </button>
   </header>
-  <!-- H.264 primeiro: o iPhone com AV1 por hardware escolhia o webm e o vídeo travava em 00:00.
+  <!-- H.264 primeiro: é o formato que todo navegador comum toca, inclusive o Safari.
        O AV1 fica de reserva para navegador sem H.264 (Chromium/Firefox de algumas distros Linux). -->
   <video #video class="tv-video" controls playsinline preload="none">
     <source [src]="mp4()" type="video/mp4" />

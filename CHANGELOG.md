@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-19 | Correção | Tutorial em vídeo voltou a tocar no iPhone
+
+- No Safari (iPhone e Mac), o "Como usar" abria e o vídeo ficava parado em 00:00 sem baixar nada. A causa real era o `preload="none"` num vídeo criado por JavaScript: o WebKit escolhe a fonte só no `play()`, suspende o carregamento e esquece o pedido de tocar.
+  - Agora o `preload` passa para `auto` no clique, e nada baixa antes dele.
+  - A troca de ordem do mp4 com o webm feita mais cedo não era a causa, mas fica: o mp4 é o formato que todo navegador toca.
+- Defeito reproduzido e correção conferida no WebKit (motor do Safari) com o app local. O script do teste está em `BoraMed-videos/testar-modal-webkit.cjs`.
+
 ## 2026-12-19 | Correção | Estorno de Pix não tirava o acesso
 
 - Quando um pagamento por Pix era estornado no Mercado Pago, o BoraMed ignorava o aviso e o aluno continuava com acesso até o fim do período.
