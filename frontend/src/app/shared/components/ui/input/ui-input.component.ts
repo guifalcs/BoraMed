@@ -36,6 +36,10 @@ export class UiInputComponent {
   showStrength = input(false);
   required = input(false);
   maxlength = input<number | null>(null);
+  /** Teclado virtual (`email`, `numeric`...). Sem valor, o navegador decide pelo `type`. */
+  inputmode = input<string | null>(null);
+  /** Rótulo da tecla Enter no teclado virtual (`next`, `go`, `done`...). */
+  enterkeyhint = input<string | null>(null);
 
   valueChange = output<string>();
 

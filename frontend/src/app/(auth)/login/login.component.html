@@ -1,5 +1,22 @@
 <main class="auth-page">
+  @if (mostrarSplash()) {
+    <div class="auth-splash" aria-hidden="true" (animationend)="encerrarSplash($event)">
+      <div class="auth-splash__fundo"></div>
+      <!-- Mesmo srcset/sizes da logo do painel: o navegador reaproveita o arquivo. -->
+      <img
+        class="auth-splash__logo"
+        src="brand/logo.webp"
+        srcset="brand/logo-200.webp 200w, brand/logo.webp 400w"
+        sizes="175px"
+        width="400"
+        height="128"
+        alt=""
+      />
+    </div>
+  }
+
   <app-brand-panel
+    class="vt-marca"
     kicker="Para estudantes da Rede Afya"
     titulo="Treine com questões autorais no <em>modelo da sua prova.</em>"
     descricao="Mais de 7 mil questões em simulados independentes no estilo das avaliações nacionais, processuais e de laboratório. Os treinos processuais e de laboratório cobrem, por enquanto, o primeiro e o segundo períodos."
@@ -8,9 +25,12 @@
 
   <section class="form-panel">
     <div class="auth-box">
-      <nav class="auth-tabs" aria-label="Autenticação">
-        <a class="auth-tab active" routerLink="/login">Entrar</a>
-        <a class="auth-tab" routerLink="/cadastro" queryParamsHandling="preserve">Criar conta</a>
+      <nav class="auth-tabs auth-tabs--pilula" aria-label="Autenticação">
+        <span class="auth-tabs__pill" aria-hidden="true"></span>
+        <a class="auth-tab auth-tab--entrar active" routerLink="/login" aria-current="page">Entrar</a>
+        <a class="auth-tab auth-tab--criar" routerLink="/cadastro" queryParamsHandling="preserve">
+          Criar conta
+        </a>
       </nav>
 
       @if (vindoDeGabarito()) {
@@ -30,12 +50,20 @@
         </div>
       }
 
-      <form class="form" (submit)="handleSubmit($event)">
+      <form
+        #formulario
+        class="form"
+        (submit)="handleSubmit($event)"
+        (focusin)="centralizarCampo($event)"
+      >
         <app-ui-input
+          class="vt-email"
           label="E-mail"
           name="email"
           type="email"
           autocomplete="email"
+          inputmode="email"
+          enterkeyhint="next"
           placeholder="seu@email.com"
           [required]="true"
           [value]="email()"
@@ -44,10 +72,12 @@
         />
 
         <app-ui-input
+          class="vt-senha"
           label="Senha"
           name="password"
           type="password"
           autocomplete="current-password"
+          enterkeyhint="go"
           placeholder="••••••••"
           labelActionText="Esqueci a senha"
           labelActionRouterLink="/recuperar-senha"
@@ -59,11 +89,13 @@
         />
 
         <app-ui-button
+          class="vt-enviar"
           label="Entrar"
           loadingLabel="Entrando..."
           type="submit"
           [loading]="state() === 'loading'"
           [showArrow]="true"
+          [spinner]="true"
         />
       </form>
 
@@ -112,7 +144,7 @@
         Entrar com Google
       </button>
 
-      <p class="legal">
+      <p class="legal vt-rodape">
         Ao continuar você concorda com os
         <a class="link" routerLink="/termos-de-uso">termos de uso</a> e
         <a class="link" routerLink="/politica-de-privacidade">política de privacidade</a>.

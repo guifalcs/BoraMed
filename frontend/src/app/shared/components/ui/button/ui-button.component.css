@@ -76,3 +76,15 @@
   font-size: 1.25rem;
   line-height: 1;
 }
+
+/* `animate-spin` (Tailwind) gira; o reset de movimento reduzido mantém
+   spinners girando de propósito (feedback de carregamento). */
+.ui-button__spinner {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 999px;
+  opacity: 0.9;
+}

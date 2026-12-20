@@ -1,10 +1,12 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   OnDestroy,
   computed,
   inject,
   signal,
+  viewChild,
 } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { UiButtonComponent } from '../../shared/components/ui/button/ui-button.component';
@@ -20,6 +22,8 @@ import type { AuthErrorCode } from '../../core/models/auth.types';
 import { SeoService } from '../../core/seo/seo.service';
 import { descreverDesvio } from '../../core/utils/relogio-dispositivo.util';
 import { destinoPermitido } from '../../core/utils/destino-pos-login.util';
+import { tremer } from '../../core/utils/movimento.util';
+import { centralizarCampoAoAbrirTeclado } from '../../core/utils/teclado-mobile.util';
 
 type LoginState = 'idle' | 'error' | 'loading';
 type ResendState = 'idle' | 'loading' | 'sent' | 'error';
@@ -30,7 +34,7 @@ const RESEND_COOLDOWN_SECONDS = 60;
   selector: 'app-login',
   imports: [RouterLink, UiButtonComponent, UiInputComponent, BrandPanelComponent],
   templateUrl: './login.component.html',
-  styleUrls: ['../auth-layout.css'],
+  styleUrls: ['../auth-layout.css', './login-splash.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoginComponent implements OnDestroy {
@@ -44,6 +48,14 @@ export class LoginComponent implements OnDestroy {
   private readonly seo = inject(SeoService);
 
   private cooldownTimer: ReturnType<typeof setInterval> | null = null;
+  private readonly formulario = viewChild<ElementRef<HTMLFormElement>>('formulario');
+
+  /**
+   * Splash só na entrada fria do /login (primeira navegação do app, inclusive
+   * no HTML pré-renderizado). Vindo do cadastro, do logout ou de outra tela
+   * dentro do app, não aparece. É puro CSS e não segura o formulário.
+   */
+  protected readonly mostrarSplash = signal(!this.router.navigated);
 
   /** Veio da vitrine de um gabarito: o login já devolve para ele via `?next`. */
   protected readonly vindoDeGabarito = computed(() =>
@@ -87,6 +99,15 @@ export class LoginComponent implements OnDestroy {
     return null;
   });
 
+  protected readonly centralizarCampo = centralizarCampoAoAbrirTeclado;
+
+  protected encerrarSplash(evento: AnimationEvent): void {
+    // A animação do fundo é a última a terminar; a da logo também borbulha.
+    if ((evento.target as Element | null)?.classList.contains('auth-splash__fundo')) {
+      this.mostrarSplash.set(false);
+    }
+  }
+
   protected readonly passwordError = computed<string | null>(() => {
     if (this.state() !== 'error') return null;
     const code = this.errorCode();
@@ -108,6 +129,7 @@ export class LoginComponent implements OnDestroy {
     if (!parsed.success) {
       this.errorCode.set('INVALID_CREDENTIALS');
       this.state.set('error');
+      tremer(this.formulario()?.nativeElement);
       return;
     }
 
@@ -132,6 +154,7 @@ export class LoginComponent implements OnDestroy {
     } else {
       this.errorCode.set(result.error);
       this.state.set('error');
+      tremer(this.formulario()?.nativeElement);
     }
   }
 

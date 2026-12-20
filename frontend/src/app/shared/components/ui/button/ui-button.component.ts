@@ -27,6 +27,11 @@ export class UiButtonComponent {
   bloqueado = input(false);
   fullWidth = input(true);
   showArrow = input(false);
+  /**
+   * Mostra um spinner ao lado do `loadingLabel` enquanto `loading`. Ocupa o
+   * lugar da seta, então o botão não muda de tamanho entre os estados.
+   */
+  spinner = input(false);
   ariaLabel = input<string | null>(null);
 
   buttonClick = output<MouseEvent>();

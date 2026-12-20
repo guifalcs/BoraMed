@@ -1,0 +1,68 @@
+/* ── Splash de entrada (só no carregamento frio do /login) ─────
+   Puro CSS: roda desde o primeiro paint do HTML pré-renderizado, sem esperar
+   o JS, e não bloqueia nada (pointer-events: none, o formulário já está
+   pronto embaixo). Total de 560ms. Quem já tem sessão guardada (`tem-sessao`,
+   marcado no index.html antes do primeiro paint) vai direto para a área
+   logada pelo guard e não vê a splash; quem pede menos movimento também não. */
+.auth-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.auth-splash__fundo {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 82% 22%, rgba(255, 255, 255, 0.18), transparent 26%),
+    linear-gradient(145deg, #1e40af 0%, #2451d8 35%, #6427d9 70%, #2451d8 100%);
+  transform-origin: top center;
+  animation: auth-splash-fundo 560ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+.auth-splash__logo {
+  position: relative;
+  width: 175px;
+  height: auto;
+  filter: brightness(0) invert(1);
+  animation: auth-splash-logo 560ms cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+
+/* Recolhe para a faixa da marca no topo (celular) enquanto dissolve. */
+@keyframes auth-splash-fundo {
+  0%, 30% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: scaleY(0.14); }
+}
+
+/* A logo aparece e se expande ao dissolver. */
+@keyframes auth-splash-logo {
+  0% { opacity: 0; transform: scale(0.92); }
+  25%, 40% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.22); }
+}
+
+@media (min-width: 900px) {
+  /* No desktop a marca é a coluna da esquerda: recolhe para lá. */
+  .auth-splash__fundo {
+    transform-origin: left center;
+    animation-name: auth-splash-fundo-desktop;
+  }
+}
+
+@keyframes auth-splash-fundo-desktop {
+  0%, 30% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: scaleX(0.44); }
+}
+
+:host-context(.tem-sessao) .auth-splash {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-splash {
+    display: none;
+  }
+}

@@ -59,6 +59,13 @@
     <link rel="manifest" href="manifest.webmanifest" />
 
     <link rel="preconnect" href="https://gakvktwtdunljojghpff.supabase.co" crossorigin />
+    <!-- Marca sessão guardada antes do primeiro paint: o /login (pré-renderizado)
+         esconde a splash para quem o guard vai mandar direto à área logada.
+         Mesmo teste de core/utils/sessao-guardada.util.ts. -->
+    <script>
+      if (/(?:^|;\s*)sb-[^=;]*-auth-token/.test(document.cookie))
+        document.documentElement.classList.add('tem-sessao');
+    </script>
     <style>
       /* Mesmos WOFF2 variáveis latinos do Google Fonts, com licença em /fonts.
          Cada página baixa apenas as famílias que usa. */

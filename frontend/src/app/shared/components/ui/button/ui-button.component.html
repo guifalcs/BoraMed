@@ -11,6 +11,9 @@
   [attr.aria-busy]="loading()"
   (click)="handleClick($event)"
 >
+  @if (spinner() && loading()) {
+    <span class="ui-button__spinner animate-spin" aria-hidden="true"></span>
+  }
   <span>{{ loading() ? loadingLabel() : label() }}</span>
   @if (bloqueado() && !loading()) {
     <app-upgrade-badge />

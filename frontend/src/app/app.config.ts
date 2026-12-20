@@ -9,6 +9,7 @@ import { provideClientHydration, withEventReplay } from '@angular/platform-brows
 import { routes } from './app.routes';
 import { BoraMedTitleStrategy } from './core/seo/title.strategy';
 import { SelectivePreloadingStrategy } from './core/selective-preloading.strategy';
+import { aoCriarTransicaoDeRota } from './core/utils/transicao-auth.util';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -19,7 +20,8 @@ export const appConfig: ApplicationConfig = {
       // baixar telas admin ou telas pesadas (chart.js) que a maioria nunca abre.
       withPreloading(SelectivePreloadingStrategy),
       // Transição suave entre rotas (progressive enhancement no browser).
-      withViewTransitions(),
+      // Login ⇄ cadastro ganha a transição contínua dos campos (ver util).
+      withViewTransitions({ onViewTransitionCreated: aoCriarTransicaoDeRota }),
     ),
     provideClientHydration(withEventReplay()),
     // Mantém o <title> coerente com a tela atual em toda navegação — sem ela,

@@ -22,6 +22,7 @@ import {
 } from '../../core/models/faculdade-unidade';
 import { PERIODO_OPTIONS } from '../../core/models/periodo';
 import { SeoService } from '../../core/seo/seo.service';
+import { centralizarCampoAoAbrirTeclado } from '../../core/utils/teclado-mobile.util';
 
 type CadastroState = 'idle' | 'error' | 'loading' | 'success';
 type ResendState = 'idle' | 'loading' | 'sent' | 'error';
@@ -84,6 +85,8 @@ export class CadastroComponent implements OnDestroy {
   protected readonly fieldErrors = signal<Partial<Record<string, string>>>({});
   protected readonly resendState = signal<ResendState>('idle');
   protected readonly resendCooldown = signal(0);
+
+  protected readonly centralizarCampo = centralizarCampoAoAbrirTeclado;
 
   protected handleFaculdadeUnidadeChange(value: string | number | null): void {
     this.faculdadeUnidade.set(typeof value === 'string' ? (value as FaculdadeUnidade) : null);

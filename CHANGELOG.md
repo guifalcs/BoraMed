@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-20 | Melhoria | Tela de login e cadastro animada no celular
+
+- Ao abrir o `/login`, uma splash curta (0,56 s) com a logo em gradiente se dissolve na tela "Bem-vindo de volta". Ela não segura nada: o formulário já está pronto embaixo. Quem já tem sessão vai direto para a área logada, sem splash.
+- Tocar em "Criar conta" não troca de página de forma brusca: abas, título, e-mail, senha e botões deslizam para o novo lugar, e os campos do cadastro (nome, unidade, período, confirmar senha) entram com fade e deslize. Voltar para "Entrar" faz o caminho inverso.
+- Botão com spinner e "Entrando..." sem mudar de tamanho, formulário treme de leve no erro de login, foco com destaque suave na borda e transição ao entrar na área logada.
+- No celular, o campo focado fica centralizado quando o teclado abre. Teclado de e-mail e tecla Enter corretos nos campos.
+- Com "reduzir movimento" ligado, tudo funciona sem animação.
+- Só camada visual: login, cadastro, recuperação de senha, logout, rotas e validações seguem iguais. Nenhuma biblioteca nova (View Transitions e CSS nativos). Rota /login: +1,65 kB gzip de JS e +0,84 kB gzip de HTML.
+- Docs: [`docs/ui/animacoes.md`](docs/ui/animacoes.md#login-e-cadastro-mobile-first).
+
 ## 2026-12-19 | Correção | Tutorial em vídeo voltou a tocar no iPhone
 
 - No Safari (iPhone e Mac), o "Como usar" abria e o vídeo ficava parado em 00:00 sem baixar nada. A causa real era o `preload="none"` num vídeo criado por JavaScript: o WebKit escolhe a fonte só no `play()`, suspende o carregamento e esquece o pedido de tocar.

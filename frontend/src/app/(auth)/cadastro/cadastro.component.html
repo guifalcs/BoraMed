@@ -1,5 +1,6 @@
 <main class="auth-page auth-page--wide">
   <app-brand-panel
+    class="vt-marca"
     kicker="Seu plano de revisão começa aqui"
     titulo="Monte simulados por tema, formato e <em>período.</em>"
     descricao="Organize sua preparação com questões autorais, alinhadas ao calendário e ao estilo das avaliações que você enfrenta."
@@ -7,9 +8,14 @@
 
   <section class="form-panel">
     <div class="auth-box">
-      <nav class="auth-tabs" aria-label="Autenticação">
-        <a class="auth-tab" routerLink="/login" queryParamsHandling="preserve">Entrar</a>
-        <a class="auth-tab active" routerLink="/cadastro">Criar conta</a>
+      <nav class="auth-tabs auth-tabs--pilula" aria-label="Autenticação">
+        <span class="auth-tabs__pill auth-tabs__pill--criar" aria-hidden="true"></span>
+        <a class="auth-tab auth-tab--entrar" routerLink="/login" queryParamsHandling="preserve">
+          Entrar
+        </a>
+        <a class="auth-tab auth-tab--criar active" routerLink="/cadastro" aria-current="page">
+          Criar conta
+        </a>
       </nav>
 
       @if (vindoDeGabarito()) {
@@ -21,11 +27,17 @@
       <h2 class="auth-heading">Crie sua conta.</h2>
       <p class="auth-copy">Use seu e-mail para começar.</p>
 
-      <form class="form form--pares" (submit)="handleSubmit($event)">
+      <form
+        class="form form--pares"
+        (submit)="handleSubmit($event)"
+        (focusin)="centralizarCampo($event)"
+      >
         <app-ui-input
+          class="vt-nome"
           label="Nome completo"
           name="fullName"
           autocomplete="name"
+          enterkeyhint="next"
           placeholder="Nome Sobrenome"
           [maxlength]="80"
           [required]="true"
@@ -35,10 +47,13 @@
         />
 
         <app-ui-input
+          class="vt-email"
           label="E-mail"
           name="email"
           type="email"
           autocomplete="email"
+          inputmode="email"
+          enterkeyhint="next"
           placeholder="seu@email.com"
           [required]="true"
           [value]="email()"
@@ -47,6 +62,7 @@
         />
 
         <app-ui-select
+          class="vt-unidade"
           label="Unidade Afya"
           name="faculdadeUnidade"
           placeholder="Selecione sua unidade"
@@ -58,6 +74,7 @@
         />
 
         <app-ui-select
+          class="vt-periodo"
           label="Período"
           name="periodo"
           placeholder="Selecione seu período"
@@ -69,6 +86,7 @@
         />
 
         <app-ui-input
+          class="vt-senha"
           label="Senha"
           name="password"
           type="password"
@@ -83,6 +101,7 @@
         />
 
         <app-ui-input
+          class="vt-confirmar"
           label="Confirmar senha"
           name="confirmPassword"
           type="password"
@@ -117,13 +136,14 @@
         }
 
         <app-ui-button
-          class="span-2"
+          class="span-2 vt-enviar"
           label="Criar conta"
           loadingLabel="Criando conta..."
           type="submit"
           [loading]="state() === 'loading'"
           [disabled]="state() === 'success'"
           [showArrow]="true"
+          [spinner]="true"
         />
       </form>
 
@@ -140,7 +160,7 @@
         Cadastrar com Google
       </button>
 
-      <p class="footer-link">Já tem conta? <a class="link" routerLink="/login" queryParamsHandling="preserve">Já tenho conta</a></p>
+      <p class="footer-link vt-rodape">Já tem conta? <a class="link" routerLink="/login" queryParamsHandling="preserve">Já tenho conta</a></p>
     </div>
   </section>
 </main>

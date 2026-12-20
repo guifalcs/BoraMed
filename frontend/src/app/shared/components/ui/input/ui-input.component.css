@@ -22,6 +22,10 @@
 }
 
 .ui-field__label-action {
+  /* Alvo de toque de 44px sem mexer no layout: o padding cresce a área
+     clicável e a margem negativa devolve o espaço. */
+  margin-block: -0.75rem;
+  padding-block: 0.75rem;
   color: #1d4ed8;
   font-size: 0.8125rem;
   font-weight: 700;
@@ -43,6 +47,9 @@
   color: var(--color-text);
   background: var(--color-surface);
   outline: none;
+  transition:
+    border-color 160ms var(--ease-out),
+    box-shadow 160ms var(--ease-out);
 }
 
 .ui-field__control:focus,
@@ -57,6 +64,9 @@
 }
 
 .ui-field__password {
+  transition:
+    border-color 160ms var(--ease-out),
+    box-shadow 160ms var(--ease-out);
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;

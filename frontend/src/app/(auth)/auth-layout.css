@@ -1,5 +1,7 @@
 .auth-page {
-  min-height: 100svh;
+  /* dvh acompanha a barra de endereço do celular; vh fica de reserva. */
+  min-height: 100vh;
+  min-height: 100dvh;
   display: grid;
   background: var(--color-surface);
 }
@@ -20,6 +22,7 @@
 .auth-tabs {
   display: inline-grid;
   grid-auto-flow: column;
+  grid-template-rows: auto;
   gap: 0.25rem;
   margin-bottom: 2rem;
   border-radius: 0.5rem;
@@ -28,11 +31,53 @@
 }
 
 .auth-tab {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
   border-radius: 0.375rem;
   padding: 0.625rem 1.125rem;
   color: var(--color-text-muted);
   font-weight: 600;
   text-decoration: none;
+  transition: color 160ms var(--ease-out);
+}
+
+.auth-tab:focus-visible {
+  outline: 2px solid var(--color-primary-light);
+  outline-offset: 2px;
+}
+
+/* Pílula da aba ativa num elemento próprio, na mesma célula do grid que a aba:
+   na troca login ⇄ cadastro ela desliza de uma aba para a outra. */
+.auth-tabs--pilula .auth-tab {
+  position: relative;
+  z-index: 1;
+  grid-row: 1;
+}
+
+.auth-tabs--pilula .auth-tab--entrar {
+  grid-column: 1;
+}
+
+.auth-tabs--pilula .auth-tab--criar {
+  grid-column: 2;
+}
+
+.auth-tabs--pilula .auth-tab.active {
+  background: none;
+  box-shadow: none;
+}
+
+.auth-tabs__pill {
+  grid-row: 1;
+  grid-column: 1;
+  border-radius: 0.375rem;
+  background: var(--color-surface);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+}
+
+.auth-tabs__pill--criar {
+  grid-column: 2;
 }
 
 .auth-tab.active {
@@ -58,6 +103,12 @@
 .form {
   display: grid;
   gap: 1rem;
+}
+
+/* Quando o navegador rola até o campo focado (teclado abrindo), deixa folga
+   embaixo para o botão de enviar continuar à vista. */
+.form > * {
+  scroll-margin-block: 1.5rem 6rem;
 }
 
 /* Em telas estreitas segue uma coluna: o par vira duas linhas. */

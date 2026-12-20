@@ -55,6 +55,14 @@ export const Loading: Story = {
   },
 };
 
+/** Loading com spinner (login/cadastro): mesma largura e altura do estado normal. */
+export const LoadingComSpinner: Story = {
+  args: {
+    loading: true,
+    spinner: true,
+  },
+};
+
 export const Compact: Story = {
   args: {
     label: 'Finalizar',

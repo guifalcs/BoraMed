@@ -25,6 +25,8 @@
         [required]="required()"
         [attr.maxlength]="maxlength()"
         [attr.aria-invalid]="error() ? true : null"
+        [attr.inputmode]="inputmode()"
+        [attr.enterkeyhint]="enterkeyhint()"
         (input)="handleInput($event)"
       />
       <button
@@ -47,6 +49,8 @@
       [required]="required()"
       [attr.maxlength]="maxlength()"
       [attr.aria-invalid]="error() ? true : null"
+      [attr.inputmode]="inputmode()"
+      [attr.enterkeyhint]="enterkeyhint()"
       (input)="handleInput($event)"
     />
   }
@@ -68,7 +72,7 @@
   }
 
   @if (error()) {
-    <span class="ui-field__error">{{ error() }}</span>
+    <span class="ui-field__error" role="alert">{{ error() }}</span>
   } @else if (helperText()) {
     <span class="ui-field__helper">{{ helperText() }}</span>
   }
