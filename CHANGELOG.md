@@ -4,7 +4,7 @@
 
 - O MCP de conteúdo (conta do Arthur) agora cadastra, edita e exclui qualquer tema, inclusive subtemas, disciplina e tipos de prova.
 - Também vincula e desvincula qualquer questão do acervo a um tema, não só as que ele criou pelo MCP, e pode trocar todos os temas de uma questão de uma vez.
-- Ferramentas novas: `listar_temas`, `obter_tema`, `criar_tema`, `atualizar_tema`, `excluir_tema`, `vincular_questoes_tema`, `desvincular_questoes_tema` e `definir_temas_questao`.
+- Ferramentas novas: `listar_temas`, `obter_tema`, `criar_tema`, `criar_temas_em_lote` (até 1000 de uma vez, sem duplicar), `atualizar_tema`, `excluir_tema`, `vincular_questoes_tema`, `desvincular_questoes_tema` e `definir_temas_questao`.
 - Excluir um tema não apaga questões. Sem migration nova; exige deploy da função `boramed-mcp`.
 - Docs: [`docs/mcp-conteudo.md`](docs/mcp-conteudo.md).
 

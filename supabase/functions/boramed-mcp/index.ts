@@ -113,7 +113,7 @@ Deno.serve(pipeline(
         inputSchema: z.object({}), annotations: { readOnlyHint: true },
       }, async () => result({
         acesso: 'leitura do acervo de conteúdo da plataforma; escrita e remoção apenas em registros criados pelo usuário via MCP, exceto gabaritos extraoficiais, dimensões de nota (Minhas notas) e temas (incluindo vincular/desvincular questões de qualquer autor), que têm CRUD completo',
-        ferramentas: ['listar_dimensoes_nota', 'obter_dimensoes_nota', 'criar_dimensoes_nota', 'atualizar_dimensoes_nota', 'publicar_dimensoes_nota', 'excluir_dimensoes_nota', 'listar_gabaritos', 'obter_gabarito', 'criar_gabarito', 'atualizar_gabarito', 'publicar_gabarito', 'excluir_gabarito', 'buscar_questoes', 'obter_questao', 'criar_questao', 'atualizar_questao', 'excluir_questao', 'listar_provas', 'obter_prova', 'criar_prova', 'atualizar_prova', 'excluir_prova', 'listar_materiais', 'obter_material_pdf', 'criar_material_pdf', 'atualizar_material', 'excluir_material', 'enviar_imagem', 'listar_flashcards', 'criar_deck_flashcards', 'atualizar_deck_flashcards', 'excluir_deck_flashcards', 'listar_taxonomia', 'listar_temas', 'obter_tema', 'criar_tema', 'atualizar_tema', 'excluir_tema', 'vincular_questoes_tema', 'desvincular_questoes_tema', 'definir_temas_questao'],
+        ferramentas: ['listar_dimensoes_nota', 'obter_dimensoes_nota', 'criar_dimensoes_nota', 'atualizar_dimensoes_nota', 'publicar_dimensoes_nota', 'excluir_dimensoes_nota', 'listar_gabaritos', 'obter_gabarito', 'criar_gabarito', 'atualizar_gabarito', 'publicar_gabarito', 'excluir_gabarito', 'buscar_questoes', 'obter_questao', 'criar_questao', 'atualizar_questao', 'excluir_questao', 'listar_provas', 'obter_prova', 'criar_prova', 'atualizar_prova', 'excluir_prova', 'listar_materiais', 'obter_material_pdf', 'criar_material_pdf', 'atualizar_material', 'excluir_material', 'enviar_imagem', 'listar_flashcards', 'criar_deck_flashcards', 'atualizar_deck_flashcards', 'excluir_deck_flashcards', 'listar_taxonomia', 'listar_temas', 'obter_tema', 'criar_tema', 'criar_temas_em_lote', 'atualizar_tema', 'excluir_tema', 'vincular_questoes_tema', 'desvincular_questoes_tema', 'definir_temas_questao'],
       }))
 
       server.registerTool('buscar_questoes', {
@@ -905,6 +905,44 @@ Deno.serve(pipeline(
         const { data, error } = await userDb.from('tema').insert(input).select(TEMA_COLS).single()
         if (error || !data) fail(error?.message ?? 'Não foi possível criar o tema.')
         return result(data)
+      })
+
+      server.registerTool('criar_temas_em_lote', {
+        description: 'Cadastra muitos temas de uma vez (até 1000). Pula os que já existem com o mesmo nome (sem diferenciar maiúsculas) na mesma disciplina, então pode ser repetido sem duplicar.',
+        inputSchema: z.object({
+          temas: z.array(z.object({
+            nome: z.string().trim().min(1).max(200), disciplina_id: z.string().uuid().nullable().default(null),
+            parent_id: z.string().uuid().nullable().default(null), tipos_prova: tiposProva.default(null),
+          })).min(1).max(1000),
+        }), annotations: { destructiveHint: false },
+      }, async ({ temas }) => {
+        const { data: atuais, error: readError } = await db.from('tema').select('nome,disciplina_id')
+        if (readError) fail(readError.message)
+        const chave = (nome: string, disciplina: unknown) => `${nome.trim().toLowerCase()}|${disciplina ?? ''}`
+        const vistos = new Set((atuais ?? []).map((t) => chave(t['nome'] as string, t['disciplina_id'])))
+        const novos: typeof temas = []
+        const ja_existiam: string[] = []
+        for (const tema of temas) {
+          const k = chave(tema.nome, tema.disciplina_id)
+          if (vistos.has(k)) { ja_existiam.push(tema.nome); continue }
+          vistos.add(k)
+          novos.push(tema)
+        }
+        const pais = [...new Set(novos.map((t) => t.parent_id).filter((id): id is string => !!id))]
+        if (pais.length) {
+          const { data, error } = await db.from('tema').select('id').in('id', pais)
+          if (error) fail(error.message)
+          const achados = new Set((data ?? []).map((t) => t.id))
+          const faltando = pais.filter((id) => !achados.has(id))
+          if (faltando.length) fail(`Temas pai não encontrados: ${faltando.join(', ')}`)
+        }
+        const criados: unknown[] = []
+        for (let i = 0; i < novos.length; i += 200) {
+          const { data, error } = await userDb.from('tema').insert(novos.slice(i, i + 200)).select('id,nome,disciplina_id')
+          if (error) fail(`${error.message} (${criados.length} temas já tinham sido criados antes do erro; repita a chamada que eles serão pulados)`)
+          criados.push(...(data ?? []))
+        }
+        return result({ criados: criados.length, ja_existiam: ja_existiam.length, nomes_ja_existentes: ja_existiam, temas: criados })
       })
 
       server.registerTool('atualizar_tema', {
