@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-21 | Funcionalidade | Temas com CRUD completo no MCP de conteúdo
+
+- O MCP de conteúdo (conta do Arthur) agora cadastra, edita e exclui qualquer tema, inclusive subtemas, disciplina e tipos de prova.
+- Também vincula e desvincula qualquer questão do acervo a um tema, não só as que ele criou pelo MCP, e pode trocar todos os temas de uma questão de uma vez.
+- Ferramentas novas: `listar_temas`, `obter_tema`, `criar_tema`, `atualizar_tema`, `excluir_tema`, `vincular_questoes_tema`, `desvincular_questoes_tema` e `definir_temas_questao`.
+- Excluir um tema não apaga questões. Sem migration nova; exige deploy da função `boramed-mcp`.
+- Docs: [`docs/mcp-conteudo.md`](docs/mcp-conteudo.md).
+
 ## 2026-12-19 | Correção | Tutorial em vídeo voltou a tocar no iPhone
 
 - No Safari (iPhone e Mac), o "Como usar" abria e o vídeo ficava parado em 00:00 sem baixar nada. A causa real era o `preload="none"` num vídeo criado por JavaScript: o WebKit escolhe a fonte só no `play()`, suspende o carregamento e esquece o pedido de tocar.

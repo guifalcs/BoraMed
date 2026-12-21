@@ -112,8 +112,8 @@ Deno.serve(pipeline(
         description: 'Lista os tipos de conteúdo e os limites de autoria do BoraMed MCP.',
         inputSchema: z.object({}), annotations: { readOnlyHint: true },
       }, async () => result({
-        acesso: 'leitura do acervo de conteúdo da plataforma; escrita e remoção apenas em registros criados pelo usuário via MCP, exceto gabaritos extraoficiais e dimensões de nota (Minhas notas), que têm CRUD completo',
-        ferramentas: ['listar_dimensoes_nota', 'obter_dimensoes_nota', 'criar_dimensoes_nota', 'atualizar_dimensoes_nota', 'publicar_dimensoes_nota', 'excluir_dimensoes_nota', 'listar_gabaritos', 'obter_gabarito', 'criar_gabarito', 'atualizar_gabarito', 'publicar_gabarito', 'excluir_gabarito', 'buscar_questoes', 'obter_questao', 'criar_questao', 'atualizar_questao', 'excluir_questao', 'listar_provas', 'obter_prova', 'criar_prova', 'atualizar_prova', 'excluir_prova', 'listar_materiais', 'obter_material_pdf', 'criar_material_pdf', 'atualizar_material', 'excluir_material', 'enviar_imagem', 'listar_flashcards', 'criar_deck_flashcards', 'atualizar_deck_flashcards', 'excluir_deck_flashcards', 'listar_taxonomia'],
+        acesso: 'leitura do acervo de conteúdo da plataforma; escrita e remoção apenas em registros criados pelo usuário via MCP, exceto gabaritos extraoficiais, dimensões de nota (Minhas notas) e temas (incluindo vincular/desvincular questões de qualquer autor), que têm CRUD completo',
+        ferramentas: ['listar_dimensoes_nota', 'obter_dimensoes_nota', 'criar_dimensoes_nota', 'atualizar_dimensoes_nota', 'publicar_dimensoes_nota', 'excluir_dimensoes_nota', 'listar_gabaritos', 'obter_gabarito', 'criar_gabarito', 'atualizar_gabarito', 'publicar_gabarito', 'excluir_gabarito', 'buscar_questoes', 'obter_questao', 'criar_questao', 'atualizar_questao', 'excluir_questao', 'listar_provas', 'obter_prova', 'criar_prova', 'atualizar_prova', 'excluir_prova', 'listar_materiais', 'obter_material_pdf', 'criar_material_pdf', 'atualizar_material', 'excluir_material', 'enviar_imagem', 'listar_flashcards', 'criar_deck_flashcards', 'atualizar_deck_flashcards', 'excluir_deck_flashcards', 'listar_taxonomia', 'listar_temas', 'obter_tema', 'criar_tema', 'atualizar_tema', 'excluir_tema', 'vincular_questoes_tema', 'desvincular_questoes_tema', 'definir_temas_questao'],
       }))
 
       server.registerTool('buscar_questoes', {
@@ -797,6 +797,203 @@ Deno.serve(pipeline(
         ])
         if (dError || tError || cError || pError) fail(dError?.message ?? tError?.message ?? cError?.message ?? pError?.message ?? 'Falha ao ler taxonomia')
         return result({ disciplinas: disciplines, temas: themes, categorias_materiais: categories, topicos_materiais: topics })
+      })
+
+      // ---- Temas: CRUD completo, sem a trava de autoria ----
+      // As escritas usam o token do próprio usuário (userDb): as políticas de
+      // tema/questao_tema exigem is_admin(), que continua sendo a autorização.
+
+      const TEMA_COLS = 'id,nome,disciplina_id,parent_id,tipos_prova,criado_em,atualizado_em'
+      const tiposProva = z.array(z.enum(QUESTION_TYPES)).min(1).max(3).nullable()
+        .describe('Tipos de prova em que o tema aparece. null = todos.')
+
+      async function temaExiste(id: string): Promise<void> {
+        const { data, error } = await db.from('tema').select('id').eq('id', id).maybeSingle()
+        if (error) fail(error.message)
+        if (!data) fail(`Tema ${id} não encontrado.`)
+      }
+
+      // Impede que um tema vire subtema dele mesmo ou de um descendente.
+      async function semCiclo(id: string, novoPai: string): Promise<void> {
+        let atual: string | null = novoPai
+        for (let i = 0; atual && i < 50; i++) {
+          if (atual === id) fail('O tema pai escolhido é o próprio tema ou um subtema dele.')
+          const resp: { data: { parent_id?: unknown } | null; error: { message: string } | null } =
+            await db.from('tema').select('parent_id').eq('id', atual).maybeSingle()
+          if (resp.error) fail(resp.error.message)
+          if (!resp.data) fail(`Tema pai ${atual} não encontrado.`)
+          atual = (resp.data.parent_id as string | null) ?? null
+        }
+      }
+
+      // Garante um tema principal em cada questão que ainda tem temas.
+      async function corrigirPrincipal(questaoIds: string[]): Promise<void> {
+        if (!questaoIds.length) return
+        const { data, error } = await db.from('questao_tema').select('questao_id,tema_id,principal').in('questao_id', questaoIds)
+        if (error) fail(error.message)
+        const porQuestao = new Map<string, { tema_id: string; principal: boolean }[]>()
+        for (const row of data ?? []) {
+          const lista = porQuestao.get(row['questao_id'] as string) ?? []
+          lista.push({ tema_id: row['tema_id'] as string, principal: row['principal'] as boolean })
+          porQuestao.set(row['questao_id'] as string, lista)
+        }
+        for (const [questaoId, temas] of porQuestao) {
+          if (temas.some((t) => t.principal)) continue
+          const { error: upError } = await userDb.from('questao_tema').update({ principal: true })
+            .eq('questao_id', questaoId).eq('tema_id', temas[0].tema_id)
+          if (upError) fail(upError.message)
+        }
+      }
+
+      async function questoesExistentes(ids: string[]): Promise<{ existentes: string[]; nao_encontradas: string[] }> {
+        const { data, error } = await db.from('questao').select('id').in('id', ids)
+        if (error) fail(error.message)
+        const set = new Set((data ?? []).map((q) => q.id))
+        return { existentes: ids.filter((id) => set.has(id)), nao_encontradas: ids.filter((id) => !set.has(id)) }
+      }
+
+      server.registerTool('listar_temas', {
+        description: 'Lista os temas com disciplina, tema pai, tipos de prova e quantidade de questões vinculadas (qualquer status).',
+        inputSchema: z.object({
+          termo: z.string().max(200).optional(), disciplina_id: z.string().uuid().optional(),
+          parent_id: z.string().uuid().optional().describe('Só os subtemas diretos deste tema.'),
+          tipo_prova: z.enum(QUESTION_TYPES).optional().describe('Temas que aparecem neste tipo de prova (inclui os de todos os tipos).'),
+        }), annotations: { readOnlyHint: true },
+      }, async ({ termo, disciplina_id, parent_id, tipo_prova }) => {
+        let query = db.from('tema').select(`${TEMA_COLS},questao_tema(count)`).order('nome')
+        if (termo) query = query.ilike('nome', `%${termo.replaceAll('%', '\\%').replaceAll('_', '\\_')}%`)
+        if (disciplina_id) query = query.eq('disciplina_id', disciplina_id)
+        if (parent_id) query = query.eq('parent_id', parent_id)
+        if (tipo_prova) query = query.or(`tipos_prova.is.null,tipos_prova.cs.{${tipo_prova}}`)
+        const { data, error } = await query
+        if (error) fail(error.message)
+        const temas = ((data ?? []) as Record<string, unknown>[]).map(({ questao_tema, ...tema }) => ({
+          ...tema, qtd_questoes: (questao_tema as { count: number }[] | undefined)?.[0]?.count ?? 0,
+        }))
+        return result({ total: temas.length, temas })
+      })
+
+      server.registerTool('obter_tema', {
+        description: 'Lê um tema com tema pai, subtemas e as questões vinculadas (paginadas).',
+        inputSchema: z.object({ id: z.string().uuid(), limite: z.number().int().min(1).max(200).default(50), offset: z.number().int().min(0).default(0) }),
+        annotations: { readOnlyHint: true },
+      }, async ({ id, limite, offset }) => {
+        const [{ data: tema, error }, { data: subtemas, error: sError }, { data: vinculos, error: vError, count }] = await Promise.all([
+          db.from('tema').select(TEMA_COLS).eq('id', id).maybeSingle(),
+          db.from('tema').select('id,nome').eq('parent_id', id).order('nome'),
+          db.from('questao_tema').select('principal,questao:questao_id(id,enunciado,tipo_questao,formato,status,disciplina_id)', { count: 'exact' })
+            .eq('tema_id', id).range(offset, offset + limite - 1),
+        ])
+        if (error || sError || vError) fail(error?.message ?? sError?.message ?? vError?.message ?? 'Falha ao ler tema')
+        if (!tema) fail('Tema não encontrado.')
+        const questoes = (vinculos ?? []).map((v) => {
+          const q = v['questao'] as Record<string, unknown> | null
+          const enunciado = typeof q?.['enunciado'] === 'string' ? q['enunciado'] as string : ''
+          return { ...q, enunciado: enunciado.length > 300 ? `${enunciado.slice(0, 300)}…` : enunciado, principal: v['principal'] }
+        })
+        return result({ ...tema, subtemas, total_questoes: count, questoes })
+      })
+
+      server.registerTool('criar_tema', {
+        description: 'Cadastra um tema (ou subtema, com parent_id). Use listar_taxonomia para os ids de disciplina.',
+        inputSchema: z.object({
+          nome: z.string().trim().min(1).max(200), disciplina_id: z.string().uuid().nullable().default(null),
+          parent_id: z.string().uuid().nullable().default(null), tipos_prova: tiposProva.default(null),
+        }), annotations: { destructiveHint: false },
+      }, async (input) => {
+        if (input.parent_id) await temaExiste(input.parent_id)
+        const { data, error } = await userDb.from('tema').insert(input).select(TEMA_COLS).single()
+        if (error || !data) fail(error?.message ?? 'Não foi possível criar o tema.')
+        return result(data)
+      })
+
+      server.registerTool('atualizar_tema', {
+        description: 'Atualiza qualquer tema: nome, disciplina, tema pai (null = vira raiz) e tipos de prova.',
+        inputSchema: z.object({
+          id: z.string().uuid(),
+          alteracoes: z.object({
+            nome: z.string().trim().min(1).max(200), disciplina_id: z.string().uuid().nullable(),
+            parent_id: z.string().uuid().nullable(), tipos_prova: tiposProva,
+          }).partial(),
+        }),
+      }, async ({ id, alteracoes }) => {
+        if (!Object.keys(alteracoes).length) fail('Nenhuma alteração informada.')
+        await temaExiste(id)
+        if (alteracoes.parent_id) await semCiclo(id, alteracoes.parent_id)
+        const { data, error } = await userDb.from('tema').update(alteracoes).eq('id', id).select(TEMA_COLS).single()
+        if (error || !data) fail(error?.message ?? 'Não foi possível atualizar o tema.')
+        return result(data)
+      })
+
+      server.registerTool('excluir_tema', {
+        description: 'Exclui qualquer tema. As questões não são apagadas, só perdem o vínculo com ele; os subtemas sobem para o pai do tema excluído.',
+        inputSchema: z.object({ id: z.string().uuid() }), annotations: { destructiveHint: true },
+      }, async ({ id }) => {
+        const { data: afetadas, error: aError } = await db.from('questao_tema').select('questao_id').eq('tema_id', id)
+        if (aError) fail(aError.message)
+        const { data, error } = await userDb.rpc('admin_deletar_tema', { p_tema_id: id })
+        if (error) fail(error.message)
+        await corrigirPrincipal((afetadas ?? []).map((r) => r['questao_id'] as string))
+        return result({ id, excluido: true, ...(data as Record<string, unknown>) })
+      })
+
+      server.registerTool('vincular_questoes_tema', {
+        description: 'Vincula questões do acervo (qualquer autor) a um tema, sem tirar os outros temas delas. Questão sem tema recebe este como principal; com principal=true ele vira o principal de todas.',
+        inputSchema: z.object({ tema_id: z.string().uuid(), questao_ids: z.array(z.string().uuid()).min(1).max(200), principal: z.boolean().default(false) }),
+      }, async ({ tema_id, questao_ids, principal }) => {
+        await temaExiste(tema_id)
+        const { existentes, nao_encontradas } = await questoesExistentes([...new Set(questao_ids)])
+        if (existentes.length) {
+          if (principal) {
+            const { error } = await userDb.from('questao_tema').update({ principal: false }).in('questao_id', existentes).neq('tema_id', tema_id)
+            if (error) fail(error.message)
+          }
+          const { error } = await userDb.from('questao_tema')
+            .upsert(existentes.map((questao_id) => ({ questao_id, tema_id, principal })), { onConflict: 'questao_id,tema_id' })
+          if (error) fail(error.message)
+          await corrigirPrincipal(existentes)
+        }
+        return result({ tema_id, vinculadas: existentes.length, nao_encontradas })
+      })
+
+      server.registerTool('desvincular_questoes_tema', {
+        description: 'Tira o vínculo de questões com um tema. As questões continuam no acervo; se o tema era o principal, outro tema da questão assume.',
+        inputSchema: z.object({ tema_id: z.string().uuid(), questao_ids: z.array(z.string().uuid()).min(1).max(200) }),
+        annotations: { destructiveHint: true },
+      }, async ({ tema_id, questao_ids }) => {
+        const ids = [...new Set(questao_ids)]
+        const { data, error } = await userDb.from('questao_tema').delete().eq('tema_id', tema_id).in('questao_id', ids).select('questao_id')
+        if (error) fail(error.message)
+        await corrigirPrincipal(ids)
+        return result({ tema_id, desvinculadas: (data ?? []).length })
+      })
+
+      server.registerTool('definir_temas_questao', {
+        description: 'Substitui todos os temas de qualquer questão do acervo. O primeiro da lista vira o principal; lista vazia deixa a questão sem tema.',
+        inputSchema: z.object({ questao_id: z.string().uuid(), tema_ids: z.array(z.string().uuid()).max(20) }),
+      }, async ({ questao_id, tema_ids }) => {
+        const { existentes } = await questoesExistentes([questao_id])
+        if (!existentes.length) fail('Questão não encontrada.')
+        const unicos = [...new Set(tema_ids)]
+        if (unicos.length) {
+          const { data, error } = await db.from('tema').select('id').in('id', unicos)
+          if (error) fail(error.message)
+          const achados = new Set((data ?? []).map((t) => t.id))
+          const faltando = unicos.filter((id) => !achados.has(id))
+          if (faltando.length) fail(`Temas não encontrados: ${faltando.join(', ')}`)
+        }
+        const { data: anteriores, error: readError } = await db.from('questao_tema').select('tema_id,principal').eq('questao_id', questao_id)
+        if (readError) fail(readError.message)
+        const { error } = await userDb.from('questao_tema').delete().eq('questao_id', questao_id)
+        if (error) fail(error.message)
+        if (unicos.length) {
+          const { error: insertError } = await userDb.from('questao_tema').insert(unicos.map((tema_id, i) => ({ questao_id, tema_id, principal: i === 0 })))
+          if (insertError) {
+            if (anteriores?.length) await userDb.from('questao_tema').insert(anteriores.map((r) => ({ ...r, questao_id })))
+            fail(insertError.message)
+          }
+        }
+        return result({ questao_id, temas: unicos.map((tema_id, i) => ({ tema_id, principal: i === 0 })) })
       })
 
       return server
