@@ -20,6 +20,12 @@
 - Migration `20261222120000_flashcards_periodo`; o MCP de conteúdo exige deploy da função `boramed-mcp`.
 - Docs: [`docs/business-rules.md`](docs/business-rules.md), [`docs/mcp-conteudo.md`](docs/mcp-conteudo.md).
 
+## 2026-12-22 | Funcionalidade | Decks oficiais pelo MCP de conteúdo
+
+- `criar_deck_flashcards` e `atualizar_deck_flashcards` aceitam `oficial`: com `true`, o deck aparece em "Decks oficiais", sem autor, igual ao criado pela aba de admin. Só admin, com validação no servidor.
+- Na atualização, sem o campo o deck continua como está. Sem migration nova; exige deploy da função `boramed-mcp`.
+- Docs: [`docs/mcp-conteudo.md`](docs/mcp-conteudo.md).
+
 ## 2026-12-21 | Funcionalidade | Temas com CRUD completo no MCP de conteúdo
 
 - O MCP de conteúdo (conta do Arthur) agora cadastra, edita e exclui qualquer tema, inclusive subtemas, disciplina e tipos de prova.
