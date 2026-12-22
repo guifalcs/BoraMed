@@ -17,7 +17,7 @@
       <label class="periodo-custom-field">
         <span class="periodo-custom-label">De</span>
         <input
-          class="periodo-custom-input"
+          class="bm-input periodo-custom-input"
           type="date"
           [ngModel]="customDesde()"
           (ngModelChange)="customDesde.set($event)"
@@ -26,7 +26,7 @@
       <label class="periodo-custom-field">
         <span class="periodo-custom-label">Até</span>
         <input
-          class="periodo-custom-input"
+          class="bm-input periodo-custom-input"
           type="date"
           [ngModel]="customAte()"
           (ngModelChange)="customAte.set($event)"
@@ -69,12 +69,6 @@
   }
   .periodo-custom-field { display: flex; flex-direction: column; gap: 0.25rem; }
   .periodo-custom-label { font-size: 0.75rem; font-weight: 600; color: #64748b; }
-  .periodo-custom-input {
-    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
-    padding: 0.4rem 0.75rem; color: #1e293b; font-size: 0.8125rem;
-    outline: none; font-family: inherit;
-  }
-  .periodo-custom-input:focus { border-color: #7c3aed; box-shadow: 0 0 0 2px rgba(124,58,237,0.12); }
 
   .periodo-aplicar {
     border: none; cursor: pointer; border-radius: 6px;

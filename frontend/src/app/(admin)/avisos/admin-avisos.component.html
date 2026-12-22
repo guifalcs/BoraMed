@@ -8,7 +8,7 @@
   <div class="form-col">
     <div class="form-row">
       <input
-        class="form-input"
+        class="bm-input form-input"
         type="text"
         placeholder="Título (opcional)"
         [ngModel]="novoTitulo()"
@@ -17,7 +17,7 @@
     </div>
     <div class="form-row">
       <textarea
-        class="form-input form-textarea"
+        class="bm-input form-input form-textarea"
         placeholder="Mensagem (opcional)"
         rows="3"
         [ngModel]="novoMensagem()"
@@ -26,7 +26,7 @@
     </div>
     <div class="form-row imagem-row">
       <input
-        class="form-input form-input--grow"
+        class="bm-input form-input form-input--grow"
         type="url"
         placeholder="URL da imagem *"
         [ngModel]="novoImagemUrl()"
@@ -47,7 +47,7 @@
 
     <div class="form-row">
       <select
-        class="form-input"
+        class="bm-input form-input"
         aria-label="Público do aviso"
         [ngModel]="novoSegmento()"
         (ngModelChange)="novoSegmento.set($event)"
@@ -215,13 +215,13 @@
   .imagem-row { align-items: center; }
 
   .form-input {
-    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
-    padding: 0.5rem 0.875rem; color: #1e293b; font-size: 0.875rem;
-    outline: none; width: 100%; font-family: inherit; box-sizing: border-box;
+    width: 100%;
   }
   .form-input--grow { flex: 1; width: auto; }
-  .form-input:focus { border-color: #7c3aed; box-shadow: 0 0 0 2px rgba(124,58,237,0.12); }
-  .form-textarea { resize: vertical; min-height: 5rem; }
+  .form-textarea {
+    resize: vertical;
+    min-height: 5rem;
+  }
 
   .btn--upload {
     display: inline-flex; align-items: center; gap: 0.375rem;

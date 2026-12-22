@@ -101,15 +101,15 @@
             <div class="space-y-3">
               <div>
                 <label class="admin-label">Título</label>
-                <input class="admin-input" [ngModel]="editTitulo()" (ngModelChange)="editTitulo.set($event)" placeholder="Ex: Farmacologia — Antibióticos" />
+                <input class="bm-input admin-input" [ngModel]="editTitulo()" (ngModelChange)="editTitulo.set($event)" placeholder="Ex: Farmacologia — Antibióticos" />
               </div>
               <div>
                 <label class="admin-label">Descrição (opcional)</label>
-                <textarea class="admin-input" rows="2" [ngModel]="editDescricao()" (ngModelChange)="editDescricao.set($event)"></textarea>
+                <textarea class="bm-input admin-input" rows="2" [ngModel]="editDescricao()" (ngModelChange)="editDescricao.set($event)"></textarea>
               </div>
               <div>
                 <label class="admin-label" for="deck-periodo">Período</label>
-                <select id="deck-periodo" class="admin-input" [ngModel]="editPeriodo()" (ngModelChange)="editPeriodo.set($event)">
+                <select id="deck-periodo" class="bm-input admin-input" [ngModel]="editPeriodo()" (ngModelChange)="editPeriodo.set($event)">
                   <option [ngValue]="null">Todos os períodos</option>
                   @for (p of periodoOptions; track p.value) {
                     <option [ngValue]="p.value">{{ p.label }}</option>
@@ -147,7 +147,7 @@
                   <div>
                     <label class="admin-label">Frente</label>
                     <textarea
-                      class="admin-input"
+                      class="bm-input admin-input"
                       rows="3"
                       [ngModel]="card.frente"
                       (ngModelChange)="setFrenteTexto($index, $event)"
@@ -162,7 +162,7 @@
                   <div>
                     <label class="admin-label">Verso</label>
                     <textarea
-                      class="admin-input"
+                      class="bm-input admin-input"
                       rows="3"
                       [ngModel]="card.verso"
                       (ngModelChange)="setVersoTexto($index, $event)"

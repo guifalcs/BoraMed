@@ -129,7 +129,7 @@ function formFrom(a: AdminIaAgente): FormState {
                     type="number" min="1" max="1000" step="1"
                     [(ngModel)]="f.limite_diario"
                     (ngModelChange)="marcarSujo()"
-                    class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+                    class="bm-input w-full"
                   />
                   <span class="mt-1 block text-xs text-gray-500">
                     Máximo de correções por IA que <strong>cada aluno</strong> pode disparar por dia
@@ -143,7 +143,7 @@ function formFrom(a: AdminIaAgente): FormState {
                     type="number" min="500" max="8000" step="100"
                     [(ngModel)]="f.max_resposta_chars"
                     (ngModelChange)="marcarSujo()"
-                    class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+                    class="bm-input w-full"
                   />
                   <span class="mt-1 block text-xs text-gray-500">
                     Corta a resposta do aluno antes de enviar à IA (limita tamanho/custo do prompt).
@@ -155,7 +155,7 @@ function formFrom(a: AdminIaAgente): FormState {
                     type="number" min="0" max="2" step="0.1"
                     [(ngModel)]="f.temperatura"
                     (ngModelChange)="marcarSujo()"
-                    class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+                    class="bm-input w-full"
                   />
                   <span class="mt-1 block text-xs text-gray-500">
                     0 = determinístico (recomendado para correção).
@@ -189,7 +189,7 @@ function formFrom(a: AdminIaAgente): FormState {
                     [(ngModel)]="f.persona"
                     (ngModelChange)="marcarSujo()"
                     placeholder="Você é um corretor de provas discursivas de medicina, rigoroso e justo."
-                    class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+                    class="bm-input w-full"
                   />
                 </label>
                 <div class="grid gap-4 sm:grid-cols-2">
@@ -200,7 +200,7 @@ function formFrom(a: AdminIaAgente): FormState {
                       [(ngModel)]="f.tom"
                       (ngModelChange)="marcarSujo()"
                       placeholder="Pedagógico, direto e respeitoso."
-                      class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+                      class="bm-input w-full"
                     />
                   </label>
                   <label class="block">
@@ -210,7 +210,7 @@ function formFrom(a: AdminIaAgente): FormState {
                       [(ngModel)]="f.tamanho_feedback"
                       (ngModelChange)="marcarSujo()"
                       placeholder="Curto: 2 a 4 frases."
-                      class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+                      class="bm-input w-full"
                     />
                   </label>
                 </div>
@@ -221,7 +221,7 @@ function formFrom(a: AdminIaAgente): FormState {
                     [(ngModel)]="f.regras_correcao"
                     (ngModelChange)="marcarSujo()"
                     placeholder="Como pontuar: cobertura dos pontos-chave, o que zera, exigência de formato por comando do enunciado, rigor…"
-                    class="w-full rounded-lg border border-gray-300 px-3 py-2 font-mono text-xs leading-relaxed"
+                    class="bm-input w-full font-mono text-xs leading-relaxed"
                   ></textarea>
                   <span class="mt-1 block text-xs text-gray-500">
                     A rubrica principal que a IA segue para dar a nota. Em branco, usa a rubrica
@@ -236,7 +236,7 @@ function formFrom(a: AdminIaAgente): FormState {
                     [(ngModel)]="f.regras_extras"
                     (ngModelChange)="marcarSujo()"
                     placeholder="Ex.: valorize o raciocínio clínico; não penalize erros de ortografia."
-                    class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+                    class="bm-input w-full"
                   ></textarea>
                 </label>
               </div>

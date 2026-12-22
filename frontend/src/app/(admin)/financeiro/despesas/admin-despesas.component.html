@@ -68,7 +68,7 @@
             type="text"
             maxlength="200"
             placeholder="Ex.: Comissão Yasmin — cupom YAS20"
-            class="rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+            class="bm-input"
             [ngModel]="fDescricao()"
             (ngModelChange)="fDescricao.set($event)"
           />
@@ -81,7 +81,7 @@
             min="0.01"
             step="0.01"
             placeholder="0,00"
-            class="rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+            class="bm-input"
             [ngModel]="fValor()"
             (ngModelChange)="fValor.set($event)"
           />
@@ -90,7 +90,7 @@
         <label class="flex flex-col gap-1">
           <span class="text-xs font-medium text-gray-600">Categoria *</span>
           <select
-            class="rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+            class="bm-input"
             [ngModel]="fCategoria()"
             (ngModelChange)="fCategoria.set($event)"
           >
@@ -104,7 +104,7 @@
           <span class="text-xs font-medium text-gray-600">Competência *</span>
           <input
             type="date"
-            class="rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+            class="bm-input"
             [ngModel]="fCompetencia()"
             (ngModelChange)="fCompetencia.set($event)"
           />
@@ -113,7 +113,7 @@
         <label class="flex flex-col gap-1">
           <span class="text-xs font-medium text-gray-600">Recorrência</span>
           <select
-            class="rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+            class="bm-input"
             [ngModel]="fRecorrencia()"
             (ngModelChange)="fRecorrencia.set($event)"
           >
@@ -129,7 +129,7 @@
             type="text"
             maxlength="120"
             placeholder="Ex.: Vercel, OpenRouter, Supabase"
-            class="rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+            class="bm-input"
             [ngModel]="fFornecedor()"
             (ngModelChange)="fFornecedor.set($event)"
           />
@@ -141,7 +141,7 @@
             rows="2"
             maxlength="1000"
             placeholder="Cotação usada, nº da nota, contexto…"
-            class="rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+            class="bm-input"
             [ngModel]="fObservacao()"
             (ngModelChange)="fObservacao.set($event)"
           ></textarea>
@@ -226,7 +226,7 @@
       <div class="flex flex-wrap items-center gap-2">
         <select
           aria-label="Filtrar por mês"
-          class="rounded-lg border border-gray-300 px-3 py-1.5 text-sm"
+          class="bm-input"
           [ngModel]="filtroMes()"
           (ngModelChange)="filtroMes.set($event)"
         >
@@ -237,7 +237,7 @@
         </select>
         <select
           aria-label="Filtrar por categoria"
-          class="rounded-lg border border-gray-300 px-3 py-1.5 text-sm"
+          class="bm-input"
           [ngModel]="filtroCategoria()"
           (ngModelChange)="filtroCategoria.set($event)"
         >

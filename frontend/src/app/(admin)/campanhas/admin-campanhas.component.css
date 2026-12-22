@@ -33,17 +33,6 @@
 
 .field-input {
   width: 100%;
-  padding: 9px 12px;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  background: var(--color-surface);
-  color: var(--color-text);
-  outline: none;
-}
-
-.field-input:focus {
-  border-color: var(--color-action);
-  box-shadow: 0 0 0 3px rgba(37, 84, 220, 0.12);
 }
 
 .btn {

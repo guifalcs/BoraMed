@@ -57,7 +57,7 @@
                 @case ('texto_curto') {
                   <input
                     type="text"
-                    class="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-2 text-sm text-[var(--color-text)] outline-none transition-colors focus:border-[var(--color-action)] focus:ring-2 focus:ring-[var(--color-action)]/15"
+                    class="bm-input w-full"
                     [value]="valor(pergunta.id).texto"
                     (input)="setTexto(pergunta.id, $event)"
                   />
@@ -66,7 +66,7 @@
                 @case ('texto_longo') {
                   <textarea
                     rows="3"
-                    class="w-full resize-y rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-2 text-sm text-[var(--color-text)] outline-none transition-colors focus:border-[var(--color-action)] focus:ring-2 focus:ring-[var(--color-action)]/15"
+                    class="bm-input w-full resize-y"
                     [value]="valor(pergunta.id).texto"
                     (input)="setTexto(pergunta.id, $event)"
                   ></textarea>

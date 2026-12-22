@@ -26,7 +26,7 @@
       <section class="editor-details">
         <h2>Sobre o deck</h2>
         <label for="deck-titulo">Título</label
-        ><input
+        ><input class="bm-input"
           #tituloInput
           id="deck-titulo"
           type="text"
@@ -37,7 +37,7 @@
           [attr.aria-invalid]="erroCampo() === 'titulo'"
           [attr.aria-describedby]="erroCampo() === 'titulo' ? 'deck-form-erro' : null"
         /><label for="deck-descricao">Descrição (opcional)</label
-        ><textarea
+        ><textarea class="bm-input"
           #descricaoInput
           id="deck-descricao"
           rows="2"
@@ -140,7 +140,7 @@
             <div class="editor-side">
               <label for="deck-frente">Frente · Pergunta</label>
               <p id="deck-frente-ajuda">O que você quer lembrar?</p>
-              <textarea
+              <textarea class="bm-input"
                 #frenteInput
                 id="deck-frente"
                 rows="5"
@@ -169,7 +169,7 @@
             <div class="editor-side">
               <label for="deck-verso">Verso · Resposta</label>
               <p id="deck-verso-ajuda">A resposta para conferir depois de pensar.</p>
-              <textarea
+              <textarea class="bm-input"
                 #versoInput
                 id="deck-verso"
                 rows="5"

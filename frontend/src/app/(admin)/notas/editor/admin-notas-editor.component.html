@@ -50,7 +50,7 @@
           <div class="ed-grid">
             <label class="ed-campo">
               <span>Período</span>
-              <select #per (change)="definir(r, 'periodo', numero(per.value))">
+              <select class="bm-input" #per (change)="definir(r, 'periodo', numero(per.value))">
                 <option value="" disabled [selected]="r.periodo === null">Escolha</option>
                 @for (o of periodoOptions; track o.value) {
                   <option [value]="o.value" [selected]="o.value === r.periodo">{{ o.label }}</option>
@@ -59,37 +59,37 @@
             </label>
             <label class="ed-campo">
               <span>Semestre</span>
-              <input type="text" placeholder="2026.2" [value]="r.semestre" (input)="definir(r, 'semestre', sem.value)" #sem />
+              <input class="bm-input" type="text" placeholder="2026.2" [value]="r.semestre" (input)="definir(r, 'semestre', sem.value)" #sem />
             </label>
             <label class="ed-campo ed-campo--largo">
               <span>Título <small>opcional</small></span>
-              <input type="text" maxlength="120" [placeholder]="(r.periodo ?? 'N') + 'º período · ' + r.semestre" [value]="r.titulo" (input)="definir(r, 'titulo', tit.value)" #tit />
+              <input class="bm-input" type="text" maxlength="120" [placeholder]="(r.periodo ?? 'N') + 'º período · ' + r.semestre" [value]="r.titulo" (input)="definir(r, 'titulo', tit.value)" #tit />
             </label>
             <label class="ed-campo">
               <span>Nota mínima por dimensão</span>
               <span class="ed-sufixo">
-                <input type="text" inputmode="decimal" [value]="r.nota_minima ?? ''" (input)="definir(r, 'nota_minima', numero(nm.value))" #nm /><em>%</em>
+                <input class="bm-input" type="text" inputmode="decimal" [value]="r.nota_minima ?? ''" (input)="definir(r, 'nota_minima', numero(nm.value))" #nm /><em>%</em>
               </span>
             </label>
             <label class="ed-campo">
               <span>Piso do exame especial</span>
               <span class="ed-sufixo">
-                <input type="text" inputmode="decimal" [value]="r.nota_minima_exame ?? ''" (input)="definir(r, 'nota_minima_exame', numero(ne.value))" #ne /><em>%</em>
+                <input class="bm-input" type="text" inputmode="decimal" [value]="r.nota_minima_exame ?? ''" (input)="definir(r, 'nota_minima_exame', numero(ne.value))" #ne /><em>%</em>
               </span>
             </label>
             <label class="ed-campo">
               <span>Frequência mínima</span>
               <span class="ed-sufixo">
-                <input type="text" inputmode="numeric" [value]="r.frequencia_minima ?? ''" (input)="definir(r, 'frequencia_minima', numero(fq.value))" #fq /><em>%</em>
+                <input class="bm-input" type="text" inputmode="numeric" [value]="r.frequencia_minima ?? ''" (input)="definir(r, 'frequencia_minima', numero(fq.value))" #fq /><em>%</em>
               </span>
             </label>
             <label class="ed-campo ed-campo--largo">
               <span>Fonte <small>aparece no rodapé do aluno</small></span>
-              <input type="text" maxlength="160" [value]="r.fonte" (input)="definir(r, 'fonte', fo.value)" #fo />
+              <input class="bm-input" type="text" maxlength="160" [value]="r.fonte" (input)="definir(r, 'fonte', fo.value)" #fo />
             </label>
             <label class="ed-campo ed-campo--inteiro">
               <span>Observação <small>aparece nas regras do aluno</small></span>
-              <textarea rows="2" maxlength="1000" [value]="r.observacao" (input)="definir(r, 'observacao', ob.value)" #ob></textarea>
+              <textarea class="bm-input" rows="2" maxlength="1000" [value]="r.observacao" (input)="definir(r, 'observacao', ob.value)" #ob></textarea>
             </label>
           </div>
         </section>
@@ -104,11 +104,11 @@
             <div class="ed-eixo-head">
               <label class="ed-campo ed-campo--sigla">
                 <span>Sigla</span>
-                <input type="text" maxlength="20" placeholder="SOI I" [value]="e.sigla" (input)="definir(e, 'sigla', sg.value)" #sg />
+                <input class="bm-input" type="text" maxlength="20" placeholder="SOI I" [value]="e.sigla" (input)="definir(e, 'sigla', sg.value)" #sg />
               </label>
               <label class="ed-campo ed-campo--nome">
                 <span>Nome do eixo</span>
-                <input type="text" maxlength="120" placeholder="Sistemas Orgânicos Integrados I" [value]="e.nome" (input)="definir(e, 'nome', no.value)" #no />
+                <input class="bm-input" type="text" maxlength="120" placeholder="Sistemas Orgânicos Integrados I" [value]="e.nome" (input)="definir(e, 'nome', no.value)" #no />
               </label>
               <div class="ed-ordem">
                 <button type="button" class="an-icon-btn" aria-label="Subir eixo" [disabled]="ei === 0" (click)="mover(r.eixos, ei, -1)"><app-ui-icon [icon]="iconCima" [size]="15" /></button>
@@ -144,9 +144,9 @@
                     @for (i of d.itens; track i.k; let ii = $index; let ultimoItem = $last) {
                       <li class="ed-item">
                         <div class="ed-item-linha">
-                          <input class="ed-item-nome" type="text" maxlength="120" placeholder="Nome da avaliação" [value]="i.nome" (input)="definir(i, 'nome', inome.value)" #inome aria-label="Nome do item" />
+                          <input class="bm-input ed-item-nome" type="text" maxlength="120" placeholder="Nome da avaliação" [value]="i.nome" (input)="definir(i, 'nome', inome.value)" #inome aria-label="Nome do item" />
                           <span class="ed-pts">
-                            <input type="text" inputmode="decimal" placeholder="0" [value]="i.pontos ?? ''" (input)="definir(i, 'pontos', numero(ipts.value))" #ipts aria-label="Pontos do item" />
+                            <input class="bm-input" type="text" inputmode="decimal" placeholder="0" [value]="i.pontos ?? ''" (input)="definir(i, 'pontos', numero(ipts.value))" #ipts aria-label="Pontos do item" />
                             <em>pts</em>
                           </span>
                           <span class="ed-item-acoes">
@@ -155,7 +155,7 @@
                             <button type="button" class="ed-mini ed-mini--danger" aria-label="Remover item" (click)="removerItem(d, ii)"><app-ui-icon [icon]="iconLixo" [size]="13" /></button>
                           </span>
                         </div>
-                        <input class="ed-item-desc" type="text" maxlength="300" placeholder="Detalhe opcional (ex.: em três momentos)" [value]="i.descricao" (input)="definir(i, 'descricao', idesc.value)" #idesc aria-label="Descrição do item" />
+                        <input class="bm-input ed-item-desc" type="text" maxlength="300" placeholder="Detalhe opcional (ex.: em três momentos)" [value]="i.descricao" (input)="definir(i, 'descricao', idesc.value)" #idesc aria-label="Descrição do item" />
                         @if (notasNoItem(i) > 0) {
                           <p class="ed-notas-aviso">{{ notasNoItem(i) === 1 ? "1 aluno já lançou nota aqui" : notasNoItem(i) + " notas de alunos lançadas aqui" }}</p>
                         }
@@ -165,9 +165,9 @@
                           <ul class="ed-partes">
                             @for (p of i.partes; track p.k; let pi = $index) {
                               <li class="ed-parte">
-                                <input type="text" maxlength="120" placeholder="Nome da parte" [value]="p.nome" (input)="definir(p, 'nome', pnome.value)" #pnome aria-label="Nome da parte" />
+                                <input class="bm-input" type="text" maxlength="120" placeholder="Nome da parte" [value]="p.nome" (input)="definir(p, 'nome', pnome.value)" #pnome aria-label="Nome da parte" />
                                 <span class="ed-pts ed-pts--sm">
-                                  <input type="text" inputmode="decimal" placeholder="0" [value]="p.pontos ?? ''" (input)="definir(p, 'pontos', numero(ppts.value))" #ppts aria-label="Pontos da parte" />
+                                  <input class="bm-input" type="text" inputmode="decimal" placeholder="0" [value]="p.pontos ?? ''" (input)="definir(p, 'pontos', numero(ppts.value))" #ppts aria-label="Pontos da parte" />
                                   <em>pts</em>
                                 </span>
                                 <button type="button" class="ed-mini ed-mini--danger" aria-label="Remover parte" (click)="removerParte(i, pi)"><app-ui-icon [icon]="iconLixo" [size]="13" /></button>

@@ -1,23 +1,25 @@
-<div class="ui-field" [class.ui-field--disabled]="disabled()">
-  <span class="ui-field__label-row">
-    <span class="ui-field__label">{{ label() }}</span>
-  </span>
+<div class="ui-field" [class.ui-field--pilula]="pilula()" [class.ui-field--disabled]="disabled()">
+  @if (!pilula()) {
+    <span class="ui-field__label-row">
+      <span class="ui-field__label">{{ label() }}</span>
+    </span>
+  }
 
   <div class="ui-select">
     <button
-      class="ui-select__trigger"
+      class="ui-select__trigger bm-input"
       type="button"
-      [attr.aria-label]="label()"
+      [attr.aria-label]="pilula() && triggerLabel() ? label() + ': ' + triggerLabel() : label()"
       [attr.aria-expanded]="isOpen()"
       aria-haspopup="listbox"
       [class.ui-select__trigger--open]="isOpen()"
-      [class.ui-select__trigger--invalid]="error()"
+      [class.bm-input--erro]="error()"
       [disabled]="disabled() || null"
       (click)="toggle()"
       (keydown)="handleKeydown($event)"
     >
-      <span [class.ui-select__placeholder]="!triggerLabel()">
-        {{ triggerLabel() ?? placeholder() }}
+      <span [class.ui-select__placeholder]="!pilula() && !triggerLabel()">
+        {{ pilula() ? textoPilula() : (triggerLabel() ?? placeholder()) }}
       </span>
       <app-ui-icon
         class="ui-select__chevron"

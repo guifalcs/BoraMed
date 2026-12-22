@@ -162,7 +162,7 @@ const JANELA_CARTAO_EM_ANALISE_MS = 15 * 60 * 1000;
                     placeholder="Digite o código"
                     data-testid="cupom-input"
                     (keyup.enter)="aplicarCupom(cupomRef.value)"
-                    class="min-w-0 flex-1 rounded-xl border border-gray-300 px-3 py-2 text-sm uppercase placeholder:normal-case focus:border-blue-500 focus:outline-none"
+                    class="bm-input min-w-0 flex-1 uppercase placeholder:normal-case"
                   />
                   <button
                     type="button"

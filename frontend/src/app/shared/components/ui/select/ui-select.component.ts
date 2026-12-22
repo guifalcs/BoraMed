@@ -12,6 +12,7 @@ import { NgStyle } from '@angular/common';
 import { LucideIconData } from 'lucide-angular';
 import { Check, ChevronDown } from '../../../icons/bm-icons';
 import { UiIconComponent } from '../icon/ui-icon.component';
+import { posicaoDropdown } from './ui-select-posicao';
 import { RetomaSaidaDirective } from '../../../directives/retoma-saida.directive';
 
 export interface SelectOption<T extends string | number = string | number> {
@@ -26,7 +27,7 @@ export interface SelectOption<T extends string | number = string | number> {
   standalone: true,
   imports: [RetomaSaidaDirective, UiIconComponent, NgStyle],
   templateUrl: './ui-select.component.html',
-  styleUrl: './ui-select.component.css',
+  styleUrls: ['./ui-select.component.css', './ui-select-pilula.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UiSelectComponent {
@@ -74,19 +75,7 @@ export class UiSelectComponent {
       const trigger = (this.el.nativeElement as HTMLElement).querySelector(
         '.ui-select__trigger',
       ) as HTMLElement;
-      const rect = trigger.getBoundingClientRect();
-      // A pílula é estreita: a lista tem largura mínima e não passa da borda da tela.
-      const largura = this.pilula() ? Math.max(rect.width, 208) : rect.width;
-      const left = this.pilula()
-        ? Math.max(12, Math.min(rect.left, document.documentElement.clientWidth - largura - 12))
-        : rect.left;
-      this.dropdownStyles.set({
-        position: 'fixed',
-        top: `${rect.bottom + 6}px`,
-        left: `${left}px`,
-        width: `${largura}px`,
-        right: 'auto',
-      });
+      this.dropdownStyles.set(posicaoDropdown(trigger.getBoundingClientRect(), this.pilula()));
     }
     this.isOpen.update((v) => !v);
   }

@@ -13,6 +13,7 @@ import { LucideIconData } from 'lucide-angular';
 import { Check, ChevronDown } from '../../../icons/bm-icons';
 import { UiIconComponent } from '../icon/ui-icon.component';
 import type { SelectOption } from '../select/ui-select.component';
+import { posicaoDropdown } from '../select/ui-select-posicao';
 import { RetomaSaidaDirective } from '../../../directives/retoma-saida.directive';
 
 @Component({
@@ -20,7 +21,7 @@ import { RetomaSaidaDirective } from '../../../directives/retoma-saida.directive
   standalone: true,
   imports: [RetomaSaidaDirective, UiIconComponent, NgStyle],
   templateUrl: './ui-multiselect.component.html',
-  styleUrl: './ui-multiselect.component.css',
+  styleUrls: ['./ui-multiselect.component.css', '../select/ui-select-pilula.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UiMultiselectComponent {
@@ -31,6 +32,8 @@ export class UiMultiselectComponent {
   placeholder = input('Todos');
   error = input<string | null>(null);
   disabled = input(false);
+  /** Filtro de lista: pílula compacta; vazia mostra o próprio rótulo ("Subtipo"). */
+  pilula = input(false);
 
   valuesChange = output<(string | number)[]>();
 
@@ -51,6 +54,12 @@ export class UiMultiselectComponent {
     }
     return `${selected.length} selecionados`;
   });
+
+  protected readonly textoPilula = computed(() =>
+    this.values().length > 1
+      ? `${this.label()} · ${this.values().length}`
+      : (this.triggerLabel() ?? this.label()),
+  );
 
   /** Agrupa opções consecutivas com o mesmo `group` sob um cabeçalho comum no dropdown. */
   protected readonly groupedOptions = computed(() => {
@@ -88,14 +97,7 @@ export class UiMultiselectComponent {
       const trigger = (this.el.nativeElement as HTMLElement).querySelector(
         '.ui-select__trigger',
       ) as HTMLElement;
-      const rect = trigger.getBoundingClientRect();
-      this.dropdownStyles.set({
-        position: 'fixed',
-        top: `${rect.bottom + 6}px`,
-        left: `${rect.left}px`,
-        width: `${rect.width}px`,
-        right: 'auto',
-      });
+      this.dropdownStyles.set(posicaoDropdown(trigger.getBoundingClientRect(), this.pilula()));
     }
     this.isOpen.update((v) => !v);
   }

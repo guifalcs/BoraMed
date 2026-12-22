@@ -315,14 +315,14 @@ test.describe('Treinos nacionais', () => {
 
     test.describe('Filtro por período', () => {
       test('filtrar pelo 1º período mostra apenas as provas daquele período', async ({ page }) => {
-        await filtrarPor(page, 'Periodo', '1º período');
+        await filtrarPor(page, 'Período', '1º período');
 
         const doPrimeiro = provaMocks.filter((p) => p.periodo === 1);
         await expect(cards(page)).toHaveCount(doPrimeiro.length);
       });
 
       test('filtrar pelo 4º período mostra a prova N2 daquele período', async ({ page }) => {
-        await filtrarPor(page, 'Periodo', '4º período');
+        await filtrarPor(page, 'Período', '4º período');
 
         await expect(cards(page)).toHaveCount(1);
         await expect(page.getByText('Treino N2 2024 — 4º Período')).toBeVisible();

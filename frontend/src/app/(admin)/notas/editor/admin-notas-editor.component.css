@@ -31,20 +31,8 @@
 .ed select,
 .ed textarea {
   width: 100%;
-  min-height: 2.5rem;
-  padding: 0.45rem 0.7rem;
-  border: 1px solid var(--color-border);
-  border-radius: 10px;
-  background: var(--color-surface);
-  font: inherit;
-  font-size: 0.9rem;
-  color: var(--color-text);
-  transition: border-color 0.15s, box-shadow 0.15s;
 }
 .ed textarea { resize: vertical; }
-.ed input[type='text']:focus,
-.ed select:focus,
-.ed textarea:focus { outline: none; border-color: var(--color-primary-light); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12); }
 .ed-sufixo { position: relative; display: block; }
 .ed-sufixo input { padding-right: 1.8rem !important; }
 .ed-sufixo em { position: absolute; top: 50%; right: 0.7rem; transform: translateY(-50%); font-style: normal; font-size: 0.85rem; color: var(--color-text-muted); }
@@ -78,7 +66,7 @@
 .ed-item { display: grid; gap: 0.3rem; padding: 0.6rem; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-surface); }
 .ed-item-linha { display: flex; align-items: center; gap: 0.4rem; }
 .ed .ed-item-nome { flex: 1; min-width: 0; font-weight: 600; }
-.ed .ed-item-desc { min-height: 2rem; font-size: 0.8rem; color: var(--color-text-muted); border-style: dashed; }
+.ed .ed-item-desc { min-height: 2rem; font-size: 0.8rem; color: var(--color-text-muted); }
 .ed-pts { position: relative; flex-shrink: 0; width: 5.25rem; }
 .ed-pts--sm { width: 4.75rem; }
 .ed .ed-pts input { padding-right: 2rem; text-align: right; font-variant-numeric: tabular-nums; }

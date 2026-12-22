@@ -125,23 +125,6 @@
 .field-select,
 .field-textarea {
   width: 100%;
-  padding: 0.625rem 0.75rem;
-  border: 1px solid #d1d5db;
-  border-radius: 0.5rem;
-  font-size: 0.9375rem;
-  color: #111827;
-  background: #fff;
-  outline: none;
-  transition: border-color 0.15s;
-  font-family: inherit;
-  box-sizing: border-box;
-}
-
-.field-input:focus,
-.field-select:focus,
-.field-textarea:focus {
-  border-color: #16a34a;
-  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1);
 }
 
 .field-textarea {
@@ -620,18 +603,7 @@
 
 .reply-input {
   flex: 1;
-  padding: 0.5rem 0.625rem;
-  border: 1px solid #d1d5db;
-  border-radius: 0.5rem;
-  font-size: 0.875rem;
   resize: none;
-  font-family: inherit;
-  outline: none;
-  transition: border-color 0.15s;
-}
-
-.reply-input:focus {
-  border-color: #16a34a;
 }
 
 .reply-toolbar {

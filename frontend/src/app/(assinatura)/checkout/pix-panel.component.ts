@@ -57,7 +57,7 @@ import type { PixInfo } from '../../core/models/checkout.types';
             type="text"
             readonly
             [value]="pix().qr_code"
-            class="w-full truncate rounded-xl border border-gray-200 bg-gray-50 px-3 py-2.5 text-xs text-gray-600"
+            class="bm-input w-full truncate text-xs text-gray-600"
             aria-label="Código Pix copia e cola"
           />
           <button

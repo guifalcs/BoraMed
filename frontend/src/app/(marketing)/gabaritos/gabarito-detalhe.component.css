@@ -156,7 +156,7 @@
 .gb-conferir__intro p { margin: 0.25rem 0 0; max-width: 32rem; font-size: 0.8125rem; color: var(--color-text-muted); }
 
 .gb-colar { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; padding: 0.9rem; border-radius: 14px; background: #f5f7ff; border: 1px solid #dbe3ff; font-size: 0.8125rem; }
-.gb-colar textarea { width: 100%; padding: 0.55rem 0.7rem; border: 1px solid var(--color-border); border-radius: 10px; font-family: ui-monospace, monospace; font-size: 0.875rem; }
+.gb-colar textarea { width: 100%; font-family: ui-monospace, monospace; font-size: 0.875rem; }
 .gb-colar__seq { display: flex; flex-wrap: wrap; gap: 0.25rem; max-height: 6.5rem; overflow: auto; overscroll-behavior: contain; }
 .gb-colar__seq span { display: inline-flex; align-items: baseline; gap: 0.15rem; padding: 0.1rem 0.35rem; border: 1px solid var(--color-border); border-radius: 6px; background: #fff; font-weight: 800; }
 .gb-colar__seq small { font-size: 0.6rem; font-weight: 600; color: var(--color-text-muted); }

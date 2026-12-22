@@ -45,7 +45,7 @@
   @if (aberto()) {
     <div class="mt-3">
       <textarea
-        class="min-h-32 w-full resize-y rounded-lg border border-blue-100 bg-white px-3 py-2 text-sm leading-6 text-[var(--color-text)] outline-none transition focus:border-[var(--color-primary-light)] focus:ring-4 focus:ring-blue-100"
+        class="bm-input min-h-32 w-full resize-y"
         maxlength="5000"
         [value]="texto()"
         [attr.aria-label]="'Escrever anotação da questão ' + questaoNumero()"

@@ -93,20 +93,12 @@
    editor replicam o estilo aqui. */
 .ed-input {
   width: 100%;
-  min-height: 3rem;
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--color-border);
-  border-radius: 0.5rem;
-  background: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
-  font-size: 0.9375rem;
-  outline: none;
-  transition: border-color 0.13s, box-shadow 0.13s;
 }
-.ed-input:focus { border-color: var(--color-primary-light); box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12); }
-.ed-input::placeholder { color: var(--color-text-muted); }
-textarea.ed-input { min-height: 0; resize: vertical; line-height: 1.5; }
+textarea.ed-input {
+  min-height: 0;
+  resize: vertical;
+  line-height: 1.5;
+}
 .ed-q__detail .ed-input { min-height: 2.5rem; padding: 0.5rem 0.75rem; font-size: 0.875rem; }
 .ed-erro { font-size: 0.75rem; font-weight: 600; color: var(--color-danger); }
 

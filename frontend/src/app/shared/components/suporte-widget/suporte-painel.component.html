@@ -63,7 +63,7 @@
               <label class="field-label" for="sw-categoria">Categoria</label>
               <select
                 id="sw-categoria"
-                class="field-select"
+                class="bm-input field-select"
                 [ngModel]="novaCategoria()"
                 (ngModelChange)="novaCategoria.set($event)"
                 name="categoria"
@@ -79,7 +79,7 @@
               <label class="field-label" for="sw-titulo">Título</label>
               <input
                 id="sw-titulo"
-                class="field-input"
+                class="bm-input field-input"
                 type="text"
                 placeholder="Descreva brevemente o problema..."
                 [ngModel]="novaTitulo()"
@@ -94,7 +94,7 @@
               <label class="field-label" for="sw-descricao">Descrição</label>
               <textarea
                 id="sw-descricao"
-                class="field-textarea"
+                class="bm-input field-textarea"
                 placeholder="Explique com detalhes o que aconteceu..."
                 [ngModel]="novaDescricao()"
                 (ngModelChange)="novaDescricao.set($event)"
@@ -257,7 +257,7 @@
                         <div class="reply-box">
                           <div class="reply-compose">
                             <textarea
-                              class="reply-input"
+                              class="bm-input reply-input"
                               placeholder="Responder..."
                               [ngModel]="novaMensagem()"
                               (ngModelChange)="novaMensagem.set($event)"

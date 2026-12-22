@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-22 | UI | Todos os campos do sistema no novo design
+
+- Campos de texto, seletores e caixas de texto do app do aluno, do login e do admin têm agora a mesma altura, cantos mais suaves e um contorno leve no lugar da borda. Antes cada tela tinha o seu estilo, e texto e seletor lado a lado ficavam com alturas diferentes.
+- O foco é sempre azul; havia roxo no admin e verde no suporte.
+- O estilo vem de uma classe só, `.bm-input` (`styles.css`).
+- Docs: [`docs/design-system.md`](docs/design-system.md).
+
+## 2026-12-22 | UI | Filtros dos Treinos nacionais alinhados
+
+- A busca e os filtros de subtipo, período e matéria ficaram na mesma altura, no estilo de pílula (`pilula` agora também em `app-ui-multiselect`). Antes a busca aparecia desalinhada dos seletores.
+
 ## 2026-12-22 | Funcionalidade | Filtro de período nos flashcards
 
 - A biblioteca de flashcards ganhou o filtro "Período", que vale para Oficiais, Meus decks e Comunidade.
