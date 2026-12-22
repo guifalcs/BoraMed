@@ -13,6 +13,7 @@ const DECK: AdminFlashcardDeck = {
   publico: false,
   likes_count: 0,
   cards_count: 2,
+  periodo: null,
   criado_em: '2026-07-01T12:00:00Z',
   atualizado_em: '2026-07-05T12:00:00Z',
 };

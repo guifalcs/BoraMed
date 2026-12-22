@@ -11,6 +11,7 @@ const feedDeck = (overrides: Partial<FeedDeck> = {}): FeedDeck => ({
   descricao: null,
   likes_count: 3,
   cards_count: 10,
+  periodo: null,
   criado_em: '2026-07-01T00:00:00Z',
   autor_id: 'autor-1',
   autor_nome: 'Fulano',
@@ -68,6 +69,7 @@ describe('FlashcardService', () => {
         publico: true,
         likes_count: 2,
         cards_count: 1,
+        periodo: null,
         criado_em: '2026-07-01T00:00:00Z',
         atualizado_em: '2026-07-01T00:00:00Z',
       };
@@ -111,6 +113,7 @@ describe('FlashcardService', () => {
         titulo: 'Deck teste',
         descricao: null,
         publico: false,
+        periodo: null,
         cards: [{ frente: 'a', verso: 'b' }],
       };
 
@@ -127,6 +130,7 @@ describe('FlashcardService', () => {
         titulo: 'Deck teste',
         descricao: null,
         publico: false,
+        periodo: null,
         cards: [{ frente: 'a', verso: 'b' }],
       });
 
@@ -199,6 +203,7 @@ describe('FlashcardService', () => {
         titulo: 'Farmacologia',
         descricao: 'Cards de revisão',
         publico: true,
+        periodo: 3,
         cards: [
           { frente: 'O que é X?', verso: 'X é...', frente_imagem_url: null, verso_imagem_url: null },
           { frente: 'O que é Y?', verso: 'Y é...' },
@@ -213,6 +218,7 @@ describe('FlashcardService', () => {
         p_descricao: 'Cards de revisão',
         p_publico: true,
         p_cards: payload.cards,
+        p_periodo: 3,
       });
     });
 
@@ -224,6 +230,7 @@ describe('FlashcardService', () => {
         titulo: 'Farmacologia',
         descricao: null,
         publico: false,
+        periodo: null,
         cards: [{ frente: 'a', verso: 'b' }],
       });
 
@@ -233,6 +240,7 @@ describe('FlashcardService', () => {
         p_descricao: null,
         p_publico: false,
         p_cards: [{ frente: 'a', verso: 'b' }],
+        p_periodo: null,
       });
     });
   });
@@ -270,6 +278,7 @@ describe('FlashcardService', () => {
         titulo: 'Deck teste',
         descricao: null,
         publico: false,
+        periodo: null,
         cards: [
           { frente: 'a', verso: 'b', frente_imagem_url: `${URL_BASE}/mantida.webp`, verso_imagem_url: null },
         ],
@@ -301,7 +310,7 @@ describe('FlashcardService', () => {
       const pagina2 = [feedDeck({ id: 'deck-extra' })];
       mockRpc.mockResolvedValueOnce({ data: pagina2, error: null });
 
-      const result2 = await service.carregarFeed('recentes', 20);
+      const result2 = await service.carregarFeed('recentes', 20, 2);
       expect(result2).toEqual({ ok: true, data: pagina2 });
       expect(service.feed()).toHaveLength(21);
       expect(service.feedTemMais()).toBe(false);
@@ -310,11 +319,13 @@ describe('FlashcardService', () => {
         p_ordenacao: 'recentes',
         p_limit: 20,
         p_offset: 0,
+        p_periodo: null,
       });
       expect(mockRpc).toHaveBeenNthCalledWith(2, 'flashcards_feed', {
         p_ordenacao: 'recentes',
         p_limit: 20,
         p_offset: 20,
+        p_periodo: 2,
       });
     });
 

@@ -779,6 +779,7 @@ export type Database = {
           id: string
           likes_count: number
           oficial: boolean
+          periodo: number | null
           publico: boolean
           titulo: string
           user_id: string | null
@@ -791,6 +792,7 @@ export type Database = {
           id?: string
           likes_count?: number
           oficial?: boolean
+          periodo?: number | null
           publico?: boolean
           titulo: string
           user_id?: string | null
@@ -803,6 +805,7 @@ export type Database = {
           id?: string
           likes_count?: number
           oficial?: boolean
+          periodo?: number | null
           publico?: boolean
           titulo?: string
           user_id?: string | null
@@ -3039,41 +3042,76 @@ export type Database = {
         Args: { p_tempo_segundos?: number; p_tentativa_id: string }
         Returns: Json
       }
-      flashcards_admin_salvar_deck_oficial: {
-        Args: {
-          p_cards: Json
-          p_deck_id: string
-          p_descricao: string
-          p_publico: boolean
-          p_titulo: string
-        }
-        Returns: string
-      }
-      flashcards_atualizar_deck: {
-        Args: {
-          p_cards: Json
-          p_deck_id: string
-          p_descricao: string
-          p_publico: boolean
-          p_titulo: string
-        }
-        Returns: undefined
-      }
-      flashcards_criar_deck: {
-        Args: {
-          p_cards: Json
-          p_descricao: string
-          p_publico: boolean
-          p_titulo: string
-        }
-        Returns: string
-      }
+      flashcards_admin_salvar_deck_oficial:
+        | {
+            Args: {
+              p_cards: Json
+              p_deck_id: string
+              p_descricao: string
+              p_publico: boolean
+              p_titulo: string
+            }
+            Returns: string
+          }
+        | {
+            Args: {
+              p_cards: Json
+              p_deck_id: string
+              p_descricao: string
+              p_periodo: number
+              p_publico: boolean
+              p_titulo: string
+            }
+            Returns: string
+          }
+      flashcards_atualizar_deck:
+        | {
+            Args: {
+              p_cards: Json
+              p_deck_id: string
+              p_descricao: string
+              p_publico: boolean
+              p_titulo: string
+            }
+            Returns: undefined
+          }
+        | {
+            Args: {
+              p_cards: Json
+              p_deck_id: string
+              p_descricao: string
+              p_periodo: number
+              p_publico: boolean
+              p_titulo: string
+            }
+            Returns: undefined
+          }
+      flashcards_criar_deck:
+        | {
+            Args: {
+              p_cards: Json
+              p_descricao: string
+              p_publico: boolean
+              p_titulo: string
+            }
+            Returns: string
+          }
+        | {
+            Args: {
+              p_cards: Json
+              p_descricao: string
+              p_periodo: number
+              p_publico: boolean
+              p_titulo: string
+            }
+            Returns: string
+          }
       flashcards_excluir_deck: {
         Args: { p_deck_id: string }
         Returns: undefined
       }
       flashcards_feed: {
-        Args: { p_limit?: number; p_offset?: number; p_ordenacao?: string }
+        Args: { p_limit?: number; p_offset?: number; p_ordenacao?: string; p_periodo?: number }
         Returns: Json
       }
       flashcards_imagem_url_valida: {

@@ -13,6 +13,7 @@ import { FlashcardService } from '../../../core/services/flashcard.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { NotificationService } from '../../../core/services/notification.service';
 import type { FlashcardCardPayload } from '../../../core/models/flashcard';
+import { PERIODO_OPTIONS_COM_TODOS } from '../../../core/models/periodo';
 import { ImageUploadComponent } from '../../../shared/components/image-upload/image-upload.component';
 import {
   PageHeaderComponent,
@@ -21,6 +22,7 @@ import {
 import { UiButtonComponent } from '../../../shared/components/ui/button/ui-button.component';
 import { UiCheckboxComponent } from '../../../shared/components/ui/checkbox/ui-checkbox.component';
 import { UiIconComponent } from '../../../shared/components/ui/icon/ui-icon.component';
+import { UiSelectComponent } from '../../../shared/components/ui/select/ui-select.component';
 import { UiConfirmDialogComponent } from '../../../shared/components/ui/confirm-dialog/ui-confirm-dialog.component';
 
 const MAX_CARDS = 200;
@@ -64,6 +66,7 @@ function cardValido(c: CardForm): boolean {
     UiButtonComponent,
     UiCheckboxComponent,
     UiIconComponent,
+    UiSelectComponent,
     UiConfirmDialogComponent,
   ],
   templateUrl: './deck-editor.component.html',
@@ -78,6 +81,7 @@ export class DeckEditorComponent {
   private readonly toast = inject(NotificationService);
 
   protected readonly bucket = BUCKET;
+  protected readonly periodoOptions = PERIODO_OPTIONS_COM_TODOS;
   protected readonly plusIcon: LucideIconData = Plus;
   protected readonly trashIcon: LucideIconData = Trash2;
   protected readonly navAnteriorIcon: LucideIconData = ChevronLeft;
@@ -93,6 +97,8 @@ export class DeckEditorComponent {
   protected readonly titulo = signal('');
   protected readonly descricao = signal('');
   protected readonly publico = signal(false);
+  /** 0 = todos os períodos. */
+  protected readonly periodo = signal(0);
   protected readonly cards = signal<CardForm[]>([cardVazio()]);
   protected readonly erro = signal<string | null>(null);
   protected readonly erroCarga = signal<string | null>(null);
@@ -141,6 +147,7 @@ export class DeckEditorComponent {
       this.titulo.set(result.data.titulo);
       this.descricao.set(result.data.descricao ?? '');
       this.publico.set(result.data.publico);
+      this.periodo.set(result.data.periodo ?? 0);
       this.cards.set(
         result.data.cards.length > 0
           ? result.data.cards.map((c) => ({
@@ -252,6 +259,7 @@ export class DeckEditorComponent {
       titulo,
       descricao: this.descricao().trim() || null,
       publico: this.publico(),
+      periodo: this.periodo() || null,
       cards: cardsPayload,
     };
 
@@ -271,6 +279,10 @@ export class DeckEditorComponent {
     }
   }
 
+  protected mudarPeriodo(valor: string | number | null): void {
+    this.periodo.set(Number(valor));
+  }
+
   protected cancelar(): void {
     void this.router.navigate(['/dashboard/flashcards'], { queryParams: { aba: 'meus' } });
   }
@@ -280,6 +292,7 @@ export class DeckEditorComponent {
       titulo: this.titulo(),
       descricao: this.descricao(),
       publico: this.publico(),
+      periodo: this.periodo(),
       cards: this.cards(),
     });
   }

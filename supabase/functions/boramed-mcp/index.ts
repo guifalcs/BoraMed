@@ -418,7 +418,7 @@ Deno.serve(pipeline(
         description: 'Lista todos os decks de flashcards e os cards correspondentes.',
         inputSchema: z.object({ termo: z.string().max(200).optional(), limite: z.number().int().min(1).max(100).default(30), offset: z.number().int().min(0).default(0) }), annotations: { readOnlyHint: true },
       }, async ({ termo, limite, offset }) => {
-        let query = db.from('flashcard_decks').select('id,user_id,oficial,titulo,descricao,publico,cards_count,criado_em,atualizado_em', { count: 'exact' }).order('criado_em', { ascending: false }).range(offset, offset + limite - 1)
+        let query = db.from('flashcard_decks').select('id,user_id,oficial,titulo,descricao,publico,periodo,cards_count,criado_em,atualizado_em', { count: 'exact' }).order('criado_em', { ascending: false }).range(offset, offset + limite - 1)
         if (termo) query = query.ilike('titulo', `%${termo.replaceAll('%', '\\%').replaceAll('_', '\\_')}%`)
         const { data: decks, error, count } = await query
         if (error) fail(error.message)
@@ -428,12 +428,13 @@ Deno.serve(pipeline(
         return result({ total: count, decks: (decks ?? []).map((d) => ({ ...d, cards: (cards ?? []).filter((c) => c.deck_id === d.id) })) })
       })
 
+      const periodoDeck = z.number().int().min(1).max(12).nullable().optional().describe('Período do curso (1 a 12) para o filtro da biblioteca; null = todos os períodos. Omitido na atualização, mantém o atual.')
       const cardsSchema = z.array(z.object({ frente: z.string().max(2000).default(''), verso: z.string().max(2000).default(''), frente_imagem_url: z.string().url().nullable().optional(), verso_imagem_url: z.string().url().nullable().optional() })).min(1).max(200)
       server.registerTool('criar_deck_flashcards', {
         description: 'Cria um deck próprio de flashcards com até 200 cards.',
-        inputSchema: z.object({ titulo: z.string().min(3).max(120), descricao: z.string().max(500).nullable().optional(), publico: z.boolean().default(true), cards: cardsSchema }),
-      }, async ({ titulo, descricao, publico, cards }) => {
-        const { data: id, error } = await userDb.rpc('flashcards_criar_deck', { p_titulo: titulo, p_descricao: descricao ?? null, p_publico: publico, p_cards: cards })
+        inputSchema: z.object({ titulo: z.string().min(3).max(120), descricao: z.string().max(500).nullable().optional(), publico: z.boolean().default(true), periodo: periodoDeck, cards: cardsSchema }),
+      }, async ({ titulo, descricao, publico, periodo, cards }) => {
+        const { data: id, error } = await userDb.rpc('flashcards_criar_deck', { p_titulo: titulo, p_descricao: descricao ?? null, p_publico: publico, p_cards: cards, p_periodo: periodo ?? null })
         if (error || typeof id !== 'string') fail(error?.message ?? 'Não foi possível criar deck.')
         await markOwned(db, 'flashcard_deck', id, user.id)
         return result({ id, titulo, quantidade_cards: cards.length })
@@ -441,10 +442,10 @@ Deno.serve(pipeline(
 
       server.registerTool('atualizar_deck_flashcards', {
         description: 'Atualiza um deck e sua lista completa de cards, somente se criado por este usuário via MCP.',
-        inputSchema: z.object({ id: z.string().uuid(), titulo: z.string().min(3).max(120), descricao: z.string().max(500).nullable().optional(), publico: z.boolean().default(true), cards: cardsSchema }),
-      }, async ({ id, titulo, descricao, publico, cards }) => {
+        inputSchema: z.object({ id: z.string().uuid(), titulo: z.string().min(3).max(120), descricao: z.string().max(500).nullable().optional(), publico: z.boolean().default(true), periodo: periodoDeck, cards: cardsSchema }),
+      }, async ({ id, titulo, descricao, publico, periodo, cards }) => {
         await owned(db, 'flashcard_deck', id, user.id)
-        const { error } = await userDb.rpc('flashcards_atualizar_deck', { p_deck_id: id, p_titulo: titulo, p_descricao: descricao ?? null, p_publico: publico, p_cards: cards })
+        const { error } = await userDb.rpc('flashcards_atualizar_deck', { p_deck_id: id, p_titulo: titulo, p_descricao: descricao ?? null, p_publico: publico, p_cards: cards, ...(periodo === undefined ? {} : { p_periodo: periodo }) })
         if (error) fail(error.message)
         return result({ id, atualizado: true, quantidade_cards: cards.length })
       })

@@ -1,18 +1,20 @@
-<div class="ui-field" [class.ui-field--disabled]="disabled()">
-  <span class="ui-field__label-row">
-    <span class="ui-field__label">
-      {{ label() }}
-      @if (required()) {
-        <span class="ui-field__required" aria-hidden="true">*</span>
-      }
+<div class="ui-field" [class.ui-field--pilula]="pilula()" [class.ui-field--disabled]="disabled()">
+  @if (!pilula()) {
+    <span class="ui-field__label-row">
+      <span class="ui-field__label">
+        {{ label() }}
+        @if (required()) {
+          <span class="ui-field__required" aria-hidden="true">*</span>
+        }
+      </span>
     </span>
-  </span>
+  }
 
   <div class="ui-select">
     <button
       class="ui-select__trigger"
       type="button"
-      [attr.aria-label]="label()"
+      [attr.aria-label]="pilula() ? label() + ': ' + (selectedLabel() ?? placeholder()) : label()"
       [attr.aria-expanded]="isOpen()"
       aria-haspopup="listbox"
       [class.ui-select__trigger--open]="isOpen()"

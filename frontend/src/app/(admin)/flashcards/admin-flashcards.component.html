@@ -51,6 +51,10 @@
               <span class="font-medium text-[var(--color-text)]">{{ value }}</span>
             </ng-template>
 
+            <ng-template appDataTableColumn="periodo" header="Período" [sortable]="true" let-value>
+              {{ value ? value + 'º período' : 'Todos' }}
+            </ng-template>
+
             <ng-template appDataTableColumn="cards_count" header="Cards" [sortable]="true" let-value>
               {{ value }}
             </ng-template>
@@ -102,6 +106,15 @@
               <div>
                 <label class="admin-label">Descrição (opcional)</label>
                 <textarea class="admin-input" rows="2" [ngModel]="editDescricao()" (ngModelChange)="editDescricao.set($event)"></textarea>
+              </div>
+              <div>
+                <label class="admin-label" for="deck-periodo">Período</label>
+                <select id="deck-periodo" class="admin-input" [ngModel]="editPeriodo()" (ngModelChange)="editPeriodo.set($event)">
+                  <option [ngValue]="null">Todos os períodos</option>
+                  @for (p of periodoOptions; track p.value) {
+                    <option [ngValue]="p.value">{{ p.label }}</option>
+                  }
+                </select>
               </div>
               <label class="flex items-center gap-2 text-sm text-[var(--color-text)]">
                 <input type="checkbox" [ngModel]="editPublico()" (ngModelChange)="editPublico.set($event)" />

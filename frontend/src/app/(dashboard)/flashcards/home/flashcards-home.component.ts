@@ -4,7 +4,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { LucideIconData } from 'lucide-angular';
 import { BmFlashcards as Layers, Plus } from '../../../shared/icons/bm-icons';
 import { FlashcardService } from '../../../core/services/flashcard.service';
-import type { FlashcardDeck, OrdenacaoFeedFlashcards } from '../../../core/models/flashcard';
+import type { FeedDeck, FlashcardDeck, OrdenacaoFeedFlashcards } from '../../../core/models/flashcard';
+import { PERIODO_OPTIONS_COM_TODOS } from '../../../core/models/periodo';
 import { DeckCardComponent } from '../../../shared/components/deck-card/deck-card.component';
 import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
 import { UiIconComponent } from '../../../shared/components/ui/icon/ui-icon.component';
@@ -55,6 +56,9 @@ export class FlashcardsHomeComponent {
   protected readonly layersIcon: LucideIconData = Layers;
   protected readonly plusIcon: LucideIconData = Plus;
   protected readonly ordenacaoOptions = ORDENACAO_OPTIONS;
+  protected readonly periodoOptions = PERIODO_OPTIONS_COM_TODOS;
+  /** 0 = todos os períodos. Vale para as três abas. */
+  protected readonly periodoFiltro = signal(0);
 
   private readonly _queryParamMap = toSignal(this.route.queryParamMap, {
     initialValue: this.route.snapshot.queryParamMap,
@@ -91,13 +95,17 @@ export class FlashcardsHomeComponent {
     { id: 'meus', titulo: 'Meus decks' },
     { id: 'comunidade', titulo: 'Comunidade' },
   ] as const;
-  protected readonly lista = computed(() =>
-    this.abaAtiva() === 'oficiais'
-      ? this.decksOficiais()
-      : this.abaAtiva() === 'meus'
-        ? this.meusDecks()
-        : this.feed(),
-  );
+  protected readonly lista = computed(() => {
+    const decks: (FlashcardDeck | FeedDeck)[] =
+      this.abaAtiva() === 'oficiais'
+        ? this.decksOficiais()
+        : this.abaAtiva() === 'meus'
+          ? this.meusDecks()
+          : this.feed();
+    const periodo = this.periodoFiltro();
+    // periodo null = deck geral, aparece em qualquer período.
+    return decks.filter((d) => !periodo || d.periodo == null || d.periodo === periodo);
+  });
   protected readonly carregando = computed(() =>
     this.abaAtiva() === 'oficiais'
       ? this.loadingOficiais()
@@ -149,7 +157,11 @@ export class FlashcardsHomeComponent {
   private async carregarFeed(ordenacao: OrdenacaoFeedFlashcards, offset: number): Promise<void> {
     this.ultimaConsultaFeed = { ordenacao, offset };
     this.erroFeed.set(null);
-    const result = await this.flashcardService.carregarFeed(ordenacao, offset);
+    const result = await this.flashcardService.carregarFeed(
+      ordenacao,
+      offset,
+      this.periodoFiltro() || null,
+    );
     if (!result.ok) this.erroFeed.set(result.error);
   }
 
@@ -219,8 +231,16 @@ export class FlashcardsHomeComponent {
     await this.carregarFeed(ordenacao, 0);
   }
 
+  protected async mudarPeriodo(periodo: string | number | null): Promise<void> {
+    if (this.feedLoading()) return;
+    this.periodoFiltro.set(Number(periodo));
+    await this.carregarFeed(this.feedOrdenacao(), 0);
+  }
+
   protected async carregarMaisFeed(): Promise<void> {
     if (this.feedLoading()) return;
+    // Após falha, a lista na tela pode ser de outro filtro: repete a consulta em vez de somar páginas.
+    if (this.erroFeed()) return this.recarregar();
     await this.carregarFeed(this.feedOrdenacao(), this.feed().length);
   }
 

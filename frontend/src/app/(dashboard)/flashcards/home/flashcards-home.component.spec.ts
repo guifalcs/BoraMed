@@ -18,6 +18,7 @@ function deckFactory(overrides: Partial<FlashcardDeck> = {}): FlashcardDeck {
     publico: false,
     likes_count: 0,
     cards_count: 10,
+    periodo: null,
     criado_em: '2026-01-01T00:00:00Z',
     atualizado_em: '2026-01-01T00:00:00Z',
     ...overrides,
@@ -135,6 +136,7 @@ describe('FlashcardsHomeComponent', () => {
           descricao: null,
           likes_count: 5,
           cards_count: 3,
+          periodo: null,
           criado_em: '2026-01-01T00:00:00Z',
           autor_id: 'user-2',
           autor_nome: 'Fulano',
@@ -143,6 +145,45 @@ describe('FlashcardsHomeComponent', () => {
       ]);
       fixture.detectChanges();
       expect(el.textContent).toContain('Deck da comunidade');
+    });
+  });
+
+  describe('filtro de período', () => {
+    it('mostra os decks do período e os gerais, e refaz o feed no servidor', async () => {
+      await setup(null);
+      const comp = fixture.componentInstance;
+      comp['decksOficiais'].set([
+        deckFactory({ id: 'p1', periodo: 1 }),
+        deckFactory({ id: 'p2', periodo: 2 }),
+        deckFactory({ id: 'geral', periodo: null }),
+      ]);
+
+      await comp['mudarPeriodo'](1);
+      expect(comp['lista']().map((d) => d.id)).toEqual(['p1', 'geral']);
+      expect(flashcardServiceMock.carregarFeed).toHaveBeenLastCalledWith('recentes', 0, 1);
+
+      await comp['mudarPeriodo'](0);
+      expect(comp['lista']()).toHaveLength(3);
+      expect(flashcardServiceMock.carregarFeed).toHaveBeenLastCalledWith('recentes', 0, null);
+    });
+
+    it('período sem decks oferece voltar para todos', async () => {
+      await setup(null);
+      await fixture.componentInstance['mudarPeriodo'](9);
+      fixture.detectChanges();
+      expect(el.textContent).toContain('Nenhum deck do 9º período');
+      expect(el.textContent).toContain('Ver todos os períodos');
+    });
+
+    it('carregar mais após falha repete a consulta com o filtro atual', async () => {
+      await setup('comunidade');
+      const comp = fixture.componentInstance;
+      flashcardServiceMock.carregarFeed.mockResolvedValueOnce({ ok: false, error: 'Falha' });
+      await comp['mudarPeriodo'](4);
+      flashcardServiceMock.feed.set([{ id: 'antigo' }]);
+
+      await comp['carregarMaisFeed']();
+      expect(flashcardServiceMock.carregarFeed).toHaveBeenLastCalledWith('recentes', 0, 4);
     });
   });
 });

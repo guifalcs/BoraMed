@@ -46,7 +46,12 @@
           (input)="descricao.set(descricaoInput.value)"
           maxlength="500"
         ></textarea
-        ><app-ui-checkbox
+        ><app-ui-select
+          label="Período"
+          name="deck-periodo"
+          [options]="periodoOptions"
+          [value]="periodo()"
+          (valueChange)="mudarPeriodo($event)" /><app-ui-checkbox
           [checked]="publico()"
           (checkedChange)="publico.set($event)"
           ariaLabel="Tornar este deck público"

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-22 | Funcionalidade | Filtro de período nos flashcards
+
+- A biblioteca de flashcards ganhou o filtro "Período", que vale para Oficiais, Meus decks e Comunidade.
+- Cada deck pode ser ligado a um período (1º ao 12º) no editor do aluno, no admin e pelo MCP de conteúdo. O período aparece no card do deck.
+- O período e a ordenação da Comunidade usam a nova versão em pílula do select (`pilula` em `app-ui-select`), no estilo dos filtros de Materiais.
+- Deck sem período é geral e aparece em qualquer filtro. Os decks que já existiam começam assim, até serem classificados.
+- Migration `20261222120000_flashcards_periodo`; o MCP de conteúdo exige deploy da função `boramed-mcp`.
+- Docs: [`docs/business-rules.md`](docs/business-rules.md), [`docs/mcp-conteudo.md`](docs/mcp-conteudo.md).
+
 ## 2026-12-21 | Funcionalidade | Temas com CRUD completo no MCP de conteúdo
 
 - O MCP de conteúdo (conta do Arthur) agora cadastra, edita e exclui qualquer tema, inclusive subtemas, disciplina e tipos de prova.

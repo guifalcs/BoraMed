@@ -39,6 +39,8 @@ export class UiSelectComponent {
   helperText = input<string | null>(null);
   required = input(false);
   disabled = input(false);
+  /** Filtro de lista: pílula compacta, sem rótulo visível (o rótulo segue no leitor de tela). */
+  pilula = input(false);
 
   valueChange = output<string | number | null>();
 
@@ -73,11 +75,16 @@ export class UiSelectComponent {
         '.ui-select__trigger',
       ) as HTMLElement;
       const rect = trigger.getBoundingClientRect();
+      // A pílula é estreita: a lista tem largura mínima e não passa da borda da tela.
+      const largura = this.pilula() ? Math.max(rect.width, 208) : rect.width;
+      const left = this.pilula()
+        ? Math.max(12, Math.min(rect.left, document.documentElement.clientWidth - largura - 12))
+        : rect.left;
       this.dropdownStyles.set({
         position: 'fixed',
         top: `${rect.bottom + 6}px`,
-        left: `${rect.left}px`,
-        width: `${rect.width}px`,
+        left: `${left}px`,
+        width: `${largura}px`,
         right: 'auto',
       });
     }

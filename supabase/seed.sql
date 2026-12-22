@@ -154,11 +154,11 @@ WHERE NOT EXISTS (
   SELECT 1 FROM public.assinatura WHERE user_id = '22222222-2222-2222-2222-222222222222' AND status = 'authorized'
 );
 
-INSERT INTO public.flashcard_decks (id, user_id, oficial, titulo, descricao, publico) VALUES
-('f1a90000-0000-0000-0000-000000000001', NULL, true,  'Farmacologia — Conceitos Básicos', 'Deck oficial de revisão de farmacocinética.', true),
-('f1a90000-0000-0000-0000-000000000002', NULL, true,  'Anatomia — Membro Superior', 'Deck oficial com estruturas do membro superior.', true),
-('f1a90000-0000-0000-0000-000000000003', '22222222-2222-2222-2222-222222222222', false, 'Bioquímica — Ciclo de Krebs', 'Etapas e enzimas do ciclo do ácido cítrico.', true),
-('f1a90000-0000-0000-0000-000000000004', '22222222-2222-2222-2222-222222222222', false, 'Histologia — Tecido Epitelial', 'Classificação e características dos epitélios.', true)
+INSERT INTO public.flashcard_decks (id, user_id, oficial, titulo, descricao, publico, periodo) VALUES
+('f1a90000-0000-0000-0000-000000000001', NULL, true,  'Farmacologia — Conceitos Básicos', 'Deck oficial de revisão de farmacocinética.', true, 3),
+('f1a90000-0000-0000-0000-000000000002', NULL, true,  'Anatomia — Membro Superior', 'Deck oficial com estruturas do membro superior.', true, 1),
+('f1a90000-0000-0000-0000-000000000003', '22222222-2222-2222-2222-222222222222', false, 'Bioquímica — Ciclo de Krebs', 'Etapas e enzimas do ciclo do ácido cítrico.', true, 1),
+('f1a90000-0000-0000-0000-000000000004', '22222222-2222-2222-2222-222222222222', false, 'Histologia — Tecido Epitelial', 'Classificação e características dos epitélios.', true, NULL)
 ON CONFLICT (id) DO NOTHING;
 
 -- Cada deck oficial/comunidade com 12 cards (para testar scroll/carrossel);

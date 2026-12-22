@@ -27,6 +27,19 @@ test('biblioteca tem ações claras e abas acessíveis por teclado', async ({ pa
   );
 });
 
+test('filtro de período vale para as abas e mantém os decks gerais', async ({ page }) => {
+  await abrirFlashcards(page);
+  const ui = new FlashcardsUiPage(page);
+  await page.locator('app-ui-select').first().getByRole('button').click();
+  await page.getByRole('option', { name: '2º período', exact: true }).click();
+  await expect(ui.deck('Histologia dos tecidos')).toBeVisible();
+  await expect(ui.deck('Fisiologia renal')).toBeVisible();
+  await expect(ui.deck('Anatomia cardiovascular')).toHaveCount(0);
+  await ui.aba('Comunidade').click();
+  await expect(ui.deck('Histologia em perguntas')).toBeVisible();
+  await expect(ui.deck('Semiologia cardiovascular')).toHaveCount(0);
+});
+
 test('curtir pelo teclado não abre o deck e informa o novo estado', async ({ page }) => {
   await abrirFlashcards(page, 'demo', '/dashboard/flashcards?aba=comunidade');
   const ui = new FlashcardsUiPage(page);

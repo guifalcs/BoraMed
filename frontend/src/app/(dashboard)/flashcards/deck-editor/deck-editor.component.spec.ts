@@ -222,6 +222,7 @@ describe('DeckEditorComponent', () => {
   it('cria o deck com sucesso e chama criarDeck com o payload correto', async () => {
     const component = fixture.componentInstance;
     component['titulo'].set('Deck válido');
+    component['mudarPeriodo'](2);
     component['atualizarCard'](0, 'frente', 'Pergunta');
     component['atualizarCard'](0, 'verso', 'Resposta');
 
@@ -230,6 +231,7 @@ describe('DeckEditorComponent', () => {
     expect(flashcardServiceMock.criarDeck).toHaveBeenCalledWith(
       expect.objectContaining({
         titulo: 'Deck válido',
+        periodo: 2,
         cards: [expect.objectContaining({ frente: 'Pergunta', verso: 'Resposta' })],
       }),
     );
@@ -247,6 +249,7 @@ describe('DeckEditorComponent', () => {
         publico: false,
         likes_count: 0,
         cards_count: 1,
+        periodo: null,
         criado_em: '2026-01-01T00:00:00Z',
         atualizado_em: '2026-01-01T00:00:00Z',
         cards: [

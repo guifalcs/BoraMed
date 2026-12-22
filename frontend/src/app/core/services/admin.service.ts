@@ -1056,6 +1056,7 @@ export interface AdminFlashcardDeck {
   publico: boolean;
   likes_count: number;
   cards_count: number;
+  periodo: number | null;
   criado_em: string;
   atualizado_em: string;
 }
@@ -1084,6 +1085,7 @@ export interface AdminFlashcardDeckPayload {
   titulo: string;
   descricao: string | null;
   publico: boolean;
+  periodo: number | null;
   cards: AdminFlashcardCardPayload[];
 }
 
@@ -2528,7 +2530,7 @@ export class AdminService {
   async listarFlashcardDecksOficiais(): Promise<ServiceResult<AdminFlashcardDeck[]>> {
     const { data, error } = await this.supabase
       .from('flashcard_decks')
-      .select('id,titulo,descricao,publico,likes_count,cards_count,criado_em,atualizado_em')
+      .select('id,titulo,descricao,publico,likes_count,cards_count,periodo,criado_em,atualizado_em')
       .eq('oficial', true)
       .order('atualizado_em', { ascending: false });
     if (error) return { ok: false, error: error.message };
@@ -2543,7 +2545,7 @@ export class AdminService {
     ] = await Promise.all([
       this.supabase
         .from('flashcard_decks')
-        .select('id,titulo,descricao,publico,likes_count,cards_count,criado_em,atualizado_em')
+        .select('id,titulo,descricao,publico,likes_count,cards_count,periodo,criado_em,atualizado_em')
         .eq('id', id)
         .eq('oficial', true)
         .single(),
@@ -2571,6 +2573,7 @@ export class AdminService {
       p_descricao: input.descricao,
       p_publico: input.publico,
       p_cards: input.cards,
+      p_periodo: input.periodo,
     });
     if (error) return { ok: false, error: error.message };
     return { ok: true, data: data as string };
@@ -2589,6 +2592,7 @@ export class AdminService {
       p_descricao: input.descricao,
       p_publico: input.publico,
       p_cards: input.cards,
+      p_periodo: input.periodo,
     });
     if (error) return { ok: false, error: error.message };
 
