@@ -21,6 +21,8 @@ export interface FlashcardDeck {
   publico: boolean;
   likes_count: number;
   cards_count: number;
+  /** Período do curso (1 a 12); null = geral, aparece em qualquer período. */
+  periodo: number | null;
   criado_em: string;
   atualizado_em: string;
   /** Preenchido em listagens que resolvem o like do usuário atual (ex.: meus decks). */
@@ -42,6 +44,7 @@ export interface FeedDeck {
   descricao: string | null;
   likes_count: number;
   cards_count: number;
+  periodo: number | null;
   criado_em: string;
   autor_id: string;
   autor_nome: string;
@@ -72,6 +75,7 @@ export interface CriarDeckPayload {
   titulo: string;
   descricao: string | null;
   publico: boolean;
+  periodo: number | null;
   cards: FlashcardCardPayload[];
 }
 

@@ -57,7 +57,7 @@
 <!-- ── Toolbar de filtros ── -->
 <div class="toolbar">
   <input
-    class="search-input"
+    class="bm-input search-input"
     type="search"
     placeholder="Buscar por enunciado, enunciado de apoio ou alternativas…"
     [ngModel]="busca()"
@@ -112,7 +112,7 @@
   <label class="date-field">
     <span class="date-field__label">Criada de</span>
     <input
-      class="search-input date-input"
+      class="bm-input search-input date-input"
       type="date"
       [ngModel]="filtroDataDe()"
       (ngModelChange)="filtroDataDe.set($event); aplicarFiltros()"
@@ -121,7 +121,7 @@
   <label class="date-field">
     <span class="date-field__label">até</span>
     <input
-      class="search-input date-input"
+      class="bm-input search-input date-input"
       type="date"
       [ngModel]="filtroDataAte()"
       (ngModelChange)="filtroDataAte.set($event); aplicarFiltros()"
@@ -451,7 +451,7 @@
           <div class="field">
             <label class="field-label">Enunciado <span class="req">*</span></label>
             <textarea
-              class="form-textarea"
+              class="bm-input form-textarea"
               rows="5"
               placeholder="Texto da questão…"
               [ngModel]="fEnunciado()"
@@ -462,7 +462,7 @@
           <div class="field">
             <label class="field-label">Enunciado de apoio</label>
             <textarea
-              class="form-textarea"
+              class="bm-input form-textarea"
               rows="2"
               placeholder="Caso clínico, texto motivador…"
               [ngModel]="fEnunciadoApoio()"
@@ -535,7 +535,7 @@
               <label class="field-label">Legenda da imagem</label>
               <input
                 type="text"
-                class="form-input"
+                class="bm-input form-input"
                 placeholder="Descrição breve da imagem…"
                 [ngModel]="fImagemLegenda()"
                 (ngModelChange)="fImagemLegenda.set($event)"
@@ -627,7 +627,7 @@
             <div class="field">
               <label class="field-label">Resposta modelo <span class="req">*</span></label>
               <textarea
-                class="form-textarea"
+                class="bm-input form-textarea"
                 rows="4"
                 placeholder="Resposta esperada/ideal para a questão…"
                 [ngModel]="fRespostaModelo()"
@@ -641,7 +641,7 @@
                 <div class="flex items-center gap-2 mb-2">
                   <input
                     type="text"
-                    class="form-input flex-1"
+                    class="bm-input form-input flex-1"
                     [value]="ponto"
                     (input)="atualizarPontoChave(i, $any($event.target).value)"
                   />
@@ -658,7 +658,7 @@
               <div class="flex items-center gap-2">
                 <input
                   type="text"
-                  class="form-input flex-1"
+                  class="bm-input form-input flex-1"
                   placeholder="Ex: Cita a tríade de Charcot…"
                   [ngModel]="fPontoChaveNovo()"
                   (ngModelChange)="fPontoChaveNovo.set($event)"
@@ -673,7 +673,7 @@
             <div class="field">
               <label class="field-label">Critérios de correção</label>
               <textarea
-                class="form-textarea"
+                class="bm-input form-textarea"
                 rows="3"
                 placeholder="Rubrica e estilo: ex. resposta curta e objetiva; penalizar condutas perigosas…"
                 [ngModel]="fCriterios()"
@@ -690,7 +690,7 @@
           <div class="field">
             <label class="field-label">Explicação do gabarito</label>
             <textarea
-              class="form-textarea"
+              class="bm-input form-textarea"
               rows="3"
               placeholder="Por que a resposta está correta? Dica de revisão…"
               [ngModel]="fExplicacao()"
@@ -703,7 +703,7 @@
               <label class="field-label">Referência bibliográfica</label>
               <input
                 type="text"
-                class="form-input"
+                class="bm-input form-input"
                 placeholder="Ex: Harrison, Cap. 12, p. 340"
                 [ngModel]="fReferencia()"
                 (ngModelChange)="fReferencia.set($event)"
@@ -713,7 +713,7 @@
               <label class="field-label">Fonte</label>
               <input
                 type="text"
-                class="form-input"
+                class="bm-input form-input"
                 placeholder="Ex: Revalida 2023"
                 [ngModel]="fFonte()"
                 (ngModelChange)="fFonte.set($event)"
@@ -735,7 +735,7 @@
           <div class="field">
             <label class="field-label">Texto do recurso</label>
             <textarea
-              class="form-textarea"
+              class="bm-input form-textarea"
               rows="3"
               placeholder="Ex: A banca reconheceu ambiguidade entre as alternativas B e D e revisou o gabarito…"
               [ngModel]="fRecursoTexto()"
@@ -785,7 +785,7 @@
                 <label class="field-label">Ordem na prova</label>
                 <input
                   type="number"
-                  class="form-input"
+                  class="bm-input form-input"
                   min="1"
                   placeholder="Nº"
                   [ngModel]="fOrdemNaProva()"
@@ -807,7 +807,7 @@
 
           <input
             type="search"
-            class="form-input temas-busca"
+            class="bm-input form-input temas-busca"
             placeholder="Filtrar temas…"
             [ngModel]="fTemaBusca()"
             (ngModelChange)="fTemaBusca.set($event)"
@@ -918,15 +918,19 @@
   /* ── Toolbar ── */
   .toolbar { display: flex; gap: 0.75rem; margin-bottom: 1.25rem; flex-wrap: wrap; align-items: flex-end; }
   .search-input {
-    background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px;
-    padding: 0.5rem 0.875rem; color: var(--color-text); font-size: 0.875rem; outline: none;
-    flex: 1; min-width: 200px; max-width: 320px; height: 3rem; font-family: inherit;
+    flex: 1;
+    min-width: 200px;
+    max-width: 320px;
   }
-  .search-input:focus { border-color: var(--color-primary-light); box-shadow: 0 0 0 3px rgba(59,130,246,0.12); }
   .toolbar-filter { min-width: 180px; }
   .date-field { display: flex; flex-direction: column; gap: 0.25rem; }
   .date-field__label { font-size: 0.75rem; font-weight: 600; color: #475569; }
-  .date-input { flex: none; min-width: 0; width: 150px; max-width: 150px; }
+  .date-input {
+    flex: none;
+    min-width: 0;
+    width: 150px;
+    max-width: 150px;
+  }
   .loading-text { color: #64748b; font-size: 0.875rem; }
 
   /* ── Tabela ── */
@@ -1223,13 +1227,11 @@
   .req { color: #ef4444; }
 
   .form-input, .form-textarea {
-    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
-    padding: 0.5rem 0.75rem; color: #1e293b; font-size: 0.875rem;
-    outline: none; width: 100%; box-sizing: border-box; font-family: inherit;
+    width: 100%;
   }
-  .form-textarea { resize: vertical; min-height: 80px; }
-  .form-input:focus, .form-textarea:focus {
-    border-color: #7c3aed; box-shadow: 0 0 0 2px rgba(124,58,237,0.12);
+  .form-textarea {
+    resize: vertical;
+    min-height: 80px;
   }
 
   /* ── Alternativas ── */
@@ -1269,7 +1271,9 @@
     padding: 0.15rem 0.45rem; border-radius: 10px; font-weight: 600;
     text-transform: none; letter-spacing: 0;
   }
-  .temas-busca { margin-bottom: 0.75rem; }
+  .temas-busca {
+    margin-bottom: 0.75rem;
+  }
   .temas-grid {
     display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
     gap: 0.375rem; max-height: 220px; overflow-y: auto;

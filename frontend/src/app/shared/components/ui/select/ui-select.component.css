@@ -18,7 +18,7 @@
 .ui-field__label {
   color: var(--color-text);
   font-size: 0.8125rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .ui-field__required {
@@ -54,37 +54,13 @@
 .ui-select__trigger {
   width: 100%;
   min-width: 0;
-  min-height: 3rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  padding: 0.75rem 0.875rem 0.75rem 1rem;
   overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: 0.5rem;
-  background: var(--color-surface);
-  color: var(--color-text);
-  font-size: 0.9375rem;
   text-align: left;
   cursor: pointer;
-  outline: none;
-  transition: border-color 0.13s, box-shadow 0.13s;
-}
-
-.ui-select__trigger:focus,
-.ui-select__trigger--open {
-  border-color: var(--color-primary-light);
-  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
-}
-
-.ui-select__trigger--invalid {
-  border-color: var(--color-danger);
-}
-
-.ui-select__trigger--invalid:focus,
-.ui-select__trigger--invalid.ui-select__trigger--open {
-  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.12);
 }
 
 .ui-select__trigger:disabled {

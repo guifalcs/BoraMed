@@ -20,7 +20,7 @@ import type {
 export type FlashcardResult<T> = { ok: true; data: T } | { ok: false; error: string };
 
 const DECK_COLUMNS =
-  'id, user_id, oficial, titulo, descricao, publico, likes_count, cards_count, criado_em, atualizado_em';
+  'id, user_id, oficial, titulo, descricao, publico, likes_count, cards_count, periodo, criado_em, atualizado_em';
 
 const CARD_COLUMNS =
   'id, deck_id, posicao, frente, verso, frente_imagem_url, verso_imagem_url, criado_em, atualizado_em';
@@ -117,6 +117,7 @@ export class FlashcardService {
         p_descricao: payload.descricao,
         p_publico: payload.publico,
         p_cards: payload.cards,
+        p_periodo: payload.periodo,
       });
 
       if (error) return { ok: false, error: this._mapearErro(error) };
@@ -137,6 +138,7 @@ export class FlashcardService {
         p_descricao: payload.descricao,
         p_publico: payload.publico,
         p_cards: payload.cards,
+        p_periodo: payload.periodo,
       });
 
       if (error) return { ok: false, error: this._mapearErro(error) };
@@ -217,6 +219,7 @@ export class FlashcardService {
   async carregarFeed(
     ordenacao: OrdenacaoFeedFlashcards,
     offset = 0,
+    periodo: number | null = null,
   ): Promise<FlashcardResult<FeedDeck[]>> {
     // Só assume a nova ordenação se a página carregar; em falha, o signal
     // precisa continuar refletindo a lista que está de fato em _feed.
@@ -229,6 +232,7 @@ export class FlashcardService {
         p_ordenacao: ordenacao,
         p_limit: FEED_PAGE_SIZE,
         p_offset: offset,
+        p_periodo: periodo,
       });
 
       if (error) {

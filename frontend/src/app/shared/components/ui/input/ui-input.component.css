@@ -6,7 +6,7 @@
 .ui-field__label {
   color: var(--color-text);
   font-size: 0.8125rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .ui-field__required {
@@ -36,37 +36,19 @@
 
 .ui-field__control {
   width: 100%;
-  min-height: 3rem;
-  border: 1px solid var(--color-border);
-  border-radius: 0.5rem;
-  padding: 0.75rem 1rem;
-  color: var(--color-text);
-  background: var(--color-surface);
-  outline: none;
-}
-
-.ui-field__control:focus,
-.ui-field__password:focus-within {
-  border-color: var(--color-primary-light);
-  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
-}
-
-.ui-field__control[aria-invalid="true"],
-.ui-field__password--invalid {
-  border-color: var(--color-danger);
 }
 
 .ui-field__password {
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
-  border: 1px solid var(--color-border);
-  border-radius: 0.5rem;
-  background: var(--color-surface);
+  padding: 0;
 }
 
-.ui-field__password .ui-field__control {
+.ui-field__password .ui-field__control,
+.ui-field__password .ui-field__control:focus {
   border: 0;
+  background: none;
   box-shadow: none;
 }
 

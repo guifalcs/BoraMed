@@ -7,21 +7,21 @@
   <h2 class="section-title">Nova disciplina</h2>
   <div class="form-row">
     <input
-      class="form-input form-input--narrow"
+      class="bm-input form-input form-input--narrow"
       type="text"
       placeholder="Sigla *"
       [ngModel]="novoSigla()"
       (ngModelChange)="novoSigla.set($event)"
     />
     <input
-      class="form-input"
+      class="bm-input form-input"
       type="text"
       placeholder="Nome completo"
       [ngModel]="novoNome()"
       (ngModelChange)="novoNome.set($event)"
     />
     <input
-      class="form-input form-input--narrow"
+      class="bm-input form-input form-input--narrow"
       type="number"
       placeholder="Período *"
       min="1"
@@ -58,21 +58,21 @@
           <tr>
             <td>
               @if (editandoId() === d.id) {
-                <input class="inline-input" [ngModel]="editSigla()" (ngModelChange)="editSigla.set($event)" />
+                <input class="bm-input inline-input" [ngModel]="editSigla()" (ngModelChange)="editSigla.set($event)" />
               } @else {
                 <span class="sigla-badge">{{ d.sigla }}</span>
               }
             </td>
             <td>
               @if (editandoId() === d.id) {
-                <input class="inline-input" [ngModel]="editNome()" (ngModelChange)="editNome.set($event)" placeholder="Nome completo" />
+                <input class="bm-input inline-input" [ngModel]="editNome()" (ngModelChange)="editNome.set($event)" placeholder="Nome completo" />
               } @else {
                 {{ d.nome ?? '—' }}
               }
             </td>
             <td>
               @if (editandoId() === d.id) {
-                <input class="inline-input inline-input--narrow" type="number" min="1" max="12" [ngModel]="editPeriodo()" (ngModelChange)="editPeriodo.set($event ? +$event : null)" />
+                <input class="bm-input inline-input inline-input--narrow" type="number" min="1" max="12" [ngModel]="editPeriodo()" (ngModelChange)="editPeriodo.set($event ? +$event : null)" />
               } @else {
                 <span class="periodo-badge">P{{ d.periodo }}</span>
               }
@@ -130,13 +130,10 @@
   .section-title { font-size: 0.9rem; font-weight: 600; color: #7c3aed; margin: 0 0 0.875rem; }
   .form-row { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: flex-end; }
   .form-input {
-    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
-    padding: 0.5rem 0.875rem; color: #1e293b; font-size: 0.875rem;
-    outline: none; flex: 1; min-width: 160px; height: 2.625rem;
-    font-family: inherit; box-sizing: border-box;
+    flex: 1;
+    min-width: 160px;
   }
   .form-input--narrow { flex: 0 0 110px; min-width: 80px; }
-  .form-input:focus { border-color: #7c3aed; box-shadow: 0 0 0 2px rgba(124,58,237,0.12); }
 
   .loading-text { color: #64748b; font-size: 0.875rem; }
 
@@ -175,9 +172,7 @@
   .status-dot--ativa::before { background: #10b981; }
 
   .inline-input {
-    background: #ffffff; border: 1px solid #7c3aed; border-radius: 4px;
-    padding: 0.25rem 0.5rem; color: #1e293b; font-size: 0.875rem;
-    outline: none; width: 100%; font-family: inherit;
+    min-height: 2.25rem; padding: 0.25rem 0.625rem; width: 100%;
   }
   .inline-input--narrow { width: 70px; }
 

@@ -422,4 +422,51 @@ EXCEPTION
 END $$;
 ROLLBACK;
 
+-- ─────────────────────────────────────────────────────────────────────────
+-- TESTE 15 — período: grava, filtra o feed, geral aparece em todos, a versão
+-- sem p_periodo preserva o valor e terceiros continuam bloqueados.
+-- ─────────────────────────────────────────────────────────────────────────
+BEGIN;
+SET LOCAL role authenticated;
+SELECT set_config('request.jwt.claims',
+  json_build_object('sub', '22222222-2222-2222-2222-222222222222', 'role', 'authenticated')::text, true);
+DO $$
+DECLARE
+  v_cards jsonb := '[{"frente":"a","verso":"b"}]';
+  v_p5 uuid := public.flashcards_criar_deck('Deck do quinto', NULL, true, v_cards, 5::smallint);
+  v_p6 uuid := public.flashcards_criar_deck('Deck do sexto', NULL, true, v_cards, 6::smallint);
+  v_geral uuid := public.flashcards_criar_deck('Deck geral', NULL, true, v_cards);
+  v_ids text;
+BEGIN
+  v_ids := public.flashcards_feed('recentes', 100, 0, 5::smallint)::text;
+  IF v_ids NOT LIKE '%' || v_p5 || '%' OR v_ids NOT LIKE '%' || v_geral || '%' OR v_ids LIKE '%' || v_p6 || '%' THEN
+    RAISE EXCEPTION 'FALHOU: filtro de periodo do feed: %', v_ids;
+  END IF;
+
+  PERFORM public.flashcards_atualizar_deck(v_p5, 'Deck do quinto', NULL, true, v_cards);
+  IF (SELECT periodo FROM public.flashcard_decks WHERE id = v_p5) IS DISTINCT FROM 5 THEN
+    RAISE EXCEPTION 'FALHOU: atualizar sem p_periodo apagou o periodo';
+  END IF;
+  PERFORM public.flashcards_atualizar_deck(v_p5, 'Deck do quinto', NULL, true, v_cards, NULL::smallint);
+  IF (SELECT periodo FROM public.flashcard_decks WHERE id = v_p5) IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU: periodo nao foi limpo';
+  END IF;
+
+  BEGIN
+    PERFORM public.flashcards_criar_deck('Deck invalido', NULL, true, v_cards, 13::smallint);
+    RAISE EXCEPTION 'FALHOU: aceitou periodo 13';
+  EXCEPTION WHEN check_violation THEN NULL;
+  END;
+
+  PERFORM set_config('request.jwt.claims',
+    json_build_object('sub', '33333333-3333-3333-3333-333333333333', 'role', 'authenticated')::text, true);
+  BEGIN
+    PERFORM public.flashcards_atualizar_deck(v_p6, 'Invasao', NULL, true, v_cards, 1::smallint);
+    RAISE EXCEPTION 'FALHOU: terceiro alterou deck alheio';
+  EXCEPTION WHEN sqlstate 'P0007' THEN NULL;
+  END;
+  RAISE NOTICE 'OK periodo do deck';
+END $$;
+ROLLBACK;
+
 \echo 'flashcards_smoke_test: TODOS OS CASOS PASSARAM'

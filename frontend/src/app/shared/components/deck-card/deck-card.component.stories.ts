@@ -11,6 +11,7 @@ const deckOficial: FlashcardDeck = {
   publico: false,
   likes_count: 0,
   cards_count: 24,
+  periodo: null,
   criado_em: '2026-01-01T00:00:00Z',
   atualizado_em: '2026-01-01T00:00:00Z',
 };
@@ -24,6 +25,7 @@ const deckUsuario: FlashcardDeck = {
   publico: true,
   likes_count: 12,
   cards_count: 40,
+  periodo: null,
   criado_em: '2026-02-10T00:00:00Z',
   atualizado_em: '2026-02-10T00:00:00Z',
 };
@@ -34,6 +36,7 @@ const feedDeck: FeedDeck = {
   descricao: 'Etapas e enzimas-chave.',
   likes_count: 8,
   cards_count: 15,
+  periodo: null,
   criado_em: '2026-06-01T00:00:00Z',
   autor_id: 'user-2',
   autor_nome: 'Maria Silva',

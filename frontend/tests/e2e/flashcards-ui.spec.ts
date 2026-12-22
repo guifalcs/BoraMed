@@ -27,6 +27,24 @@ test('biblioteca tem ações claras e abas acessíveis por teclado', async ({ pa
   );
 });
 
+test('filtro de período vale para as abas e mantém os decks gerais', async ({ page }) => {
+  await abrirFlashcards(page);
+  const ui = new FlashcardsUiPage(page);
+  await expect(ui.deck('Anatomia cardiovascular')).toBeVisible();
+  // O select fecha ao rolar: a rolagem do Playwright precisa terminar antes do clique.
+  const periodo = page.locator('app-ui-select').first().getByRole('button');
+  await periodo.hover();
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  await periodo.click();
+  await page.getByRole('option', { name: '2º período', exact: true }).click();
+  await expect(ui.deck('Histologia dos tecidos')).toBeVisible();
+  await expect(ui.deck('Fisiologia renal')).toBeVisible();
+  await expect(ui.deck('Anatomia cardiovascular')).toHaveCount(0);
+  await ui.aba('Comunidade').click();
+  await expect(ui.deck('Histologia em perguntas')).toBeVisible();
+  await expect(ui.deck('Semiologia cardiovascular')).toHaveCount(0);
+});
+
 test('curtir pelo teclado não abre o deck e informa o novo estado', async ({ page }) => {
   await abrirFlashcards(page, 'demo', '/dashboard/flashcards?aba=comunidade');
   const ui = new FlashcardsUiPage(page);

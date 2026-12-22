@@ -68,16 +68,8 @@ h2 {
 }
 select,
 input {
-  min-height: 44px;
   min-width: 0;
   max-width: 100%;
-  border: 1px solid var(--color-border);
-  border-radius: 9px;
-  background: var(--color-surface);
-  font-size: 0.8125rem;
-  font-weight: 400;
-  color: var(--color-text);
-  padding: 10px 12px;
 }
 .filter-feedback {
   display: flex;
@@ -290,9 +282,7 @@ button:disabled {
   cursor: default;
 }
 a:focus-visible,
-button:focus-visible,
-select:focus-visible,
-input:focus-visible {
+button:focus-visible {
   outline: 3px solid var(--color-primary-light);
   outline-offset: 3px;
 }
@@ -428,10 +418,6 @@ input:focus-visible {
 .metric-skeleton {
   border-radius: 24px;
 }
-select,
-input {
-  border-radius: 14px;
-}
 
 /* ── Padrão de números do Início (2027.1): anel na cor da nota, botões de filtro ── */
 .kpi {
@@ -526,7 +512,11 @@ input {
   background: var(--color-surface);
   color: var(--color-text-muted);
 }
+.chip-busca:focus-within {
+  box-shadow: 0 0 0 2px var(--color-primary-light);
+}
 .chip-busca input {
+  color: var(--color-text);
   flex: 1;
   min-width: 0;
   background: transparent;

@@ -6,7 +6,7 @@ O endpoint remoto de conteúdo é `https://www.boramedoficial.com.br/ia-conteudo
 
 - O servidor aceita tokens apenas da conta `arthurcoelho3524@gmail.com`, que também precisa manter papel `admin` ou `super_admin` e não estar suspensa.
 - Leitura cobre questões, alternativas, temas, provas completas com questões na ordem, materiais PDF, categorias/tópicos e flashcards do acervo.
-- Criação cobre questões, provas autorais, PDFs no bucket privado `materiais` e decks de flashcards.
+- Criação cobre questões, provas autorais, PDFs no bucket privado `materiais` e decks de flashcards (com `periodo` opcional, 1 a 12; omitido na atualização, mantém o atual).
 - Atualização e exclusão verificam `mcp_created_content`, tabela com RLS e sem grants para `anon`/`authenticated`. Só a Edge Function usa a service role para consultar/gravar essa autoria.
 - Provas podem vincular questões existentes, mas excluir a prova não exclui questões. Atualizar ou excluir questões existentes que não foram criadas pelo MCP é recusado.
 - O PDF é enviado em base64 pelo cliente MCP e limitado a 12 MiB por chamada.

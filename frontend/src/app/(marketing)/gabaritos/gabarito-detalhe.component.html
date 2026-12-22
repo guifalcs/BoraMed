@@ -250,7 +250,7 @@
           @if (colarAberto()) {
             <div class="gb-colar">
               <label for="gb-colar-txt">Cole a sequência que você anotou (ex.: “ABDCE…” ou “1-A 2-C”).</label>
-              <textarea id="gb-colar-txt" rows="2" [ngModel]="textoColado()" (ngModelChange)="textoColado.set($event)"></textarea>
+              <textarea class="bm-input" id="gb-colar-txt" rows="2" [ngModel]="textoColado()" (ngModelChange)="textoColado.set($event)"></textarea>
               @if (previewColado().length) {
                 <div class="gb-colar__seq" aria-live="polite">
                   @for (l of previewColado(); track $index) {

@@ -2,6 +2,55 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Campo de formulário único do app: input, textarea, select e o gatilho dos
+   selects próprios. Na camada `components` para as utilities ajustarem largura
+   e altura. Filtro de lista usa a pílula (ui-select-pilula.css). */
+@layer components {
+  .bm-input {
+    min-height: 2.75rem;
+    padding: 0.625rem 0.95rem;
+    border: 1px solid transparent; /* aparece no modo de alto contraste */
+    border-radius: 0.875rem;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    outline: none;
+    box-shadow: 0 0 0 1px rgb(10 16 51 / 0.1), 0 6px 14px -10px rgb(30 64 175 / 0.3);
+    transition: box-shadow 0.13s;
+  }
+  .bm-input::placeholder {
+    color: var(--color-text-muted);
+  }
+  .bm-input:focus,
+  .bm-input:focus-within,
+  .bm-input[aria-expanded='true'] {
+    box-shadow: 0 0 0 2px var(--color-primary-light);
+  }
+  .bm-input--erro,
+  .bm-input[aria-invalid='true'] {
+    box-shadow: 0 0 0 1.5px var(--color-danger);
+  }
+  .bm-input--erro:focus,
+  .bm-input--erro:focus-within,
+  .bm-input[aria-invalid='true']:focus {
+    box-shadow: 0 0 0 2px var(--color-danger);
+  }
+  .bm-input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  select.bm-input {
+    appearance: none;
+    padding-right: 2.25rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236a7290' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1rem;
+  }
+}
+
 /* Espaçamento dos parágrafos renderizados pelo Markdown (ngx-markdown).
    O preflight do Tailwind zera as margens de <p>, o que fazia enunciados com
    assertivas (I., II., …) e comando final renderizarem colados, sem gap. */

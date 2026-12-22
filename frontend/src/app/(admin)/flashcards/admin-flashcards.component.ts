@@ -29,6 +29,7 @@ import {
   AdminFlashcardDeckPayload,
   AdminFlashcardsStats,
 } from '../../core/services/admin.service';
+import { PERIODO_OPTIONS } from '../../core/models/periodo';
 import { NotificationService } from '../../core/services/notification.service';
 import { UiConfirmDialogComponent } from '../../shared/components/ui/confirm-dialog/ui-confirm-dialog.component';
 import { UiIconComponent } from '../../shared/components/ui/icon/ui-icon.component';
@@ -101,6 +102,7 @@ export class AdminFlashcardsComponent implements OnInit {
 
   protected readonly deckColumns: DataTableColumn[] = [
     { key: 'titulo', header: 'Título', sortable: true },
+    { key: 'periodo', header: 'Período', sortable: true },
     { key: 'cards_count', header: 'Cards', sortable: true },
     { key: 'likes_count', header: 'Likes', sortable: true },
     { key: 'publico', header: 'Publicado', sortable: true },
@@ -113,6 +115,8 @@ export class AdminFlashcardsComponent implements OnInit {
   protected readonly editTitulo = signal('');
   protected readonly editDescricao = signal('');
   protected readonly editPublico = signal(false);
+  protected readonly editPeriodo = signal<number | null>(null);
+  protected readonly periodoOptions = PERIODO_OPTIONS;
   protected readonly editCards = signal<CardEdit[]>([novoCardEdit()]);
 
   protected readonly podeSalvar = computed(() => {
@@ -212,6 +216,7 @@ export class AdminFlashcardsComponent implements OnInit {
     this.editTitulo.set('');
     this.editDescricao.set('');
     this.editPublico.set(false);
+    this.editPeriodo.set(null);
     this.editCards.set([novoCardEdit()]);
     this.view.set('editor');
   }
@@ -226,6 +231,7 @@ export class AdminFlashcardsComponent implements OnInit {
     this.editTitulo.set(result.data.titulo);
     this.editDescricao.set(result.data.descricao ?? '');
     this.editPublico.set(result.data.publico);
+    this.editPeriodo.set(result.data.periodo);
     this.editCards.set(
       result.data.cards.length > 0
         ? result.data.cards.map((c) => ({
@@ -290,6 +296,7 @@ export class AdminFlashcardsComponent implements OnInit {
       titulo: this.editTitulo().trim(),
       descricao: this.editDescricao().trim() || null,
       publico: this.editPublico(),
+      periodo: this.editPeriodo(),
       cards: this.editCards().map((c): AdminFlashcardCardPayload => ({
         frente: c.frente.trim(),
         verso: c.verso.trim(),

@@ -11,19 +11,19 @@
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
             <label class="admin-label">Slug (URL)</label>
-            <input class="admin-input" [ngModel]="novoSlug()" (ngModelChange)="novoSlug.set($event)" placeholder="resumos-apg" />
+            <input class="bm-input admin-input" [ngModel]="novoSlug()" (ngModelChange)="novoSlug.set($event)" placeholder="resumos-apg" />
           </div>
           <div>
             <label class="admin-label">Título</label>
-            <input class="admin-input" [ngModel]="novoTitulo()" (ngModelChange)="novoTitulo.set($event)" placeholder="Resumos de APGs" />
+            <input class="bm-input admin-input" [ngModel]="novoTitulo()" (ngModelChange)="novoTitulo.set($event)" placeholder="Resumos de APGs" />
           </div>
           <div class="sm:col-span-2">
             <label class="admin-label">Descrição</label>
-            <input class="admin-input" [ngModel]="novaDescricao()" (ngModelChange)="novaDescricao.set($event)" placeholder="Descrição curta" />
+            <input class="bm-input admin-input" [ngModel]="novaDescricao()" (ngModelChange)="novaDescricao.set($event)" placeholder="Descrição curta" />
           </div>
           <div>
             <label class="admin-label">Ordem</label>
-            <input type="number" class="admin-input" [ngModel]="novaOrdem()" (ngModelChange)="novaOrdem.set(+$event)" />
+            <input type="number" class="bm-input admin-input" [ngModel]="novaOrdem()" (ngModelChange)="novaOrdem.set(+$event)" />
           </div>
         </div>
         <button
@@ -50,19 +50,19 @@
                 <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div>
                     <label class="admin-label">Slug</label>
-                    <input class="admin-input" [ngModel]="editSlug()" (ngModelChange)="editSlug.set($event)" />
+                    <input class="bm-input admin-input" [ngModel]="editSlug()" (ngModelChange)="editSlug.set($event)" />
                   </div>
                   <div>
                     <label class="admin-label">Título</label>
-                    <input class="admin-input" [ngModel]="editTitulo()" (ngModelChange)="editTitulo.set($event)" />
+                    <input class="bm-input admin-input" [ngModel]="editTitulo()" (ngModelChange)="editTitulo.set($event)" />
                   </div>
                   <div class="sm:col-span-2">
                     <label class="admin-label">Descrição</label>
-                    <input class="admin-input" [ngModel]="editDescricao()" (ngModelChange)="editDescricao.set($event)" />
+                    <input class="bm-input admin-input" [ngModel]="editDescricao()" (ngModelChange)="editDescricao.set($event)" />
                   </div>
                   <div>
                     <label class="admin-label">Ordem</label>
-                    <input type="number" class="admin-input" [ngModel]="editOrdem()" (ngModelChange)="editOrdem.set(+$event)" />
+                    <input type="number" class="bm-input admin-input" [ngModel]="editOrdem()" (ngModelChange)="editOrdem.set(+$event)" />
                   </div>
                   <div class="flex items-center gap-2">
                     <input type="checkbox" [ngModel]="editAtivo()" (ngModelChange)="editAtivo.set($event)" id="edit-ativo-{{cat.id}}" />
@@ -125,15 +125,15 @@
         <div class="space-y-3">
           <div>
             <label class="admin-label">Título do arquivo</label>
-            <input class="admin-input" [ngModel]="novoArqTitulo()" (ngModelChange)="novoArqTitulo.set($event)" placeholder="Ex: APG — Cardiologia — Semana 3" />
+            <input class="bm-input admin-input" [ngModel]="novoArqTitulo()" (ngModelChange)="novoArqTitulo.set($event)" placeholder="Ex: APG — Cardiologia — Semana 3" />
           </div>
           <div>
             <label class="admin-label">Descrição (opcional)</label>
-            <input class="admin-input" [ngModel]="novoArqDescricao()" (ngModelChange)="novoArqDescricao.set($event)" />
+            <input class="bm-input admin-input" [ngModel]="novoArqDescricao()" (ngModelChange)="novoArqDescricao.set($event)" />
           </div>
           <div>
             <label class="admin-label">Período</label>
-            <select class="admin-input" [ngModel]="novoArqPeriodo()" (ngModelChange)="novoArqPeriodo.set($event)">
+            <select class="bm-input admin-input" [ngModel]="novoArqPeriodo()" (ngModelChange)="novoArqPeriodo.set($event)">
               <option [ngValue]="null">Todos os períodos (material geral)</option>
               @for (p of periodoOptions; track p.value) {
                 <option [ngValue]="p.value">{{ p.label }}</option>
@@ -172,15 +172,15 @@
                 <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div class="sm:col-span-2">
                     <label class="admin-label">Título</label>
-                    <input class="admin-input" [ngModel]="editArqTitulo()" (ngModelChange)="editArqTitulo.set($event)" />
+                    <input class="bm-input admin-input" [ngModel]="editArqTitulo()" (ngModelChange)="editArqTitulo.set($event)" />
                   </div>
                   <div class="sm:col-span-2">
                     <label class="admin-label">Descrição</label>
-                    <input class="admin-input" [ngModel]="editArqDescricao()" (ngModelChange)="editArqDescricao.set($event)" />
+                    <input class="bm-input admin-input" [ngModel]="editArqDescricao()" (ngModelChange)="editArqDescricao.set($event)" />
                   </div>
                   <div>
                     <label class="admin-label">Período</label>
-                    <select class="admin-input" [ngModel]="editArqPeriodo()" (ngModelChange)="editArqPeriodo.set($event)">
+                    <select class="bm-input admin-input" [ngModel]="editArqPeriodo()" (ngModelChange)="editArqPeriodo.set($event)">
                       <option [ngValue]="null">Todos os períodos (material geral)</option>
                       @for (p of periodoOptions; track p.value) {
                         <option [ngValue]="p.value">{{ p.label }}</option>
@@ -189,7 +189,7 @@
                   </div>
                   <div>
                     <label class="admin-label">Ordem</label>
-                    <input type="number" class="admin-input" [ngModel]="editArqOrdem()" (ngModelChange)="editArqOrdem.set(+$event)" />
+                    <input type="number" class="bm-input admin-input" [ngModel]="editArqOrdem()" (ngModelChange)="editArqOrdem.set(+$event)" />
                   </div>
                   <div class="flex items-center gap-2">
                     <input type="checkbox" [ngModel]="editArqAtivo()" (ngModelChange)="editArqAtivo.set($event)" id="edit-arq-ativo-{{arq.id}}" />
@@ -254,12 +254,8 @@
 <style>
   .admin-label { display: block; margin-bottom: 0.25rem; font-size: 0.8125rem; font-weight: 500; color: var(--color-text-muted); }
   .admin-input {
-    width: 100%; padding: 0.5rem 0.75rem; border: 1px solid var(--color-border);
-    border-radius: 8px; font-size: 0.875rem; background: var(--color-surface-2);
-    color: var(--color-text); font-family: inherit;
-    transition: border-color 0.15s;
+    width: 100%;
   }
-  .admin-input:focus { outline: none; border-color: var(--color-primary-light); }
   .admin-btn {
     display: inline-flex; align-items: center; gap: 0.375rem;
     padding: 0.5rem 1rem; border-radius: 8px; font-size: 0.875rem; font-weight: 500;

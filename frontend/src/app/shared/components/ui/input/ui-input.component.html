@@ -14,9 +14,9 @@
   </span>
 
   @if (showPasswordToggle() && type() === 'password') {
-    <span class="ui-field__password" [class.ui-field__password--invalid]="error()">
+    <span class="ui-field__password bm-input" [class.bm-input--erro]="error()">
       <input
-        class="ui-field__control"
+        class="bm-input ui-field__control"
         [type]="effectiveType()"
         [name]="name()"
         [value]="value()"
@@ -38,7 +38,7 @@
     </span>
   } @else {
     <input
-      class="ui-field__control"
+      class="bm-input ui-field__control"
       [type]="effectiveType()"
       [name]="name()"
       [value]="value()"

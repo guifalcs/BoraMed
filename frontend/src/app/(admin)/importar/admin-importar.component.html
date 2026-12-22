@@ -62,7 +62,7 @@
     </div>
 
     <textarea
-      class="markdown-input"
+      class="bm-input markdown-input"
       [placeholder]="placeholderTexto()"
       [ngModel]="texto()"
       (ngModelChange)="texto.set($event)"
@@ -396,13 +396,11 @@
   .section-label { font-size: 0.875rem; font-weight: 600; color: #475569; }
   .file-btn { cursor: pointer; }
   .markdown-input {
-    width: 100%; box-sizing: border-box; background: #f8fafc;
-    border: 1px solid #e2e8f0; border-radius: 8px;
-    padding: 0.75rem 1rem; font-size: 0.8125rem; color: #1e293b;
-    font-family: 'Courier New', monospace; line-height: 1.6;
-    resize: vertical; outline: none;
+    width: 100%;
+    font-family: 'Courier New', monospace;
+    line-height: 1.6;
+    resize: vertical;
   }
-  .markdown-input:focus { border-color: #7c3aed; box-shadow: 0 0 0 2px rgba(124,58,237,0.12); }
   .input-footer {
     display: flex; align-items: center; justify-content: space-between;
     margin-top: 0.75rem;

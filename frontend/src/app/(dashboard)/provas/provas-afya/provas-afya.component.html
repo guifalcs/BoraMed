@@ -10,49 +10,44 @@
 
     <div class="overflow-hidden bm-cartao">
       <div class="flex flex-wrap items-center gap-2 border-b border-[var(--color-border)] px-4 py-3 sm:px-6">
-        <div class="min-w-[12rem] flex-1 sm:max-w-xs">
-          <label for="busca-prova" class="mb-1 block text-xs font-medium text-[var(--color-text-muted)]">
-            Buscar
-          </label>
-          <input
-            id="busca-prova"
-            type="search"
-            [value]="buscaFiltro()"
-            (input)="onBuscaInput($event)"
-            placeholder="Nome da prova"
-            autocomplete="off"
-            class="min-h-11 w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 text-sm text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-primary)] focus:outline-none focus:ring-1 focus:ring-[var(--color-primary)]"
-          />
-        </div>
-        <div style="width:10rem;min-width:10rem;max-width:10rem;flex:none">
-          <app-ui-multiselect
-            label="Subtipo"
-            name="subtipo"
-            [options]="subtipoOpcoes"
-            [values]="subtiposFiltro()"
-            (valuesChange)="onSubtipoChange($event)"
-          />
-        </div>
-        <div style="width:9rem;min-width:9rem;max-width:9rem;flex:none">
-          <app-ui-multiselect
-            label="Periodo"
-            name="periodo"
-            [options]="periodoOpcoes"
-            [values]="periodosFiltro()"
-            (valuesChange)="onPeriodoChange($event)"
-          />
-        </div>
-        <div style="width:11rem;min-width:11rem;max-width:11rem;flex:none">
-          <app-ui-multiselect
-            label="Matéria"
-            name="materia"
-            [options]="materiaOpcoes()"
-            [values]="materiasFiltro()"
-            [disabled]="isLoadingDisciplinas()"
-            [placeholder]="isLoadingDisciplinas() ? 'Carregando...' : 'Todos'"
-            (valuesChange)="onMateriaChange($event)"
-          />
-        </div>
+        <input
+          id="busca-prova"
+          type="search"
+          [value]="buscaFiltro()"
+          (input)="onBuscaInput($event)"
+          placeholder="Buscar prova"
+          aria-label="Buscar prova pelo nome"
+          autocomplete="off"
+          class="h-10 w-full rounded-full border-0 bg-[var(--color-surface)] px-4 text-[0.8125rem] text-[var(--color-text)] shadow-[0_0_0_1px_rgb(10_16_51/0.06),0_6px_14px_-10px_rgb(30_64_175/0.4)] placeholder:text-[var(--color-text-muted)] focus:shadow-[0_0_0_2px_var(--color-primary-light)] focus:outline-none sm:w-64"
+        />
+        <app-ui-multiselect
+          class="!w-auto max-w-[14rem]"
+          label="Subtipo"
+          name="subtipo"
+          [pilula]="true"
+          [options]="subtipoOpcoes"
+          [values]="subtiposFiltro()"
+          (valuesChange)="onSubtipoChange($event)"
+        />
+        <app-ui-multiselect
+          class="!w-auto max-w-[14rem]"
+          label="Período"
+          name="periodo"
+          [pilula]="true"
+          [options]="periodoOpcoes"
+          [values]="periodosFiltro()"
+          (valuesChange)="onPeriodoChange($event)"
+        />
+        <app-ui-multiselect
+          class="!w-auto max-w-[14rem]"
+          label="Matéria"
+          name="materia"
+          [pilula]="true"
+          [options]="materiaOpcoes()"
+          [values]="materiasFiltro()"
+          [disabled]="isLoadingDisciplinas()"
+          (valuesChange)="onMateriaChange($event)"
+        />
         @if (!isLoading()) {
           <span class="ml-auto hidden whitespace-nowrap text-xs text-[var(--color-text-muted)] sm:inline">
             {{ total() }}

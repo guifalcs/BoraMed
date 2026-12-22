@@ -36,7 +36,7 @@
           <span class="mb-1 block text-sm font-medium text-gray-700">Título *</span>
           <input
             type="text"
-            class="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15"
+            class="bm-input w-full"
             placeholder="Como está sendo sua experiência no BoraMed?"
             [value]="titulo()"
             (input)="onTitulo($event)"
@@ -47,7 +47,7 @@
           <span class="mb-1 block text-sm font-medium text-gray-700">Descrição</span>
           <textarea
             rows="2"
-            class="w-full resize-y rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15"
+            class="bm-input w-full resize-y"
             placeholder="Frase curta explicando por que você está perguntando."
             [value]="descricao()"
             (input)="onDescricao($event)"
@@ -58,7 +58,7 @@
           <label class="block">
             <span class="mb-1 block text-sm font-medium text-gray-700">Público</span>
             <select
-              class="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 outline-none focus:border-blue-500"
+              class="bm-input w-full"
               [ngModel]="segmento()"
               (ngModelChange)="onSegmento($event)"
             >
@@ -72,7 +72,7 @@
             <span class="mb-1 block text-sm font-medium text-gray-700">Sai do ar em</span>
             <input
               type="datetime-local"
-              class="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 outline-none focus:border-blue-500"
+              class="bm-input w-full"
               [value]="encerraEm()"
               (change)="onEncerraEm($event)"
             />
@@ -153,7 +153,7 @@
             <div class="flex flex-col gap-3">
               <input
                 type="text"
-                class="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 disabled:cursor-not-allowed disabled:opacity-60"
+                class="bm-input w-full"
                 placeholder="Enunciado da pergunta"
                 [value]="p.enunciado"
                 [disabled]="travada()"
@@ -162,7 +162,7 @@
 
               <input
                 type="text"
-                class="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 outline-none focus:border-blue-500 disabled:cursor-not-allowed disabled:opacity-60"
+                class="bm-input w-full"
                 placeholder="Texto de apoio (opcional)"
                 [value]="p.ajuda ?? ''"
                 [disabled]="travada()"
@@ -172,7 +172,7 @@
               <div class="flex flex-wrap items-center gap-4">
                 <label class="flex-1">
                   <select
-                    class="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 outline-none focus:border-blue-500 disabled:cursor-not-allowed disabled:opacity-60"
+                    class="bm-input w-full"
                     aria-label="Tipo da pergunta"
                     [ngModel]="p.tipo"
                     [disabled]="travada()"
@@ -206,7 +206,7 @@
                       <div class="flex items-center gap-2">
                         <input
                           type="text"
-                          class="flex-1 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm text-gray-900 outline-none focus:border-blue-500 disabled:cursor-not-allowed disabled:opacity-60"
+                          class="bm-input flex-1"
                           [placeholder]="'Alternativa ' + ($index + 1)"
                           [value]="o.label"
                           [disabled]="travada()"
@@ -243,7 +243,7 @@
                   <label class="block">
                     <span class="mb-1 block text-xs font-medium text-gray-600">Vai de 1 até</span>
                     <select
-                      class="w-full rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm outline-none focus:border-blue-500 disabled:opacity-60"
+                      class="bm-input w-full"
                       [ngModel]="p.escala_max"
                       [disabled]="travada()"
                       (ngModelChange)="atualizarEscalaMax(p.key, $event)"
@@ -257,7 +257,7 @@
                     <span class="mb-1 block text-xs font-medium text-gray-600">Rótulo do mínimo</span>
                     <input
                       type="text"
-                      class="w-full rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm outline-none focus:border-blue-500 disabled:opacity-60"
+                      class="bm-input w-full"
                       placeholder="Pouco"
                       [value]="p.escala_min_label ?? ''"
                       [disabled]="travada()"
@@ -268,7 +268,7 @@
                     <span class="mb-1 block text-xs font-medium text-gray-600">Rótulo do máximo</span>
                     <input
                       type="text"
-                      class="w-full rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm outline-none focus:border-blue-500 disabled:opacity-60"
+                      class="bm-input w-full"
                       placeholder="Muito"
                       [value]="p.escala_max_label ?? ''"
                       [disabled]="travada()"

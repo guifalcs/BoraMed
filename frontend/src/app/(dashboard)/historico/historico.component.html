@@ -220,7 +220,7 @@
         @if (temHistorico()) {
           <label class="sort-field"
             ><span class="sr-only">Ordenar tentativas</span
-            ><select #ordem [value]="ordenacao()" (change)="onOrdenacaoChange(ordem.value)">
+            ><select class="bm-input" #ordem [value]="ordenacao()" (change)="onOrdenacaoChange(ordem.value)">
               <option value="recentes">Mais recentes</option>
               <option value="antigas">Mais antigas</option>
               <option value="maior-nota">Maior nota</option>

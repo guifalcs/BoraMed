@@ -17,6 +17,7 @@ function deckFactory(): FlashcardDeckComCards {
     publico: false,
     likes_count: 0,
     cards_count: 2,
+    periodo: null,
     criado_em: '2026-01-01T00:00:00Z',
     atualizado_em: '2026-01-01T00:00:00Z',
     cards: [

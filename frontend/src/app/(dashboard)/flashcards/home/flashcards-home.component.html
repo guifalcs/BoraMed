@@ -41,6 +41,11 @@
                 ? 'Seu jeito de estudar'
                 : 'Aprenda com a comunidade'
           }}
+          @if (abaAtiva() !== 'comunidade' && !carregando() && !erroAtual()) {
+            <span class="fc-count"
+              >{{ lista().length }} {{ lista().length === 1 ? 'deck' : 'decks' }}</span
+            >
+          }
         </h2>
         <p>
           {{
@@ -52,22 +57,28 @@
           }}
         </p>
       </div>
-      @if (abaAtiva() === 'comunidade') {
-        <div class="fc-order">
+      <div class="fc-filtros">
+        <app-ui-select
+          label="Período"
+          name="periodo"
+          [pilula]="true"
+          [options]="periodoOptions"
+          [value]="periodoFiltro()"
+          [disabled]="feedLoading()"
+          (valueChange)="mudarPeriodo($event)"
+        />
+        @if (abaAtiva() === 'comunidade') {
           <app-ui-select
             label="Ordenar por"
             name="ordenacao-feed"
+            [pilula]="true"
             [options]="ordenacaoOptions"
             [value]="feedOrdenacao()"
             [disabled]="feedLoading()"
             (valueChange)="mudarOrdenacaoFeed($event)"
           />
-        </div>
-      } @else if (!carregando() && !erroAtual()) {
-        <span class="fc-count"
-          >{{ lista().length }} {{ lista().length === 1 ? 'deck' : 'decks' }}</span
-        >
-      }
+        }
+      </div>
     </div>
     @if (erroAtual(); as erro) {
       <div class="fc-error" role="alert">
@@ -111,7 +122,15 @@
         </div>
       }
     } @else if (!erroAtual()) {
-      @if (abaAtiva() === 'oficiais') {
+      @if (periodoFiltro(); as periodo) {
+        <app-empty-state
+          [titulo]="'Nenhum deck do ' + periodo + 'º período'"
+          descricao="Escolha outro período ou veja todos os decks desta aba."
+          [icone]="layersIcon"
+          labelBotao="Ver todos os períodos"
+          (acao)="mudarPeriodo(0)"
+        />
+      } @else if (abaAtiva() === 'oficiais') {
         <app-empty-state
           titulo="Nenhum deck oficial ainda"
           descricao="Você pode explorar os decks da comunidade ou criar o seu."

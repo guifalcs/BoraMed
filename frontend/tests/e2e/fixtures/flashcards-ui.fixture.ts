@@ -71,6 +71,7 @@ export async function abrirFlashcards(
     publico: true,
     likes_count: 0,
     cards_count: cards.length,
+    periodo: 3,
     criado_em: DATA,
     atualizado_em: DATA,
   };
@@ -85,6 +86,7 @@ export async function abrirFlashcards(
               id: `flash-oficial-${i}`,
               titulo,
               cards_count: [24, 18, 12][i],
+              periodo: [1, 2, null][i],
             }),
           ),
         ];
@@ -120,6 +122,7 @@ export async function abrirFlashcards(
             descricao: 'Perguntas para praticar a identificação de achados no exame físico.',
             likes_count: 24,
             cards_count: 32,
+            periodo: 4,
             criado_em: DATA,
             autor_id: 'autor-1',
             autor_nome: 'Mariana Oliveira',
@@ -131,6 +134,7 @@ export async function abrirFlashcards(
             descricao: null,
             likes_count: 1,
             cards_count: 1,
+            periodo: null,
             criado_em: DATA,
             autor_id: 'autor-2',
             autor_nome: 'Jo',
@@ -182,11 +186,18 @@ export async function abrirFlashcards(
         });
       });
       await p.route('**/rest/v1/rpc/flashcards_feed', (route) => {
-        const body = route.request().postDataJSON() as { p_ordenacao: string; p_offset: number };
+        const body = route.request().postDataJSON() as {
+          p_ordenacao: string;
+          p_offset: number;
+          p_periodo: number | null;
+        };
+        const doPeriodo = feed.filter(
+          (d) => !body.p_periodo || !d.periodo || d.periodo === body.p_periodo,
+        );
         const lista =
           body.p_ordenacao === 'curtidos'
-            ? [...feed].sort((a, b) => b.likes_count - a.likes_count)
-            : feed;
+            ? [...doPeriodo].sort((a, b) => b.likes_count - a.likes_count)
+            : doPeriodo;
         return route.fulfill({ json: lista.slice(body.p_offset, body.p_offset + 20) });
       });
       await p.route('**/rest/v1/rpc/flashcards_toggle_like', (route) => {

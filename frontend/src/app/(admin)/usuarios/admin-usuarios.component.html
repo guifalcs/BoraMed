@@ -5,7 +5,7 @@
 
 <div class="toolbar">
   <input
-    class="search-input"
+    class="bm-input search-input"
     type="search"
     placeholder="Buscar por nome ou e-mail…"
     [ngModel]="busca()"
@@ -293,7 +293,7 @@
       <label class="field-label" for="motivo-banimento">Motivo da suspensão</label>
       <textarea
         id="motivo-banimento"
-        class="reason-input"
+        class="bm-input reason-input"
         rows="4"
         maxlength="1000"
         placeholder="Descreva objetivamente o motivo. Este texto poderá ser exibido ao usuário."
@@ -332,7 +332,7 @@
       <label class="field-label" for="meses-cortesia">Duração (meses)</label>
       <input
         id="meses-cortesia"
-        class="reason-input reason-input--number"
+        class="bm-input reason-input reason-input--number"
         type="number"
         min="1"
         max="120"
@@ -367,15 +367,7 @@
   .search-input {
     width: 100%;
     max-width: 360px;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    padding: 0.5rem 0.875rem;
-    color: #1e293b;
-    font-size: 0.875rem;
-    outline: none;
   }
-  .search-input:focus { border-color: #7c3aed; box-shadow: 0 0 0 2px rgba(124,58,237,0.12); }
 
   .loading-text { color: #64748b; font-size: 0.875rem; }
 
@@ -581,14 +573,7 @@
     width: 100%;
     resize: vertical;
     min-height: 7rem;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    padding: 0.75rem;
-    font: inherit;
-    color: #1e293b;
-    outline: none;
   }
-  .reason-input:focus { border-color: #ef4444; box-shadow: 0 0 0 2px rgba(239,68,68,0.12); }
   .reason-input--number { min-height: 0; max-width: 8rem; }
   .reason-input--number:focus { border-color: #7c3aed; box-shadow: 0 0 0 2px rgba(124,58,237,0.12); }
   .field-hint { display: block; margin-top: 0.25rem; color: #94a3b8; font-size: 0.75rem; }
@@ -597,7 +582,9 @@
   @media (max-width: 640px) {
     .page-header { margin-bottom: 1rem; }
     .page-title { font-size: 1.35rem; }
-    .search-input { max-width: none; min-height: 2.75rem; }
+    .search-input {
+      max-width: none;
+    }
     .table-wrapper { margin-inline: -0.25rem; border-radius: 8px; }
     .data-table { min-width: 1200px; }
     .data-table th,

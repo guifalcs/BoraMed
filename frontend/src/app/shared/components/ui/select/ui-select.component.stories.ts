@@ -74,3 +74,10 @@ export const ManyOptions: Story = {
     value: 'SP',
   },
 };
+
+export const Pilula: Story = {
+  args: {
+    pilula: true,
+    value: 3,
+  },
+};

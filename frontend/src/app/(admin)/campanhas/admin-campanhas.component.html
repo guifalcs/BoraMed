@@ -19,7 +19,7 @@
         <label class="field">
           <span class="field-label">Nome interno</span>
           <input
-            class="field-input"
+            class="bm-input field-input"
             type="text"
             placeholder="Ex.: Reativação julho"
             [ngModel]="nome()"
@@ -106,7 +106,7 @@
         <label class="field mt-4">
           <span class="field-label">Destinatários</span>
           <textarea
-            class="field-input font-mono text-[13px]"
+            class="bm-input field-input font-mono text-[13px]"
             rows="4"
             placeholder="um-aluno@exemplo.com, outro-aluno@exemplo.com&#10;(ou um por linha — também aceita colar de planilha)"
             [ngModel]="destinatariosTexto()"
@@ -133,7 +133,7 @@
       <label class="field mt-4">
         <span class="field-label">Assunto</span>
         <input
-          class="field-input"
+          class="bm-input field-input"
           type="text"
           placeholder="Ex.: {{ variaveis[0].token }}, sua conta está te esperando"
           [ngModel]="assunto()"
@@ -144,7 +144,7 @@
       <label class="field mt-4">
         <span class="field-label">Conteúdo do e-mail (HTML)</span>
         <textarea
-          class="field-input font-mono text-[13px] leading-relaxed"
+          class="bm-input field-input font-mono text-[13px] leading-relaxed"
           rows="16"
           [ngModel]="html()"
           (ngModelChange)="html.set($event)"
@@ -267,7 +267,7 @@
         <label class="field flex-1">
           <span class="field-label">Enviar teste para</span>
           <input
-            class="field-input"
+            class="bm-input field-input"
             type="email"
             placeholder="Deixe vazio para enviar ao seu próprio e-mail"
             [ngModel]="emailTeste()"

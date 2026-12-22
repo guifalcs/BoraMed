@@ -210,18 +210,14 @@ Botões de formulário devem ocupar largura total quando forem ação primária 
 
 ### Input
 
-```css
-min-height: 3rem;
-border: 1px solid var(--color-border);
-border-radius: 0.5rem;
-padding: 0.75rem 1rem;
-background: var(--color-surface);
-```
+Todo `input`, `textarea`, `select` e gatilho de select usa a classe global `.bm-input` (`styles.css`): 2.75rem de altura, raio de 0.875rem, anel suave no lugar da borda. O CSS do componente só define largura e espaço, nunca borda, raio, fundo ou foco. Select nativo já ganha a seta própria.
+
+Busca e select que filtram lista usam a pílula: `[pilula]="true"` em `app-ui-select` e `app-ui-multiselect`. As barras de filtro do admin seguem com `.bm-input` e rótulo visível.
 
 Estados:
 
-* Foco: borda `--color-primary-light` e halo `rgba(59, 130, 246, 0.12)`.
-* Erro: borda `--color-danger` e texto inline abaixo do campo.
+* Foco: anel de 2px em `--color-primary-light`.
+* Erro: `aria-invalid="true"` ou `.bm-input--erro` (anel `--color-danger`) e texto inline abaixo do campo.
 * Erros nunca devem aparecer em alert/modal para formulários.
 
 ### Checkbox

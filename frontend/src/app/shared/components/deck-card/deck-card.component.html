@@ -30,7 +30,10 @@
     }
     <span class="deck-study-bottom"
       ><span
-        >{{ fmtNumero(deck().cards_count) }} {{ deck().cards_count === 1 ? 'card' : 'cards' }}</span
+        >{{ fmtNumero(deck().cards_count) }} {{ deck().cards_count === 1 ? 'card' : 'cards' }}
+        @if (deck().periodo; as periodo) {
+          <span aria-hidden="true">·</span> {{ periodo }}º período
+        }</span
       ><span class="deck-cta">{{ deck().cards_count ? 'Estudar →' : 'Sem cards' }}</span></span
     >
   </button>

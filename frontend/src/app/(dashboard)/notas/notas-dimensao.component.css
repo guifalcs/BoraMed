@@ -51,10 +51,8 @@
 .campo--parte { padding-left: 0.65rem; border-left: 2px solid var(--color-surface-2); }
 .campo--parte .campo-nome { font-size: 0.75rem; font-weight: 400; color: #475569; }
 .campo-input { display: inline-flex; flex-shrink: 0; max-width: 100%; align-items: center; gap: 0.3rem; margin-left: auto; }
-.campo-input input { width: 3.75rem; min-width: 0; min-height: 2.75rem; padding: 0.4rem; border: 1px solid var(--color-border); border-radius: 0.5rem; background: var(--color-bg); font: inherit; font-size: 1rem; font-weight: 650; font-variant-numeric: tabular-nums; text-align: right; color: var(--color-text); }
-.campo-input input::placeholder { color: #94a3b8; }
-.campo-input input:focus { outline: 2px solid var(--color-action); outline-offset: 2px; border-color: var(--color-action); background: var(--color-surface); }
-.campo.is-erro input { border-color: var(--color-danger); }
+.campo-input input { width: 3.75rem; min-width: 0; padding: 0.4rem; font-size: 1rem; font-weight: 650; font-variant-numeric: tabular-nums; text-align: right; }
+.campo.is-erro input { box-shadow: 0 0 0 1.5px var(--color-danger); }
 .campo-de { min-width: 2.15rem; font-size: 0.75rem; color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
 .campo-status { display: inline-flex; width: 14px; }
 .campo-status .salvo { color: var(--color-success); }
@@ -74,9 +72,6 @@
   box-shadow:
     0 0 0 1px rgb(10 16 51 / 0.05),
     0 18px 32px -24px rgb(10 16 51 / 0.28);
-}
-.campo-input input {
-  border-radius: 0.75rem;
 }
 
 /* Padrão de números 2027.1: anel com os pontos, selo em pílula, barrinha por avaliação. */

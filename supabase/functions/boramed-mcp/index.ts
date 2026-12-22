@@ -419,7 +419,7 @@ Deno.serve(pipeline(
         description: 'Lista todos os decks de flashcards e os cards correspondentes.',
         inputSchema: z.object({ termo: z.string().max(200).optional(), limite: z.number().int().min(1).max(100).default(30), offset: z.number().int().min(0).default(0) }), annotations: { readOnlyHint: true },
       }, async ({ termo, limite, offset }) => {
-        let query = db.from('flashcard_decks').select('id,user_id,oficial,titulo,descricao,publico,cards_count,criado_em,atualizado_em', { count: 'exact' }).order('criado_em', { ascending: false }).range(offset, offset + limite - 1)
+        let query = db.from('flashcard_decks').select('id,user_id,oficial,titulo,descricao,publico,periodo,cards_count,criado_em,atualizado_em', { count: 'exact' }).order('criado_em', { ascending: false }).range(offset, offset + limite - 1)
         if (termo) query = query.ilike('titulo', `%${termo.replaceAll('%', '\\%').replaceAll('_', '\\_')}%`)
         const { data: decks, error, count } = await query
         if (error) fail(error.message)
@@ -429,12 +429,13 @@ Deno.serve(pipeline(
         return result({ total: count, decks: (decks ?? []).map((d) => ({ ...d, cards: (cards ?? []).filter((c) => c.deck_id === d.id) })) })
       })
 
+      const periodoDeck = z.number().int().min(1).max(12).nullable().optional().describe('Período do curso (1 a 12) para o filtro da biblioteca; null = todos os períodos. Omitido na atualização, mantém o atual.')
       const cardsSchema = z.array(z.object({ frente: z.string().max(2000).default(''), verso: z.string().max(2000).default(''), frente_imagem_url: z.string().url().nullable().optional(), verso_imagem_url: z.string().url().nullable().optional() })).min(1).max(200)
       server.registerTool('criar_deck_flashcards', {
         description: 'Cria um deck de flashcards com até 200 cards. Com oficial=true (só admin), o deck entra em "Decks oficiais", sem autor, em vez da comunidade; publico=false deixa em rascunho.',
-        inputSchema: z.object({ titulo: z.string().min(3).max(120), descricao: z.string().max(500).nullable().optional(), publico: z.boolean().default(true), oficial: z.boolean().default(false), cards: cardsSchema }),
-      }, async ({ titulo, descricao, publico, oficial, cards }) => {
-        const campos = { p_titulo: titulo, p_descricao: descricao ?? null, p_publico: publico, p_cards: cards }
+        inputSchema: z.object({ titulo: z.string().min(3).max(120), descricao: z.string().max(500).nullable().optional(), publico: z.boolean().default(true), oficial: z.boolean().default(false), periodo: periodoDeck, cards: cardsSchema }),
+      }, async ({ titulo, descricao, publico, oficial, periodo, cards }) => {
+        const campos = { p_titulo: titulo, p_descricao: descricao ?? null, p_publico: publico, p_cards: cards, p_periodo: periodo ?? null }
         // Oficial usa a mesma RPC da aba de admin, que confere is_admin() no banco.
         const { data: id, error } = oficial
           ? await userDb.rpc('flashcards_admin_salvar_deck_oficial', { p_deck_id: null, ...campos })
@@ -446,12 +447,12 @@ Deno.serve(pipeline(
 
       server.registerTool('atualizar_deck_flashcards', {
         description: 'Atualiza um deck e sua lista completa de cards, somente se criado por este usuário via MCP. oficial=true (só admin) move o deck para "Decks oficiais"; false devolve para os decks do usuário; sem o campo, mantém como está.',
-        inputSchema: z.object({ id: z.string().uuid(), titulo: z.string().min(3).max(120), descricao: z.string().max(500).nullable().optional(), publico: z.boolean().default(true), oficial: z.boolean().optional(), cards: cardsSchema }),
-      }, async ({ id, titulo, descricao, publico, oficial, cards }) => {
+        inputSchema: z.object({ id: z.string().uuid(), titulo: z.string().min(3).max(120), descricao: z.string().max(500).nullable().optional(), publico: z.boolean().default(true), oficial: z.boolean().optional(), periodo: periodoDeck, cards: cardsSchema }),
+      }, async ({ id, titulo, descricao, publico, oficial, periodo, cards }) => {
         await owned(db, 'flashcard_deck', id, user.id)
         const { data: atual, error: atualError } = await db.from('flashcard_decks').select('oficial').eq('id', id).maybeSingle()
         if (atualError || !atual) fail(atualError?.message ?? 'Deck não encontrado.')
-        const { error } = await userDb.rpc('flashcards_atualizar_deck', { p_deck_id: id, p_titulo: titulo, p_descricao: descricao ?? null, p_publico: publico, p_cards: cards })
+        const { error } = await userDb.rpc('flashcards_atualizar_deck', { p_deck_id: id, p_titulo: titulo, p_descricao: descricao ?? null, p_publico: publico, p_cards: cards, ...(periodo === undefined ? {} : { p_periodo: periodo }) })
         if (error) fail(error.message)
         // Service role: quem autoriza é a checagem de papel admin feita acima, a cada requisição.
         const mudanca = mudancaOficial(oficial, atual.oficial === true, user.id)

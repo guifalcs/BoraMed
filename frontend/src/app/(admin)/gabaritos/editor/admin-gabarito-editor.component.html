@@ -71,7 +71,7 @@
             </div>
             @if (tipoCustom()) {
               <input
-                class="ed-input ed-mt"
+                class="bm-input ed-input ed-mt"
                 type="text"
                 maxlength="40"
                 placeholder="Ex.: Prova Prática, OSCE, Substitutiva"
@@ -116,7 +116,7 @@
             </div>
             <label class="ed-field">
               <span class="ed-label">Data da prova <em>(opcional)</em></span>
-              <input class="ed-input" type="date" [ngModel]="dataProva()" (ngModelChange)="setCampo('dataProva', $event)" />
+              <input class="bm-input ed-input" type="date" [ngModel]="dataProva()" (ngModelChange)="setCampo('dataProva', $event)" />
             </label>
           </div>
 
@@ -141,7 +141,7 @@
                 <input
                   #totalEl
                   id="ed-total"
-                  class="ed-input"
+                  class="bm-input ed-input"
                   type="number"
                   min="1"
                   max="200"
@@ -162,7 +162,7 @@
             <label class="ed-field">
               <span class="ed-label">Título próprio</span>
               <input
-                class="ed-input"
+                class="bm-input ed-input"
                 type="text"
                 maxlength="120"
                 [placeholder]="'Padrão: ' + nomeExibido()"
@@ -173,7 +173,7 @@
             <label class="ed-field">
               <span class="ed-label">Observação para os alunos</span>
               <textarea
-                class="ed-input"
+                class="bm-input ed-input"
                 rows="2"
                 maxlength="600"
                 placeholder="Ex.: Gabarito da versão A. Questões 12 e 31 com recurso em análise."
@@ -223,7 +223,7 @@
                   <span class="ed-cad__n">{{ i + 1 }}</span>
                   <div class="ed-cad__campo">
                     <input
-                      class="ed-input"
+                      class="bm-input ed-input"
                       type="text"
                       maxlength="40"
                       placeholder="Nome do caderno (ex.: Azul)"
@@ -272,7 +272,7 @@
                 </div>
                 <form class="ed-cad-add__form" (ngSubmit)="adicionarCadernoDigitado()">
                   <input
-                    class="ed-input"
+                    class="bm-input ed-input"
                     name="novo-caderno"
                     type="text"
                     maxlength="40"
@@ -305,7 +305,7 @@
               </label>
               <textarea
                 id="ed-colar-txt"
-                class="ed-input ed-colar__txt"
+                class="bm-input ed-input ed-colar__txt"
                 rows="3"
                 placeholder="1-C 2-A 3-D 4-B 5-X…"
                 [ngModel]="textoColado()"
@@ -425,7 +425,7 @@
                   @if (expandida() === q.numero - 1) {
                     <div class="ed-q__detail" (keydown)="$event.stopPropagation()">
                       <input
-                        class="ed-input"
+                        class="bm-input ed-input"
                         type="text"
                         maxlength="60"
                         placeholder="Área (ex.: Anatomia)"
@@ -434,7 +434,7 @@
                         (ngModelChange)="setDetalhe(q.numero - 1, 'area', $event)"
                       />
                       <textarea
-                        class="ed-input"
+                        class="bm-input ed-input"
                         rows="2"
                         maxlength="1000"
                         placeholder="Comentário da equipe (ex.: por que é a C, ou que cabe recurso)"

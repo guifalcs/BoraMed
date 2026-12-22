@@ -61,7 +61,7 @@
             <span class="text-xs font-medium text-gray-600">Código *</span>
             <input
               type="text"
-              class="rounded-lg border border-gray-300 px-3 py-2 text-sm uppercase focus:border-blue-500 focus:outline-none"
+              class="bm-input uppercase"
               placeholder="EX: YAS20"
               [ngModel]="form().codigo"
               (ngModelChange)="atualizarForm('codigo', $event)"
@@ -72,7 +72,7 @@
             <span class="text-xs font-medium text-gray-600">Descrição</span>
             <input
               type="text"
-              class="rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+              class="bm-input"
               placeholder="Campanha da embaixadora X"
               [ngModel]="form().descricao"
               (ngModelChange)="atualizarForm('descricao', $event)"
@@ -95,7 +95,7 @@
               type="number"
               min="0"
               step="0.01"
-              class="rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+              class="bm-input"
               [ngModel]="form().valor"
               (ngModelChange)="atualizarForm('valor', $event)"
             />
@@ -113,7 +113,7 @@
             <span class="text-xs font-medium text-gray-600">Expira em</span>
             <input
               type="date"
-              class="rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+              class="bm-input"
               [ngModel]="form().expiraEm"
               (ngModelChange)="atualizarForm('expiraEm', $event)"
             />
@@ -125,7 +125,7 @@
               type="number"
               min="1"
               placeholder="Sem limite"
-              class="rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+              class="bm-input"
               [ngModel]="form().maxUsos"
               (ngModelChange)="atualizarForm('maxUsos', $event)"
             />
@@ -137,7 +137,7 @@
               type="number"
               min="1"
               placeholder="Sem limite"
-              class="rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+              class="bm-input"
               [ngModel]="form().maxPorUsuario"
               (ngModelChange)="atualizarForm('maxPorUsuario', $event)"
             />
@@ -149,7 +149,7 @@
               type="number"
               min="1"
               max="12"
-              class="rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+              class="bm-input"
               [ngModel]="form().mesesDesconto"
               (ngModelChange)="atualizarForm('mesesDesconto', $event)"
             />
@@ -193,7 +193,7 @@
               } @else {
                 <input
                   type="text"
-                  class="rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+                  class="bm-input"
                   placeholder="Buscar por nome ou e-mail…"
                   [ngModel]="buscaUsuario()"
                   (ngModelChange)="onBuscaUsuario($event)"
@@ -221,7 +221,7 @@
               <span class="text-xs font-medium text-gray-600">Ou nome do responsável</span>
               <input
                 type="text"
-                class="rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+                class="bm-input"
                 placeholder="Ex.: Arthur Barata"
                 [ngModel]="form().responsavelNome"
                 (ngModelChange)="atualizarForm('responsavelNome', $event)"
@@ -254,7 +254,7 @@
                 <span class="text-xs font-medium text-gray-600">Adicionar usuário da plataforma</span>
                 <input
                   type="text"
-                  class="rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+                  class="bm-input"
                   placeholder="Buscar por nome ou e-mail…"
                   data-testid="cupom-dest-busca"
                   [ngModel]="buscaDestinatario()"
@@ -282,7 +282,7 @@
                 <span class="text-xs font-medium text-gray-600">Adicionar e-mails (um por linha, ou separados por vírgula)</span>
                 <textarea
                   rows="3"
-                  class="rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+                  class="bm-input"
                   placeholder="aluno1@exemplo.com&#10;aluno2@exemplo.com"
                   data-testid="cupom-dest-emails"
                   [ngModel]="emailsColados()"
@@ -369,7 +369,7 @@
                   min="0"
                   max="100"
                   step="0.5"
-                  class="rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+                  class="bm-input"
                   [ngModel]="form().pctIpatinga"
                   (ngModelChange)="atualizarForm('pctIpatinga', $event)"
                 />
@@ -382,7 +382,7 @@
                   min="0"
                   max="100"
                   step="0.5"
-                  class="rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+                  class="bm-input"
                   [ngModel]="form().pctFora"
                   (ngModelChange)="atualizarForm('pctFora', $event)"
                 />
@@ -794,7 +794,7 @@
           <span class="text-xs font-medium text-gray-600">Observação (opcional)</span>
           <input
             type="text"
-            class="rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+            class="bm-input"
             placeholder="Ex.: Pix enviado em 05/09"
             [ngModel]="observacaoAcao()"
             (ngModelChange)="observacaoAcao.set($event)"
