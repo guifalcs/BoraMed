@@ -239,8 +239,8 @@ export function personalizar(
  * documento completo. `conteudoHtml` entra literal: é HTML autoral do admin, e
  * os valores do banco só aparecem via `personalizar`, que escapa.
  */
-export function envelopeCampanha(conteudoHtml: string, appUrl: string, assetsUrl?: string): string {
-  return layoutEmail(conteudoHtml, { appUrl, assetsUrl, marketing: true });
+export function envelopeCampanha(conteudoHtml: string, appUrl: string, assetsUrl?: string, marketing = true): string {
+  return layoutEmail(conteudoHtml, { appUrl, assetsUrl, marketing });
 }
 
 export function dividirEmLotes<T>(itens: readonly T[], tamanho = TAMANHO_LOTE): T[][] {
@@ -288,8 +288,11 @@ export function montarEmail(
     assetsUrl?: string;
     /** Base das edge functions (`{SUPABASE_URL}/functions/v1`): hospeda o descadastro em um clique. */
     functionsUrl: string;
+    /** false = aviso da conta (pagamento, renovação): sem descadastro no rodapé nem no header. */
+    marketing?: boolean;
   },
 ): EmailLote {
+  const marketing = opcoes.marketing ?? true;
   const urlDescadastro = linkDescadastro(opcoes.appUrl, destinatario.email_token);
   const dados = {
     nomeCompleto: destinatario.nome_completo,
@@ -302,10 +305,10 @@ export function montarEmail(
     to: [destinatario.email],
     subject: personalizar(opcoes.assunto, dados, false),
     html: personalizar(
-      envelopeCampanha(opcoes.htmlBase, opcoes.appUrl, opcoes.assetsUrl),
+      envelopeCampanha(opcoes.htmlBase, opcoes.appUrl, opcoes.assetsUrl, marketing),
       dados,
     ),
-    headers: {
+    headers: !marketing ? {} : {
       // Gmail/Outlook mostram "Cancelar inscrição" no topo da mensagem e, com o
       // `-Post` (RFC 8058), fazem um POST na URL sem abrir o browser. A URL é a
       // edge function `descadastrar-email`, que grava o opt-out no POST e só

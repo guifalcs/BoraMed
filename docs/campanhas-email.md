@@ -127,8 +127,8 @@ Dois comentários no começo do conteúdo configuram o topo:
 <!-- preheader: Linha que aparece ao lado do assunto na caixa de entrada. -->
 ```
 
-Gravuras: `cartao`, `pix`, `conversa`, `gabarito`, `senha`, `coracao`, `cerebro`
-(padrão). Os arquivos ficam em `frontend/public/brand/email/` e são gerados por
+Gravuras: `cartao`, `pix`, `conversa`, `gabarito`, `senha`, `coracao`, `calendario`,
+`aprovado` e `cerebro` (padrão). Os arquivos ficam em `frontend/public/brand/email/` e são gerados por
 `scripts/emails/gravuras.py`.
 
 Regras do padrão:

@@ -89,6 +89,26 @@ def cadeado():
     rr(c,150,225,360,265,48);tom(c,0);c.fill_preserve();grad(c,150,225,510,490,1,.42);c.fill()
     tom(c,.0);c.arc(330,335,34,0,7);c.fill();rr(c,316,340,28,84,12);c.fill()
     return cinza(s)
+def calendario():
+    s,c=tela(640,500); c.translate(330,285); c.rotate(.1)
+    rr(c,-200,-190,400,420,40);grad(c,-200,-190,200,230,1,.5);c.fill()
+    tom(c,0);c.rectangle(-200,-86,400,16);c.fill()
+    for x in(-105,85): rr(c,x,-232,24,92,12);tom(c,0);c.fill_preserve();c.set_line_width(14);c.stroke();rr(c,x,-232,24,92,12);tom(c,.95);c.fill()
+    for i in range(4):
+        for j in range(5):
+            x,y=-152+j*76,-30+i*62; rr(c,x-22,y-20,44,40,9); tom(c,.02)
+            if (i,j)==(2,3): c.save();c.arc(x,y,36,0,7);c.fill();rr(c,x-13,y-12,26,24,5);tom(c,1);c.fill();c.restore()
+            else: c.set_line_width(7);c.stroke()
+    return cinza(s)
+def aprovado():
+    s,c=tela(640,500); c.translate(330,250); n=16
+    c.new_path()
+    for i in range(n*2):
+        r=205 if i%2==0 else 176; a=math.pi*i/n; c.line_to(r*math.cos(a),r*math.sin(a))
+    c.close_path();c.set_line_join(C.LINE_JOIN_ROUND);grad(c,-170,-190,190,200,1,.4);c.set_line_width(26);c.stroke_preserve();c.fill()
+    tom(c,0);c.arc(0,0,142,0,7);c.set_line_width(9);c.stroke()
+    c.move_to(-68,6);c.line_to(-18,56);c.line_to(76,-48);c.set_line_width(40);c.set_line_cap(C.LINE_CAP_ROUND);c.stroke()
+    return cinza(s)
 def orgao(n,z):
     g=np.array(Image.open(f'{R}/landing-page/gravura-{n}.webp').convert('L')).astype(np.float32)
     g=cv2.resize(g,(z,z),interpolation=cv2.INTER_CUBIC); return np.clip((g-12)*1.5,0,255)
@@ -102,3 +122,4 @@ def faz(nome,arte,x,y,passo=8,seed=1,gam=.8):
     Image.fromarray(im.round().astype(np.uint8)).save(f'{R}/brand/email/{nome}.jpg',quality=80,optimize=True,progressive=True)
 faz('hero-cartao',cartao(),590,0); faz('hero-pix',pix(),620,0); faz('hero-conversa',balao(),590,30); faz('hero-gabarito',folha(),610,0); faz('hero-senha',cadeado(),590,0)
 faz('hero-coracao',orgao('coracao',640),620,-50,7,gam=.7); faz('hero-cerebro',orgao('cerebro',640),610,-60,7,gam=.7)
+faz('hero-calendario',calendario(),600,0); faz('hero-aprovado',aprovado(),600,0)

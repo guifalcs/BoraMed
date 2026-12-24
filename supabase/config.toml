@@ -448,8 +448,8 @@ verify_jwt = false
 [functions.enviar-campanha-email]
 verify_jwt = true
 
-# E-mails de pagamento recusado: chamada pelo pg_cron, valida x-cron-secret.
-[functions.email-recusa]
+# E-mails automáticos (fila email_automacao_envio): chamada pelo pg_cron, valida x-cron-secret.
+[functions.email-automacao]
 verify_jwt = false
 
 # Descadastro em um clique (RFC 8058): quem chama é o Gmail/Outlook, sem JWT.

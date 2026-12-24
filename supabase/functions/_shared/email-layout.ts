@@ -8,7 +8,7 @@
 //   <!-- preheader: Confira e calcule sua nota. -->
 
 /** Uma gravura por assunto: frontend/public/brand/email/hero-*.jpg */
-export const HEROS = ['cartao', 'pix', 'conversa', 'gabarito', 'senha', 'coracao', 'cerebro'] as const;
+export const HEROS = ['cartao', 'pix', 'conversa', 'gabarito', 'senha', 'coracao', 'cerebro', 'calendario', 'aprovado'] as const;
 export type Hero = (typeof HEROS)[number];
 const HERO_PADRAO: Hero = 'cerebro';
 
@@ -46,6 +46,12 @@ export const linhas = (itens: { icone?: string; n?: number; titulo: string; text
     ? `<img src="${i.icone}" width="28" height="28" alt="" style="display:block;width:28px;height:28px;border:0;">`
     : `<span style="font:800 26px/28px ${F};color:${AZUL};">${i.n}</span>`}</td>
 <td valign="top" style="border-top:1px solid ${LINHA};padding:15px 0 17px;font:400 15px/1.5 ${F};color:${TEXTO};"><span style="display:block;font:700 17px/1.4 ${F};color:${TINTA};">${i.titulo}</span>${i.texto}</td></tr>`).join('')}</table>`;
+
+/** Resumo de rótulo e valor (comprovante). Linha sem valor não aparece. */
+export const tabela = (itens: [string, string][]) =>
+  `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 22px;">${itens.filter(([, v]) => v).map(([r, v]) => `<tr>
+<td style="border-top:1px solid ${LINHA};padding:14px 12px 14px 0;font:400 15px/1.4 ${F};color:${FRACO};">${r}</td>
+<td align="right" style="border-top:1px solid ${LINHA};padding:14px 0;font:700 16px/1.4 ${F};color:${TINTA};">${v}</td></tr>`).join('')}</table>`;
 
 /** Lê e remove os comentários `hero:` e `preheader:` do conteúdo. */
 export function lerMarcadores(conteudo: string): { hero: Hero; preheader: string; corpo: string } {

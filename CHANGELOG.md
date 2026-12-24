@@ -1,11 +1,19 @@
 # Changelog
 
+## 2026-12-24 | Funcionalidade | E-mails automáticos: vencimento, renovação, aprovação, ativação e saudade
+
+- Cinco fluxos novos na mesma fila do pagamento recusado: plano vencendo, renovação recusada, pagamento aprovado, ativação de quem nunca fez simulado e inatividade.
+- O de inatividade só sai em período letivo (`email_periodo_letivo`). Convites respeitam descadastro, horário (9h às 20h) e limite semanal.
+- A função `email-recusa` virou `email-automacao`. Nada sai para aluno sem o secret `EMAIL_AUTOMACAO_ATIVO=true`.
+- Migration `20261224174500_email_automacao`.
+- Docs: [`docs/emails-automaticos.md`](docs/emails-automaticos.md).
+
 ## 2026-12-24 | Funcionalidade | E-mails com novo visual e fluxo de pagamento recusado
 
 - Todos os e-mails (campanhas, gabarito, confirmar conta, redefinir senha) usam o mesmo padrão: gravura em pontilhado por assunto, logo maior, título grande e um botão. Layout em `_shared/email-layout.ts`; imagens em `frontend/public/brand/email/`.
 - O link de descadastro voltou ao rodapé dos e-mails de marketing.
-- Novo fluxo para quem teve o pagamento recusado e não assinou: e-mails em 1h, 24h e 3 dias, que param quando a pessoa paga ou se descadastra. Função `email-recusa`, migration `20261224165037_email_recusa` (já aplicada em produção). O envio real só liga com o secret `EMAIL_RECUSA_ATIVO=true` e o cron.
-- Exige: site publicado antes das funções (as imagens saem dele), deploy de `enviar-campanha-email` e `email-recusa`, e colar os templates de `supabase/email-templates/` no painel do Supabase Auth.
+- Novo fluxo para quem teve o pagamento recusado e não assinou: e-mails em 1h, 24h e 3 dias, que param quando a pessoa paga ou se descadastra. Migration `20261224165037_email_recusa`.
+- Exige: site publicado antes das funções (as imagens saem dele), deploy de `enviar-campanha-email`, e colar os templates de `supabase/email-templates/` no painel do Supabase Auth.
 - Docs: [`docs/campanhas-email.md`](docs/campanhas-email.md).
 
 ## 2026-12-22 | UI | Todos os campos do sistema no novo design
