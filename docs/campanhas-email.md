@@ -113,35 +113,34 @@ concede escrita para `anon`/`authenticated`, e é ela que fecha isso.
    que você digitar) com a personalização resolvida.
 6. **Disparar campanha** → confirmação explícita → envio.
 
-### O envelope da marca
+### O layout
 
-O campo de HTML é **o conteúdo do card, não o e-mail inteiro**. No envio, a
-função `envelopeCampanha()` (`_shared/campanha-email.ts`) embrulha o que você
-escreveu em:
+O campo de HTML é **o conteúdo, não o e-mail inteiro**. No envio, o layout de
+`_shared/email-layout.ts` acrescenta a gravura do topo (com a logo), a coluna de
+600px e o rodapé. É o mesmo padrão de todos os e-mails: campanhas, gabarito,
+pagamento recusado e os templates de conta e senha.
 
-- header com gradiente e a logo branca
-  (`{EMAIL_ASSETS_URL ou APP_URL}/brand/logo-branca-email.png`);
-- card branco de 560px sobre fundo cinza;
-- rodapé com "enviado para {{email}}" e o copyright — **sem** link de descadastro
-  (ver "Onde está o descadastro" abaixo).
+Dois comentários no começo do conteúdo configuram o topo:
 
-É o mesmo layout de `supabase/email-templates/confirm-signup.html` e
-`reset-password.html` — a diferença é que ali o template é um arquivo lido pelo
-GoTrue e aqui ele vive em código, porque o admin edita só o miolo.
+```html
+<!-- hero: cerebro -->
+<!-- preheader: Linha que aparece ao lado do assunto na caixa de entrada. -->
+```
 
-Consequências práticas:
+Gravuras: `cartao`, `pix`, `conversa`, `gabarito`, `senha`, `coracao`, `cerebro`
+(padrão). Os arquivos ficam em `frontend/public/brand/email/` e são gerados por
+`scripts/emails/gravuras.py`.
 
-- **não cole um documento HTML completo** no campo (`<html>`, `<body>`): ele
-  entraria aninhado dentro do card. Escreva `<h2>`, `<p>`, tabelas de botão;
-- o layout não quebra por edição do corpo — no máximo o conteúdo do card fica
-  torto;
-- para mudar o layout de TODAS as campanhas, mexa em `envelopeCampanha()` — e
-  lembre que os dois templates de auth são cópias independentes do mesmo desenho.
+Regras do padrão:
 
-Regras de HTML de e-mail que o envelope respeita (e que valem para o conteúdo
-também): layout em `<table>`, `style` inline, sem `<style>` em `<head>`
-(Gmail descarta), sem flex/grid, e gradiente com fallback VML para o Outlook
-desktop.
+- um título grande, um botão e no máximo um trecho com marca-texto amarelo;
+- texto alinhado à esquerda; ícone só quando ajuda a escolher ou agir;
+- não cole um documento completo (`<html>`, `<body>`);
+- `<table>` e `style` inline, sem flex/grid nem SVG (Gmail descarta). As fontes
+  próprias também não carregam no Gmail: cai em Helvetica/Arial.
+
+Mudou o layout? Rode `deno run --allow-write scripts/emails/templates-auth.ts` e
+cole os dois arquivos de `supabase/email-templates/` em Authentication > Emails.
 
 ### A prévia é o mesmo caminho do envio
 
@@ -244,22 +243,19 @@ Sem `nome_completo` no perfil, `{{nome}}` e `{{primeiro_nome}}` viram
 `Tudo bem` — escreva o assunto de forma que "Tudo bem, sua conta…" ainda faça
 sentido.
 
-`{{email}}` aparece no rodapé do envelope. `{{link_descadastro}}` **não** — ele
-só entra no e-mail se você escrever o token no conteúdo da campanha.
+`{{email}}` e `{{link_descadastro}}` já aparecem no rodapé. Se o conteúdo trouxer
+`{{link_descadastro}}`, o rodapé não repete o link.
 
 ### Onde está o descadastro
 
-Decisão de produto (2026-07-30): o link de descadastro **não vai no corpo** do
-e-mail. Os caminhos que restam:
+Desde 24/12/2026 o link de descadastro voltou ao rodapé dos e-mails de marketing
+(substitui a decisão de 30/07/2026). Os caminhos são:
 
+- "Descadastrar" no rodapé, que leva a `/descadastrar?token=…`;
 - headers `List-Unsubscribe` + `List-Unsubscribe-Post` (um clique, RFC 8058)
-  em todo envio — Gmail e Outlook mostram "Cancelar inscrição" no topo da
-  mensagem e descadastram sem abrir o browser (ver "Descadastro em um clique");
-- página pública `/descadastrar?token=…`, que continua funcionando;
-- `{{link_descadastro}}` no conteúdo, se o autor da campanha quiser.
+  em todo envio (ver "Descadastro em um clique").
 
-Não há mais rodapé de opt-out anexado automaticamente — a função que fazia isso
-(`garantirRodapeDescadastro`) foi removida, senão ela reanexaria o link.
+E-mails de conta e senha não levam descadastro.
 
 O risco assumido: sem link visível no corpo, quem usa um cliente de e-mail que
 não honra o `List-Unsubscribe` não tem saída óbvia e tende a clicar em **spam**.

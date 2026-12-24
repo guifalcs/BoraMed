@@ -448,6 +448,10 @@ verify_jwt = false
 [functions.enviar-campanha-email]
 verify_jwt = true
 
+# E-mails de pagamento recusado: chamada pelo pg_cron, valida x-cron-secret.
+[functions.email-recusa]
+verify_jwt = false
+
 # Descadastro em um clique (RFC 8058): quem chama é o Gmail/Outlook, sem JWT.
 # Só o POST grava; o token é o email_token aleatório, mesmo da página /descadastrar.
 [functions.descadastrar-email]

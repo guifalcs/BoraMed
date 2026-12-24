@@ -25,9 +25,8 @@ Deno.test('conteúdo traz assunto, link público, disclaimer e tokens das campan
   assertEquals(c.assunto, 'Saiu o gabarito da N2 · 3º período 👀');
   assertEquals(c.nome, 'Gabarito · N2 · 3º período · 2026.2');
   assertStringIncludes(c.html, 'href="https://www.boramedoficial.com.br/gabaritos/n2-3-periodo-2026-2"');
-  assertStringIncludes(c.html, 'sem vínculo com a Afya');
+  assertStringIncludes(c.html, '<!-- hero: gabarito -->');
   assertStringIncludes(c.html, '{{primeiro_nome}}');
-  assertStringIncludes(c.html, '{{link_descadastro}}');
   assertStringIncludes(c.html, '40 questões');
 });
 
@@ -46,6 +45,8 @@ Deno.test('passa pelo montarEmail das campanhas: tokens resolvidos e descadastro
   assertStringIncludes(email.html, 'Oi, Maria.');
   assert(!email.html.includes('{{link_descadastro}}'));
   assertStringIncludes(email.html, 'descadastrar?token=tok-1');
+  assertStringIncludes(email.html, 'sem vínculo com a Afya');
+  assertStringIncludes(email.html, '/brand/email/hero-gabarito.jpg');
 });
 
 Deno.test('com vários cadernos o e-mail lista os nomes (escapados); com um só, nada muda', () => {

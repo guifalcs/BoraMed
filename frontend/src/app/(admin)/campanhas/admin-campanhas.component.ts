@@ -102,46 +102,36 @@ const LARGURA_PREVIA = { desktop: 640, mobile: 375 } as const;
 type ModoPrevia = keyof typeof LARGURA_PREVIA;
 
 /**
- * Conteúdo inicial do card. NÃO é o e-mail inteiro: o header com a logo, o card
- * e o rodapé vêm do envelope da marca, aplicado no envio
- * (`_shared/campanha-email.ts`). Os estilos inline abaixo são os mesmos dos
- * templates de auth — título centralizado, texto em #64748b, botão em gradiente.
+ * Conteúdo inicial. NÃO é o e-mail inteiro: a gravura do topo e o rodapé vêm do
+ * layout aplicado no envio (`_shared/email-layout.ts`). Os comentários escolhem
+ * a gravura (cartao, pix, conversa, gabarito, senha, coracao, cerebro) e a linha
+ * de prévia da caixa de entrada.
  */
-const MODELO_INICIAL = `<h2 style="margin:0 0 16px;color:#0f172a;font-size:22px;font-weight:800;line-height:1.25;text-align:center;letter-spacing:-0.4px;">
+const MODELO_INICIAL = `<!-- hero: cerebro -->
+<!-- preheader: Seus três primeiros simulados são grátis. -->
+<h1 class="h" style="margin:0 0 18px;font-size:38px;font-weight:800;line-height:1.08;letter-spacing:-1.1px;color:#0a1033;">
   Sua conta está te esperando
-</h2>
+</h1>
 
-<p style="margin:0 0 14px;color:#64748b;font-size:15px;line-height:1.65;">
-  Oi, {{primeiro_nome}}! Vi que você criou sua conta na BoraMed mas ainda não
-  começou a estudar.
+<p style="margin:0 0 18px;font-size:17px;line-height:1.55;color:#3f4766;">
+  Oi, {{primeiro_nome}}. Você criou sua conta no BoraMed, mas ainda não começou a estudar.
 </p>
 
-<p style="margin:0 0 14px;color:#64748b;font-size:15px;line-height:1.65;">
-  São mais de <strong style="color:#0f172a;">2.800 questões</strong> comentadas,
-  simulados personalizados e flashcards — tudo organizado por período.
+<p style="margin:0 0 18px;font-size:17px;line-height:1.55;color:#3f4766;">
+  São mais de 7.000 questões autorais. No fim de cada treino,
+  <span style="background-color:#ffe27a;color:#0a1033;padding:1px 3px;">você vê onde perdeu ponto</span>.
 </p>
 
-<!-- Botão: tabela + gradiente com fallback, igual aos e-mails de auth. -->
-<table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation">
+<table role="presentation" class="b" cellpadding="0" cellspacing="0" border="0" style="margin:10px 0 28px;">
   <tr>
-    <td align="center" style="padding:26px 0 8px;">
-      <table cellpadding="0" cellspacing="0" border="0" role="presentation">
-        <tr>
-          <td style="border-radius:10px;background:linear-gradient(135deg,#2451d8 0%,#1e40af 100%);mso-padding-alt:0;box-shadow:0 4px 14px rgba(36,81,216,0.35);">
-            <a href="https://www.boramedoficial.com.br/#planos"
-               style="display:block;padding:15px 40px;color:#ffffff;font-size:15px;font-weight:700;text-decoration:none;text-align:center;letter-spacing:-0.1px;white-space:nowrap;">
-              Ver os planos
-            </a>
-          </td>
-        </tr>
-      </table>
+    <td align="center" bgcolor="#2554dc" style="border-radius:999px;">
+      <a href="https://www.boramedoficial.com.br/planos"
+         style="display:block;padding:18px 36px;font-size:17px;font-weight:700;line-height:1.2;color:#ffffff;text-decoration:none;">
+        Ver os planos
+      </a>
     </td>
   </tr>
-</table>
-
-<p style="margin:18px 0 0;color:#64748b;font-size:15px;line-height:1.65;">
-  Bons estudos,<br />Equipe BoraMed
-</p>`;
+</table>`;
 
 @Component({
   selector: 'app-admin-campanhas',

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-24 | Funcionalidade | E-mails com novo visual e fluxo de pagamento recusado
+
+- Todos os e-mails (campanhas, gabarito, confirmar conta, redefinir senha) usam o mesmo padrão: gravura em pontilhado por assunto, logo maior, título grande e um botão. Layout em `_shared/email-layout.ts`; imagens em `frontend/public/brand/email/`.
+- O link de descadastro voltou ao rodapé dos e-mails de marketing.
+- Novo fluxo para quem teve o pagamento recusado e não assinou: e-mails em 1h, 24h e 3 dias, que param quando a pessoa paga ou se descadastra. Função `email-recusa`, migration `20261224165037_email_recusa` (já aplicada em produção). O envio real só liga com o secret `EMAIL_RECUSA_ATIVO=true` e o cron.
+- Exige: site publicado antes das funções (as imagens saem dele), deploy de `enviar-campanha-email` e `email-recusa`, e colar os templates de `supabase/email-templates/` no painel do Supabase Auth.
+- Docs: [`docs/campanhas-email.md`](docs/campanhas-email.md).
+
 ## 2026-12-22 | UI | Todos os campos do sistema no novo design
 
 - Campos de texto, seletores e caixas de texto do app do aluno, do login e do admin têm agora a mesma altura, cantos mais suaves e um contorno leve no lugar da borda. Antes cada tela tinha o seu estilo, e texto e seletor lado a lado ficavam com alturas diferentes.

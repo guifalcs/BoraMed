@@ -593,7 +593,7 @@ Movimento:
 * Ilustrações de estado (erro, onboarding): max 600px de largura.
 * Imagens de landing page: max 800px de largura (exceção: `mascara-provas.webp`, 1000px, arte da seção de gabaritos). Gravuras são máscaras alfa (`mascara-*.webp`); nunca `mask-mode: luminance`, que falha no Safari do iPhone.
 * Logo: max 400px, servida em WebP (`brand/logo.webp`, `brand/logo-branca.webp`).
-* Logo para email: PNG separado (`brand/logo-branca-email.png`) por compatibilidade.
+* E-mails: layout único em `supabase/functions/_shared/email-layout.ts`, imagens em `brand/email/` (JPG/PNG por compatibilidade). Regras em `docs/campanhas-email.md`.
 * Uploads do usuário/admin: comprimidos automaticamente no cliente para WebP (max 1200px, qualidade 82%) via `core/utils/image-compress.util.ts`.
 * Avatares: max 512px, WebP, qualidade 80%.
 

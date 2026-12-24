@@ -85,39 +85,30 @@ Deno.test('personalizar: escapa no corpo HTML mas não no assunto', () => {
   assertEquals(personalizar('{{nome}}', dados, false), 'Tom & Jerry');
 });
 
-Deno.test('envelopeCampanha: embrulha o conteúdo no layout da marca', () => {
-  const html = envelopeCampanha('<p>Oi!</p>', 'https://boramed.com.br');
-
+Deno.test('envelopeCampanha: embrulha o conteúdo no padrão visual, com descadastro no rodapé', () => {
+  const html = envelopeCampanha('<p>Oi!</p>', 'https://boramed.com.br/');
   assertStringIncludes(html, '<!DOCTYPE html>');
   assertStringIncludes(html, '<p>Oi!</p>');
-  // Logo do mesmo asset dos templates de auth, resolvida pela APP_URL.
-  assertStringIncludes(html, 'src="https://boramed.com.br/brand/logo-branca-email.png"');
-  // Gradiente do header + fallback VML para o Outlook desktop.
-  assertStringIncludes(html, 'linear-gradient(135deg,#1e40af 0%,#2451d8 52%,#6427d9 100%)');
-  assertStringIncludes(html, '<v:fill type="gradient"');
-  // Rodapé SEM link de descadastro (decisão do produto): o opt-out vive no
-  // header List-Unsubscribe e na página pública. Trava para o link não voltar
-  // ao corpo por acidente.
-  assert(!html.includes('{{link_descadastro}}'));
-  assert(!html.includes('Não quero mais receber'));
+  assertStringIncludes(html, 'src="https://boramed.com.br/brand/email/hero-cerebro.jpg"');
+  assertEquals(html.split('{{link_descadastro}}').length - 1, 1);
 });
 
-Deno.test('envelopeCampanha: normaliza a barra final da APP_URL', () => {
-  const html = envelopeCampanha('<p>x</p>', 'https://boramed.com.br/');
-  assertStringIncludes(html, 'src="https://boramed.com.br/brand/logo-branca-email.png"');
+Deno.test('envelopeCampanha: campanha que já traz o descadastro no texto não repete no rodapé', () => {
+  const html = envelopeCampanha('<a href="{{link_descadastro}}">Descadastrar</a>', 'https://boramed.com.br');
+  assertEquals(html.split('{{link_descadastro}}').length - 1, 1);
 });
 
 Deno.test('envelopeCampanha: assetsUrl tira a logo do localhost sem mexer nos links', () => {
   // Cenário de desenvolvimento: link de descadastro local (para poder clicar),
   // logo num host público (o proxy de imagem do Gmail não alcança localhost).
   const html = envelopeCampanha('<p>x</p>', 'http://localhost:4200', 'https://www.exemplo.com/');
-  assertStringIncludes(html, 'src="https://www.exemplo.com/brand/logo-branca-email.png"');
+  assertStringIncludes(html, 'src="https://www.exemplo.com/brand/email/hero-cerebro.jpg"');
   assert(!html.includes('localhost:4200/brand'));
 
   // Vazio ou só espaço não deve virar "/brand/..." sem host.
   for (const vazio of [undefined, '', '   ']) {
     const comFallback = envelopeCampanha('<p>x</p>', 'https://boramed.com.br', vazio);
-    assertStringIncludes(comFallback, 'src="https://boramed.com.br/brand/logo-branca-email.png"');
+    assertStringIncludes(comFallback, 'src="https://boramed.com.br/brand/email/hero-cerebro.jpg"');
   }
 });
 
@@ -203,9 +194,9 @@ Deno.test('montarEmail: um destinatário por envio, com List-Unsubscribe em um c
   assertStringIncludes(email.html, 'Oi Maria');
   // Envelope da marca aplicado no envio: o htmlBase é só o conteúdo do card.
   assertStringIncludes(email.html, '<!DOCTYPE html>');
-  assertStringIncludes(email.html, '/brand/logo-branca-email.png');
-  // Sem link de descadastro no corpo: o autor da campanha não pediu.
-  assert(!email.html.includes('/descadastrar?token=tok-1'));
+  assertStringIncludes(email.html, '/brand/email/hero-cerebro.jpg');
+  // O rodapé leva o descadastro da própria pessoa.
+  assertStringIncludes(email.html, '/descadastrar?token=tok-1');
   // O {{email}} do rodapé continua resolvido.
   assertStringIncludes(email.html, 'maria@exemplo.com');
   // Um clique (RFC 8058): a URL é a edge function que grava o opt-out no POST.
