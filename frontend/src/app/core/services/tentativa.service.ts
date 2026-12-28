@@ -4,6 +4,7 @@ import { SupabaseService } from './supabase.service';
 import { AuthService } from './auth.service';
 import { GamificacaoService } from './gamificacao.service';
 import { NotificationService } from './notification.service';
+import { AppNotificacaoService } from './app-notification.service';
 import { CacheService, CACHE_KEYS } from './cache.service';
 import { SubscriptionService } from './subscription.service';
 import {
@@ -24,6 +25,7 @@ export class TentativaService {
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly gamificacao = inject(GamificacaoService);
   private readonly notifications = inject(NotificationService);
+  private readonly sino = inject(AppNotificacaoService);
   private readonly cache = inject(CacheService);
   private readonly subscription = inject(SubscriptionService);
   private hydrationPromise: Promise<void> | null = null;
@@ -629,6 +631,7 @@ export class TentativaService {
   async registrarXpTentativa(tentativaId: string): Promise<void> {
     const result = await this.gamificacao.concederXpTentativa(tentativaId);
     if (!result.ok) return;
+    void this.sino.carregar(); // fechar a nota cria avisos de progresso e conquista
 
     // O XP já é concedido no servidor ao fechar a nota; aqui só damos o retorno
     // visual — e sem repetir o aviso quando o aluno revisita um resultado antigo.

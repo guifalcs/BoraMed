@@ -22,8 +22,8 @@ function makeService(notifs: typeof notifBase[]) {
     notificacoes: _notificacoes.asReadonly(),
     naoLidas: computed(() => _notificacoes().filter(n => !n.lida).length),
     carregar: () => Promise.resolve(),
-    marcarLida: () => Promise.resolve(),
     marcarTodasLidas: () => Promise.resolve(),
+    registrarClique: () => Promise.resolve(),
   };
 }
 
