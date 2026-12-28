@@ -29,7 +29,6 @@ import { ProvaHeaderComponent } from '../../../shared/components/prova-header/pr
 import { QuestaoCardComponent } from '../../../shared/components/questao-card/questao-card.component';
 import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
 import { GradeItemComponent } from '../../../shared/components/grade-item/grade-item.component';
-import { QuestaoComentariosComponent } from '../../../shared/components/questao-comentarios/questao-comentarios.component';
 import { GrifoToolbarComponent } from '../../../shared/components/grifo-toolbar/grifo-toolbar.component';
 
 /** Prefixo do rascunho local de alternativas riscadas (uma chave por tentativa). */
@@ -48,7 +47,7 @@ const TIMEOUT_CORRECAO_MS = 45_000;
 @Component({
   selector: 'app-tentativa-exec',
   standalone: true,
-  imports: [ProvaHeaderComponent, QuestaoCardComponent, UiIconComponent, UiConfirmDialogComponent, EmptyStateComponent, GradeItemComponent, QuestaoComentariosComponent, GrifoToolbarComponent],
+  imports: [ProvaHeaderComponent, QuestaoCardComponent, UiIconComponent, UiConfirmDialogComponent, EmptyStateComponent, GradeItemComponent, GrifoToolbarComponent],
   providers: [TimerService],
   templateUrl: './tentativa-exec.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

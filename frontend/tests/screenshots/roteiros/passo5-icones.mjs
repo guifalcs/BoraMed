@@ -1,5 +1,5 @@
-// Passo 5: chevrons que giram (grade de questões no celular, comentários,
-// FAQ do suporte) e toast com entrada e saída, numa prova em andamento.
+// Passo 5: chevrons que giram (grade de questões no celular, FAQ do
+// suporte) e toast com entrada e saída, numa prova em andamento.
 // O toast é forçado derrubando o salvamento da resposta (page.route).
 // Cria uma tentativa por lado: apagar depois (ver docs/ui/animacoes.md).
 export const nome = 'passo5-icones';
@@ -17,7 +17,6 @@ export default async (page, { mobile, velocidade, pausa, url }) => {
   await page.waitForLoadState('networkidle');
 
   const toque = (loc) => (mobile ? loc.tap() : loc.click());
-  const comentarios = page.getByRole('button', { name: /^Comentários/ });
   const grade = page.getByRole('button', { name: /Abrir grade de questões/ }).filter({ visible: true });
 
   const chevrons = async (ms) => {
@@ -25,9 +24,6 @@ export default async (page, { mobile, velocidade, pausa, url }) => {
       await toque(grade); await pausa(ms);
       await toque(grade); await pausa(ms);
     }
-    await comentarios.scrollIntoViewIfNeeded();
-    await toque(comentarios); await pausa(ms);
-    await toque(comentarios); await pausa(ms);
     await page.evaluate(() => window.scrollTo(0, 0)); await pausa(300);
   };
 

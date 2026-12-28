@@ -160,20 +160,9 @@ Regras de combinação:
 * **Cidades do BoraMed (18/12/2026):** painel "BoraMed pelo Brasil" no Competitivo (coluna do desafio). A métrica é qualitativa: **taxa de acerto** da cidade nos simulados (`tentativa` com `status='finalizada'` e `total_questoes>0`, histórico todo, cidade = `profiles.faculdade_unidade`; taxa = `round(100*sum(acertos)/sum(total_questoes),1)`). Uma cidade só entra no ranking com **no mínimo 2 estudantes distintos com simulado finalizado e 50 questões respondidas** (constantes `v_min_estudantes`/`v_min_questoes` no RPC); o piso de estudantes evita expor o aproveitamento de uma pessoa só e o de questões evita taxa de amostra minúscula. As demais cidades aparecem só como chips ("E também em"), ordenadas pelo nº de perfis no servidor. Não se exibe quantidade de estudantes nem de questões em lugar nenhum, nem no payload, para que a vitrine não revele o tamanho de cada cidade. O RPC `get_ranking_cidades()` (`SECURITY DEFINER`, só `authenticated`) devolve `total_cidades`, `minha_unidade`, `ranking[{unidade, taxa_acerto}]` e `outras[unidade]` — nunca ids ou nomes — e conta também perfis privados (`competir_publico=false`), já que nada individual é exposto. Estudantes sem unidade não entram.
 * Desafio diário não deve depender de `questao.dificuldade`, pois a classificação de dificuldade foi removida do schema de questões.
 
-### Comentários Públicos por Questão
+### Comentários Públicos por Questão (removido)
 
-* Comentários são públicos e atrelados ao `questao_id`, compartilhados entre todos os alunos que viram aquela questão em qualquer tentativa.
-* A seção de comentários é exibida como accordion recolhido por padrão. O estado (expandido/colapsado) é persistido em `localStorage` por questão (`bm_coment_exp_<questaoId>`).
-* O modo foco durante a execução de simulado oculta a seção de comentários por completo.
-* **Identidade do autor:** segue `profiles.competir_publico`. Usuários com opt-out aparecem como "Anônimo" sem avatar e sem `user_id` exposto. O próprio autor sempre vê seus comentários como "is_me", independentemente do opt-out.
-* **Replies:** suportado apenas um nível (comentário raiz + respostas diretas). Respostas não podem receber sub-respostas.
-* **Votos:** like (1) ou dislike (-1) por usuário. Repetir o mesmo voto remove-o (toggle). O contador é denormalizado em `likes`/`dislikes` e recalculado por trigger.
-* **Ordenação:** padrão "Mais relevantes" (`likes - dislikes DESC, criado_em DESC`). Usuário pode trocar para "Mais recentes" ou "Mais antigos".
-* **Moderação:** blocklist de termos pt-BR validada server-side no RPC de criação e edição (extensão `unaccent` para normalização). Conteúdo recusado retorna code `P0010`; o frontend exibe mensagem amigável. Além disso, qualquer aluno pode denunciar um comentário; as denúncias ficam na tabela `questao_comentario_denuncia` para revisão administrativa futura.
-* **Exclusão:** soft delete (status='removido') quando o comentário tem respostas ativas (preserva a thread); hard delete quando é folha sem respostas.
-* **Conteúdo:** texto puro, sem markdown. Exibido com `white-space: pre-wrap`.
-* **Comprimento:** mínimo 1, máximo 2000 caracteres.
-* Tela de moderação admin para revisar denúncias é um TODO futuro (tabela `questao_comentario_denuncia` já captura os dados).
+* Removido do produto em 27/12/2026 por falta de uso (2 comentários desde junho). As tabelas `questao_comentario*` e as RPCs seguem no banco, sem tela que as use.
 
 ## Fluxos Principais
 
