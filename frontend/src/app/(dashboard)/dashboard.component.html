@@ -26,21 +26,31 @@
           <button
             type="button"
             class="nav-item nav-item--bloqueado"
+            [class.nav-item--aurora]="item.bolhaNaSidebar"
             [attr.aria-label]="item.label + ' (recurso do plano ' + planoDoItem(item) + ')'"
             (click)="abrirPaywall(item)"
           >
-            <app-ui-icon [icon]="item.icon" [size]="20" />
+            @if (item.bolhaNaSidebar) {
+              <app-aurora-bolha aria-hidden="true" />
+            } @else {
+              <app-ui-icon [icon]="item.icon" [size]="20" />
+            }
             <span>{{ item.label }}</span>
             <app-upgrade-badge [label]="planoDoItem(item)" [comIcone]="false" />
           </button>
         } @else {
           <a
             class="nav-item"
+            [class.nav-item--aurora]="item.bolhaNaSidebar"
             [routerLink]="item.route === '/dashboard/simulados' ? provasRoute() : item.route"
             routerLinkActive="nav-item--active"
             [routerLinkActiveOptions]="item.exact ? { exact: true } : { exact: false }"
           >
-            <app-ui-icon [icon]="item.icon" [size]="20" />
+            @if (item.bolhaNaSidebar) {
+              <app-aurora-bolha aria-hidden="true" />
+            } @else {
+              <app-ui-icon [icon]="item.icon" [size]="20" />
+            }
             <span>{{ item.label }}</span>
             @if (item.novidade && temNovidade(item)) { <span class="nav-novo" title="Gabarito novo publicado nas últimas 24 horas">Novo</span> }
           </a>

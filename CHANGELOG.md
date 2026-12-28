@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28 | Mudança | Aurora em destaque na barra lateral
+
+- No computador, a Aurora aparece com a bolha branca cheia e o nome em branco, sem fundo próprio. No gratuito ela deixa de ficar apagada e segue com o selo do plano.
+
 ## 2026-12-28 | Funcionalidade | Microfone na Aurora
 
 - O aluno pode falar a pergunta: o navegador transforma a voz em texto no campo, e ele confere antes de enviar. Não aparece em navegador sem o recurso (Firefox).

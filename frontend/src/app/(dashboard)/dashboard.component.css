@@ -794,6 +794,26 @@
   }
 }
 
+/* Aurora: destaque só no ícone (bolha cheia) e no nome, sem fundo próprio (escolha de 28/12/2026). */
+.sidebar .nav-item--aurora {
+  color: #fff;
+  font-weight: 600;
+  opacity: 1;
+}
+/* Sem o anel e parada: o disco fica com 19px e ocupa os mesmos 20px dos outros ícones. */
+.nav-item--aurora app-aurora-bolha {
+  --s: 26.5px;
+  --m: #fff;
+  --o: #2349c9;
+  margin: -3.25px;
+}
+:host ::ng-deep .nav-item--aurora .anel {
+  display: none;
+}
+:host ::ng-deep .nav-item--aurora .olho {
+  animation: none;
+}
+
 .nav-item--bloqueado app-upgrade-badge {
   margin-left: -0.25rem;
 }
