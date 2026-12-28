@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28 | Mudança | Aurora pisca na barra lateral
+
+- A bolha da Aurora na barra lateral pisca, como no chat. Quem usa o aparelho com movimento reduzido continua vendo ela parada.
+
 ## 2026-12-28 | Mudança | Microfone da Aurora desligado
 
 - O botão de falar saiu do chat: a transcrição do navegador errava demais. O código ficou guardado, e a política de privacidade deixou de citar o áudio.
