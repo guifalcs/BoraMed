@@ -1,0 +1,253 @@
+<div class="aurora">
+  <!-- Coluna no computador, gaveta no celular. `popover` nativo: fecha com Esc ou toque fora e fica acima das barras do app. -->
+  <aside #painel class="painel" id="aurora-conversas" popover aria-label="Conversas">
+    <button type="button" class="nova bm-press" (click)="novaConversa()">
+      <app-ui-icon [icon]="icones.Plus" [size]="20" />
+      <span>Nova conversa</span>
+    </button>
+
+    <nav class="antigas" aria-label="Conversas anteriores">
+      @for (c of lista(); track c.id) {
+        @if (c.rotulo) { <h2>{{ c.rotulo }}</h2> }
+        <button type="button" [attr.aria-current]="c.id === conversaId() ? 'true' : null" (click)="irPara(c.id)">{{ c.titulo }}</button>
+      } @empty {
+        <p>Suas conversas ficam guardadas aqui.</p>
+      }
+    </nav>
+
+    @if (medidores().length) {
+      <section class="uso" aria-label="Seu uso da Aurora">
+        @for (m of medidores(); track m.nome) {
+          <div>
+            <p><b>{{ m.nome }}</b><span>{{ m.pct }}%</span></p>
+            <div class="trilho" role="progressbar" [attr.aria-label]="m.nome" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="m.pct">
+              <i [style.width.%]="m.pct" [class.alto]="m.pct >= 80"></i>
+            </div>
+            <small>{{ m.volta ? 'Renova às ' + (m.volta | date: 'HH:mm') : m.semVolta }}</small>
+          </div>
+        }
+      </section>
+    }
+  </aside>
+
+  <section class="conversa" aria-label="Conversa com a Aurora">
+    <header class="topo">
+      <button type="button" class="redondo so-gaveta bm-press bm-alvo" popovertarget="aurora-conversas" aria-label="Ver conversas">
+        <app-ui-icon [icon]="icones.PanelLeft" [size]="20" />
+      </button>
+      <h1>{{ titulo() }}</h1>
+      @if (conversaId() && !aoVivo()) {
+        <button type="button" class="redondo bm-press bm-alvo" aria-label="Apagar conversa" (click)="apagando.set(true)">
+          <app-ui-icon [icon]="icones.Trash2" [size]="18" />
+        </button>
+      }
+      <button type="button" class="avaliar bm-press bm-alvo" popovertarget="aurora-avaliar" aria-label="Avaliar a Aurora">
+        <app-ui-icon [icon]="icones.Star" [size]="18" />
+        <span>Avaliar a Aurora</span>
+      </button>
+      <button type="button" class="redondo so-gaveta bm-press bm-alvo" aria-label="Nova conversa" (click)="novaConversa()">
+        <app-ui-icon [icon]="icones.Plus" [size]="20" />
+      </button>
+    </header>
+
+    <div #fluxo class="fluxo">
+      <div class="coluna">
+        @if (questao(); as q) {
+          <details class="sobre">
+            <summary>
+              <app-ui-icon [icon]="icones.BmSimulados" [size]="18" />
+              <span>{{ q.enunciado }}</span>
+              <app-ui-icon class="seta" [icon]="icones.ChevronDown" [size]="18" />
+            </summary>
+            <p>{{ q.enunciado }}</p>
+          </details>
+        }
+
+        <div role="log" aria-live="polite" [attr.aria-busy]="!!aoVivo()">
+          @for (m of mensagens(); track $index) {
+            @if (m.papel === 'user') {
+              <p class="eu"><span class="sr-only">Você: </span>{{ m.texto }}</p>
+            } @else {
+              <div class="ela">
+                <app-aurora-bolha />
+                <div class="fala">
+                  <ng-container [ngTemplateOutlet]="consultadas" [ngTemplateOutletContext]="{ $implicit: m.fontes }" />
+                  <app-aurora-texto [texto]="m.texto" />
+                  @for (c of m.cartoes; track $index) { <ng-container [ngTemplateOutlet]="cartao" [ngTemplateOutletContext]="{ $implicit: c }" /> }
+                </div>
+              </div>
+            }
+          }
+          @if (aoVivo(); as v) {
+            <div class="ela">
+              <app-aurora-bolha [estado]="v.texto && !v.buscando ? 'parada' : 'lendo'" />
+              <div class="fala">
+                @if (v.buscando || (v.fontes.length && !v.texto)) {
+                  <p class="busca">
+                    <app-ui-icon [icon]="icones.Search" [size]="16" />
+                    <span>{{ v.buscando ? 'Pesquisando em fontes oficiais' : 'Lendo ' + paginas(v.fontes.length) }}…</span>
+                  </p>
+                  @if (!v.buscando) { <p class="sites animate-rise-in">{{ sites(v.fontes) }}</p> }
+                } @else if (v.texto) {
+                  <ng-container [ngTemplateOutlet]="consultadas" [ngTemplateOutletContext]="{ $implicit: v.fontes }" />
+                  <app-aurora-texto [texto]="v.texto" />
+                } @else {
+                  <p class="status">{{ v.status }}…</p>
+                }
+                @for (c of v.cartoes; track $index) { <ng-container [ngTemplateOutlet]="cartao" [ngTemplateOutletContext]="{ $implicit: c }" /> }
+              </div>
+            </div>
+          }
+        </div>
+
+        @if (carregando()) {
+          <p class="status" role="status">Abrindo a conversa…</p>
+        } @else if (!mensagens().length) {
+          @if (questao(); as q) {
+            <div class="ela">
+              <app-aurora-bolha />
+              <div class="fala">
+                <p>
+                  @if (q.formato === 'objetiva') { Estou com esta questão aberta. }
+                  @else if (q.nota != null) { Li de novo a sua resposta. Você tirou {{ q.nota }} de 100. }
+                  @else { Li de novo a sua resposta. }
+                  Por onde quer começar?
+                </p>
+                <div class="atalhos">
+                  @for (a of atalhos(); track a) {
+                    <button type="button" class="bm-press" [disabled]="!!bloqueio()" (click)="perguntar(a)">{{ a }}</button>
+                  }
+                </div>
+              </div>
+            </div>
+          } @else {
+            <div class="vazio">
+              <app-aurora-bolha [segue]="true" />
+              <h2>{{ primeiroNome() ? 'Oi, ' + primeiroNome() + '. Vamos estudar?' : 'Oi. Vamos estudar?' }}</h2>
+              <p>Tire dúvidas da matéria ou pergunte sobre o seu desempenho, seus simulados e suas notas.</p>
+              <div class="ideias">
+                @for (i of ideias(); track i.texto) {
+                  <button type="button" class="bm-press" [disabled]="!!bloqueio()" (click)="perguntar(i.texto)">
+                    <app-ui-icon [icon]="i.icone" [size]="20" />
+                    <span>{{ i.texto }}</span>
+                  </button>
+                }
+              </div>
+            </div>
+          }
+        }
+      </div>
+    </div>
+
+    <footer class="pe">
+      <div class="coluna">
+        @if (bloqueio(); as b) {
+          <div class="fechado" role="status">
+            <app-aurora-bolha />
+            <div>
+              @switch (b.tipo) {
+                @case ('desligada') { <b>A Aurora está fora do ar</b><small>Ela volta em breve, e suas conversas ficam guardadas.</small> }
+                @case ('pausa') { <b>A Aurora fez uma pausa</b><small>Ela só conversa sobre os seus estudos e a sua conta. Volta às {{ b.volta | date: 'HH:mm' }}.</small> }
+                @case ('semana') { <b>Você chegou ao limite da semana</b><small>A Aurora volta na segunda-feira, e suas conversas ficam guardadas.@if (essencial()) { No Avançado, o limite é mais de 3 vezes maior.}</small> }
+                @case ('sessao') { <b>Você chegou ao limite desta sessão</b><small>A Aurora volta às {{ b.volta | date: 'HH:mm' }}, e suas conversas ficam guardadas.@if (essencial()) { No Avançado, o limite é mais de 3 vezes maior.}</small> }
+              }
+            </div>
+            @if (essencial() && (b.tipo === 'semana' || b.tipo === 'sessao')) {
+              <a class="acao-principal bm-press" routerLink="/planos" [queryParams]="{ origem: 'aurora-avancado' }">Ver o Avançado</a>
+            } @else if (b.tipo !== 'desligada') {
+              <a class="acao-leve bm-press" routerLink="/dashboard/simulados">Fazer um simulado</a>
+            }
+          </div>
+        } @else {
+          <form class="campo" (submit)="$event.preventDefault(); perguntar(rascunho())">
+            <textarea
+              #campo
+              rows="1"
+              maxlength="2000"
+              placeholder="Pergunte para a Aurora"
+              aria-label="Mensagem para a Aurora"
+              enterkeyhint="enter"
+              [value]="rascunho()"
+              (input)="escrever(campo.value)"
+              (keydown)="aoTeclar($event)"
+            ></textarea>
+            <button type="submit" class="bm-press bm-alvo" aria-label="Enviar" [disabled]="!rascunho().trim() || !!aoVivo() || carregando()">
+              <app-ui-icon [icon]="icones.ArrowUp" [size]="20" />
+            </button>
+          </form>
+        }
+        @if (erro() || !bloqueio()) {
+          <p class="aviso" [class.aviso--erro]="erro()" [attr.role]="erro() ? 'alert' : null">
+            {{ erro() || avisoDeUso() || 'A Aurora pode errar. Confira o que for importante.' }}
+          </p>
+        }
+      </div>
+    </footer>
+  </section>
+</div>
+
+<!-- Avaliação geral: fora da conversa, para não fechar quando uma resposta termina de chegar. -->
+<section #avaliar id="aurora-avaliar" class="geral" popover aria-label="Avaliar a Aurora" (toggle)="avaliando.set($any($event).newState === 'open')">
+  <div class="geral-topo">
+    <app-aurora-bolha />
+    <h2>Avalie a Aurora</h2>
+    <button type="button" class="redondo bm-press bm-alvo" aria-label="Fechar" (click)="avaliar.hidePopover()">
+      <app-ui-icon [icon]="icones.X" [size]="18" />
+    </button>
+  </div>
+  @if (avaliando()) { <app-aurora-avaliacao tipo="geral" [desde]="inicioDaSemana()" /> }
+</section>
+
+@if (apagando()) {
+  <app-ui-confirm-dialog
+    titulo="Apagar esta conversa?"
+    mensagem="Ela some do seu histórico. Não dá para desfazer."
+    labelConfirmar="Apagar"
+    variante="danger"
+    (confirmar)="apagarConversa()"
+    (cancelar)="apagando.set(false)"
+  />
+}
+
+<ng-template #consultadas let-fontes>
+  @if (fontes.length) {
+    <details class="fontes">
+      <summary class="busca">
+        <app-ui-icon [icon]="icones.Search" [size]="16" />
+        <span>{{ paginas(fontes.length) }} {{ fontes.length === 1 ? 'consultada' : 'consultadas' }}</span>
+        <app-ui-icon class="seta" [icon]="icones.ChevronDown" [size]="16" />
+      </summary>
+      <ul>
+        @for (f of fontes; track f.url) {
+          <li><a [href]="f.url" target="_blank" rel="noopener noreferrer">{{ f.titulo }}</a> <small>{{ site(f.url) }}</small></li>
+        }
+      </ul>
+    </details>
+  }
+</ng-template>
+
+<ng-template #cartao let-c>
+  @switch (c.tipo) {
+    @case ('simulado') {
+      <div class="cartao">
+        <span class="selo"><app-ui-icon [icon]="icones.BmSimulados" [size]="20" /></span>
+        <div><b>{{ c.titulo }}</b><small>{{ c.quantidade }} questões do acervo</small></div>
+        <a class="acao-principal bm-press" [routerLink]="['/dashboard/simulados', c.prova_id, 'tentativa', c.tentativa_id]">Abrir simulado</a>
+      </div>
+    }
+    @case ('flashcards') {
+      <div class="cartao">
+        <span class="selo"><app-ui-icon [icon]="icones.BmFlashcards" [size]="20" /></span>
+        <div><b>{{ c.titulo }}</b><small>{{ c.cards.length }} cards, só para você</small></div>
+        <a class="acao-principal bm-press" [routerLink]="['/dashboard/flashcards', c.deck_id, 'estudar']">Estudar</a>
+      </div>
+    }
+    @case ('avancado') {
+      <div class="cartao">
+        <span class="selo"><app-ui-icon [icon]="icones.Lock" [size]="20" /></span>
+        <div><b>Flashcards, materiais e simulados por tema</b><small>Fazem parte do plano Avançado</small></div>
+        <a class="acao-principal bm-press" routerLink="/planos" [queryParams]="{ origem: 'aurora-avancado' }">Ver o Avançado</a>
+      </div>
+    }
+  }
+</ng-template>

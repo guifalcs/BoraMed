@@ -8,6 +8,7 @@ import {
 } from '../utils/storage-imagens.util';
 import type { PapelUsuario, Profile } from '../models/auth.types';
 import type { AssinaturaStatus, SegmentoAcesso } from '../models/subscription.types';
+import type { AuroraDados } from '../models/aurora-admin.types';
 import type { FaculdadeUnidade } from '../models/faculdade-unidade';
 import type {
   AdminPesquisa,
@@ -522,35 +523,6 @@ export interface AdminMetricasIa {
   serie_diaria: AdminIaSerieDia[];
   por_modelo: AdminIaModelo[];
   falhas: { erro: number; sem_ia: number };
-}
-
-/** Uma linha do ranking de consumo de IA por aluno (`admin_get_ranking_ia_usuarios`). */
-export interface AdminIaRankingUsuario {
-  user_id: string;
-  nome: string;
-  email: string | null;
-  avatar_url: string | null;
-  tipo_usuario: string | null;
-  correcoes: number;
-  erros: number;
-  sem_ia: number;
-  tokens_prompt: number;
-  tokens_resposta: number;
-  tokens_total: number;
-  custo_usd: number;
-  correcoes_hoje: number;
-  primeira_em: string | null;
-  ultima_em: string | null;
-}
-
-/** Quem mais consome IA numa janela de dias (0 = total histórico). */
-export interface AdminIaRanking {
-  dias: number;
-  total_usuarios: number;
-  total_correcoes: number;
-  total_tokens: number;
-  total_custo_usd: number;
-  usuarios: AdminIaRankingUsuario[];
 }
 
 /**
@@ -1424,14 +1396,18 @@ export class AdminService {
     return { ok: true, data: data as AdminMetricasIa };
   }
 
-  /** Ranking de consumo de IA por aluno. `dias = 0` → total histórico. */
-  async getRankingIaUsuarios(dias = 30, limit = 50): Promise<ServiceResult<AdminIaRanking>> {
-    const { data, error } = await this.supabase.rpc('admin_get_ranking_ia_usuarios', {
-      p_dias: dias,
-      p_limit: limit,
-    });
+  /** Uso, custo e avaliações da Aurora (chat e correção) nos últimos `dias`. As somas são feitas na tela. */
+  async getAuroraDados(dias: number): Promise<ServiceResult<AuroraDados>> {
+    const { data, error } = await this.supabase.rpc('admin_aurora_dados', { p_dias: dias });
     if (error) return { ok: false, error: error.message };
-    return { ok: true, data: data as AdminIaRanking };
+    return { ok: true, data: data as AuroraDados };
+  }
+
+  /** Vale a partir da próxima mensagem de cada aluno. */
+  async salvarAuroraLimite(parte: number, tetoMensalUsd: number): Promise<ServiceResult<void>> {
+    const { error } = await this.supabase.rpc('admin_aurora_salvar_limite', { p_parte: parte, p_teto_mensal_usd: tetoMensalUsd });
+    if (error) return { ok: false, error: error.message };
+    return { ok: true, data: undefined };
   }
 
   // ---- Agentes de IA (Aurora) ----

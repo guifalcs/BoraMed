@@ -23,6 +23,12 @@ export const dashboardRoutes: Routes = [
       import('./provas/provas.routes').then((m) => m.provasRoutes),
   },
   {
+    path: 'aurora',
+    title: 'Aurora',
+    canActivate: [lazyNivelPagoGuard],
+    loadComponent: () => import('./aurora/aurora.component').then((m) => m.AuroraComponent),
+  },
+  {
     path: 'competitivo',
     title: 'Competitivo',
     loadComponent: () =>

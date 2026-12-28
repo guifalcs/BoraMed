@@ -18,6 +18,7 @@ import {
   RespostaAbertaInputComponent,
   type EstadoRespostaAberta,
 } from '../resposta-aberta-input/resposta-aberta-input.component';
+import { AuroraConviteComponent } from '../aurora-convite/aurora-convite.component';
 import { CorrecaoFeedbackComponent } from '../correcao-feedback/correcao-feedback.component';
 import { RespostaPadraoComponent } from '../resposta-padrao/resposta-padrao.component';
 import { QuestaoRecursoComponent } from '../questao-recurso/questao-recurso.component';
@@ -36,6 +37,7 @@ import { AsyncPipe } from '@angular/common';
     MarkdownComponent,
     FormatarEnunciadoPipe,
     AlternativaItemComponent,
+    AuroraConviteComponent,
     QuestaoExplicacaoComponent,
     RespostaAbertaInputComponent,
     CorrecaoFeedbackComponent,
@@ -63,6 +65,12 @@ export class QuestaoCardComponent {
   respostaTexto = input<string>('');
   estadoRespostaAberta = input<EstadoRespostaAberta>('rascunho');
   correcao = input<RespostaCorrecao | null>(null);
+
+  /**
+   * Resposta desta questão numa prova já finalizada: libera "Conversar com a Aurora".
+   * Quem está no meio da prova não passa, e o banco também recusa.
+   */
+  tentativaRespostaId = input<string | null>(null);
 
   // ---- Recurso e anulação ----
   /** Aluno anulou esta questão na tentativa (fora das métricas). */
@@ -170,6 +178,13 @@ export class QuestaoCardComponent {
     if (!this.gabaritioVisivel()) return false;
     if (this.ehDiscursiva()) return this.estadoRespostaAberta() !== 'enviada';
     return this.respostaSelecionada() === null;
+  });
+
+  /** Objetiva errada ou em branco, na revisão. */
+  protected readonly errouObjetiva = computed(() => {
+    if (this.ehDiscursiva() || !this.gabaritioVisivel()) return false;
+    const marcada = this.respostaSelecionada();
+    return !marcada || !this.alternativasMap().get(marcada)?.correta;
   });
 
   protected readonly alternativasMap = computed(

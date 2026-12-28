@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, HostListener, computed, input, output } from '@angular/core';
 import { type LucideIconData } from 'lucide-angular';
 import { BmSimulados as Target, ArrowLeft, ArrowRight, Shuffle, TrendingUp } from '../../icons/bm-icons';
-import { BmCadernoErros, BmCompetitivo, BmFlashcards, BmGabaritos, BmHistorico, BmInicio, BmMateriais, BmNotas, BmSimulados } from '../../icons/bm-icons';
+import { BmAurora, BmCadernoErros, BmCompetitivo, BmFlashcards, BmGabaritos, BmHistorico, BmInicio, BmMateriais, BmNotas, BmSimulados } from '../../icons/bm-icons';
 import { UiIconComponent } from '../ui/icon/ui-icon.component';
 import { ModalDirective } from '../../directives/modal.directive';
 import type { IOnboardingFlow, IOnboardingStep } from '../../../core/models/onboarding.types';
@@ -49,6 +49,7 @@ const PASSOS: readonly IPasso[] = [
     descricao: 'O conteúdo do seu período, pronto para estudar.',
     cta: 'Avançar',
     itens: [
+      { icon: BmAurora, titulo: 'Aurora', descricao: 'Converse e tire dúvidas da matéria e dos seus erros.', requer: 'pago' },
       { icon: BmMateriais, titulo: 'Materiais', descricao: 'Resumos ilustrados, organizados por período.', requer: 'avancado' },
       { icon: BmFlashcards, titulo: 'Flashcards', descricao: 'Decks prontos e os que você criar.', requer: 'avancado' },
       { icon: BmCadernoErros, titulo: 'Caderno de Erros', descricao: 'As questões que você errou, para refazer.', requer: 'pago' },

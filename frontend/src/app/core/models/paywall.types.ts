@@ -7,6 +7,7 @@ export type PaywallContexto =
   | 'materiais'
   | 'flashcards'
   | 'conectar-ia'
+  | 'aurora'
   | 'simulado-personalizado'
   | 'limite-tentativas'
   | 'impressao'
@@ -58,6 +59,17 @@ export const PAYWALL_CONTEUDO: Record<PaywallContexto, PaywallConteudo> = {
       'Revisão dos simulados que você já finalizou, com você',
     ],
     fechamento: 'Incluso no plano Avançado.',
+    cta: 'Ver planos',
+  },
+  aurora: {
+    titulo: 'Converse com a Aurora',
+    subtitulo: 'Tire dúvidas da matéria e dos seus erros com uma tutora que já conhece as suas questões.',
+    beneficios: [
+      'Ela explica por que você errou, com a questão aberta',
+      'Responde sobre o seu desempenho, seus simulados e suas notas',
+      'Consulta fontes oficiais quando a regra pode ter mudado',
+    ],
+    fechamento: 'Incluso a partir do plano Essencial.',
     cta: 'Ver planos',
   },
   'simulado-personalizado': {

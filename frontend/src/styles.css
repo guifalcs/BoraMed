@@ -666,3 +666,8 @@ input {
     0 0 0 1px rgb(10 16 51 / 0.05),
     0 18px 32px -24px rgb(10 16 51 / 0.28);
 }
+
+/* No chat da Aurora a aba de suporte cairia em cima do botão de enviar. */
+body:has(app-aurora) app-suporte-widget {
+  display: none;
+}

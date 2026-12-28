@@ -3,7 +3,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { LucideIconData, Settings } from 'lucide-angular';
 import { CreditCard, LogOut, User } from '../shared/icons/bm-icons';
-import { BmCadernoErros, BmCompetitivo, BmConectarIa, BmFlashcards, BmGabaritos, BmHistorico, BmInicio, BmMateriais, BmNotas, BmSimulados } from '../shared/icons/bm-icons';
+import { BmAurora, BmCadernoErros, BmCompetitivo, BmConectarIa, BmFlashcards, BmGabaritos, BmHistorico, BmInicio, BmMateriais, BmNotas, BmSimulados } from '../shared/icons/bm-icons';
 import { UiIconComponent } from '../shared/components/ui/icon/ui-icon.component';
 import { UiAvatarComponent } from '../shared/components/ui/avatar/ui-avatar.component';
 import { OnboardingTourComponent } from '../shared/components/onboarding-tour/onboarding-tour.component';
@@ -283,6 +283,7 @@ export class DashboardComponent {
   protected readonly navItems: NavItem[] = [
     { label: 'Início', icon: BmInicio, route: '/dashboard', exact: true },
     { label: 'Simulados', icon: BmSimulados, route: '/dashboard/simulados' },
+    { label: 'Aurora', icon: BmAurora, route: '/dashboard/aurora', ocultoNaBarraMobile: true, requerPago: true, paywall: 'aurora' },
     { label: 'Materiais', icon: BmMateriais, route: '/dashboard/materiais', requerAvancado: true, paywall: 'materiais' },
     { label: 'Flashcards', icon: BmFlashcards, route: '/dashboard/flashcards', requerAvancado: true, paywall: 'flashcards' },
     { label: 'Competitivo', icon: BmCompetitivo, route: '/dashboard/competitivo' },
@@ -316,6 +317,11 @@ export class DashboardComponent {
   protected readonly perfilMenuModulos = computed<NavItemEstado[]>(() =>
     this.navItens().filter((item) => item.ocultoNaBarraMobile),
   );
+
+  /** Plano em que o recurso bloqueado começa: é o que o selo e o leitor de tela dizem. */
+  protected planoDoItem(item: NavItem): string {
+    return item.requerPago ? 'Essencial' : 'Avançado';
+  }
 
   /** Abre o upsell no contexto do item bloqueado que o usuário tocou. */
   protected abrirPaywall(item: NavItemEstado): void {

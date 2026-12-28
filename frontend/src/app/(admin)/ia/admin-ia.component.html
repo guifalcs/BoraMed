@@ -1,0 +1,299 @@
+<div class="ia">
+  <header class="cab">
+    <app-aurora-bolha style="--s: 2.5rem" />
+    <div>
+      <h1>Aurora</h1>
+      <p>Uso, custo, avaliações e limites do chat e da correção de discursivas.</p>
+    </div>
+  </header>
+
+  <div class="abas" role="tablist" aria-label="Aurora">
+    @for (a of abas; track a.id) {
+      <button type="button" role="tab" [attr.aria-selected]="a.id === aba()" (click)="mudarAba(a.id)">{{ a.nome }}</button>
+    }
+  </div>
+
+  @if (aba() === 'config') {
+    <app-admin-ia-config />
+  } @else {
+    <div class="filtros">
+      <app-ui-select label="Tempo" name="ia-tempo" [pilula]="true" [options]="tempos" [value]="dias()" (valueChange)="mudarTempo($event)" />
+      @if (aba() !== 'limites') {
+        <app-ui-select label="O que" name="ia-fonte" [pilula]="true" [options]="fontes()" [value]="fonte()" (valueChange)="mudarFonte($event)" />
+      }
+      <app-ui-select label="Plano" name="ia-plano" [pilula]="true" [options]="planos" [value]="plano()" (valueChange)="plano.set($any($event))" />
+      <app-ui-select label="Período do curso" name="ia-periodo" [pilula]="true" [options]="periodos()" [value]="periodo()" (valueChange)="periodo.set($any($event))" />
+      <app-ui-select label="Cidade" name="ia-cidade" [pilula]="true" [options]="cidades()" [value]="cidade()" (valueChange)="cidade.set($any($event))" />
+      <label class="equipe"><input type="checkbox" [checked]="comEquipe()" (change)="comEquipe.set($any($event.target).checked)" /> Incluir a equipe</label>
+      @if (temFiltro()) { <button type="button" class="limpar" (click)="limpar()">Limpar</button> }
+    </div>
+
+    @if (erro()) {
+      <section class="cartao vazio" role="alert">
+        <p>{{ erro() }}</p>
+        <button type="button" class="botao" (click)="carregar()">Tentar de novo</button>
+      </section>
+    } @else if (!dados()) {
+      <section class="cartao vazio" role="status">Carregando…</section>
+    } @else {
+      <div role="tabpanel" [class.recarregando]="carregando()" [attr.aria-busy]="carregando()">
+        @switch (aba()) {
+          @case ('uso') {
+            @let r = resumo();
+            <section class="kpis">
+              <div class="cartao"><span>Alunos que usaram</span><strong>{{ n0(r.usaram) }}</strong><small>{{ parteDe(r.usaram, r.ativos) }} dos {{ plural(r.ativos, 'aluno ativo', 'alunos ativos') }}</small></div>
+              <div class="cartao"><span>Voltaram a usar</span><strong>{{ parteDe(r.voltaram, r.usaram) }}</strong><small>Usaram em 2 semanas ou mais</small></div>
+              <div class="cartao"><span>{{ nomes() }}</span><strong>{{ n0(r.n) }}</strong><small>{{ r.usaram ? n1(r.n / r.usaram) + ' por aluno que usou' : 'Sem uso' }}</small></div>
+              <div class="cartao"><span>Gasto</span><strong>{{ reais(r.custo) }}</strong><small>{{ fonte() === 'tudo' ? 'Correção: ' + reais(r.correcao) : 'Pago ao provedor da IA' }}</small></div>
+              <div class="cartao"><span>Gasto por aluno</span><strong>{{ r.usaram ? reais(r.custo / r.usaram) : '–' }}</strong><small>Entre quem usou</small></div>
+            </section>
+
+            @if (grafico(); as g) {
+              <section class="cartao">
+                <div class="topo">
+                  <div><h2>Uso ao longo do tempo</h2><p class="nota">{{ g.porDia ? 'Por dia' : 'Por semana, de segunda a domingo' }}</p></div>
+                  <div class="segs">
+                    <div class="seg" role="group" aria-label="Medida">
+                      @for (m of medidas; track m.id) { <button type="button" [attr.aria-pressed]="medida() === m.id" (click)="medida.set(m.id)">{{ m.nome }}</button> }
+                    </div>
+                    <div class="seg" role="group" aria-label="Formato">
+                      <button type="button" [attr.aria-pressed]="!emTabela()" (click)="emTabela.set(false)">Gráfico</button>
+                      <button type="button" [attr.aria-pressed]="emTabela()" (click)="emTabela.set(true)">Tabela</button>
+                    </div>
+                  </div>
+                </div>
+                @if (g.vazio) {
+                  <p class="vazio">Nenhum uso neste recorte. Tente um tempo maior ou limpe os filtros.</p>
+                } @else if (emTabela()) {
+                  <div class="rola">
+                    <table>
+                      <thead><tr><th>{{ g.porDia ? 'Dia' : 'Semana de' }}</th>@for (s of g.series; track s.nome) { <th>{{ s.nome }}</th> }</tr></thead>
+                      <tbody>@for (c of g.colunas; track c.rotulo) { <tr><td>{{ c.rotulo }}</td>@for (l of c.linhas; track l.nome) { <td>{{ l.valor }}</td> }</tr> }</tbody>
+                    </table>
+                  </div>
+                } @else {
+                  @if (g.series.length > 1) {
+                    <div class="legenda">@for (s of g.series; track s.nome) { <span><i [style.background]="s.cor"></i>{{ s.nome }}</span> }</div>
+                  }
+                  <app-aurora-colunas [colunas]="g.colunas" [topo]="g.topo" [passo]="g.passo" [formato]="g.formato" />
+                }
+              </section>
+            }
+
+            <section class="cartao">
+              <div class="topo">
+                <div><h2>Quem usa</h2><p class="nota">Clique em uma linha para filtrar a página inteira.</p></div>
+                <div class="seg" role="group" aria-label="Dividir por">
+                  @for (c of cortes; track c.id) { <button type="button" [attr.aria-pressed]="dividir() === c.id" (click)="dividir.set(c.id)">{{ c.nome }}</button> }
+                </div>
+              </div>
+              <div class="rola">
+                <table>
+                  <thead><tr><th>{{ dividir() === 'plano' ? 'Plano' : dividir() === 'cidade' ? 'Cidade' : 'Período' }}</th><th>Alunos ativos</th><th class="e">Usaram a Aurora</th><th>{{ nomes() }} por aluno</th><th>Gasto</th><th>Gasto por aluno</th>@if (fonte() !== 'correcao') { <th>Chegaram a um limite</th> }</tr></thead>
+                  <tbody>
+                    @for (g of grupos(); track g.valor) {
+                      <tr>
+                        <td>@if (g.valor === null) { <span class="fraco">{{ rotulo(dividir(), g.valor) }}</span> } @else { <button type="button" (click)="filtrar(g.valor)">{{ rotulo(dividir(), g.valor) }}</button> }</td>
+                        <td>{{ n0(g.ativos) }}</td>
+                        <td class="e"><span class="barra"><i [style.width.%]="(g.usaram / g.ativos) * 100"></i></span>{{ parteDe(g.usaram, g.ativos) }}</td>
+                        <td>{{ g.usaram ? n1(g.n / g.usaram) : '–' }}</td>
+                        <td>{{ reais(g.custo) }}</td>
+                        <td>{{ g.usaram ? reais(g.custo / g.usaram) : '–' }}</td>
+                        @if (fonte() !== 'correcao') { <td>{{ g.limite || '–' }}</td> }
+                      </tr>
+                    } @empty { <tr><td colspan="7" class="vazio">Nenhum aluno ativo neste recorte.</td></tr> }
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            @if (fonte() !== 'correcao') {
+              <div class="duas">
+                <section class="cartao">
+                  <div class="topo"><div><h2>Por onde a conversa começa</h2><p class="nota">Mensagens do chat</p></div></div>
+                  @if (origens().total) {
+                    <div class="linhas">
+                      @for (o of origens().linhas; track o.nome) {
+                        <div><p>{{ o.nome }}<b>{{ parteDe(o.n, origens().total) }}</b></p><span class="barra"><i [style.width.%]="(o.n / origens().total) * 100"></i></span></div>
+                      }
+                    </div>
+                  } @else { <p class="vazio">Nenhuma mensagem neste recorte.</p> }
+                </section>
+                <section class="cartao">
+                  <div class="topo"><div><h2>Funcionamento do chat</h2><p class="nota">No período escolhido</p></div></div>
+                  <dl class="pares">@for (s of saude(); track s.nome) { <dt>{{ s.nome }}</dt><dd>{{ s.valor }}</dd> }</dl>
+                </section>
+              </div>
+            }
+          }
+
+          @case ('avaliacoes') {
+            @let r = resumoNotas();
+            @if (!r.n) {
+              <section class="cartao vazio">Nenhuma avaliação neste recorte. Tente um tempo maior ou limpe os filtros.</section>
+            } @else {
+              <section class="kpis">
+                <div class="cartao"><span>Nota média</span><strong>{{ nota(r.media) }}</strong><small>{{ r.n < 5 ? 'Poucas notas, ainda não diz muito' : 'De 1 a 5 estrelas' }}</small></div>
+                <div class="cartao"><span>Avaliações</span><strong>{{ n0(r.n) }}</strong><small>De {{ plural(r.alunos, 'aluno', 'alunos') }}</small></div>
+                @if (fonte() === 'correcao') {
+                  <div class="cartao"><span>Correções avaliadas</span><strong>{{ parteDe(r.n, r.correcoes) }}</strong><small>De {{ plural(r.correcoes, 'correção', 'correções') }}</small></div>
+                } @else {
+                  <div class="cartao"><span>Alunos que avaliaram</span><strong>{{ parteDe(r.avaliaram, r.usaram) }}</strong><small>Dos {{ plural(r.usaram, 'aluno que usou', 'alunos que usaram') }} o chat</small></div>
+                }
+                <div class="cartao"><span>Notas 1 e 2</span><strong>{{ parteDe(r.baixas, r.n) }}</strong><small>{{ plural(r.baixas, 'avaliação', 'avaliações') }}</small></div>
+                <div class="cartao"><span>Com relato</span><strong>{{ n0(r.relatos) }}</strong><small>{{ parteDe(r.relatos, r.n) }} das avaliações</small></div>
+              </section>
+
+              <div class="duas">
+                <section class="cartao">
+                  <div class="topo"><h2>Como as notas se dividem</h2></div>
+                  <div class="linhas notas">
+                    @for (e of cinco; track e) {
+                      <div><ng-container [ngTemplateOutlet]="estrelas" [ngTemplateOutletContext]="{ $implicit: e }" /><span class="barra"><i [style.width.%]="(r.porEstrela[$index] / r.n) * 100"></i></span><b>{{ n0(r.porEstrela[$index]) }}</b></div>
+                    }
+                  </div>
+                </section>
+                <section class="cartao">
+                  <div class="topo"><div><h2>Nota média por semana</h2><p class="nota">Compare antes e depois de mudar o modelo ou as regras. Coluna clara: menos de 5 avaliações.</p></div></div>
+                  <app-aurora-colunas [colunas]="notasPorSemana()" [topo]="5" [passo]="1" [formato]="n0" [rotulos]="6" />
+                </section>
+              </div>
+
+              <section class="cartao">
+                <div class="topo">
+                  <div><h2>Nota por grupo</h2><p class="nota">Clique em uma linha para filtrar. A média só aparece com 5 avaliações ou mais.</p></div>
+                  <div class="seg" role="group" aria-label="Dividir por">
+                    @for (c of cortes; track c.id) { <button type="button" [attr.aria-pressed]="dividir() === c.id" (click)="dividir.set(c.id)">{{ c.nome }}</button> }
+                  </div>
+                </div>
+                <div class="rola">
+                  <table>
+                    <thead><tr><th>{{ dividir() === 'plano' ? 'Plano' : dividir() === 'cidade' ? 'Cidade' : 'Período' }}</th><th>Avaliações</th><th>Nota média</th><th>Notas 1 e 2</th><th>Relatos</th></tr></thead>
+                    <tbody>
+                      @for (g of notasPorGrupo(); track g.valor) {
+                        <tr>
+                          <td>@if (g.valor === null) { <span class="fraco">{{ rotulo(dividir(), g.valor) }}</span> } @else { <button type="button" (click)="filtrar(g.valor)">{{ rotulo(dividir(), g.valor) }}</button> }</td>
+                          <td>{{ n0(g.n) }}</td>
+                          <td>@if (g.media === null) { <span class="fraco">Poucas</span> } @else { {{ nota(g.media) }} }</td>
+                          <td>{{ parteDe(g.baixas, g.n) }}</td>
+                          <td>{{ g.relatos || '–' }}</td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="cartao">
+                <div class="topo">
+                  <div><h2>Relatos</h2><p class="nota">{{ fonte() === 'correcao' ? 'O aluno é avisado de que a equipe vê também a correção avaliada.' : 'Sobre a Aurora em geral. Nenhuma conversa vem junto.' }}</p></div>
+                  <div class="seg" role="group" aria-label="Quais relatos">
+                    <button type="button" [attr.aria-pressed]="!soBaixas()" (click)="soBaixas.set(false)">Todos</button>
+                    <button type="button" [attr.aria-pressed]="soBaixas()" (click)="soBaixas.set(true)">Só notas 1 e 2</button>
+                  </div>
+                </div>
+                <ul class="relatos">
+                  @for (v of relatos(); track v.id) {
+                    <li>
+                      <ng-container [ngTemplateOutlet]="estrelas" [ngTemplateOutletContext]="{ $implicit: v.estrelas }" />
+                      <p class="texto">{{ v.relato }}</p>
+                      <p class="nota">{{ v.quem }}</p>
+                      @if (v.trecho; as t) {
+                        <details><summary>Ver a correção avaliada</summary><p><b>Resposta do aluno</b>{{ t.resposta_do_aluno }}</p><p><b>Correção da Aurora, nota {{ t.nota }}</b>{{ t.feedback }}</p></details>
+                      }
+                    </li>
+                  } @empty { <li class="vazio">Nenhum relato neste recorte.</li> }
+                </ul>
+              </section>
+            }
+          }
+
+          @case ('limites') {
+            @if (plano() === 'gratuito') {
+              <section class="cartao vazio">O gratuito não tem chat. Escolha Essencial, Avançado ou todos os planos.</section>
+            } @else if (limites(); as l) {
+              <section class="cartao">
+                <div class="ajuste">
+                  <div><h2>Parte da receita que pode ir para o chat</h2><p class="nota">Arraste para refazer o período com outro limite. Nada muda para o aluno até salvar.</p></div>
+                  <output for="ia-parte">{{ parte() }}%</output>
+                  <input id="ia-parte" type="range" min="3" max="15" step="1" [value]="parte()" (input)="parte.set(+$any($event.target).value)" aria-label="Parte da receita que pode ir para o chat" />
+                </div>
+                <div class="tres">
+                  <div><span>Se todos gastarem tudo</span><b>{{ reais(l.total) }} por mês</b></div>
+                  <div><span>Gasto do chat no período</span><b>{{ reais(l.gasto) }}</b></div>
+                  <div><span>Gasto do chat neste mês</span><b>US$ {{ usd(l.mes) }} de US$ {{ n0(l.tetoMes) }}</b></div>
+                </div>
+                <div class="salvar">
+                  <label>Teto do mês para todos os alunos juntos, em dólar
+                    <input class="bm-input" type="number" min="0" max="1000" step="1" [value]="teto()" (input)="teto.set($any($event.target).valueAsNumber)" />
+                    <small>Protege o saldo da IA. Ao chegar nele, o chat para até o mês virar.</small>
+                  </label>
+                  <button type="button" class="botao" [disabled]="!l.mudou || !tetoValido() || salvando()" (click)="salvarLimite()">{{ salvando() ? 'Salvando…' : l.mudou ? 'Salvar' : 'Em uso' }}</button>
+                </div>
+              </section>
+              <div class="duas">
+                @for (p of l.planos; track p.plano) {
+                  <section class="cartao">
+                    <div class="topo"><div><h2>{{ p.plano }}</h2><p class="nota">{{ plural(p.usaram, 'aluno usou', 'alunos usaram') }} o chat</p></div><span class="sinal" [style.--c]="p.sinal.cor">{{ p.sinal.nome }}</span></div>
+                    <dl class="pares">
+                      <dt>Limite de 5 horas</dt><dd>{{ p.sessaoMsgs }}</dd>
+                      <dt>Limite da semana</dt><dd>{{ p.semanaMsgs }}</dd>
+                      <dt>Chegaram às 5 horas</dt><dd>{{ l.acima && p.sessao ? 'Até ' : '' }}{{ parteDe(p.sessao, p.usaram) }}</dd>
+                      <dt>Chegaram ao da semana</dt><dd>{{ l.acima && p.semana ? 'Até ' : '' }}{{ parteDe(p.semana, p.usaram) }}</dd>
+                    </dl>
+                    <h2>Quanto do limite cada aluno usou</h2>
+                    <p class="nota">Alunos pela semana de maior uso</p>
+                    <div class="hist">@for (q of p.faixas; track $index) { <div>{{ q || '' }}<i [style.height.%]="(q / p.maior) * 80"></i></div> }</div>
+                    <div class="hdatas">@for (f of faixas; track f) { <span>{{ f }}</span> }</div>
+                  </section>
+                }
+              </div>
+              <p class="nota como-ler"><b>Como ler:</b> Apertado é quando mais de 10% de quem usa o chat chega ao limite da semana. Folgado é até 2%.@if (l.acima) { Acima do limite em uso, o número é o máximo possível, porque quem parou no limite poderia ter usado mais.}</p>
+            }
+          }
+
+          @case ('alunos') {
+            <section class="cartao">
+              <div class="topo">
+                <div><h2>Alunos</h2><p class="nota">{{ plural(linhasAlunos().length, 'aluno usou', 'alunos usaram') }} a Aurora neste recorte. O conteúdo das conversas não aparece aqui.</p></div>
+                <div class="seg" role="group" aria-label="Ordenar por">
+                  <button type="button" [attr.aria-pressed]="ordem() === 'custo'" (click)="ordem.set('custo')">Gasto</button>
+                  @if (fonte() !== 'correcao') { <button type="button" [attr.aria-pressed]="ordem() === 'pico'" (click)="ordem.set('pico')">Perto do limite</button> }
+                  <button type="button" [attr.aria-pressed]="ordem() === 'ultimo'" (click)="ordem.set('ultimo')">Mais recente</button>
+                </div>
+              </div>
+              @if (linhasAlunos().length) {
+                <div class="rola">
+                  <table>
+                    <thead><tr><th>Aluno</th><th class="e">Plano</th><th class="e">Cidade</th><th class="e">Período</th>@if (fonte() !== 'chat') { <th>Correções</th> }@if (fonte() !== 'correcao') { <th>Mensagens</th> }<th>Gasto</th>@if (fonte() !== 'correcao') { <th class="e">Maior semana</th> }<th>Último uso</th></tr></thead>
+                    <tbody>
+                      @for (u of linhasAlunos(); track u.aluno.id) {
+                        <tr>
+                          <td><b>{{ u.aluno.nome }}</b><small>{{ u.aluno.email }}</small></td>
+                          <td class="e">{{ rotulo('plano', u.aluno.plano) }}</td>
+                          <td class="e">{{ rotulo('cidade', u.aluno.cidade) }}</td>
+                          <td class="e">{{ u.aluno.periodo ? u.aluno.periodo + 'º' : '–' }}</td>
+                          @if (fonte() !== 'chat') { <td>{{ u.correcoes ? n0(u.correcoes) : '–' }}</td> }
+                          @if (fonte() !== 'correcao') { <td>{{ u.mensagens ? n0(u.mensagens) : '–' }}</td> }
+                          <td>{{ reais(u.custo) }}</td>
+                          @if (fonte() !== 'correcao') { <td class="e">@if (u.pico === null) { <span class="fraco">–</span> } @else { <span class="barra"><i [style.width.%]="u.pico * 100"></i></span>{{ n0(u.pico * 100) }}% }</td> }
+                          <td>{{ data(u.ultimo) }}</td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+              } @else { <p class="vazio">Nenhum uso neste recorte. Tente um tempo maior ou limpe os filtros.</p> }
+            </section>
+          }
+        }
+      </div>
+    }
+  }
+</div>
+
+<ng-template #estrelas let-n>
+  <span class="estrelas" role="img" [attr.aria-label]="n === 1 ? '1 de 5 estrelas' : n + ' de 5 estrelas'">
+    @for (v of [1, 2, 3, 4, 5]; track v) { <app-ui-icon [icon]="estrelaIcon" [size]="16" [class.on]="v <= n" /> }
+  </span>
+</ng-template>

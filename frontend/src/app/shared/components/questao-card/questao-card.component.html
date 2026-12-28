@@ -135,7 +135,11 @@
       <app-correcao-feedback
         [correcao]="correcao()!"
         (tentarNovamente)="tentarCorrecaoNovamente.emit()"
-      />
+      >
+        @if (tentativaRespostaId(); as id) {
+          <app-aurora-convite [tentativaRespostaId]="id" texto="Ficou alguma dúvida? Ela já sabe qual é a questão e o que você escreveu." />
+        }
+      </app-correcao-feedback>
     }
 
     @if (exibirGabaritoAberto()) {
@@ -169,5 +173,9 @@
       [referencia]="questao().referencia"
       [letrasCorretas]="letrasCorretas()"
     />
+  }
+
+  @if (errouObjetiva() && tentativaRespostaId(); as id) {
+    <app-aurora-convite [tentativaRespostaId]="id" texto="Não entendeu por que errou? Pergunte sobre esta questão." />
   }
 </div>

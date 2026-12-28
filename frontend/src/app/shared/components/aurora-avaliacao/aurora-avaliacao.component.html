@@ -1,0 +1,39 @@
+<div class="estrelas" role="radiogroup" [attr.aria-labelledby]="id">
+  <span [id]="id">{{ pergunta() }}</span>
+  <div>
+    @for (v of notas; track v) {
+      <label [class.acesa]="v <= (nota()?.estrelas ?? 0)">
+        <input
+          type="radio"
+          [name]="id"
+          [value]="v"
+          [checked]="nota()?.estrelas === v"
+          [attr.aria-label]="v === 1 ? '1 estrela' : v + ' estrelas'"
+          (change)="avaliar(v)"
+        />
+        <app-ui-icon [icon]="estrelaIcon" [size]="tipo() === 'geral' ? 28 : 22" />
+      </label>
+    }
+  </div>
+</div>
+
+<div class="depois">
+  @if (relatando()) {
+    <form (submit)="enviarRelato($event)">
+      <label [attr.for]="id + '-relato'">O que está bom e o que pode melhorar? <small>(Opcional)</small></label>
+      <textarea
+        class="bm-input"
+        [id]="id + '-relato'"
+        rows="3"
+        maxlength="1000"
+        [value]="relato()"
+        (input)="relato.set($any($event.target).value)"
+      ></textarea>
+      <div>
+        <small>{{ tipo() === 'geral' ? 'Suas conversas não vão junto.' : 'Com o relato, a equipe do BoraMed vê também esta correção.' }}</small>
+        <button class="bm-press" type="submit" [disabled]="!relato().trim() || enviando()">Enviar relato</button>
+      </div>
+    </form>
+  }
+  <p role="status">{{ aviso() }}</p>
+</div>

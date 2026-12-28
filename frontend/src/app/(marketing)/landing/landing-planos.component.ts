@@ -71,6 +71,13 @@ const LINHAS: readonly Linha[] = [
     avancado: true,
   },
   {
+    nome: 'Conversa com a Aurora',
+    detalhe: 'Dúvidas da matéria, dos seus erros e das suas notas',
+    gratis: false,
+    essencial: true,
+    avancado: 'Limite 3 vezes maior',
+  },
+  {
     nome: 'Histórico, competitivo e desafio diário',
     gratis: true,
     essencial: true,
@@ -80,7 +87,7 @@ const LINHAS: readonly Linha[] = [
   { nome: 'Impressão em PDF', gratis: false, essencial: true, avancado: true },
   {
     nome: 'Montar simulados',
-    detalhe: 'por tema e de laboratório, até o 2º período',
+    detalhe: 'Por tema e de laboratório, até o 2º período',
     gratis: '1 simulado',
     essencial: false,
     avancado: 'Sem limite',
@@ -88,7 +95,7 @@ const LINHAS: readonly Linha[] = [
   { nome: 'Materiais de estudo', gratis: false, essencial: false, avancado: true },
   {
     nome: 'Flashcards',
-    detalhe: 'decks do BoraMed, seus e da comunidade',
+    detalhe: 'Decks do BoraMed, seus e da comunidade',
     gratis: false,
     essencial: false,
     avancado: true,

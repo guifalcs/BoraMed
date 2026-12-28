@@ -61,6 +61,8 @@ export class ProvaVisualizarComponent implements OnDestroy {
   protected readonly provaNome = signal('');
   protected readonly questoes = signal<QuestaoComAlternativas[]>([]);
   protected readonly respostasMap = signal<Map<string, string>>(new Map());
+  /** Id da resposta de cada questão, para abrir o chat da Aurora por ela. */
+  protected readonly respostaIds = signal<Map<string, string>>(new Map());
   protected readonly respostasCorretasMap = signal<Map<string, boolean>>(new Map());
   // ---- Discursivas ----
   protected readonly respostasTextoMap = signal<Map<string, string>>(new Map());
@@ -219,6 +221,7 @@ export class ProvaVisualizarComponent implements OnDestroy {
       if (r.anulada_usuario) anuladas.add(r.questao_id);
     }
 
+    this.respostaIds.set(new Map(respostas.map((r) => [r.questao_id, r.id])));
     this.respostasMap.set(map);
     this.respostasCorretasMap.set(corretas);
     this.respostasTextoMap.set(textos);
@@ -251,6 +254,7 @@ export class ProvaVisualizarComponent implements OnDestroy {
           anuladas.add(r.questao_id);
         }
       }
+      this.respostaIds.set(new Map(lastResultado.respostas.map((r) => [r.questao_id, r.id])));
       this.respostasMap.set(map);
       this.respostasCorretasMap.set(corretas);
       this.anuladasSet.set(anuladas);

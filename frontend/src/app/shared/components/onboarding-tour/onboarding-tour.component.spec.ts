@@ -52,7 +52,7 @@ describe('OnboardingTourComponent', () => {
   it('marca o que e pago conforme o plano', () => {
     const selos = () => Array.from(el.querySelectorAll('.ob-selo')).map((e) => e.textContent?.trim());
     mostrar('estudar', { nivel: 'gratuito' });
-    expect(selos()).toEqual(['PRO', 'PRO', 'PRO']);
+    expect(selos()).toEqual(['PRO', 'PRO', 'PRO', 'PRO']);
     mostrar('estudar', { nivel: 'essencial' });
     expect(selos()).toEqual(['PRO', 'PRO']);
     mostrar('treinar', { nivel: 'gratuito' });
