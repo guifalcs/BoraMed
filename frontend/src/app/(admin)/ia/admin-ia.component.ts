@@ -198,7 +198,7 @@ export class AdminIaComponent implements OnInit {
     const us = this.usoChat(), n = soma(us, (u) => u.n), falhas = soma(us, (u) => u.falhas), entrada = soma(us, (u) => u.entrada);
     return [
       { nome: 'Leitura aproveitada do cache', valor: entrada ? `${Math.round((soma(us, (u) => u.cache) / entrada) * 100)}%` : '–' },
-      { nome: 'Buscas em fontes oficiais', valor: n0(soma(us, (u) => u.buscas)) },
+      { nome: 'Buscas na web', valor: n0(soma(us, (u) => u.buscas)) },
       { nome: 'Convites para o Avançado', valor: n0(soma(us, (u) => u.cartoes)) },
       { nome: 'Fora do assunto', valor: parteDe(soma(us, (u) => u.fora), n) },
       { nome: 'Pausas de 10 minutos', valor: n0(soma(us, (u) => u.pausas)) },

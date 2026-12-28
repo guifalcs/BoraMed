@@ -29,7 +29,7 @@ test('pergunta, recebe a resposta com as páginas consultadas e a conversa ganha
   await page.route('**/functions/v1/aurora-chat', async (r) => {
     pedido = r.request().postDataJSON();
     await r.fulfill(sse(
-      { tipo: 'texto', dado: 'Vou pesquisar.' }, { tipo: 'acao', dado: 'Consultando fontes oficiais' },
+      { tipo: 'texto', dado: 'Vou pesquisar.' }, { tipo: 'acao', dado: 'Lendo as páginas' },
       { tipo: 'texto', dado: 'A dose **mudou**.\n\n- <img src=x onerror=alert(1)>' }, { tipo: 'fontes', dado: [{ titulo: 'Nota técnica', url: 'https://www.gov.br/saude' }] },
       { tipo: 'fim', dado: { conversa_id: CONVERSA, uso: USO('avancado') } },
     ));
@@ -66,7 +66,7 @@ test('pesquisa na web aparece enquanto acontece: pesquisando, lendo as páginas 
   await expect(conversa).toContainText('Pensando…');
   await solta('texto', 'Vou verificar.');
   await solta('busca');
-  await expect(conversa).toContainText('Pesquisando em fontes oficiais…');
+  await expect(conversa).toContainText('Pesquisando na web…');
   await expect(conversa).not.toContainText('Vou verificar');
   await solta('acao', 'Lendo as páginas');
   await solta('fontes', ['https://www.gov.br/a', 'https://www.gov.br/b', 'https://www.paho.org/c'].map((url) => ({ titulo: url, url })));

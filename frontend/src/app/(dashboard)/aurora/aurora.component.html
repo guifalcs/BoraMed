@@ -85,7 +85,7 @@
                 @if (v.buscando || (v.fontes.length && !v.texto)) {
                   <p class="busca">
                     <app-ui-icon [icon]="icones.Search" [size]="16" />
-                    <span>{{ v.buscando ? 'Pesquisando em fontes oficiais' : 'Lendo ' + paginas(v.fontes.length) }}…</span>
+                    <span>{{ v.buscando ? 'Pesquisando na web' : 'Lendo ' + paginas(v.fontes.length) }}…</span>
                   </p>
                   @if (!v.buscando) { <p class="sites animate-rise-in">{{ sites(v.fontes) }}</p> }
                 } @else if (v.texto) {
