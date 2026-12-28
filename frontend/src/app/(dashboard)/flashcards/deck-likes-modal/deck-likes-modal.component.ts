@@ -16,6 +16,7 @@ import { X } from '../../../shared/icons/bm-icons';
 import { FlashcardService } from '../../../core/services/flashcard.service';
 import type { DeckLikeUsuario } from '../../../core/models/flashcard';
 import { UiIconComponent } from '../../../shared/components/ui/icon/ui-icon.component';
+import { ModalDirective } from '../../../shared/directives/modal.directive';
 import { TimeAgoPipe } from '../../../shared/pipes/time-ago.pipe';
 
 const PAGE_SIZE = 20;
@@ -23,7 +24,7 @@ const PAGE_SIZE = 20;
 @Component({
   selector: 'app-deck-likes-modal',
   standalone: true,
-  imports: [UiIconComponent, TimeAgoPipe],
+  imports: [ModalDirective, UiIconComponent, TimeAgoPipe],
   templateUrl: './deck-likes-modal.component.html',
   styleUrl: './deck-likes-modal.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

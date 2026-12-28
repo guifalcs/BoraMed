@@ -784,7 +784,7 @@
 
 <!-- Confirmação de fechar / pagar / reabrir, com observação -->
 @if (acao(); as a) {
-  <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
+  <div appModal (modalEsc)="cancelarAcao()" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
     <div class="w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
       <h3 class="text-base font-semibold text-gray-900">{{ tituloAcao(a.tipo) }}</h3>
       <p class="mt-2 text-sm text-gray-600">{{ textoAcao(a) }}</p>

@@ -22,6 +22,7 @@ import {
   CupomTipo,
 } from '../../core/services/admin.service';
 import { NotificationService } from '../../core/services/notification.service';
+import { ModalDirective } from '../../shared/directives/modal.directive';
 import { UiConfirmDialogComponent } from '../../shared/components/ui/confirm-dialog/ui-confirm-dialog.component';
 import { UiIconComponent } from '../../shared/components/ui/icon/ui-icon.component';
 import {
@@ -111,6 +112,7 @@ interface AcaoComissao {
   selector: 'app-admin-cupons',
   standalone: true,
   imports: [
+    ModalDirective,
     CommonModule,
     FormsModule,
     UiConfirmDialogComponent,

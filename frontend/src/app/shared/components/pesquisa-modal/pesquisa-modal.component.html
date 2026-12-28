@@ -1,6 +1,9 @@
 @if (visivel()) {
   <div
     class="bm-modal fixed inset-0 z-[9998] flex items-end justify-center bg-black/50 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+    appModal
+    modalAutomatico
+    (modalEsc)="dispensar()"
     animate.leave="bm-modal-sai"
     role="dialog"
     aria-modal="true"

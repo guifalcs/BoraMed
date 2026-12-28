@@ -1,5 +1,5 @@
 @if (isVisible() && conteudo(); as c) {
-  <div class="ob bm-modal" animate.leave="bm-modal-sai" role="dialog" aria-modal="true" [attr.aria-label]="flow().titulo">
+  <div class="ob bm-modal" appModal modalAutomatico (modalEsc)="pular.emit()" animate.leave="bm-modal-sai" role="dialog" aria-modal="true" [attr.aria-label]="flow().titulo">
     <section class="ob-cartao bm-sheet-card" tabindex="-1">
       <header class="ob-topo">
         <div class="ob-passos" role="img" [attr.aria-label]="progressLabel()">

@@ -433,6 +433,27 @@ a,
   }
 }
 
+/* Modal coberto por outro (ModalService): some com o fundo dele, para nunca
+   haver dois cards nem dois escurecidos. Continua no DOM e volta depois. */
+.bm-modal-coberto,
+:is(.widget-backdrop, .drawer-backdrop, .carrossel-overlay):has(+ .bm-modal-coberto) {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+dialog.bm-modal-coberto {
+  display: none !important;
+}
+
+.bm-modal.bm-modal-coberto {
+  transition-duration: var(--dur-modal-out);
+}
+
+.bm-modal-coberto .bm-modal-card,
+.bm-modal-coberto .bm-sheet-card {
+  scale: 0.97;
+}
+
 /* Gaveta lateral (entra pela direita). Saída: `animate.leave="bm-gaveta-sai"`. */
 .bm-gaveta {
   transition: translate 320ms var(--ease-drawer);

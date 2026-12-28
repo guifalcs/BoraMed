@@ -1,5 +1,5 @@
 @if (url(); as src) {
-  <div class="image-viewer bm-modal" animate.leave="bm-modal-sai" (click)="fechar($event)">
+  <div class="image-viewer bm-modal" appModal (modalEsc)="fechar()" animate.leave="bm-modal-sai" (click)="fechar($event)">
     <img [src]="src" alt="" class="image-viewer__img bm-modal-card" (click)="$event.stopPropagation()" />
     <button type="button" class="image-viewer__fechar" aria-label="Fechar" (click)="fechar($event)">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">

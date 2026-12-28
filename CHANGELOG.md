@@ -10,6 +10,15 @@
 - **Correção:** o aviso da comunidade no WhatsApp não abria o link, porque o sino só aceitava rota interna. Agora links `https` abrem em outra aba.
 - Docs: `docs/notificacoes.md`.
 
+## 2026-12-27 | Correção | Um modal na tela por vez
+
+- Dois modais não aparecem mais um sobre o outro. Quando um segundo abre, o primeiro sai de cena com o fundo escuro dele e volta, com o que já estava preenchido, quando o segundo fecha.
+- Na entrada do app aparece no máximo um modal automático, nesta ordem: dados obrigatórios, tour, aviso, pesquisa. O que ficou para trás aparece na próxima entrada. Antes o aviso abria por cima do tour.
+- Aviso que chega com outro modal aberto (suporte, tutorial, planos) espera ele fechar.
+- Um Esc fecha só o modal da frente. Antes fechava todos e podia marcar como visto um aviso que a pessoa não leu.
+- Todo modal novo deve usar a diretiva `appModal`.
+- Docs: [`docs/design-system.md`](docs/design-system.md), [`docs/business-rules.md`](docs/business-rules.md).
+
 ## 2026-12-27 | Remoção | Comentários públicos nas questões
 
 - A seção de comentários saiu da tela de prova: foram 2 comentários desde junho, e não havia tela para moderar denúncias.

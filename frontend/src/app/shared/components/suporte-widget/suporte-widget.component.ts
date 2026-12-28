@@ -11,7 +11,6 @@ import { SuportePainelComponent } from './suporte-painel.component';
   templateUrl: './suporte-widget.component.html',
   styleUrl: './suporte-widget.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '(document:keydown.escape)': 'aberto.set(false)' },
 })
 export class SuporteWidgetComponent {
   protected readonly aberto = signal(false);

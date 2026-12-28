@@ -1,6 +1,8 @@
 @if (aberto() && conteudo(); as texto) {
   <div
     class="bm-modal fixed inset-0 z-[9999] flex items-end justify-center bg-black/50 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+    appModal
+    (modalEsc)="fechar()"
     animate.leave="bm-modal-sai"
     (click)="fechar()"
     role="dialog"

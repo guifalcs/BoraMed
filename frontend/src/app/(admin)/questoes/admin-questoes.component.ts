@@ -24,6 +24,7 @@ import { AuthService } from '../../core/services/auth.service';
 import { NotificationService } from '../../core/services/notification.service';
 import { ChevronLeft, ChevronRight, Eye, GalleryHorizontalEnd, Pencil, RotateCcw, Trash2, X } from 'lucide-angular';
 import { UiSelectComponent, SelectOption } from '../../shared/components/ui/select/ui-select.component';
+import { ModalDirective } from '../../shared/directives/modal.directive';
 import { UiConfirmDialogComponent } from '../../shared/components/ui/confirm-dialog/ui-confirm-dialog.component';
 import { UiIconComponent } from '../../shared/components/ui/icon/ui-icon.component';
 import { UiCheckboxComponent } from '../../shared/components/ui/checkbox/ui-checkbox.component';
@@ -65,6 +66,7 @@ function alternativasIniciais(formato: string): AlternativaForm[] {
   selector: 'app-admin-questoes',
   standalone: true,
   imports: [
+    ModalDirective,
     FormsModule,
     SlicePipe,
     UiSelectComponent,
@@ -857,9 +859,6 @@ export class AdminQuestoesComponent implements OnInit {
     } else if (event.key === 'ArrowLeft') {
       event.preventDefault();
       void this.carrosselAnterior();
-    } else if (event.key === 'Escape') {
-      event.preventDefault();
-      this.fecharCarrossel();
     }
   }
 

@@ -283,7 +283,7 @@
 }
 
 @if (usuarioParaBanir()) {
-  <div class="modal-backdrop" role="presentation">
+  <div class="modal-backdrop" appModal (modalEsc)="cancelarBanir()" role="presentation">
     <section class="ban-dialog" role="dialog" aria-modal="true" aria-labelledby="ban-dialog-title">
       <h2 id="ban-dialog-title">Suspender usuário</h2>
       <p>
@@ -321,7 +321,7 @@
 }
 
 @if (usuarioParaCortesia()) {
-  <div class="modal-backdrop" role="presentation">
+  <div class="modal-backdrop" appModal (modalEsc)="cancelarCortesia()" role="presentation">
     <section class="ban-dialog" role="dialog" aria-modal="true" aria-labelledby="cortesia-dialog-title">
       <h2 id="cortesia-dialog-title">Liberar acesso gratuito</h2>
       <p>

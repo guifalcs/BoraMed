@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, HostListener, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ImageViewerService } from '../../../core/services/image-viewer.service';
+import { ModalDirective } from '../../directives/modal.directive';
 import { RetomaSaidaDirective } from '../../directives/retoma-saida.directive';
 
 /**
@@ -9,7 +10,7 @@ import { RetomaSaidaDirective } from '../../directives/retoma-saida.directive';
  * ImageViewerService.
  */
 @Component({
-  imports: [RetomaSaidaDirective],
+  imports: [ModalDirective, RetomaSaidaDirective],
   selector: 'app-image-viewer',
   standalone: true,
   templateUrl: './image-viewer.component.html',
@@ -23,10 +24,5 @@ export class ImageViewerComponent {
   protected fechar(event?: Event): void {
     event?.stopPropagation();
     this.viewer.fechar();
-  }
-
-  @HostListener('document:keydown.escape')
-  protected aoApertarEsc(): void {
-    if (this.url()) this.viewer.fechar();
   }
 }
