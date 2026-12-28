@@ -21,7 +21,7 @@ import type { CartaoAurora, ConversaAurora, EventoAurora, FonteAurora, MensagemA
 import { AuroraService, RecusaAurora } from '../../core/services/aurora.service';
 import { PaywallService } from '../../core/services/paywall.service';
 import { ProfileService } from '../../core/services/profile.service';
-import { ditar, podeDitar, type Ditado } from '../../core/utils/ditado.util';
+import { ditar, type Ditado } from '../../core/utils/ditado.util';
 import { AuroraAvaliacaoComponent } from '../../shared/components/aurora-avaliacao/aurora-avaliacao.component';
 import { AuroraBolhaComponent } from '../../shared/components/aurora-bolha/aurora-bolha.component';
 import { UiConfirmDialogComponent } from '../../shared/components/ui/confirm-dialog/ui-confirm-dialog.component';
@@ -89,7 +89,8 @@ export class AuroraComponent {
   protected readonly carregando = signal(false);
   protected readonly avaliando = signal(false);
   protected readonly apagando = signal(false);
-  protected readonly temMicrofone = this.isBrowser && podeDitar();
+  /** Voz desligada: a transcrição do navegador errava demais. Para religar: `this.isBrowser && podeDitar()`. */
+  protected readonly temMicrofone: boolean = false;
   /** Ouvindo pelo microfone; `null` = desligado. */
   protected readonly ditado = signal<Ditado | null>(null);
 

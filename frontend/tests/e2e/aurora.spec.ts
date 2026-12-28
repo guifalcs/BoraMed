@@ -125,7 +125,8 @@ test('no celular, a Aurora fica no menu do perfil e o Competitivo na barra de ba
   await expect(page.getByRole('heading', { name: /Vamos estudar/ })).toBeVisible();
 });
 
-test('microfone: a fala cai no campo depois do que já estava escrito, e só vai quando o aluno envia', async ({ page }) => {
+// Voz desligada na tela (`temMicrofone`); volta a rodar quando ela for religada.
+test.skip('microfone: a fala cai no campo depois do que já estava escrito, e só vai quando o aluno envia', async ({ page }) => {
   await page.addInitScript(() => {
     class Falso {
       onresult?: (e: unknown) => void;

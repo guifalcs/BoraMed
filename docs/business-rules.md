@@ -273,7 +273,7 @@ Uso interno como refer?ncia de produto. N?o apresentar como calend?rio oficial, 
 ## Aurora (chat)
 
 * Aba **Aurora** (`/dashboard/aurora`) para Essencial e Avançado. O gratuito vê o item bloqueado, com convite para assinar.
-* Nos dois planos: tirar dúvidas, ver desempenho e notas, revisar os próprios erros e pesquisar na web. A pergunta pode ser falada: o navegador transcreve e o aluno confere antes de enviar. Só no Avançado: montar simulado e criar flashcards pela conversa. Quem barra é o servidor.
+* Nos dois planos: tirar dúvidas, ver desempenho e notas, revisar os próprios erros e pesquisar na web. Só no Avançado: montar simulado e criar flashcards pela conversa. Quem barra é o servidor.
 * **Limite por gasto, nunca por mensagens:** sessão de 5 h e semana (vira na segunda, 00:00 de Brasília). Começa em 8% do líquido de cada plano e muda em `/admin/ia`. O aluno vê porcentagem e horário de volta, nunca dinheiro. A correção de discursivas não conta nesse limite.
 * Teto mensal geral de gasto do chat. Se estourar, o chat para e a correção continua.
 * A questão só entra na conversa depois que a tentativa termina: durante a prova, a Aurora não ajuda a responder.

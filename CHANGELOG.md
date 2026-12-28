@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28 | Mudança | Microfone da Aurora desligado
+
+- O botão de falar saiu do chat: a transcrição do navegador errava demais. O código ficou guardado, e a política de privacidade deixou de citar o áudio.
+
 ## 2026-12-28 | Mudança | Aurora em destaque na barra lateral
 
 - No computador, a Aurora aparece com a bolha branca cheia e o nome em branco, sem fundo próprio. No gratuito ela deixa de ficar apagada e segue com o selo do plano.
