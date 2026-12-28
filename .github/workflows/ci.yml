@@ -29,7 +29,7 @@ jobs:
       - name: Type-check dos entrypoints de produção
         # `--frozen` garante que o deno.lock commitado é respeitado à risca
         # (sem resolver versões novas de dependências em runtime).
-        run: deno check --frozen mp-webhook/index.ts mp-criar-assinatura/index.ts mp-vincular-assinatura/index.ts boramed-mcp/index.ts
+        run: deno check --frozen mp-webhook/index.ts mp-criar-assinatura/index.ts mp-vincular-assinatura/index.ts boramed-mcp/index.ts aurora-chat/index.ts
       - name: Testes (unitários + integração com fakes)
         run: deno test -A --no-check --frozen
 
@@ -69,6 +69,17 @@ jobs:
         run: |
           psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" \
             -v ON_ERROR_STOP=1 -f supabase/tests/notas_dimensoes_test.sql
+      - name: Notificações automáticas (regras e progresso)
+        run: |
+          psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" \
+            -v ON_ERROR_STOP=1 -f supabase/tests/notificacoes_padrao_test.sql \
+            -f supabase/tests/notificacoes_progresso_test.sql
+      # Chat da Aurora: limite por plano, dono da conversa e da correção, e nada
+      # de uso ou limite legível pelo aluno.
+      - name: Chat da Aurora (limites, RLS e avaliações)
+        run: |
+          psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" \
+            -v ON_ERROR_STOP=1 -f supabase/tests/aurora_chat_test.sql
       - name: Diagnóstico do stack em caso de falha
         if: failure()
         run: supabase status || true
@@ -119,8 +130,8 @@ jobs:
       # Só os testes com rede 100% mockada (projeto "mocked"). Os projetos
       # "setup"/"chromium" fazem login real e exigem um backend Supabase local,
       # então ficam de fora do CI (rodam localmente com `supabase start`).
-      - name: Testes E2E (checkout, pagamento, impressão e competitivo, backend mockado)
-        run: npm run test:e2e -- checkout pagamento impressao-paginacao competitivo-ui --project=mocked
+      - name: Testes E2E (checkout, pagamento, impressão, competitivo e Aurora, backend mockado)
+        run: npm run test:e2e -- checkout pagamento impressao-paginacao competitivo-ui aurora.spec --project=mocked
         env:
           CI: 'true'
       - name: Sobe o relatório em caso de falha

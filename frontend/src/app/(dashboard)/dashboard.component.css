@@ -288,6 +288,8 @@
   isolation: isolate;
   /* Altura da barra fixa do topo: é onde um cabeçalho sticky de página encosta. */
   --bm-topbar: 0px;
+  /* Altura da barra de navegação de baixo, só no celular. */
+  --bm-barra: 0px;
 }
 
 /* ── Bottom nav (mobile only) ────────────────────────── */
@@ -332,6 +334,7 @@
     padding-top: 0;
     padding-bottom: 0;
     --bm-topbar: 0px;
+    --bm-barra: 0px;
   }
 }
 
@@ -353,8 +356,9 @@
      barra de baixo crescem pelas áreas seguras (notch, barra de gestos). */
   .main-content {
     --bm-topbar: calc(60px + env(safe-area-inset-top, 0px));
+    --bm-barra: calc(64px + env(safe-area-inset-bottom, 0px));
     padding-top: var(--bm-topbar);
-    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: var(--bm-barra);
   }
 
   .mobile-header {
@@ -788,6 +792,26 @@
     background: rgb(255 255 255 / 0.1);
     color: #fff;
   }
+}
+
+/* Aurora: destaque só no ícone (bolha cheia) e no nome, sem fundo próprio (escolha de 28/12/2026). */
+.sidebar .nav-item--aurora {
+  color: #fff;
+  font-weight: 600;
+  opacity: 1;
+}
+/* Sem o anel e parada: o disco fica com 19px e ocupa os mesmos 20px dos outros ícones. */
+.nav-item--aurora app-aurora-bolha {
+  --s: 26.5px;
+  --m: #fff;
+  --o: #2349c9;
+  margin: -3.25px;
+}
+:host ::ng-deep .nav-item--aurora .anel {
+  display: none;
+}
+:host ::ng-deep .nav-item--aurora .olho {
+  animation: none;
 }
 
 .nav-item--bloqueado app-upgrade-badge {

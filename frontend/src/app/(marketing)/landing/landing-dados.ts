@@ -26,6 +26,11 @@ export const LANDING_DUVIDAS: readonly LandingDuvida[] = [
       'Você escreve a resposta e a Aurora, nossa IA corretora, avalia na hora: dá uma nota de 0 a 100, aponta os pontos que você acertou, os que faltaram e comenta os erros. Funciona no modo estudo e no simulado, em toda questão discursiva.',
   },
   {
+    pergunta: 'Dá para conversar com a Aurora?',
+    resposta:
+      'Dá, nos planos Essencial e Avançado. Ela tira dúvidas da matéria, explica por que você errou uma questão e responde sobre o seu desempenho, seus simulados e suas notas. Cada plano tem um limite de uso por sessão e por semana, maior no Avançado, em que ela também monta simulados e flashcards.',
+  },
+  {
     pergunta: 'Os gabaritos das provas são grátis? São oficiais?',
     resposta:
       'São grátis: basta criar sua conta, sem cartão, e abrir a área de Gabaritos. Logo depois da prova, a equipe BoraMed resolve as questões e publica o gabarito extraoficial do período, e você marca suas respostas para ver a nota na hora. Não é o gabarito oficial e pode ter divergências; o que vale é sempre o divulgado pela sua instituição.',

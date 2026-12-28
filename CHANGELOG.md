@@ -9,7 +9,48 @@
 - Atalhos: `L` lápis, `P` pincel, `F` formas, `T` texto, `V` mover, `Shift + L` borracha, `Ctrl + Z` desfaz, `Ctrl + Shift + Z` refaz, `Esc` guarda. `Shift` ao desenhar uma forma faz quadrado, círculo ou linha reta. O `Esc` passa a guardar também o marca-texto, na prova e na revisão.
 - O rascunho é provisório: sobrevive ao recarregar, some ao finalizar ou fechar a aba, não aparece na revisão e nunca vai para o banco.
 - Dependência nova: `perfect-freehand` (MIT, 2 KB). Sem migration.
-- Docs: [`docs/business-rules.md`](docs/business-rules.md) e ADR-046 em [`docs/architecture.md`](docs/architecture.md).
+- Docs: [`docs/business-rules.md`](docs/business-rules.md) e ADR-047 em [`docs/architecture.md`](docs/architecture.md).
+
+## 2026-12-28 | Mudança | Microfone da Aurora desligado
+
+- O botão de falar saiu do chat: a transcrição do navegador errava demais. O código ficou guardado, e a política de privacidade deixou de citar o áudio.
+
+## 2026-12-28 | Mudança | Aurora em destaque na barra lateral
+
+- No computador, a Aurora aparece com a bolha branca cheia e o nome em branco, sem fundo próprio. No gratuito ela deixa de ficar apagada e segue com o selo do plano.
+
+## 2026-12-28 | Funcionalidade | Microfone na Aurora
+
+- O aluno pode falar a pergunta: o navegador transforma a voz em texto no campo, e ele confere antes de enviar. Não aparece em navegador sem o recurso (Firefox).
+- A política de privacidade explica que o áudio não passa pelo BoraMed.
+
+## 2026-12-28 | Mudança | Aurora pesquisa em toda a web
+
+- A busca deixou de ser limitada a uma lista de sites. A Aurora dá preferência a órgão de saúde, sociedade médica e artigo científico, e o aluno continua vendo as páginas consultadas.
+- No chat, no admin, no convite do plano e na política de privacidade, "fontes oficiais" virou "na web".
+
+## 2026-12-28 | Funcionalidade | Aurora: chat de estudo para Essencial e Avançado
+
+- **Nova aba Aurora**, logo abaixo de Simulados: conversa sobre a matéria, o desempenho, as notas e os erros do aluno. No Avançado, também monta simulado e cria flashcards.
+- **Pela questão:** na revisão, o aluno abre a conversa já com a questão que errou.
+- **Fontes oficiais:** para o que muda com o tempo (vacina, diretriz, rastreio), ela pesquisa em páginas oficiais, e o aluno acompanha a pesquisa no chat e abre as páginas consultadas.
+- **Limites** por sessão de 5 horas e por semana, em porcentagem, maiores no Avançado.
+- **Avaliação em estrelas** com relato opcional: em cada correção e uma geral no topo do chat.
+- **Admin:** a página da IA virou um painel com uso, avaliações, limites, alunos e configuração, com filtros por tempo, plano, período e cidade. O ranking antigo saiu.
+- **Menu:** no celular, a Aurora fica no menu do perfil. Itens pagos mostram o plano em que começam.
+- Política de privacidade e termos citam o uso de IA, os serviços envolvidos e o que é enviado.
+- Migration `20261228230000_aurora_chat` e função nova `aurora-chat`. Secret opcional: `AURORA_CHAT_API_KEY`.
+- Docs: [`docs/aurora-chat.md`](docs/aurora-chat.md).
+
+## 2026-12-27 | Funcionalidade | Notificações automáticas e sino que se lê ao abrir
+
+- **Abrir o sino marca tudo como lido.** O contador zera na hora, as novas mantêm o ponto enquanto o painel está aberto e o botão "Marcar todas" saiu. O suporte dentro da conta do aluno não marca nada.
+- **Avisos novos:** conta criada, conquista desbloqueada, conteúdo novo do período (no máximo um por dia) e plano vencendo ou vencido.
+- **Progresso:** ao fechar um simulado, o aluno é avisado de semanas seguidas, melhor nota, marco de questões e dias de treino na semana. Na segunda, às 9h, recebe o resumo da semana.
+- **Medição:** o clique em cada aviso passa a ser registrado (`clicada_em`).
+- **Textos curtos:** toda notificação automática tem um título e no máximo uma linha, inclusive as antigas.
+- **Correção:** o aviso da comunidade no WhatsApp não abria o link, porque o sino só aceitava rota interna. Agora links `https` abrem em outra aba.
+- Docs: `docs/notificacoes.md`.
 
 ## 2026-12-27 | Correção | Um modal na tela por vez
 

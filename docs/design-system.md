@@ -487,7 +487,7 @@ Enquanto a biblioteca não estiver instalada, ícones simples podem ser CSS-only
 - Item ativo: o mesmo desenho com traço 2,3 (CSS no `dashboard.component.css`).
 - O onboarding usa os mesmos ícones do menu.
 - Sem ícone de brilho (sparkles) na área do aluno: o "Novo" de Gabaritos é uma pílula de vidro com um brilho que atravessa; convites de upgrade usam o cadeado abrindo (`LockOpen`).
-- Aurora: sempre o bot `app-aurora-bolha` (`shared/components/aurora-bolha`), o mesmo da landing. Estados `parada`, `lendo`, `nota`; `[segue]="true"` faz os olhos acompanharem o ponteiro fora da landing.
+- Aurora: sempre o bot `app-aurora-bolha` (`shared/components/aurora-bolha`), o mesmo da landing. Estados `parada`, `lendo`, `nota`; `[segue]="true"` faz os olhos acompanharem o ponteiro fora da landing. Na sidebar do aluno ela entra branca, parada e sem anel, com o nome em branco cheio e sem fundo próprio; o vidro continua sendo só do item aberto.
 
 ## Onboarding
 

@@ -1,541 +1,353 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { Info, Users } from 'lucide-angular';
-import {
-  AdminService,
-  AdminIaAgente,
-  AdminIaAgentePatch,
-  AdminIaRanking,
-  AdminIaRankingUsuario,
-} from '../../core/services/admin.service';
+import type { AuroraDados, AuroraUsoDia } from '../../core/models/aurora-admin.types';
+import { FACULDADE_UNIDADE_LABELS, type FaculdadeUnidade } from '../../core/models/faculdade-unidade';
+import { AdminService } from '../../core/services/admin.service';
 import { NotificationService } from '../../core/services/notification.service';
-import { UiIconComponent } from '../../shared/components/ui/icon/ui-icon.component';
 import { AuroraBolhaComponent } from '../../shared/components/aurora-bolha/aurora-bolha.component';
+import { UiIconComponent } from '../../shared/components/ui/icon/ui-icon.component';
+import { SelectOption, UiSelectComponent } from '../../shared/components/ui/select/ui-select.component';
+import { Star } from '../../shared/icons/bm-icons';
+import { AdminIaConfigComponent } from './admin-ia-config.component';
+import { AuroraColunasComponent, type ColunaAurora } from './aurora-colunas.component';
+import { SESSOES, agrupar, contarAtivos, escala, noRecorte, resumir, segunda, serie, simular, soma, tetoSemana, type Corte } from './aurora-metricas.util';
 
-/** Estado editável do formulário (só comportamento; conexão fica no código/env). */
-interface FormState {
-  ativo: boolean;
-  temperatura: number;
-  limite_diario: number;
-  max_resposta_chars: number;
-  persona: string;
-  tom: string;
-  tamanho_feedback: string;
-  regras_correcao: string;
-  regras_extras: string;
-}
+type Aba = 'uso' | 'avaliacoes' | 'limites' | 'alunos' | 'config';
+type Fonte = 'tudo' | 'chat' | 'correcao';
+type Medida = 'custo' | 'n' | 'alunos';
+type Ordem = 'custo' | 'pico' | 'ultimo';
 
-/** Janelas do ranking de consumo (0 = total histórico). */
-const JANELAS_RANKING = [
-  { dias: 7, label: '7 dias' },
-  { dias: 30, label: '30 dias' },
-  { dias: 90, label: '90 dias' },
-  { dias: 0, label: 'Tudo' },
-] as const;
+const PLANOS = { gratuito: 'Gratuito', essencial: 'Essencial', avancado: 'Avançado' } as const;
+/** Validadas para daltonismo em fundo branco; a tabela cobre o contraste do verde. */
+const COR = { chat: '#00b894', correcao: '#2554dc', acao: '#6d28d9', poucas: '#a78bfa', nada: '#e9edf5' };
+/** Com menos que isto, média engana. */
+const MINIMO = 5;
 
-type OrdemRanking = 'custo' | 'correcoes' | 'tokens';
+const n0 = (v: number) => Math.round(v).toLocaleString('pt-BR');
+const n1 = (v: number) => v.toLocaleString('pt-BR', { maximumFractionDigits: v < 10 ? 1 : 0 });
+const nota = (v: number) => v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const usd = (v: number) => v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const reais = (v: number) =>
+  v > 0 && v < 0.01 ? '< R$ 0,01' : v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: v >= 100 ? 0 : 2 });
+const data = (dia: string) => `${dia.slice(8)}/${dia.slice(5, 7)}`;
+/** Com menos de 5 pessoas, porcentagem engana: mostra a contagem. */
+const parteDe = (x: number, total: number) => (!total ? '–' : total < MINIMO ? `${x} de ${total}` : `${Math.round((x / total) * 100)}%`);
+const media = (vs: readonly { estrelas: number }[]) => (vs.length ? soma(vs, (v) => v.estrelas) / vs.length : 0);
+const plural = (n: number, um: string, varios: string) => `${n0(n)} ${n === 1 ? um : varios}`;
 
-function formFrom(a: AdminIaAgente): FormState {
-  return {
-    ativo: a.ativo,
-    temperatura: a.temperatura,
-    limite_diario: a.limite_diario,
-    max_resposta_chars: a.max_resposta_chars,
-    persona: a.persona ?? '',
-    tom: a.tom ?? '',
-    tamanho_feedback: a.tamanho_feedback ?? '',
-    regras_correcao: a.regras_correcao ?? '',
-    regras_extras: a.regras_extras ?? '',
-  };
-}
-
+/** Painel da Aurora: uso, avaliações, limites, alunos e configuração do chat e da correção. */
 @Component({
   selector: 'app-admin-ia',
   standalone: true,
-  imports: [CommonModule, FormsModule, UiIconComponent, AuroraBolhaComponent],
+  imports: [AdminIaConfigComponent, AuroraBolhaComponent, AuroraColunasComponent, NgTemplateOutlet, UiIconComponent, UiSelectComponent],
+  templateUrl: './admin-ia.component.html',
+  styleUrl: './admin-ia.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <div class="mx-auto max-w-4xl px-4 py-6">
-      <header class="mb-6 flex items-start gap-3">
-        <app-aurora-bolha class="mt-1" style="--s: 2.5rem" />
-        <div>
-          <h1 class="text-2xl font-bold text-gray-900">Inteligência Artificial</h1>
-          <p class="text-sm text-gray-500">
-            Configure os agentes de IA da plataforma. Hoje: <strong>Aurora</strong>, a corretora
-            de questões discursivas.
-          </p>
-        </div>
-      </header>
-
-      @if (isLoading()) {
-        <p class="py-16 text-center text-gray-500">Carregando…</p>
-      } @else if (erroCarregar()) {
-        <p class="rounded-xl border border-red-200 bg-red-50 px-5 py-8 text-center text-sm text-red-700">
-          {{ erroCarregar() }}
-        </p>
-      } @else if (agentes().length === 0) {
-        <p class="rounded-xl border border-gray-200 bg-white px-5 py-8 text-center text-sm text-gray-500">
-          Nenhum agente cadastrado.
-        </p>
-      } @else {
-        <!-- Seletor de agentes (preparado para múltiplos) -->
-        <div class="mb-6 flex flex-wrap gap-2">
-          @for (ag of agentes(); track ag.id) {
-            <button
-              type="button"
-              (click)="selecionar(ag.id)"
-              class="rounded-full border px-4 py-1.5 text-sm font-medium transition"
-              [class]="ag.id === selecionadoId()
-                ? 'border-indigo-500 bg-indigo-50 text-indigo-700'
-                : 'border-gray-200 bg-white text-gray-600 hover:bg-gray-50'"
-            >
-              {{ ag.nome }}
-              @if (!ag.ativo) {
-                <span class="ml-1 text-xs text-gray-400">(desligada)</span>
-              }
-            </button>
-          }
-        </div>
-
-        @if (form(); as f) {
-          <div class="space-y-6">
-            <!-- Liga/desliga -->
-            <section class="rounded-xl border border-gray-200 bg-white p-5">
-              <label class="flex items-center justify-between gap-4">
-                <span>
-                  <span class="block font-semibold text-gray-900">Agente ativo</span>
-                  <span class="block text-xs text-gray-500">
-                    Desligado, as correções viram “sem IA” — o app segue funcionando e a nota
-                    ignora a questão discursiva.
-                  </span>
-                </span>
-                <input
-                  type="checkbox"
-                  [(ngModel)]="f.ativo"
-                  (ngModelChange)="marcarSujo()"
-                  class="h-6 w-11 shrink-0 cursor-pointer appearance-none rounded-full bg-gray-300 transition checked:bg-indigo-500 relative before:absolute before:top-0.5 before:left-0.5 before:h-5 before:w-5 before:rounded-full before:bg-white before:transition checked:before:translate-x-5"
-                />
-              </label>
-            </section>
-
-            <!-- Limites e amostragem -->
-            <section class="rounded-xl border border-gray-200 bg-white p-5">
-              <h2 class="mb-4 text-lg font-semibold text-gray-900">Limites e amostragem</h2>
-              <div class="grid gap-4 sm:grid-cols-3">
-                <label class="block">
-                  <span class="mb-1 block text-sm font-medium text-gray-700">Limite diário por aluno</span>
-                  <input
-                    type="number" min="1" max="1000" step="1"
-                    [(ngModel)]="f.limite_diario"
-                    (ngModelChange)="marcarSujo()"
-                    class="bm-input w-full"
-                  />
-                  <span class="mt-1 block text-xs text-gray-500">
-                    Máximo de correções por IA que <strong>cada aluno</strong> pode disparar por dia
-                    (trava de custo/abuso). Ao atingir, a correção dele vira “sem IA” até o dia
-                    seguinte; não afeta os demais alunos.
-                  </span>
-                </label>
-                <label class="block">
-                  <span class="mb-1 block text-sm font-medium text-gray-700">Máx. de caracteres da resposta</span>
-                  <input
-                    type="number" min="500" max="8000" step="100"
-                    [(ngModel)]="f.max_resposta_chars"
-                    (ngModelChange)="marcarSujo()"
-                    class="bm-input w-full"
-                  />
-                  <span class="mt-1 block text-xs text-gray-500">
-                    Corta a resposta do aluno antes de enviar à IA (limita tamanho/custo do prompt).
-                  </span>
-                </label>
-                <label class="block">
-                  <span class="mb-1 block text-sm font-medium text-gray-700">Temperatura</span>
-                  <input
-                    type="number" min="0" max="2" step="0.1"
-                    [(ngModel)]="f.temperatura"
-                    (ngModelChange)="marcarSujo()"
-                    class="bm-input w-full"
-                  />
-                  <span class="mt-1 block text-xs text-gray-500">
-                    0 = determinístico (recomendado para correção).
-                  </span>
-                </label>
-              </div>
-              <p class="mt-4 flex items-start gap-2 rounded-lg bg-gray-50 px-4 py-3 text-xs text-gray-500">
-                <app-ui-icon [icon]="info" [size]="14" class="mt-0.5 shrink-0" />
-                <span>
-                  O <strong>modelo e a conexão</strong> (provider, endpoint, roteamento e a chave
-                  da API) são configurados no código/deploy e no painel do OpenRouter — não aparecem
-                  aqui de propósito.
-                </span>
-              </p>
-            </section>
-
-            <!-- Instruções (prompt) -->
-            <section class="rounded-xl border border-gray-200 bg-white p-5">
-              <h2 class="mb-1 text-lg font-semibold text-gray-900">Instruções da correção</h2>
-              <p class="mb-4 text-xs text-gray-500">
-                Estes campos personalizam o tom e as regras da Aurora. As defesas de segurança
-                (a resposta do aluno é tratada como dado, instruções embutidas são ignoradas e o
-                formato de saída é fixo) são aplicadas automaticamente e <strong>não podem ser
-                desativadas</strong> por aqui.
-              </p>
-              <div class="grid gap-4">
-                <label class="block">
-                  <span class="mb-1 block text-sm font-medium text-gray-700">Persona</span>
-                  <input
-                    type="text"
-                    [(ngModel)]="f.persona"
-                    (ngModelChange)="marcarSujo()"
-                    placeholder="Você é um corretor de provas discursivas de medicina, rigoroso e justo."
-                    class="bm-input w-full"
-                  />
-                </label>
-                <div class="grid gap-4 sm:grid-cols-2">
-                  <label class="block">
-                    <span class="mb-1 block text-sm font-medium text-gray-700">Tom do feedback</span>
-                    <input
-                      type="text"
-                      [(ngModel)]="f.tom"
-                      (ngModelChange)="marcarSujo()"
-                      placeholder="Pedagógico, direto e respeitoso."
-                      class="bm-input w-full"
-                    />
-                  </label>
-                  <label class="block">
-                    <span class="mb-1 block text-sm font-medium text-gray-700">Tamanho do feedback</span>
-                    <input
-                      type="text"
-                      [(ngModel)]="f.tamanho_feedback"
-                      (ngModelChange)="marcarSujo()"
-                      placeholder="Curto: 2 a 4 frases."
-                      class="bm-input w-full"
-                    />
-                  </label>
-                </div>
-                <label class="block">
-                  <span class="mb-1 block text-sm font-medium text-gray-700">Regras de correção (rubrica)</span>
-                  <textarea
-                    rows="10"
-                    [(ngModel)]="f.regras_correcao"
-                    (ngModelChange)="marcarSujo()"
-                    placeholder="Como pontuar: cobertura dos pontos-chave, o que zera, exigência de formato por comando do enunciado, rigor…"
-                    class="bm-input w-full font-mono text-xs leading-relaxed"
-                  ></textarea>
-                  <span class="mt-1 block text-xs text-gray-500">
-                    A rubrica principal que a IA segue para dar a nota. Em branco, usa a rubrica
-                    padrão do sistema. As travas de segurança (resposta como dado, anti-injeção e
-                    formato de saída) são aplicadas depois desta e não podem ser removidas aqui.
-                  </span>
-                </label>
-                <label class="block">
-                  <span class="mb-1 block text-sm font-medium text-gray-700">Regras adicionais (opcional)</span>
-                  <textarea
-                    rows="4"
-                    [(ngModel)]="f.regras_extras"
-                    (ngModelChange)="marcarSujo()"
-                    placeholder="Ex.: valorize o raciocínio clínico; não penalize erros de ortografia."
-                    class="bm-input w-full"
-                  ></textarea>
-                </label>
-              </div>
-            </section>
-
-            <!-- Erros de validação + salvar -->
-            @if (erros().length > 0) {
-              <ul class="rounded-xl border border-red-200 bg-red-50 px-5 py-3 text-sm text-red-700">
-                @for (e of erros(); track e) {
-                  <li>• {{ e }}</li>
-                }
-              </ul>
-            }
-
-            <div class="flex items-center justify-end gap-3">
-              @if (sujo()) {
-                <span class="text-xs text-gray-500">Alterações não salvas.</span>
-              }
-              <button
-                type="button"
-                (click)="salvar()"
-                [disabled]="isSaving() || erros().length > 0 || !sujo()"
-                class="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                {{ isSaving() ? 'Salvando…' : 'Salvar alterações' }}
-              </button>
-            </div>
-          </div>
-        }
-      }
-
-      <!-- Consumo por aluno -->
-      <section class="mt-10 rounded-xl border border-gray-200 bg-white p-5">
-        <header class="mb-4 flex flex-wrap items-start justify-between gap-3">
-          <div class="flex items-start gap-3">
-            <span class="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-indigo-600">
-              <app-ui-icon [icon]="users" [size]="16" />
-            </span>
-            <div>
-              <h2 class="text-lg font-semibold text-gray-900">Quem mais usa a IA</h2>
-              <p class="text-xs text-gray-500">
-                Correções, tokens e custo real por aluno. Só entram correções concluídas
-                (as com erro aparecem na coluna de falhas).
-              </p>
-            </div>
-          </div>
-          <div class="flex flex-wrap gap-1.5">
-            @for (j of janelasRanking; track j.dias) {
-              <button
-                type="button"
-                (click)="mudarJanela(j.dias)"
-                class="rounded-full border px-3 py-1 text-xs font-medium transition"
-                [class]="j.dias === rankingDias()
-                  ? 'border-indigo-500 bg-indigo-50 text-indigo-700'
-                  : 'border-gray-200 bg-white text-gray-600 hover:bg-gray-50'"
-              >
-                {{ j.label }}
-              </button>
-            }
-          </div>
-        </header>
-
-        @if (isLoadingRanking()) {
-          <p class="py-10 text-center text-sm text-gray-500">Carregando consumo…</p>
-        } @else if (erroRanking()) {
-          <p class="rounded-lg border border-red-200 bg-red-50 px-4 py-6 text-center text-sm text-red-700">
-            {{ erroRanking() }}
-          </p>
-        } @else if (rankingOrdenado().length === 0) {
-          <p class="rounded-lg border border-gray-200 bg-gray-50 px-4 py-6 text-center text-sm text-gray-500">
-            Nenhuma correção por IA no período.
-          </p>
-        } @else {
-          <div class="mb-4 grid gap-3 sm:grid-cols-3">
-            <div class="rounded-lg bg-gray-50 px-4 py-3">
-              <span class="block text-xs text-gray-500">Alunos usando IA</span>
-              <strong class="text-lg text-gray-900">{{ num(ranking()!.total_usuarios) }}</strong>
-            </div>
-            <div class="rounded-lg bg-gray-50 px-4 py-3">
-              <span class="block text-xs text-gray-500">Correções</span>
-              <strong class="text-lg text-gray-900">{{ num(ranking()!.total_correcoes) }}</strong>
-            </div>
-            <div class="rounded-lg bg-gray-50 px-4 py-3">
-              <span class="block text-xs text-gray-500">Custo no período</span>
-              <strong class="text-lg text-gray-900">{{ usd(ranking()!.total_custo_usd) }}</strong>
-            </div>
-          </div>
-
-          <div class="overflow-x-auto">
-            <table class="w-full min-w-[720px] text-left text-sm">
-              <thead class="border-b border-gray-200 text-xs uppercase tracking-wide text-gray-500">
-                <tr>
-                  <th class="py-2 pr-3 font-medium">#</th>
-                  <th class="py-2 pr-3 font-medium">Aluno</th>
-                  <th class="py-2 pr-3 font-medium">
-                    <button type="button" (click)="ordenarPor('correcoes')" class="hover:text-gray-800"
-                      [class.text-indigo-600]="ordem() === 'correcoes'">Correções</button>
-                  </th>
-                  <th class="py-2 pr-3 font-medium">Hoje</th>
-                  <th class="py-2 pr-3 font-medium">
-                    <button type="button" (click)="ordenarPor('tokens')" class="hover:text-gray-800"
-                      [class.text-indigo-600]="ordem() === 'tokens'">Tokens</button>
-                  </th>
-                  <th class="py-2 pr-3 font-medium">
-                    <button type="button" (click)="ordenarPor('custo')" class="hover:text-gray-800"
-                      [class.text-indigo-600]="ordem() === 'custo'">Custo (USD)</button>
-                  </th>
-                  <th class="py-2 pr-3 font-medium">Falhas</th>
-                  <th class="py-2 font-medium">Último uso</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-gray-100">
-                @for (u of rankingOrdenado(); track u.user_id; let i = $index) {
-                  <tr class="hover:bg-gray-50">
-                    <td class="py-2 pr-3 text-xs text-gray-400">{{ i + 1 }}</td>
-                    <td class="py-2 pr-3">
-                      <span class="block font-medium text-gray-900">{{ u.nome }}</span>
-                      <span class="block text-xs text-gray-500">{{ u.email }}</span>
-                    </td>
-                    <td class="py-2 pr-3 tabular-nums text-gray-900">{{ num(u.correcoes) }}</td>
-                    <td class="py-2 pr-3 tabular-nums"
-                      [class]="atingiuLimite(u) ? 'font-semibold text-amber-600' : 'text-gray-500'">
-                      {{ num(u.correcoes_hoje) }}@if (limiteDiario(); as l) {<span class="text-xs text-gray-400">/{{ l }}</span>}
-                    </td>
-                    <td class="py-2 pr-3 tabular-nums text-gray-500">{{ num(u.tokens_total) }}</td>
-                    <td class="py-2 pr-3 tabular-nums text-gray-900">{{ usd(u.custo_usd) }}</td>
-                    <td class="py-2 pr-3 tabular-nums text-gray-500">{{ num(u.erros) }}</td>
-                    <td class="py-2 text-xs text-gray-500">{{ dataCurta(u.ultima_em) }}</td>
-                  </tr>
-                }
-              </tbody>
-            </table>
-          </div>
-          <p class="mt-3 text-xs text-gray-400">
-            Custo em USD reportado pelo provider por chamada. Correções antigas sem custo
-            informado entram como zero.
-          </p>
-        }
-      </section>
-    </div>
-  `,
 })
 export class AdminIaComponent implements OnInit {
   private readonly admin = inject(AdminService);
   private readonly notify = inject(NotificationService);
 
-  protected readonly info = Info;
-  protected readonly users = Users;
-  protected readonly janelasRanking = JANELAS_RANKING;
+  protected readonly estrelaIcon = Star;
+  protected readonly cinco = [5, 4, 3, 2, 1];
+  protected readonly n0 = n0;
+  protected readonly n1 = n1;
+  protected readonly nota = nota;
+  protected readonly reais = reais;
+  protected readonly usd = usd;
+  protected readonly data = data;
+  protected readonly parteDe = parteDe;
+  protected readonly plural = plural;
+  protected readonly abas: { id: Aba; nome: string }[] = [
+    { id: 'uso', nome: 'Uso' },
+    { id: 'avaliacoes', nome: 'Avaliações' },
+    { id: 'limites', nome: 'Limites' },
+    { id: 'alunos', nome: 'Alunos' },
+    { id: 'config', nome: 'Configuração' },
+  ];
+  protected readonly tempos: SelectOption<number>[] = [
+    { value: 7, label: 'Últimos 7 dias' },
+    { value: 30, label: 'Últimos 30 dias' },
+    { value: 90, label: 'Últimos 90 dias' },
+    { value: 180, label: 'Últimos 6 meses' },
+  ];
+  protected readonly cortes: { id: Corte; nome: string }[] = [
+    { id: 'plano', nome: 'Plano' },
+    { id: 'cidade', nome: 'Cidade' },
+    { id: 'periodo', nome: 'Período' },
+  ];
+  protected readonly medidas: { id: Medida; nome: string }[] = [
+    { id: 'custo', nome: 'Gasto' },
+    { id: 'n', nome: 'Interações' },
+    { id: 'alunos', nome: 'Alunos' },
+  ];
 
-  protected readonly isLoading = signal(true);
-  protected readonly isSaving = signal(false);
-  protected readonly erroCarregar = signal<string | null>(null);
-  protected readonly agentes = signal<AdminIaAgente[]>([]);
-  protected readonly selecionadoId = signal<string | null>(null);
-  protected readonly form = signal<FormState | null>(null);
-  protected readonly sujo = signal(false);
+  protected readonly aba = signal<Aba>('uso');
+  protected readonly dados = signal<AuroraDados | null>(null);
+  protected readonly erro = signal('');
+  protected readonly carregando = signal(true);
 
-  // ---- Consumo por aluno ----
-  protected readonly ranking = signal<AdminIaRanking | null>(null);
-  protected readonly rankingDias = signal<number>(30);
-  protected readonly isLoadingRanking = signal(true);
-  protected readonly erroRanking = signal<string | null>(null);
-  protected readonly ordem = signal<OrdemRanking>('custo');
+  protected readonly dias = signal(30);
+  protected readonly fonte = signal<Fonte>('tudo');
+  protected readonly plano = signal('');
+  protected readonly periodo = signal('');
+  protected readonly cidade = signal('');
+  protected readonly comEquipe = signal(false);
 
-  protected readonly rankingOrdenado = computed<AdminIaRankingUsuario[]>(() => {
-    const lista = [...(this.ranking()?.usuarios ?? [])];
-    const chave = this.ordem();
-    return lista.sort((a, b) => {
-      if (chave === 'correcoes') return b.correcoes - a.correcoes;
-      if (chave === 'tokens') return b.tokens_total - a.tokens_total;
-      return b.custo_usd - a.custo_usd;
-    });
+  protected readonly medida = signal<Medida>('custo');
+  protected readonly emTabela = signal(false);
+  protected readonly dividir = signal<Corte>('plano');
+  protected readonly ordem = signal<Ordem>('custo');
+  protected readonly soBaixas = signal(false);
+  protected readonly parte = signal(8);
+  protected readonly teto = signal(30);
+  protected readonly salvando = signal(false);
+
+  // ── Recorte ───────────────────────────────────────────────
+
+  private readonly recorte = computed(() => ({ plano: this.plano(), periodo: this.periodo(), cidade: this.cidade() }));
+  protected readonly temFiltro = computed(() => !!(this.plano() || this.periodo() || this.cidade()));
+  private readonly alunosTodos = computed(() => (this.dados()?.alunos ?? []).filter((a) => this.comEquipe() || !a.equipe));
+  private readonly porId = computed(() => new Map(this.alunosTodos().map((a) => [a.id, a])));
+  private readonly alunos = computed(() => this.alunosTodos().filter((a) => noRecorte(a, this.recorte())));
+  /** Chat e correção, no recorte. */
+  private readonly usoTodo = computed(() => (this.dados()?.uso ?? []).filter((u) => this.porId().has(u.user_id) && noRecorte(u, this.recorte())));
+  private readonly uso = computed(() => (this.fonte() === 'tudo' ? this.usoTodo() : this.usoTodo().filter((u) => u.fonte === this.fonte())));
+  private readonly usoChat = computed(() => this.usoTodo().filter((u) => u.fonte === 'chat'));
+  private readonly dolar = computed(() => this.dados()?.limite.dolar ?? 0);
+
+  protected readonly fontes = computed<SelectOption<string>[]>(() =>
+    this.aba() === 'avaliacoes'
+      ? [{ value: 'tudo', label: 'Aurora em geral' }, { value: 'correcao', label: 'Correções' }]
+      : [{ value: 'tudo', label: 'Chat e correção' }, { value: 'chat', label: 'Só chat' }, { value: 'correcao', label: 'Só correção' }],
+  );
+  protected readonly planos: SelectOption<string>[] = [{ value: '', label: 'Todos os planos' }, ...Object.entries(PLANOS).map(([value, label]) => ({ value, label }))];
+  protected readonly periodos = computed<SelectOption<string>[]>(() => [
+    { value: '', label: 'Todos os períodos' },
+    ...[...new Set(this.alunosTodos().map((a) => a.periodo))].filter((p) => p !== null).sort((a, b) => a - b).map((p) => ({ value: String(p), label: `${p}º período` })),
+  ]);
+  protected readonly cidades = computed<SelectOption<string>[]>(() => [
+    { value: '', label: 'Todas as cidades' },
+    ...[...new Set(this.alunosTodos().map((a) => a.cidade))].filter((c) => c !== null).map((c) => ({ value: c, label: this.rotulo('cidade', c) })).sort((a, b) => a.label.localeCompare(b.label)),
+  ]);
+
+  protected rotulo(corte: Corte, valor: string | number | null): string {
+    if (valor === null) return corte === 'cidade' ? 'Sem cidade' : 'Sem período';
+    if (corte === 'plano') return PLANOS[valor as keyof typeof PLANOS];
+    return corte === 'periodo' ? `${valor}º período` : (FACULDADE_UNIDADE_LABELS[valor as FaculdadeUnidade] ?? String(valor));
+  }
+
+  // ── Uso ───────────────────────────────────────────────────
+
+  protected readonly nomes = computed(() => ({ tudo: 'Interações', chat: 'Mensagens', correcao: 'Correções' })[this.fonte()]);
+  protected readonly resumo = computed(() => {
+    const r = resumir(this.uso()), ativos = contarAtivos(this.alunos(), this.uso());
+    return { ...r, ativos, custo: r.custo * this.dolar(), correcao: soma(this.usoTodo().filter((u) => u.fonte === 'correcao'), (u) => u.custo) * this.dolar() };
   });
 
-  /** Limite diário do agente selecionado — contextualiza a coluna "Hoje". */
-  protected readonly limiteDiario = computed(() => this.selecionado()?.limite_diario ?? null);
+  protected readonly grafico = computed(() => {
+    const dados = this.dados();
+    if (!dados) return null;
+    const medida = this.medida(), formato = medida === 'custo' ? reais : n0, porDia = this.dias() <= 30;
+    const valor = (us: AuroraUsoDia[]) => soma(us, (u) => (medida === 'custo' ? u.custo * this.dolar() : u.n));
+    const series = medida === 'alunos'
+      ? [{ nome: 'Alunos únicos', cor: COR.acao }]
+      : [{ nome: 'Chat', cor: COR.chat }, { nome: 'Correção', cor: COR.correcao }].filter((s) => this.fonte() === 'tudo' || (s.nome === 'Chat') === (this.fonte() === 'chat'));
+    const colunas: ColunaAurora[] = serie(this.uso(), dados.hoje, this.dias()).map((p) => {
+      const valores = series.map((s) => (medida === 'alunos' ? p.alunos : valor(s.nome === 'Chat' ? p.chat : p.correcao)));
+      return {
+        rotulo: data(p.dia),
+        titulo: `${porDia ? '' : 'Semana de '}${data(p.dia)}`,
+        partes: series.map((s, i) => ({ valor: valores[i], cor: s.cor })),
+        linhas: series.map((s, i) => ({ cor: s.cor, valor: formato(valores[i]), nome: s.nome })),
+      };
+    });
+    const max = Math.max(...colunas.map((c) => soma(c.partes, (p) => p.valor)));
+    return { series, colunas, formato, porDia, vazio: !max, ...escala(max, medida !== 'custo') };
+  });
 
-  protected readonly selecionado = computed(() =>
-    this.agentes().find((a) => a.id === this.selecionadoId()) ?? null,
+  protected readonly grupos = computed(() => {
+    const corte = this.dividir(), uso = agrupar(this.uso(), (u) => u[corte]), alunos = agrupar(this.alunos(), (a) => a[corte]);
+    return [...new Set<string | number | null>([...uso.keys(), ...alunos.keys()])]
+      .map((valor) => {
+        const us = uso.get(valor as never) ?? [], r = resumir(us);
+        return { valor, ...r, custo: r.custo * this.dolar(), ativos: contarAtivos(alunos.get(valor as never) ?? [], us) };
+      })
+      .sort((a, b) => this.compararGrupos(a.valor, b.valor, b.ativos - a.ativos));
+  });
+
+  private compararGrupos(a: string | number | null, b: string | number | null, porTamanho: number): number {
+    if (this.dividir() === 'cidade') return porTamanho;
+    if (this.dividir() === 'plano') return Object.keys(PLANOS).indexOf(String(b)) - Object.keys(PLANOS).indexOf(String(a));
+    return Number(a ?? 99) - Number(b ?? 99);
+  }
+
+  protected readonly origens = computed(() => {
+    const us = this.usoChat(), total = soma(us, (u) => u.n);
+    return {
+      total,
+      linhas: [
+        { nome: 'Discursiva corrigida', n: soma(us, (u) => u.discursiva) },
+        { nome: 'Aba Aurora', n: soma(us, (u) => u.aba) },
+        { nome: 'Objetiva errada', n: soma(us, (u) => u.objetiva) },
+      ],
+    };
+  });
+
+  protected readonly saude = computed(() => {
+    const us = this.usoChat(), n = soma(us, (u) => u.n), falhas = soma(us, (u) => u.falhas), entrada = soma(us, (u) => u.entrada);
+    return [
+      { nome: 'Leitura aproveitada do cache', valor: entrada ? `${Math.round((soma(us, (u) => u.cache) / entrada) * 100)}%` : '–' },
+      { nome: 'Buscas na web', valor: n0(soma(us, (u) => u.buscas)) },
+      { nome: 'Convites para o Avançado', valor: n0(soma(us, (u) => u.cartoes)) },
+      { nome: 'Fora do assunto', valor: parteDe(soma(us, (u) => u.fora), n) },
+      { nome: 'Pausas de 10 minutos', valor: n0(soma(us, (u) => u.pausas)) },
+      { nome: 'Respostas que falharam', valor: parteDe(falhas, n + falhas) },
+    ];
+  });
+
+  // ── Avaliações ────────────────────────────────────────────
+
+  // A nota geral e a de cada correção medem coisas diferentes: nunca entram na mesma média.
+  private readonly tipoNota = computed(() => (this.fonte() === 'correcao' ? 'correcao' : 'geral'));
+  protected readonly notas = computed(() =>
+    (this.dados()?.avaliacoes ?? []).filter((v) => v.tipo === this.tipoNota() && (!v.user_id || this.porId().has(v.user_id)) && noRecorte(v, this.recorte())),
+  );
+  protected readonly resumoNotas = computed(() => {
+    const vs = this.notas(), uso = this.usoTodo().filter((u) => u.n > 0 && u.fonte === (this.tipoNota() === 'geral' ? 'chat' : 'correcao'));
+    const alunos = new Set(vs.map((v) => v.user_id ?? v.id)), usaram = new Set(uso.map((u) => u.user_id));
+    return {
+      media: media(vs), n: vs.length, alunos: alunos.size, usaram: usaram.size, correcoes: soma(uso, (u) => u.n),
+      // Dá para avaliar sem ter usado no período: a taxa é só entre quem usou.
+      avaliaram: [...usaram].filter((id) => alunos.has(id)).length, baixas: vs.filter((v) => v.estrelas <= 2).length, relatos: vs.filter((v) => v.relato).length,
+      porEstrela: this.cinco.map((e) => vs.filter((v) => v.estrelas === e).length),
+    };
+  });
+  protected readonly notasPorSemana = computed<ColunaAurora[]>(() => {
+    const dados = this.dados();
+    if (!dados) return [];
+    const semanas = agrupar(this.notas(), (v) => segunda(v.dia));
+    return serie([], dados.hoje, Math.max(this.dias(), 31)).map(({ dia }) => {
+      const vs = semanas.get(dia) ?? [], cor = vs.length >= MINIMO ? COR.acao : COR.poucas;
+      return {
+        rotulo: data(dia),
+        titulo: `Semana de ${data(dia)}`,
+        partes: [{ valor: media(vs), cor }],
+        linhas: vs.length
+          ? [{ cor, valor: nota(media(vs)), nome: 'nota média' }, { cor: COR.nada, valor: n0(vs.length), nome: vs.length === 1 ? 'avaliação' : 'avaliações' }]
+          : [{ cor: COR.nada, valor: 'Sem', nome: 'avaliações' }],
+      };
+    });
+  });
+  protected readonly notasPorGrupo = computed(() =>
+    [...agrupar(this.notas(), (v): string | number | null => v[this.dividir()])]
+      .map(([valor, vs]) => ({ valor, n: vs.length, media: vs.length < MINIMO ? null : media(vs), baixas: vs.filter((v) => v.estrelas <= 2).length, relatos: vs.filter((v) => v.relato).length }))
+      .sort((a, b) => this.compararGrupos(a.valor, b.valor, b.n - a.n)),
+  );
+  protected readonly relatos = computed(() =>
+    this.notas()
+      .filter((v) => v.relato && (!this.soBaixas() || v.estrelas <= 2))
+      .map((v) => ({
+        ...v,
+        quem: [v.user_id ? this.porId().get(v.user_id)?.nome : null, PLANOS[v.plano], v.cidade && this.rotulo('cidade', v.cidade), v.periodo && this.rotulo('periodo', v.periodo), data(v.dia)].filter(Boolean).join(' · '),
+      })),
   );
 
-  /** Validação espelhando os CHECK do banco — barra o salvamento client-side. */
-  protected readonly erros = computed<string[]>(() => {
-    const f = this.form();
-    if (!f) return [];
-    const e: string[] = [];
-    const t = Number(f.temperatura);
-    if (!Number.isFinite(t) || t < 0 || t > 2) e.push('Temperatura deve estar entre 0 e 2.');
-    const ld = Number(f.limite_diario);
-    if (!Number.isInteger(ld) || ld < 1 || ld > 1000) e.push('Limite diário deve estar entre 1 e 1000.');
-    const mc = Number(f.max_resposta_chars);
-    if (!Number.isInteger(mc) || mc < 500 || mc > 8000) {
-      e.push('Máximo de caracteres deve estar entre 500 e 8000.');
-    }
-    return e;
+  // ── Limites ───────────────────────────────────────────────
+
+  protected readonly limites = computed(() => {
+    const dados = this.dados();
+    if (!dados) return null;
+    const parte = this.parte() / 100, acima = parte >= dados.limite.parte - 1e-9, dolar = this.dolar();
+    const planos = (['avancado', 'essencial'] as const).filter((p) => !this.plano() || this.plano() === p).map((plano) => {
+      const uso = this.usoChat().filter((u) => u.plano === plano), teto = tetoSemana(dados.limite, plano, parte), r = simular(uso, teto, acima);
+      const taxa = r.usaram ? r.semana / r.usaram : 0;
+      const sinal = r.usaram < MINIMO ? { nome: 'Poucos alunos', cor: '#94a3b8' } : taxa > 0.1 ? { nome: 'Apertado', cor: '#f18a59' } : taxa > 0.02 ? { nome: 'No ponto', cor: '#0aac23' } : { nome: 'Folgado', cor: '#2554dc' };
+      // Custo real por mensagem do recorte; sem uso ainda, a faixa medida nos testes.
+      const n = soma(uso, (u) => u.n), porMsg = n >= 30 ? soma(uso, (u) => u.custo) / n : null;
+      const mensagens = (v: number) => (porMsg ? `Cerca de ${n0(v / porMsg)} mensagens` : `${n0(v / 5e-4)} a ${n0(v / 1.5e-4)} mensagens`);
+      return { plano: PLANOS[plano], ...r, sinal, sessaoMsgs: mensagens(teto / SESSOES), semanaMsgs: mensagens(teto), maior: Math.max(...r.faixas, 1),
+        porMes: (this.alunos().filter((a) => a.plano === plano).length * teto * dolar * 52) / 12 };
+    });
+    return { planos, total: soma(planos, (p) => p.porMes), gasto: soma(this.usoChat(), (u) => u.custo) * dolar, mudou: Math.abs(parte - dados.limite.parte) > 1e-9 || this.teto() !== dados.limite.teto_mensal_usd,
+      acima: parte > dados.limite.parte + 1e-9, mes: dados.gasto_mes_usd, tetoMes: dados.limite.teto_mensal_usd };
+  });
+  protected readonly tetoValido = computed(() => Number.isFinite(this.teto()) && this.teto() >= 0 && this.teto() <= 1000);
+  protected readonly faixas = ['Até 25%', '50%', '75%', '99%', 'Chegou'];
+
+  // ── Alunos ────────────────────────────────────────────────
+
+  protected readonly linhasAlunos = computed(() => {
+    const limite = this.dados()?.limite, ordem = this.ordem();
+    return [...agrupar(this.uso(), (u) => u.user_id)]
+      .map(([id, us]) => {
+        const chat = us.filter((u) => u.fonte === 'chat'), aluno = this.porId().get(id)!;
+        // Cada semana contra o limite do plano daquela semana: quem subiu de plano não aparece com 300%.
+        const picos = limite ? [...agrupar(chat, (u) => segunda(u.dia)).values()].map((s) => (s[0].plano === 'gratuito' ? 0 : soma(s, (u) => u.custo) / tetoSemana(limite, s[0].plano))) : [];
+        return {
+          aluno, correcoes: soma(us.filter((u) => u.fonte === 'correcao'), (u) => u.n), mensagens: soma(chat, (u) => u.n), custo: soma(us, (u) => u.custo) * this.dolar(),
+          pico: chat.length ? Math.min(1, Math.max(...picos)) : null, ultimo: us.reduce((m, u) => (u.dia > m ? u.dia : m), ''),
+        };
+      })
+      .sort((a, b) => (ordem === 'ultimo' ? b.ultimo.localeCompare(a.ultimo) : (b[ordem] ?? -1) - (a[ordem] ?? -1)));
   });
 
+  // ── Ações ─────────────────────────────────────────────────
+
   async ngOnInit(): Promise<void> {
-    const [res] = await Promise.all([this.admin.listarIaAgentes(), this.carregarRanking()]);
-    this.isLoading.set(false);
-    if (!res.ok) {
-      this.erroCarregar.set(res.error);
-      return;
+    await this.carregar();
+    const limite = this.dados()?.limite;
+    if (limite) {
+      this.parte.set(Math.round(limite.parte * 100));
+      this.teto.set(limite.teto_mensal_usd);
     }
-    this.agentes.set(res.data);
-    if (res.data.length > 0) this.selecionar(res.data[0].id);
   }
 
-  protected async carregarRanking(): Promise<void> {
-    this.isLoadingRanking.set(true);
-    this.erroRanking.set(null);
-    const res = await this.admin.getRankingIaUsuarios(this.rankingDias(), 50);
-    this.isLoadingRanking.set(false);
-    if (!res.ok) {
-      this.erroRanking.set('Não foi possível carregar o consumo por aluno.');
-      return;
-    }
-    this.ranking.set(res.data);
+  protected async carregar(): Promise<void> {
+    const dias = this.dias();
+    this.carregando.set(true);
+    this.erro.set('');
+    const r = await this.admin.getAuroraDados(dias);
+    if (dias !== this.dias()) return; // trocou de novo enquanto carregava
+    this.carregando.set(false);
+    if (r.ok) this.dados.set(r.data);
+    else this.erro.set('Não deu para carregar o uso da Aurora.');
   }
 
-  protected async mudarJanela(dias: number): Promise<void> {
-    if (dias === this.rankingDias()) return;
-    this.rankingDias.set(dias);
-    await this.carregarRanking();
+  protected mudarTempo(dias: unknown): void {
+    this.dias.set(Number(dias));
+    void this.carregar();
   }
 
-  protected ordenarPor(chave: OrdemRanking): void {
-    this.ordem.set(chave);
+  protected mudarAba(aba: Aba): void {
+    this.aba.set(aba);
+    // "Só chat" não existe nas avaliações, nem "Perto do limite" sem o chat.
+    if (aba === 'avaliacoes' && this.fonte() === 'chat') this.fonte.set('tudo');
   }
 
-  /** Aluno já bateu (ou passou) o cap diário do agente hoje. */
-  protected atingiuLimite(u: AdminIaRankingUsuario): boolean {
-    const limite = this.limiteDiario();
-    return limite !== null && u.correcoes_hoje >= limite;
+  protected mudarFonte(fonte: unknown): void {
+    this.fonte.set(fonte as Fonte);
+    if (fonte === 'correcao' && this.ordem() === 'pico') this.ordem.set('custo');
   }
 
-  protected num(v: number): string {
-    return (v ?? 0).toLocaleString('pt-BR');
+  protected filtrar(valor: string | number | null): void {
+    const corte = this.dividir();
+    this[corte].set(String(valor));
+    this.dividir.set(corte === 'cidade' ? 'periodo' : corte === 'periodo' ? 'plano' : 'cidade');
   }
 
-  protected usd(v: number): string {
-    return `$${(v ?? 0).toFixed(4)}`;
+  protected limpar(): void {
+    this.plano.set('');
+    this.periodo.set('');
+    this.cidade.set('');
   }
 
-  protected dataCurta(iso: string | null): string {
-    if (!iso) return '—';
-    return new Date(iso).toLocaleDateString('pt-BR', {
-      day: '2-digit',
-      month: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-  }
-
-  protected selecionar(id: string): void {
-    this.selecionadoId.set(id);
-    const ag = this.agentes().find((a) => a.id === id);
-    this.form.set(ag ? formFrom(ag) : null);
-    this.sujo.set(false);
-  }
-
-  /**
-   * `[(ngModel)]` muta o objeto do form in-place; recriamos a referência do
-   * signal para que os computed (erros) reajam à mudança sob OnPush.
-   */
-  protected marcarSujo(): void {
-    const f = this.form();
-    if (f) this.form.set({ ...f });
-    this.sujo.set(true);
-  }
-
-  protected async salvar(): Promise<void> {
-    const f = this.form();
-    const id = this.selecionadoId();
-    if (!f || !id || this.erros().length > 0) return;
-
-    this.isSaving.set(true);
-    const patch: AdminIaAgentePatch = {
-      ativo: f.ativo,
-      temperatura: Number(f.temperatura),
-      limite_diario: Number(f.limite_diario),
-      max_resposta_chars: Number(f.max_resposta_chars),
-      persona: f.persona.trim() || null,
-      tom: f.tom.trim() || null,
-      tamanho_feedback: f.tamanho_feedback.trim() || null,
-      regras_correcao: f.regras_correcao.trim() || null,
-      regras_extras: f.regras_extras.trim() || null,
-    };
-    const res = await this.admin.salvarIaAgente(id, patch);
-    this.isSaving.set(false);
-    if (!res.ok) {
-      this.notify.error(`Não foi possível salvar: ${res.error}`);
-      return;
-    }
-    // Atualiza a lista em memória e o form com o que voltou do banco.
-    this.agentes.update((list) => list.map((a) => (a.id === id ? res.data : a)));
-    this.form.set(formFrom(res.data));
-    this.sujo.set(false);
-    this.notify.success('Configuração salva.');
+  protected async salvarLimite(): Promise<void> {
+    this.salvando.set(true);
+    const r = await this.admin.salvarAuroraLimite(this.parte() / 100, this.teto());
+    this.salvando.set(false);
+    if (!r.ok) return this.notify.error('Não deu para salvar o limite. Tente de novo.');
+    this.notify.success('Limite salvo. Já vale na próxima mensagem.');
+    await this.carregar();
   }
 }

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { AuroraAvaliacaoComponent } from '../aurora-avaliacao/aurora-avaliacao.component';
 import { AuroraBolhaComponent } from '../aurora-bolha/aurora-bolha.component';
 import { RefreshCw } from 'lucide-angular';
 import { Check, CircleAlert, X } from '../../icons/bm-icons';
@@ -28,7 +29,7 @@ export const AGENTE_IA_DISCLAIMER =
 @Component({
   selector: 'app-correcao-feedback',
   standalone: true,
-  imports: [AuroraBolhaComponent, UiIconComponent, UiInfoTooltipComponent],
+  imports: [AuroraAvaliacaoComponent, AuroraBolhaComponent, UiIconComponent, UiInfoTooltipComponent],
   templateUrl: './correcao-feedback.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

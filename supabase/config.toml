@@ -494,3 +494,6 @@ enabled = true
 verify_jwt = false
 import_map = "./functions/boramed-mcp-aluno/deno.json"
 entrypoint = "./functions/boramed-mcp-aluno/index.ts"
+
+[functions.aurora-chat]
+verify_jwt = true

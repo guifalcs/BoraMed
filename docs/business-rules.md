@@ -271,6 +271,18 @@ Uso interno como refer?ncia de produto. N?o apresentar como calend?rio oficial, 
 * Conversão fechada→aberta é reversível: as alternativas ficam preservadas no banco e são ignoradas pelo formato.
 * Simulado personalizado: formato das questões é escolha do aluno (`fechadas` default | `discursivas` | `misto`).
 
+## Aurora (chat)
+
+* Aba **Aurora** (`/dashboard/aurora`) para Essencial e Avançado. O gratuito vê o item bloqueado, com convite para assinar.
+* Nos dois planos: tirar dúvidas, ver desempenho e notas, revisar os próprios erros e pesquisar na web. Só no Avançado: montar simulado e criar flashcards pela conversa. Quem barra é o servidor.
+* **Limite por gasto, nunca por mensagens:** sessão de 5 h e semana (vira na segunda, 00:00 de Brasília). Começa em 8% do líquido de cada plano e muda em `/admin/ia`. O aluno vê porcentagem e horário de volta, nunca dinheiro. A correção de discursivas não conta nesse limite.
+* Teto mensal geral de gasto do chat. Se estourar, o chat para e a correção continua.
+* A questão só entra na conversa depois que a tentativa termina: durante a prova, a Aurora não ajuda a responder.
+* 5 mensagens seguidas fora do assunto: pausa de 10 minutos. Urgência ou crise: SAMU 192 e CVV 188, sem contar para a pausa.
+* **Avaliação:** 5 estrelas com relato opcional, uma por correção e uma geral por semana, que o aluno pode mudar. O relato da correção leva junto a resposta e a correção; o geral nunca leva conversa.
+* O admin vê uso, gasto e avaliações, **nunca o texto das conversas**. O aluno apaga as próprias conversas quando quiser.
+* Detalhes: [`aurora-chat.md`](aurora-chat.md).
+
 ## Flashcards
 
 * **UI (10/11/2026):** biblioteca com títulos completos, origem/privacidade, ação de estudar e criação visível; abas acessíveis e falhas com retry. Estudo separa revelar/avaliar da navegação; o progresso conta avaliações, não cards visitados. Embaralhar pede confirmação quando há respostas. Reforço usa somente os erros da rodada; **Refazer deck completo** restaura a coleção original. O resultado é explicitamente local à rodada.
@@ -434,6 +446,8 @@ dela e mantém o contrato antigo (NULL para quem não paga).
   que barra **apenas** o essencial — não o `tierAvancadoGuard`. O gratuito sem
   crédito entra na tela e vê o aviso ali; barrar a rota esconderia o recurso de
   quem está justamente no momento de decidir assinar.
+* **Leitura**: abrir o sino marca todas as notificações como lidas, sem clicar
+  em cada uma. Catálogo e regras das automáticas em `docs/notificacoes.md`.
 * **Validade na caixa**: notificação in-app lida deixa de ser exibida 7 dias
   depois da leitura (`notificacoes.lida_em`), para a caixa não acumular
   histórico. Não lida nunca expira, e nada é apagado do banco.
