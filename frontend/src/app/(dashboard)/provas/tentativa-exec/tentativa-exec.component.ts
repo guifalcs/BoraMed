@@ -18,6 +18,7 @@ import { TimerService } from '../../../core/services/timer.service';
 import { NotificationService } from '../../../core/services/notification.service';
 import { FocoModoService } from '../../../core/services/foco-modo.service';
 import { GrifoService } from '../../../core/services/grifo.service';
+import { DesenhoService } from '../../../core/services/desenho.service';
 import { CorrecaoIaService } from '../../../core/services/correcao-ia.service';
 import type { GemeaDisponivel, QuestaoComAlternativas } from '../../../core/models/questao';
 import type { Tentativa, ModoProva } from '../../../core/models/tentativa';
@@ -30,6 +31,8 @@ import { QuestaoCardComponent } from '../../../shared/components/questao-card/qu
 import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
 import { GradeItemComponent } from '../../../shared/components/grade-item/grade-item.component';
 import { GrifoToolbarComponent } from '../../../shared/components/grifo-toolbar/grifo-toolbar.component';
+import { DesenhoCamadaComponent } from '../../../shared/components/desenho-camada/desenho-camada.component';
+import { DesenhoToolbarComponent } from '../../../shared/components/desenho-toolbar/desenho-toolbar.component';
 
 /** Prefixo do rascunho local de alternativas riscadas (uma chave por tentativa). */
 const ELIMINADAS_KEY_PREFIX = 'bm_eliminadas_';
@@ -47,7 +50,7 @@ const TIMEOUT_CORRECAO_MS = 45_000;
 @Component({
   selector: 'app-tentativa-exec',
   standalone: true,
-  imports: [ProvaHeaderComponent, QuestaoCardComponent, UiIconComponent, UiConfirmDialogComponent, EmptyStateComponent, GradeItemComponent, GrifoToolbarComponent],
+  imports: [ProvaHeaderComponent, QuestaoCardComponent, UiIconComponent, UiConfirmDialogComponent, EmptyStateComponent, GradeItemComponent, GrifoToolbarComponent, DesenhoCamadaComponent, DesenhoToolbarComponent],
   providers: [TimerService],
   templateUrl: './tentativa-exec.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -62,6 +65,7 @@ export class TentativaExecComponent implements OnInit, OnDestroy {
   private readonly correcaoIa = inject(CorrecaoIaService);
   protected readonly focoMode = inject(FocoModoService);
   protected readonly grifos = inject(GrifoService);
+  private readonly desenho = inject(DesenhoService);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   protected readonly tentativa = signal<Tentativa | null>(null);
@@ -276,6 +280,7 @@ export class TentativaExecComponent implements OnInit, OnDestroy {
     this.anuladas.set(anuladasSet);
     this.eliminadas.set(this.lerEliminadasSalvas(tentativaAtiva.id));
     this.grifos.iniciar(tentativaAtiva.id);
+    this.desenho.iniciar(tentativaAtiva.id);
 
     // Restaura correções das abertas já enviadas (pós-F5)
     if (enviadasSet.size > 0) {
@@ -346,6 +351,7 @@ export class TentativaExecComponent implements OnInit, OnDestroy {
     this.timer.stop();
     this.focoMode.desativar();
     this.grifos.encerrar();
+    this.desenho.encerrar();
     const tentativa = this.tentativa();
 
     // Flush de rascunhos ainda em debounce, para não perder o que foi digitado.
@@ -918,6 +924,7 @@ export class TentativaExecComponent implements OnInit, OnDestroy {
     if (result.ok) {
       this._finalizado = true;
       this.limparEliminadasSalvas();
+      this.desenho.apagarTudo();
       // Os grifos NÃO são apagados aqui: eles seguem para a revisão, onde o
       // aluno vê o que marcou durante a prova e pode apagar.
       this.tentativaService.setLastResultado(result.data);

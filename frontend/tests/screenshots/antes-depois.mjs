@@ -5,7 +5,7 @@
 // "reduzir movimento" (GNOME com animações desligadas): aqui o contexto força
 // `no-preference` para o vídeo mostrar a animação real.
 //
-//   node tests/screenshots/antes-depois.mjs tests/screenshots/roteiros/<roteiro>.mjs [celular|desktop]
+//   node tests/screenshots/antes-depois.mjs tests/screenshots/roteiros/<roteiro>.mjs [celular|desktop|ipad]
 //   ANTES_URL=http://localhost:4211 DEPOIS_URL=http://localhost:4210 ...
 //
 // O roteiro exporta `nome` e `default async (page, { mobile, pausa, velocidade, segurar }) => {}`,
@@ -19,12 +19,13 @@ import { resolve } from 'node:path';
 import { chromium } from '@playwright/test';
 
 const [roteiroArg, viewportArg = 'celular'] = process.argv.slice(2);
-if (!roteiroArg) throw new Error('uso: node antes-depois.mjs <roteiro.mjs> [celular|desktop]');
+if (!roteiroArg) throw new Error('uso: node antes-depois.mjs <roteiro.mjs> [celular|desktop|ipad]');
 const roteiro = await import(pathToFileURL(resolve(roteiroArg)).href);
 
 const VIEWPORTS = {
   celular: { width: 390, height: 844, mobile: true },
   desktop: { width: 1280, height: 800, mobile: false },
+  ipad: { width: 820, height: 1180, mobile: true },
   // Celular pequeno (iPhone SE de 1ª geração, Androids de entrada): onde o texto aperta primeiro.
   pequeno: { width: 320, height: 640, mobile: true },
 };

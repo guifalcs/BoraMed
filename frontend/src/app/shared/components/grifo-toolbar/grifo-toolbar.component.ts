@@ -19,6 +19,7 @@ import {
   type FerramentaGrifo,
 } from '../../utils/grifo';
 import { corDoTextoSobre, gerarEspectroGrifo } from '../../utils/grifo-cor';
+import { classesAmostraEstojo, classesBarraEstojo, classesFerramentaEstojo } from './estojo';
 import { UiIconComponent } from '../ui/icon/ui-icon.component';
 import { RetomaSaidaDirective } from '../../directives/retoma-saida.directive';
 
@@ -97,11 +98,10 @@ export class GrifoToolbarComponent {
   });
 
   /** O título carrega o atalho; o `aria-label` fica só com a ação. */
-  protected readonly tituloToggle = computed(() =>
-    this.somenteBorracha()
-      ? `${this.rotuloToggle()} (Shift + G)`
-      : `${this.rotuloToggle()} (G)`,
-  );
+  protected readonly tituloToggle = computed(() => {
+    const tecla = this.somenteBorracha() ? 'Shift + G' : 'G';
+    return `${this.rotuloToggle()} (${tecla}${this.ativo() ? ' ou Esc' : ''})`;
+  });
 
   protected readonly temGrifosNaQuestao = computed(() => {
     const id = this.questaoId();
@@ -145,26 +145,7 @@ export class GrifoToolbarComponent {
       : `${base} pb-[calc(5.5rem+env(safe-area-inset-bottom))] max-[1023px]:pb-[calc(9rem+env(safe-area-inset-bottom))]`;
   });
 
-  /**
-   * Fechado, o estojo se esconde na borda como a aba do suporte logo abaixo:
-   * encosta na direita, perde o arredondamento desse lado e sai deslizando no
-   * hover. Sobra só o suficiente para o ícone aparecer — no toque, onde hover
-   * não existe, essa sobra é o alvo do dedo. Aberto, ele vem inteiro para
-   * dentro da tela: a paleta não pode ficar meio de fora.
-   * 220ms em `--ease-out`, igual à aba do suporte: o atalho `G` também abre o
-   * estojo, e ação de teclado não pode esperar animação longa.
-   */
-  protected readonly classesBarra = computed(() => {
-    const base =
-      'pointer-events-auto flex items-center gap-1 border border-[var(--color-border)] bg-[var(--color-surface)] p-1.5 shadow-lg transition-transform duration-[220ms] ease-[var(--ease-out)]';
-    // Aberta, a paleta tem atalhos + recentes + espectro + borracha + limpar:
-    // no celular isso passa da largura da tela, então ela quebra em duas
-    // fileiras em vez de vazar pela borda. `rounded-3xl` é o mesmo desenho do
-    // `rounded-full` numa fileira e continua inteiro quando são duas.
-    return this.ativo()
-      ? `${base} flex-wrap justify-end rounded-3xl max-w-[calc(100vw-1.5rem)]`
-      : `${base} rounded-l-full border-r-0 translate-x-[calc(100%-2rem)] hover:translate-x-0 focus-within:translate-x-0`;
-  });
+  protected readonly classesBarra = computed(() => classesBarraEstojo(this.ativo()));
 
   protected readonly classesToggle = computed(() => {
     const base = 'flex h-9 w-9 items-center justify-center rounded-full transition-colors';
@@ -178,18 +159,10 @@ export class GrifoToolbarComponent {
       : `${base} bg-[var(--color-surface-2)] text-[var(--color-text-muted)] hover:text-[var(--color-text)]`;
   });
 
-  protected classesFerramenta(selecionada: boolean): string {
-    const base = 'flex h-9 w-9 items-center justify-center rounded-full transition-colors';
-    return selecionada
-      ? `${base} bg-[var(--color-surface-2)] text-[var(--color-text)] ring-2 ring-[var(--color-text)]`
-      : `${base} text-[var(--color-text-muted)] hover:bg-[var(--color-surface-2)]`;
-  }
+  protected readonly classesFerramenta = classesFerramentaEstojo;
 
   protected classesAmostra(cor: CorGrifo): string {
-    const base = 'block h-6 w-6 rounded-full transition-transform';
-    return this.ferramenta() === cor
-      ? `${base} scale-110 ring-2 ring-[var(--color-text)] ring-offset-1`
-      : `${base} ring-1 ring-black/10 hover:scale-105`;
+    return classesAmostraEstojo(this.ferramenta() === cor);
   }
 
   /** Mesma semântica do atalho `G`: com a borracha na mão, devolve a caneta. */
