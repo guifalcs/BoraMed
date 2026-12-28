@@ -1,0 +1,158 @@
+@if (ativo() && !painel()) {
+  <p
+    class="rounded-full bg-[var(--color-text)] px-3 py-1 text-xs font-medium text-[var(--color-surface)] shadow-md"
+    aria-live="polite"
+  >
+    <span class="[@media(pointer:coarse)]:hidden">Esc ou clique fora para sair</span>
+    <span class="hidden [@media(pointer:coarse)]:inline">Toque no X para sair</span>
+  </p>
+}
+
+<!-- O painel abre em cima da barra no celular e ao lado dela em tela maior. -->
+<div class="flex flex-col items-end gap-2 md:flex-row" (mousedown)="manterFoco($event)">
+  @if (ativo() && painel(); as aberto) {
+    <div
+      class="bm-popover pointer-events-auto rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-2 shadow-xl [--bm-origin:bottom_right]"
+      animate.leave="bm-popover-sai"
+      role="group"
+      [attr.aria-label]="{ formas: 'Formas', espessura: 'Espessura', cores: 'Cores' }[aberto]"
+    >
+      @switch (aberto) {
+        @case ('formas') {
+          <div class="flex gap-1">
+            @for (f of formas; track f.id) {
+              <button
+                type="button"
+                [class]="classesFerramenta(desenho.ferramenta() === f.id)"
+                [attr.aria-pressed]="desenho.ferramenta() === f.id"
+                [attr.aria-label]="f.nome"
+                [title]="f.nome"
+                (click)="escolherForma(f.id)"
+              >
+                <app-ui-icon [icon]="f.icone" [size]="17" />
+              </button>
+            }
+          </div>
+          <p class="mt-1.5 max-w-[9.75rem] px-1 text-xs text-[var(--color-text-muted)]">
+            Ou desenhe com o lápis e segure no fim
+          </p>
+        }
+        @case ('espessura') {
+          <div class="flex gap-1">
+            @for (e of espessuras; track e) {
+              <button
+                type="button"
+                [class]="classesFerramenta(desenho.espessura() === e)"
+                [attr.aria-pressed]="desenho.espessura() === e"
+                [attr.aria-label]="'Espessura ' + ($index + 1) + ' de ' + espessuras.length"
+                (click)="desenho.mudarEstilo({ espessura: e }); painel.set(null)"
+              >
+                <span class="block w-5 rounded-full bg-current" [style.height.px]="e"></span>
+              </button>
+            }
+          </div>
+        }
+        @case ('cores') {
+          <app-desenho-cores
+            class="block max-h-[calc(100svh-27rem)] w-[min(19rem,calc(100vw-2.5rem))] overflow-y-auto overscroll-contain p-1 md:max-h-none"
+          />
+        }
+      }
+    </div>
+  }
+
+  <div [class]="classesBarra()" role="toolbar" aria-label="Lápis">
+    @if (ativo()) {
+      @for (f of ferramentas; track f.nome) {
+        <button
+          type="button"
+          [class]="classesFerramenta(f.id === 'formas' ? usandoForma() : desenho.ferramenta() === f.id)"
+          [attr.aria-pressed]="f.id === 'formas' ? usandoForma() : desenho.ferramenta() === f.id"
+          [attr.aria-expanded]="f.id === 'formas' ? painel() === 'formas' : null"
+          [attr.aria-label]="f.nome"
+          [title]="f.nome + ' (' + f.atalho + ')'"
+          (click)="f.id === 'formas' ? abrirFormas() : desenho.ferramenta.set(f.id)"
+        >
+          <app-ui-icon [icon]="f.id === 'formas' ? iconeDaForma() : f.icone" [size]="17" />
+        </button>
+      }
+
+      <div class="divisor"></div>
+
+      @for (c of cores; track c.cor) {
+        <button
+          type="button"
+          class="flex h-9 w-9 items-center justify-center rounded-full"
+          [attr.aria-pressed]="desenho.cor() === c.cor"
+          [attr.aria-label]="'Cor ' + c.nome"
+          [title]="'Cor ' + c.nome"
+          (click)="desenho.mudarEstilo({ cor: c.cor })"
+        >
+          <span [class]="classesAmostra(desenho.cor() === c.cor)" [style.background-color]="c.cor"></span>
+        </button>
+      }
+      <button
+        type="button"
+        class="relative flex h-9 w-9 items-center justify-center rounded-full"
+        aria-label="Mais cores"
+        title="Mais cores"
+        [attr.aria-expanded]="painel() === 'cores'"
+        (click)="alternarPainel('cores')"
+      >
+        <span
+          class="bm-espectro block h-6 w-6 rounded-full"
+          [class]="painel() === 'cores' ? 'ring-2 ring-[var(--color-text)]' : 'ring-1 ring-black/10'"
+        ></span>
+        <span
+          class="absolute block h-3 w-3 rounded-full border border-white"
+          [style.background-color]="desenho.cor()"
+        ></span>
+      </button>
+
+      <div class="divisor"></div>
+
+      <button
+        type="button"
+        [class]="classesFerramenta(painel() === 'espessura')"
+        aria-label="Espessura"
+        title="Espessura"
+        [attr.aria-expanded]="painel() === 'espessura'"
+        (click)="alternarPainel('espessura')"
+      >
+        <span class="block w-5 rounded-full bg-current" [style.height.px]="desenho.espessura()"></span>
+      </button>
+      @for (a of acoes(); track a.nome) {
+        <button
+          type="button"
+          class="flex h-9 w-9 items-center justify-center rounded-full text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-2)] disabled:opacity-40"
+          [attr.aria-label]="a.nome"
+          [title]="a.titulo"
+          [disabled]="!a.pode"
+          (click)="a.fazer()"
+        >
+          <app-ui-icon [icon]="a.icone" [size]="17" />
+        </button>
+      }
+    }
+
+    <!-- Por último: fica onde o lápis estava, então clicar duas vezes abre e fecha.
+         Onde a barra é estreita sai a palavra e fica o X. -->
+    <button
+      type="button"
+      class="flex h-9 items-center justify-center gap-1.5 rounded-full transition-colors"
+      [class]="
+        ativo()
+          ? 'fechar bg-[var(--color-text)] text-sm font-medium text-[var(--color-surface)]'
+          : 'w-9 bg-[var(--color-surface-2)] text-[var(--color-text-muted)] hover:text-[var(--color-text)]'
+      "
+      [attr.aria-label]="ativo() ? 'Fechar o lápis' : 'Desenhar na prova'"
+      [title]="ativo() ? 'Fechar o lápis (Esc)' : 'Desenhar na prova (L)'"
+      (click)="ativo() ? desenho.modoAtivo.set(false) : alternar('lapis')"
+    >
+      <app-ui-icon [icon]="ativo() ? iconFechar : iconLapis" [size]="17" />
+      @if (ativo()) {
+        <span>Fechar</span>
+      }
+    </button>
+  </div>
+</div>
