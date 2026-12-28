@@ -14,6 +14,7 @@ import { CorrecaoIaService } from '../../../core/services/correcao-ia.service';
 import { SubscriptionService } from '../../../core/services/subscription.service';
 import { PaywallService } from '../../../core/services/paywall.service';
 import type { ResultadoTentativa } from '../../../core/models/tentativa';
+import { AuroraBolhaComponent } from '../../../shared/components/aurora-bolha/aurora-bolha.component';
 import { ResultadoSummaryComponent } from '../../../shared/components/resultado-summary/resultado-summary.component';
 import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
 import { UpgradeCardComponent } from '../../../shared/components/upgrade-card/upgrade-card.component';
@@ -30,7 +31,7 @@ const REDISPARO_CORRECAO_MS = 30_000;
 @Component({
   selector: 'app-tentativa-resultado',
   standalone: true,
-  imports: [ResultadoSummaryComponent, EmptyStateComponent, RouterLink, UpgradeCardComponent],
+  imports: [AuroraBolhaComponent, ResultadoSummaryComponent, EmptyStateComponent, RouterLink, UpgradeCardComponent],
   templateUrl: './tentativa-resultado.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

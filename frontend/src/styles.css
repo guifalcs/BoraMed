@@ -522,6 +522,12 @@ input {
     animation-duration: 1s !important;
     animation-iteration-count: infinite !important;
   }
+
+  /* O anel da Aurora trabalhando também é um spinner; os olhos ficam parados. */
+  .au[data-e='lendo'] .anel {
+    animation-duration: 3.2s !important;
+    animation-iteration-count: infinite !important;
+  }
 }
 
 /* ── Marca-texto da prova (grifos do aluno) ──────────── */

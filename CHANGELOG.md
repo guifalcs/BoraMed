@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-28 | Mudança | Aurora na tela de correção do simulado
+
+- Enquanto as discursivas são corrigidas, no fim do simulado, a Aurora aparece lendo no lugar do círculo girando.
+- Com movimento reduzido, o anel dela continua girando enquanto trabalha (aqui, no chat e na correção de cada resposta) e os olhos ficam parados.
+
 ## 2026-12-28 | Mudança | Aurora pisca na barra lateral
 
 - A bolha da Aurora na barra lateral pisca, como no chat. Quem usa o aparelho com movimento reduzido continua vendo ela parada.
