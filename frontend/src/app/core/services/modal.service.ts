@@ -35,6 +35,10 @@ export class ModalService {
     });
   }
 
+  get aberto(): boolean {
+    return this.pilha.length > 0;
+  }
+
   /** `automatico`: aberto pelo sistema, não por um toque. Espera atrás do que a pessoa já abriu. */
   abrir(el: HTMLElement, opcoes: { aoEsc?: () => void; automatico?: boolean } = {}): void {
     const novo: ModalAberto = { el, aoEsc: opcoes.aoEsc };

@@ -1,0 +1,43 @@
+/* Aberta: fileiras no celular, caixa de ferramentas em pé nas telas maiores. Em pé ela
+   ocupa a margem cinza e não cobre o texto da questão. */
+.divisor {
+  display: none;
+  background: var(--color-border);
+}
+
+.fechar {
+  width: 2.25rem;
+}
+.fechar span {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .aberta {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+  }
+  .divisor {
+    display: block;
+    grid-column: 1 / -1;
+    height: 1px;
+    margin: 0.125rem 0.25rem;
+  }
+  .fechar {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  .fechar span {
+    display: inline;
+  }
+}
+
+/* iPad em pé: a margem é estreita e sobra altura, então vira uma coluna só. */
+@media (min-width: 768px) and (max-width: 1023px) and (min-height: 960px) {
+  .aberta {
+    grid-template-columns: auto;
+  }
+  .fechar span {
+    display: none;
+  }
+}

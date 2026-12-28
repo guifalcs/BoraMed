@@ -1,6 +1,7 @@
 import { DOCUMENT, Injectable, PLATFORM_ID, effect, inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { GrifoService } from './grifo.service';
+import { ModalService } from './modal.service';
 import type { BlocoGrifo, CorGrifo, FerramentaGrifo } from '../../shared/utils/grifo';
 import { nomeHighlight, regraHighlight } from '../../shared/utils/grifo-cor';
 import {
@@ -31,6 +32,7 @@ const OCIOSO_SELECAO_MS = 400;
 @Injectable({ providedIn: 'root' })
 export class GrifoRenderService {
   private readonly grifoService = inject(GrifoService);
+  private readonly modal = inject(ModalService);
   private readonly document = inject(DOCUMENT);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
@@ -255,6 +257,11 @@ export class GrifoRenderService {
    * execução, porque a revisão precisa do mesmo atalho.
    */
   private readonly aoTeclar = (evento: KeyboardEvent): void => {
+    // Esc guarda a ferramenta, menos com diálogo aberto: aí ele fecha o diálogo.
+    if (evento.key === 'Escape' && !evento.defaultPrevented && !this.modal.aberto) {
+      this.grifoService.modoAtivo.set(false);
+      return;
+    }
     if (evento.key !== 'g' && evento.key !== 'G') return;
     // Fora de uma tentativa (admin, gabarito público) não existe marca-texto.
     if (!this.grifoService.temTentativa()) return;

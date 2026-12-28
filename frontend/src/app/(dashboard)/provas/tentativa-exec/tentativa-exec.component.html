@@ -31,41 +31,46 @@
     (toggleFoco)="focoMode.toggle()"
   />
 
-  <div class="mx-auto max-w-3xl px-4 py-6">
+  <!-- `data-folha`: onde o toque não guarda o lápis. Os botões abaixo do cartão sobem
+       para `z-[2]`, acima da folha, para navegar com o lápis na mão. -->
+  <div class="mx-auto max-w-3xl px-4 py-6" data-folha>
     @if (questaoAtual()) {
-      <app-questao-card
-        [questao]="questaoAtual()!"
-        [numero]="questaoAtualIdx() + 1"
-        [modo]="modo()"
-        [respostaSelecionada]="respostaSelecionadaAtual()"
-        [alternativaCorreta]="alternativaCorretaAtual()"
-        [gabaritioVisivel]="false"
-        [respostaTexto]="respostaTextoAtual()"
-        [estadoRespostaAberta]="estadoAbertaAtual()"
-        [correcao]="correcaoAtual()"
-        [anuladaUsuario]="anuladaAtual()"
-        [podeAnular]="podeAnularAtual()"
-        [anulandoQuestao]="anulandoAtual()"
-        [formatoGemea]="formatoGemeaAtual()"
-        [trocandoFormato]="trocandoFormatoAtual()"
-        [focoAtivo]="focoMode.ativo()"
-        [alternativasEliminadas]="eliminadas()"
-        [permitirEliminar]="true"
-        (responder)="onResponder($event)"
-        (toggleEliminarAlternativa)="onToggleEliminarAlternativa($event)"
-        (trocarFormato)="onTrocarFormato()"
-        (salvarRascunho)="onSalvarRascunho($event)"
-        (enviarTexto)="onEnviarTexto($event)"
-        (tentarCorrecaoNovamente)="onTentarCorrecaoNovamente()"
-        (toggleAnular)="onToggleAnular($event)"
-      />
+      <div class="relative">
+        <app-questao-card
+          [questao]="questaoAtual()!"
+          [numero]="questaoAtualIdx() + 1"
+          [modo]="modo()"
+          [respostaSelecionada]="respostaSelecionadaAtual()"
+          [alternativaCorreta]="alternativaCorretaAtual()"
+          [gabaritioVisivel]="false"
+          [respostaTexto]="respostaTextoAtual()"
+          [estadoRespostaAberta]="estadoAbertaAtual()"
+          [correcao]="correcaoAtual()"
+          [anuladaUsuario]="anuladaAtual()"
+          [podeAnular]="podeAnularAtual()"
+          [anulandoQuestao]="anulandoAtual()"
+          [formatoGemea]="formatoGemeaAtual()"
+          [trocandoFormato]="trocandoFormatoAtual()"
+          [focoAtivo]="focoMode.ativo()"
+          [alternativasEliminadas]="eliminadas()"
+          [permitirEliminar]="true"
+          (responder)="onResponder($event)"
+          (toggleEliminarAlternativa)="onToggleEliminarAlternativa($event)"
+          (trocarFormato)="onTrocarFormato()"
+          (salvarRascunho)="onSalvarRascunho($event)"
+          (enviarTexto)="onEnviarTexto($event)"
+          (tentarCorrecaoNovamente)="onTentarCorrecaoNovamente()"
+          (toggleAnular)="onToggleAnular($event)"
+        />
+        <app-desenho-camada [questaoId]="questaoAtual()!.id" />
+      </div>
 
       <!-- Botão marcar para revisão -->
       @if (!focoMode.ativo()) {
         <div class="mt-3 flex justify-end">
           <button
             type="button"
-            class="bm-press flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium"
+            class="bm-press relative z-[2] flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium"
             [class.bg-amber-100]="questaoAtualMarcada()"
             [class.text-amber-700]="questaoAtualMarcada()"
             [class.text-[var(--color-text-muted)]]="!questaoAtualMarcada()"
@@ -89,7 +94,7 @@
       <nav class="mt-6 flex items-center justify-between" aria-label="Navegação entre questões">
         <button
           type="button"
-          class="bm-press rounded-lg border border-[var(--color-border)] px-4 py-2 text-sm font-medium text-[var(--color-text-muted)] hover:bg-[var(--color-surface-2)] disabled:opacity-40"
+          class="bm-press relative z-[2] rounded-lg border border-[var(--color-border)] px-4 py-2 text-sm font-medium text-[var(--color-text-muted)] hover:bg-[var(--color-surface-2)] disabled:opacity-40"
           [disabled]="questaoAtualIdx() === 0"
           (click)="questaoAnterior()"
           [attr.aria-label]="'Ir para questão anterior, questão ' + questaoAtualIdx()"
@@ -100,7 +105,7 @@
         <!-- Mobile: contador vira toggle da grade -->
         <button
           type="button"
-          class="bm-press flex items-center gap-1 text-sm tabular-nums text-[var(--color-text-muted)] sm:hidden"
+          class="bm-press relative z-[2] flex items-center gap-1 text-sm tabular-nums text-[var(--color-text-muted)] sm:hidden"
           (click)="mostrarGrade.update(v => !v)"
           [attr.aria-label]="'Questão ' + (questaoAtualIdx() + 1) + ' de ' + questoes().length + '. Abrir grade de questões'"
           [attr.aria-expanded]="mostrarGrade()"
@@ -116,7 +121,7 @@
 
         <button
           type="button"
-          class="bm-press rounded-lg border border-[var(--color-border)] px-4 py-2 text-sm font-medium text-[var(--color-text-muted)] hover:bg-[var(--color-surface-2)] disabled:opacity-40"
+          class="bm-press relative z-[2] rounded-lg border border-[var(--color-border)] px-4 py-2 text-sm font-medium text-[var(--color-text-muted)] hover:bg-[var(--color-surface-2)] disabled:opacity-40"
           [disabled]="questaoAtualIdx() === questoes().length - 1"
           (click)="proximaQuestao()"
           [attr.aria-label]="'Ir para próxima questão, questão ' + (questaoAtualIdx() + 2)"
@@ -128,7 +133,9 @@
       <!-- Dica de atalhos de teclado -->
       @if (!focoMode.ativo()) {
         <p class="mt-2 hidden text-center text-xs text-[var(--color-text-muted)] opacity-60 sm:block">
-          ← → para navegar &nbsp;·&nbsp; A–E ou 1–5 para responder &nbsp;·&nbsp; Shift + A–E para eliminar &nbsp;·&nbsp; M para marcar &nbsp;·&nbsp; G grifa o trecho selecionado, Shift + G apaga
+          ← → para navegar &nbsp;·&nbsp; A–E ou 1–5 para responder &nbsp;·&nbsp; Shift + A–E para eliminar &nbsp;·&nbsp; M para marcar
+          <br />
+          G grifa o trecho selecionado, Shift + G apaga &nbsp;·&nbsp; L pega o lápis, Shift + L a borracha &nbsp;·&nbsp; Esc guarda
         </p>
         <!-- No toque não existe hover: o botão de eliminar não aparece, o gesto é o caminho. -->
         <p class="mt-2 text-center text-xs text-[var(--color-text-muted)] opacity-60 sm:hidden">
@@ -143,6 +150,7 @@
           <div class="flex flex-wrap gap-2 sm:hidden" role="navigation" aria-label="Grade de questões">
             @for (q of questoes(); track q.id; let i = $index) {
               <app-grade-item
+                class="relative z-[2]"
                 [numero]="i + 1"
                 [isAtual]="i === questaoAtualIdx()"
                 [isMarcada]="marcadas().has(q.id)"
@@ -158,6 +166,7 @@
         <div class="hidden flex-wrap gap-2 sm:flex" role="navigation" aria-label="Grade de questões">
           @for (q of questoes(); track q.id; let i = $index) {
             <app-grade-item
+              class="relative z-[2]"
               [numero]="i + 1"
               [isAtual]="i === questaoAtualIdx()"
               [isMarcada]="marcadas().has(q.id)"
@@ -172,7 +181,11 @@
   </div>
 
   <!-- Marca-texto: estojo flutuante, disponível inclusive no modo foco -->
-  <app-grifo-toolbar [questaoId]="questaoAtualId()" />
+  <app-grifo-toolbar data-folha [questaoId]="questaoAtualId()">
+    @if (questaoAtualId(); as id) {
+      <app-desenho-toolbar [questaoId]="id" />
+    }
+  </app-grifo-toolbar>
 
   <!-- Modal de confirmação de finalização -->
   @if (mostrarConfirmacao()) {

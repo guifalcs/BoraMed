@@ -4,6 +4,17 @@
 
 - A bolha da Aurora na barra lateral pisca, como no chat. Quem usa o aparelho com movimento reduzido continua vendo ela parada.
 
+## 2026-12-28 | Funcionalidade | Lápis: escrever e desenhar por cima da questão
+
+- Durante a prova, o aluno pode escrever e desenhar sobre a questão e na área cinza em volta, com a caneta do iPad, o dedo ou o mouse. O lápis fica no estojo, acima do marca-texto.
+- Ferramentas: lápis, pincel transparente, formas (retângulo, círculo, seta e linha), texto digitado, mover e borracha. Desenhar com o lápis e segurar parado no fim transforma o traço em forma perfeita (linha, seta, retângulo, triângulo, losango, círculo ou elipse). Cinco espessuras, três cores à mão e um painel com grade de cores, vermelho/verde/azul e código hex. Desfazer, refazer e limpar.
+- Depois que a caneta toca a tela, ela escreve e o dedo rola a página. Com o lápis na mão o toque não responde a questão; é preciso guardá-lo.
+- Para sair do lápis: `Esc`, clicar fora da folha (cabeçalho ou menu) ou o botão Fechar. Uma dica na tela mostra o caminho.
+- Atalhos: `L` lápis, `P` pincel, `F` formas, `T` texto, `V` mover, `Shift + L` borracha, `Ctrl + Z` desfaz, `Ctrl + Shift + Z` refaz, `Esc` guarda. `Shift` ao desenhar uma forma faz quadrado, círculo ou linha reta. O `Esc` passa a guardar também o marca-texto, na prova e na revisão.
+- O rascunho é provisório: sobrevive ao recarregar, some ao finalizar ou fechar a aba, não aparece na revisão e nunca vai para o banco.
+- Dependência nova: `perfect-freehand` (MIT, 2 KB). Sem migration.
+- Docs: [`docs/business-rules.md`](docs/business-rules.md) e ADR-047 em [`docs/architecture.md`](docs/architecture.md).
+
 ## 2026-12-28 | Mudança | Microfone da Aurora desligado
 
 - O botão de falar saiu do chat: a transcrição do navegador errava demais. O código ficou guardado, e a política de privacidade deixou de citar o áudio.

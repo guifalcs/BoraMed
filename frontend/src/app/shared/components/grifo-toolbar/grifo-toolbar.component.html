@@ -2,6 +2,9 @@
      cima da aba do widget de suporte (ver `classesDock`). O
      `env(safe-area-inset-bottom)` evita a barra do iPhone comer a paleta. -->
 <div [class]="classesDock()">
+  <!-- Outras ferramentas do estojo (o lápis, na execução) empilham em cima. -->
+  <ng-content />
+
   @if (ativo()) {
     <!-- Dica curta, some junto com o modo. Não rouba foco nem clique. -->
     <!-- Mesmo par de cores dos tooltips do app: o modificador de opacidade não
