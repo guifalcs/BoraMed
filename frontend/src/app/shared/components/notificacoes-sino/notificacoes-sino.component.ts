@@ -9,7 +9,7 @@ import {
   signal,
 } from '@angular/core';
 import { LucideIconData } from 'lucide-angular';
-import { AlertTriangle, Bell, BmCompetitivo as Trophy, CheckCheck, Info, Zap } from '../../icons/bm-icons';
+import { AlertTriangle, Bell, BmCompetitivo as Trophy, Info, Zap } from '../../icons/bm-icons';
 import { Router } from '@angular/router';
 import { AppNotificacaoService } from '../../../core/services/app-notification.service';
 import { UiIconComponent } from '../ui/icon/ui-icon.component';
@@ -86,13 +86,14 @@ export class NotificacoesSinoComponent {
   private anchorRight = 0;
 
   protected readonly iconBell = Bell;
-  protected readonly iconCheck = CheckCheck;
   protected readonly tipoConfig = (tipo: AppNotificacaoTipo): TipoConfig =>
     TIPO_CONFIG[tipo] ?? TIPO_CONFIG.info;
   protected readonly notificacoes = this.notifService.notificacoes;
   protected readonly naoLidas = this.notifService.naoLidas;
+  /** As que chegaram desde a última abertura: seguem com o ponto enquanto o painel está aberto. */
+  protected readonly novas = signal<ReadonlySet<string>>(new Set());
   protected readonly badgeLabel = computed(() => {
-    const n = this.naoLidas();
+    const n = this.aberto() ? 0 : this.naoLidas();
     return n > 99 ? '99+' : n > 0 ? String(n) : '';
   });
 
@@ -124,6 +125,15 @@ export class NotificacoesSinoComponent {
       });
     }
     this.aberto.set(true);
+    void this.lerAoAbrir();
+  }
+
+  /** Abrir o sino já é ler. Recarrega antes, para não marcar como lido um aviso que não apareceu. */
+  private async lerAoAbrir(): Promise<void> {
+    this.novas.set(new Set());
+    await this.notifService.carregar();
+    this.novas.set(new Set(this.notificacoes().filter((n) => !n.lida).map((n) => n.id)));
+    await this.notifService.marcarTodasLidas();
   }
 
   /** Fecha o dropdown e descarta o tamanho ajustado — sempre reabre no padrão. */
@@ -199,27 +209,27 @@ export class NotificacoesSinoComponent {
     };
   }
 
-  protected async marcarLida(notif: AppNotificacao): Promise<void> {
-    if (!notif.lida) {
-      await this.notifService.marcarLida(notif.id);
-    }
-    // Notificação com destino (ex.: gabarito recém-publicado) abre a tela.
-    // Só caminho interno: `dados` é gravado por RPC de admin, mas não deixamos
-    // um valor inesperado virar navegação para fora do app.
+  /**
+   * Destino do aviso: rota interna ou site https (ex.: comunidade no WhatsApp).
+   * Qualquer outro valor em `dados` é ignorado.
+   */
+  protected linkDe(notif: AppNotificacao): string | null {
     const link = notif.dados?.['link'];
-    if (typeof link === 'string' && link.startsWith('/') && !link.startsWith('//') && this.router) {
-      this.fechar();
-      await this.router.navigateByUrl(link);
-    }
+    return typeof link === 'string' && /^(\/(?!\/)|https:\/\/)/.test(link) ? link : null;
   }
 
-  protected temLink(notif: AppNotificacao): boolean {
-    const link = notif.dados?.['link'];
-    return typeof link === 'string' && link.startsWith('/');
+  protected rotuloLink(notif: AppNotificacao): string {
+    const rotulo = notif.dados?.['link_label'];
+    return typeof rotulo === 'string' && rotulo ? rotulo : 'Abrir';
   }
 
-  protected async marcarTodasLidas(): Promise<void> {
-    await this.notifService.marcarTodasLidas();
+  protected abrir(notif: AppNotificacao): void {
+    const link = this.linkDe(notif);
+    if (!link) return;
+    void this.notifService.registrarClique(notif.id);
+    this.fechar();
+    if (link.startsWith('/')) void this.router?.navigateByUrl(link);
+    else window.open(link, '_blank', 'noopener');
   }
 
   protected formatarData(iso: string): string {

@@ -433,6 +433,8 @@ dela e mantém o contrato antigo (NULL para quem não paga).
   que barra **apenas** o essencial — não o `tierAvancadoGuard`. O gratuito sem
   crédito entra na tela e vê o aviso ali; barrar a rota esconderia o recurso de
   quem está justamente no momento de decidir assinar.
+* **Leitura**: abrir o sino marca todas as notificações como lidas, sem clicar
+  em cada uma. Catálogo e regras das automáticas em `docs/notificacoes.md`.
 * **Validade na caixa**: notificação in-app lida deixa de ser exibida 7 dias
   depois da leitura (`notificacoes.lida_em`), para a caixa não acumular
   histórico. Não lida nunca expira, e nada é apagado do banco.

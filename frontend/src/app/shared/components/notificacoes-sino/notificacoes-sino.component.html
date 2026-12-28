@@ -28,12 +28,6 @@
     >
       <div class="dropdown-header">
         <span class="dropdown-titulo">Notificações</span>
-        @if (naoLidas() > 0) {
-          <button class="btn-marcar-todas" type="button" (click)="marcarTodasLidas()">
-            <app-ui-icon [icon]="iconCheck" [size]="14" />
-            <span>Marcar todas</span>
-          </button>
-        }
       </div>
 
       <ul class="lista" role="list">
@@ -43,9 +37,10 @@
         @for (n of notificacoes(); track n.id) {
           <li
             class="item"
-            [class.item--nao-lida]="!n.lida"
+            [class.item--nao-lida]="novas().has(n.id)"
+            [class.item--com-link]="linkDe(n)"
             role="menuitem"
-            (click)="marcarLida(n)"
+            (click)="abrir(n)"
           >
             <span
               class="tipo-icon"
@@ -63,13 +58,13 @@
               @if (n.mensagem) {
                 <span class="item-mensagem">{{ n.mensagem }}</span>
               }
-              @if (temLink(n)) {
-                <span class="item-link">Abrir →</span>
+              @if (linkDe(n)) {
+                <span class="item-link">{{ rotuloLink(n) }} →</span>
               }
               <span class="item-data">{{ formatarData(n.criado_em) }}</span>
             </div>
-            @if (!n.lida) {
-              <span class="dot" aria-label="Não lida"></span>
+            @if (novas().has(n.id)) {
+              <span class="dot" aria-label="Nova"></span>
             }
           </li>
         }

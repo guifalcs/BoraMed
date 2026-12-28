@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-27 | Funcionalidade | Notificações automáticas e sino que se lê ao abrir
+
+- **Abrir o sino marca tudo como lido.** O contador zera na hora, as novas mantêm o ponto enquanto o painel está aberto e o botão "Marcar todas" saiu. O suporte dentro da conta do aluno não marca nada.
+- **Avisos novos:** conta criada, conquista desbloqueada, conteúdo novo do período (no máximo um por dia) e plano vencendo ou vencido.
+- **Progresso:** ao fechar um simulado, o aluno é avisado de semanas seguidas, melhor nota, marco de questões e dias de treino na semana. Na segunda, às 9h, recebe o resumo da semana.
+- **Medição:** o clique em cada aviso passa a ser registrado (`clicada_em`).
+- **Textos curtos:** toda notificação automática tem um título e no máximo uma linha, inclusive as antigas.
+- **Correção:** o aviso da comunidade no WhatsApp não abria o link, porque o sino só aceitava rota interna. Agora links `https` abrem em outra aba.
+- Docs: `docs/notificacoes.md`.
+
 ## 2026-12-27 | Correção | Um modal na tela por vez
 
 - Dois modais não aparecem mais um sobre o outro. Quando um segundo abre, o primeiro sai de cena com o fundo escuro dele e volta, com o que já estava preenchido, quando o segundo fecha.

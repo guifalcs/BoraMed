@@ -11,6 +11,7 @@ import { GamificacaoService } from '../../core/services/gamificacao.service';
 import { RankingService } from '../../core/services/ranking.service';
 import { DesafioService } from '../../core/services/desafio.service';
 import { NotificationService } from '../../core/services/notification.service';
+import { AppNotificacaoService } from '../../core/services/app-notification.service';
 import { ImageViewerService } from '../../core/services/image-viewer.service';
 import { ImagemProtegidaService } from '../../core/services/imagem-protegida.service';
 import { ImagemProtegidaPipe } from '../../shared/pipes/imagem-protegida.pipe';
@@ -57,6 +58,7 @@ export class CompetirHubComponent {
   private readonly rankingService = inject(RankingService);
   private readonly desafioService = inject(DesafioService);
   private readonly toast = inject(NotificationService);
+  private readonly sino = inject(AppNotificacaoService);
   private readonly imageViewer = inject(ImageViewerService);
   private readonly imagens = inject(ImagemProtegidaService);
 
@@ -341,6 +343,7 @@ export class CompetirHubComponent {
       for (const c of result.data.novas_conquistas) {
         this.toast.success(`Conquista desbloqueada: ${c.nome}!`);
       }
+      if (result.data.novas_conquistas.length > 0) void this.sino.carregar();
     } else {
       this.respostaError.set(result.error);
     }

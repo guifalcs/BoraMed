@@ -113,25 +113,6 @@
   color: #111827;
 }
 
-.btn-marcar-todas {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  border: none;
-  background: transparent;
-  color: #6366f1;
-  font-size: 0.75rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: color 0.15s;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .btn-marcar-todas:hover {
-    color: #4f46e5;
-  }
-}
-
 .lista {
   list-style: none;
   margin: 0;
@@ -154,7 +135,6 @@
   align-items: flex-start;
   gap: 0.5rem;
   padding: 0.75rem 1rem;
-  cursor: pointer;
   transition: background 0.1s;
   border-bottom: 1px solid #f9fafb;
 }
@@ -163,8 +143,12 @@
   border-bottom: none;
 }
 
+.item--com-link {
+  cursor: pointer;
+}
+
 @media (hover: hover) and (pointer: fine) {
-  .item:hover {
+  .item--com-link:hover {
     background: #f9fafb;
   }
 }

@@ -324,7 +324,7 @@ export async function processar(
         if (estorno.ok) {
           await avisar(
             "Devolvemos um pagamento em duplicidade",
-            "Você já tinha um acesso ativo quando esta assinatura foi paga. Estornamos o valor no cartão e a cobrança não vai se repetir.",
+            "O valor volta para o seu cartão.",
           );
         }
         return;
@@ -425,7 +425,7 @@ export async function processar(
     } else if (novo && assin?.status === "authorized") {
       await avisar(
         "Não conseguimos cobrar seu cartão",
-        "A renovação da sua assinatura foi recusada. Pague a fatura pendente com outro cartão para não perder o acesso.",
+        "Pague com outro cartão.",
       );
     }
     return;
