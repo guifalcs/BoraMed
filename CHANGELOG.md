@@ -9,6 +9,11 @@
 - Todo modal novo deve usar a diretiva `appModal`.
 - Docs: [`docs/design-system.md`](docs/design-system.md), [`docs/business-rules.md`](docs/business-rules.md).
 
+## 2026-12-27 | Remoção | Comentários públicos nas questões
+
+- A seção de comentários saiu da tela de prova: foram 2 comentários desde junho, e não havia tela para moderar denúncias.
+- Só o frontend mudou. As tabelas `questao_comentario*` e as RPCs continuam no banco, com os dados. A explicação das questões e os comentários da equipe nos gabaritos seguem iguais.
+
 ## 2026-12-24 | Funcionalidade | E-mails automáticos: vencimento, renovação, aprovação, ativação e saudade
 
 - Cinco fluxos novos na mesma fila do pagamento recusado: plano vencendo, renovação recusada, pagamento aprovado, ativação de quem nunca fez simulado e inatividade.

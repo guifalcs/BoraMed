@@ -151,6 +151,9 @@
 
 ## ADR-024: Comentários públicos por questão com provider isolado por instância
 
+> **Revogado** (2026-12-27): a funcionalidade saiu do frontend por falta de
+> uso. Tabelas e RPCs continuam no banco, sem consumidor.
+
  **Data** : 2026-06
  **Decisão** : `ComentarioQuestaoService` é declarado com `@Injectable()` sem `providedIn: 'root'` e provido via `providers: [ComentarioQuestaoService]` no decorator do `QuestaoComentariosComponent`. Na tela de revisão (`prova-visualizar`), múltiplas instâncias do componente coexistem no mesmo `@for`, cada uma com seu próprio estado isolado.
  **Motivo** : Comentários de questões diferentes são independentes. Um service singleton com `Map<questaoId, estado>` gerenciaria estado morto de questões não visíveis e complicaria o cleanup. O escopo de componente garante que o estado é destruído junto com o componente e elimina colisão entre acordeons simultâneos.
