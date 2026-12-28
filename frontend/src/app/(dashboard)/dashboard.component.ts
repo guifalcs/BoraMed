@@ -217,12 +217,7 @@ export class DashboardComponent {
           // Só fora de impersonação: durante o suporte o IP é o do admin e
           // poluiria o monitoramento de contas compartilhadas.
           this.acesso.iniciar();
-          void this.onboarding.load();
-          // Encadeado de propósito: a pesquisa só é buscada se não houver
-          // aviso na fila (ver PesquisaService.verificar).
-          void this.avisoService
-            .verificarAvisos()
-            .then(() => this.pesquisaService.verificar());
+          void this.carregarModaisDeEntrada();
           void this.gabaritoService.ultimoPublicadoEm().then((iso) => this.ultimoGabaritoEm.set(iso));
           // Veio da vitrine de um gabarito (cadastro + confirmação de e-mail
           // sempre caem em /dashboard): abre o gabarito que a pessoa foi buscar.
@@ -233,6 +228,21 @@ export class DashboardComponent {
         });
       });
     }
+  }
+
+  /**
+   * No máximo um modal automático por entrada, nesta ordem: dados obrigatórios,
+   * tour, aviso, pesquisa. O que ficou para trás nem é buscado e aparece na
+   * próxima entrada: fechar um e dar de cara com outro cansa tanto quanto dois
+   * empilhados.
+   */
+  private async carregarModaisDeEntrada(): Promise<void> {
+    const pediuDados = this.profileService.precisaDadosObrigatorios();
+    await this.onboarding.load();
+    if (pediuDados || this.onboarding.isVisible()) return;
+    await this.avisoService.verificarAvisos();
+    // Só busca se não houver aviso na fila (ver PesquisaService.verificar).
+    await this.pesquisaService.verificar();
   }
 
   protected toggleMenu(): void {

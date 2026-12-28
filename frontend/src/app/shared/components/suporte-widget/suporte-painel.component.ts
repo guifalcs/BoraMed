@@ -11,6 +11,7 @@ import {
   SUPORTE_ANEXOS_MAX_FILES,
   SuporteService,
 } from '../../../core/services/suporte.service';
+import { ModalDirective } from '../../directives/modal.directive';
 import { RetomaSaidaDirective } from '../../directives/retoma-saida.directive';
 
 type Aba = 'nova' | 'solicitacoes' | 'faq';
@@ -18,7 +19,7 @@ type Aba = 'nova' | 'solicitacoes' | 'faq';
 @Component({
   selector: 'app-suporte-painel',
   standalone: true,
-  imports: [RetomaSaidaDirective, FormsModule, NgClass, UiIconComponent],
+  imports: [ModalDirective, RetomaSaidaDirective, FormsModule, NgClass, UiIconComponent],
   providers: [SuporteService],
   templateUrl: './suporte-painel.component.html',
   styleUrl: './suporte-painel.component.css',

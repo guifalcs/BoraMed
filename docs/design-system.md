@@ -152,6 +152,13 @@ A maioria dos alunos usa iPhone, iPad e Mac: o comportamento de referência é o
 * **Curva e duração:** `var(--ease-out)` para entradas e respostas, UI abaixo de 300ms, só `transform` e `opacity`. Nunca `ease-in`, nunca `transition: all`, nunca partir de `scale(0)`.
 * **Não animar o que se repete:** ação de teclado (A–E, setas, atalhos) e troca de questão não têm animação. O orçamento de encanto fica nos momentos raros (resultado do simulado: `animate-rise-in` com `--i` para a cascata, `animate-bar-reveal` na barra da nota).
 * **Modal:** entra com `opacity 0 → 1` e `scale(0.95) → 1` em 200ms, do centro. `app-ui-confirm-dialog` segue o alerta do iOS: texto centralizado e dois botões de mesma largura.
+* **Um modal por vez:** nunca dois cards nem dois fundos escuros na tela. Todo modal, sheet, gaveta e `<dialog>` leva a diretiva `appModal` no elemento do `@if`; ela registra na pilha do `ModalService`, que mostra só o do topo e devolve o anterior quando ele fecha.
+  * O fundo escuro fica dentro do elemento com `appModal`. Se for irmão, vem imediatamente antes dele e entra na regra `.bm-modal-coberto` de `styles.css`.
+  * Esc é pelo `(modalEsc)`, nunca com listener no `document`. `<dialog>` nativo usa o `(cancel)` dele.
+  * Modal que se abre sozinho leva também `modalAutomatico`: espera atrás do que a pessoa abriu.
+  * `<dialog>` que fica sempre no DOM chama `ModalService.abrir()` e `fechar()` direto (ver `tutorial-video`).
+  * Antes de abrir um modal de dentro de outro, veja se cabe como etapa do mesmo modal ou na própria tela.
+  * Referências: Apple HIG, [Sheets](https://developer.apple.com/design/human-interface-guidelines/sheets) ("close the first sheet before displaying the new one") e [Modality](https://developer.apple.com/design/human-interface-guidelines/modality).
 * **Campos:** no toque a fonte de `input`, `textarea` e `select` é forçada a no mínimo 16px (regra global em `styles.css`), porque o Safari do iOS dá zoom na página em campo menor que isso. Nunca resolver com `maximum-scale=1`.
 * **Números que mudam** (cronômetro, contador, nota): `tabular-nums` na fonte do app, não fonte monoespaçada.
 * **Movimento reduzido:** o reset global zera durações; o que for cascata com atraso declara o atraso dentro de `@media (prefers-reduced-motion: no-preference)`.

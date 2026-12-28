@@ -587,7 +587,7 @@
 
 <!-- ── Publicado! ───────────────────────────────────────────────────────── -->
 @if (publicadoAgora(); as pub) {
-  <div class="ed-modal" role="dialog" aria-modal="true" aria-labelledby="ed-modal-title" (click)="publicadoAgora.set(null)">
+  <div class="ed-modal" appModal (modalEsc)="publicadoAgora.set(null)" role="dialog" aria-modal="true" aria-labelledby="ed-modal-title" (click)="publicadoAgora.set(null)">
     <div class="ed-modal__box" (click)="$event.stopPropagation()">
       <button type="button" class="ed-modal__close" aria-label="Fechar" (click)="publicadoAgora.set(null)">
         <app-ui-icon [icon]="iconX" [size]="18" />
@@ -640,7 +640,7 @@
 
 <!-- ── Prévia do e-mail ─────────────────────────────────────────────────── -->
 @if (emailPrevia(); as html) {
-  <div class="ed-modal" role="dialog" aria-modal="true" aria-label="Prévia do e-mail aos alunos" (click)="emailPrevia.set(null)">
+  <div class="ed-modal" appModal (modalEsc)="emailPrevia.set(null)" role="dialog" aria-modal="true" aria-label="Prévia do e-mail aos alunos" (click)="emailPrevia.set(null)">
     <div class="ed-modal__box ed-modal__box--email" (click)="$event.stopPropagation()">
       <button type="button" class="ed-modal__close" aria-label="Fechar" (click)="emailPrevia.set(null)">
         <app-ui-icon [icon]="iconX" [size]="18" />

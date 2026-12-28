@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, input, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, computed, inject, input, viewChild } from '@angular/core';
 import { Play, X } from '../../icons/bm-icons';
+import { ModalService } from '../../../core/services/modal.service';
 import { UiIconComponent } from '../ui/icon/ui-icon.component';
 import { TUTORIAIS, TutorialId, arquivoTutorial } from './tutoriais';
 
@@ -17,7 +18,9 @@ import { TUTORIAIS, TutorialId, arquivoTutorial } from './tutoriais';
   styleUrl: './tutorial-video.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TutorialVideoComponent {
+export class TutorialVideoComponent implements OnDestroy {
+  private readonly modais = inject(ModalService);
+
   readonly tutorial = input.required<TutorialId>();
 
   protected readonly info = computed(() => TUTORIAIS[this.tutorial()]);
@@ -37,6 +40,8 @@ export class TutorialVideoComponent {
     // pelo "none" e esquece o pedido de tocar (fica em "tocando" em 00:00). Liberar o carregamento
     // aqui, no clique, mantém o "nada baixa antes do clique".
     video.preload = 'auto';
+    // Sem `appModal`: este diálogo vive no DOM e abre por método, não por `@if`.
+    this.modais.abrir(this.caixa().nativeElement);
     this.caixa().nativeElement.showModal();
     // Sem permissão para tocar com som, o vídeo fica parado na capa com os controles à mostra.
     video.play()?.catch(() => undefined);
@@ -48,7 +53,12 @@ export class TutorialVideoComponent {
 
   /** Fechou por qualquer caminho (X, Esc, fundo): o vídeo para onde estava. */
   protected aoFechar(): void {
+    this.modais.fechar(this.caixa().nativeElement);
     this.video().nativeElement.pause();
+  }
+
+  ngOnDestroy(): void {
+    this.modais.fechar(this.caixa().nativeElement);
   }
 
   protected clicarFundo(evento: MouseEvent): void {

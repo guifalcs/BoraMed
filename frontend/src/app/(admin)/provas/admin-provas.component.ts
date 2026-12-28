@@ -11,6 +11,7 @@ import {
 } from '../../core/services/admin.service';
 import { NotificationService } from '../../core/services/notification.service';
 import { UiSelectComponent, SelectOption } from '../../shared/components/ui/select/ui-select.component';
+import { ModalDirective } from '../../shared/directives/modal.directive';
 import { UiConfirmDialogComponent } from '../../shared/components/ui/confirm-dialog/ui-confirm-dialog.component';
 import { UiIconComponent } from '../../shared/components/ui/icon/ui-icon.component';
 import { UiCheckboxComponent } from '../../shared/components/ui/checkbox/ui-checkbox.component';
@@ -23,7 +24,7 @@ const DATA_CURTA_FMT = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month:
 @Component({
   selector: 'app-admin-provas',
   standalone: true,
-  imports: [FormsModule, UiSelectComponent, UiConfirmDialogComponent, UiIconComponent, UiCheckboxComponent, ImagemProtegidaPipe, AsyncPipe],
+  imports: [ModalDirective, FormsModule, UiSelectComponent, UiConfirmDialogComponent, UiIconComponent, UiCheckboxComponent, ImagemProtegidaPipe, AsyncPipe],
   templateUrl: './admin-provas.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

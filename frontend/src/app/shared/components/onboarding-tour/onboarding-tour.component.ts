@@ -3,6 +3,7 @@ import { type LucideIconData } from 'lucide-angular';
 import { BmSimulados as Target, ArrowLeft, ArrowRight, Shuffle, TrendingUp } from '../../icons/bm-icons';
 import { BmCadernoErros, BmCompetitivo, BmFlashcards, BmGabaritos, BmHistorico, BmInicio, BmMateriais, BmNotas, BmSimulados } from '../../icons/bm-icons';
 import { UiIconComponent } from '../ui/icon/ui-icon.component';
+import { ModalDirective } from '../../directives/modal.directive';
 import type { IOnboardingFlow, IOnboardingStep } from '../../../core/models/onboarding.types';
 import type { NivelAcesso } from '../../../core/models/subscription.types';
 
@@ -71,7 +72,7 @@ const PASSOS: readonly IPasso[] = [
 @Component({
   selector: 'app-onboarding-tour',
   standalone: true,
-  imports: [UiIconComponent],
+  imports: [ModalDirective, UiIconComponent],
   templateUrl: './onboarding-tour.component.html',
   styleUrl: './onboarding-tour.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -109,11 +110,6 @@ export class OnboardingTourComponent {
   protected readonly gratuito = computed(() => this.nivel() === 'gratuito');
   protected readonly indice = computed(() => this.flow().steps.findIndex((s) => s.id === this.activeStep()?.id));
   protected readonly ultimo = computed(() => this.indice() === this.flow().steps.length - 1);
-
-  @HostListener('document:keydown.escape')
-  protected onEscape(): void {
-    if (this.isVisible()) this.pular.emit();
-  }
 
   @HostListener('document:keydown.arrowright')
   protected onSetaDireita(): void {

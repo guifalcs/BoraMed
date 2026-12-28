@@ -10,12 +10,13 @@ import {
   viewChild,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { ModalDirective } from '../../../directives/modal.directive';
 import { UiButtonComponent } from '../button/ui-button.component';
 
 @Component({
   selector: 'app-ui-confirm-dialog',
   standalone: true,
-  imports: [UiButtonComponent],
+  imports: [ModalDirective, UiButtonComponent],
   templateUrl: './ui-confirm-dialog.component.html',
   styleUrl: './ui-confirm-dialog.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

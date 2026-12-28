@@ -77,7 +77,6 @@ interface CompApi {
   totalDestinatarios(): number;
   temMaisDestinatarios(): boolean;
   filtroDestinatario(): StatusDestinatarioCampanha | null;
-  onEscape(): void;
   destinatariosTexto: { set(v: string): void };
 }
 
@@ -481,13 +480,15 @@ describe('AdminCampanhasComponent', () => {
   });
 
   it('Esc fecha o modal, e não faz nada quando ele está fechado', async () => {
-    const { comp } = await setup();
+    const { comp, fixture } = await setupComTemplate();
+    const esc = (): boolean => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
 
-    comp.onEscape(); // fechado: no-op
+    esc(); // fechado: no-op
     expect(comp.campanhaAberta()).toBeNull();
 
     await comp.abrirDestinatarios(CAMPANHA);
-    comp.onEscape();
+    fixture.detectChanges();
+    esc();
     expect(comp.campanhaAberta()).toBeNull();
   });
 
