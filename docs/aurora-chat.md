@@ -53,7 +53,9 @@ O aluno vê a pesquisa acontecer: "Pesquisando na web", "Lendo 9 páginas" com o
 
 Custa como 12 mensagens comuns. Sem ela, a Aurora errou 3 de 6 perguntas sobre normas que mudaram; com ela, acertou as 6. Reduz o erro, não elimina.
 
-## Microfone
+## Microfone (desligado)
+
+**Desligado em 28/12/2026:** nos testes, a transcrição do navegador errou demais. O código ficou guardado; para religar, trocar `temMicrofone` em `aurora.component.ts`, tirar o `skip` do teste em `aurora.spec.ts` e devolver o parágrafo do áudio à política de privacidade.
 
 Usa o reconhecimento de voz do próprio navegador (`core/utils/ditado.util.ts`): grátis, sem servidor nosso, e o áudio nunca passa pelo BoraMed. O texto cai no campo e o aluno confere antes de enviar. Onde o navegador não tem o recurso (Firefox), o botão não aparece. No celular a escuta termina na pausa, porque o Chrome do Android repete trechos na escuta contínua; um novo toque continua de onde parou.
 
