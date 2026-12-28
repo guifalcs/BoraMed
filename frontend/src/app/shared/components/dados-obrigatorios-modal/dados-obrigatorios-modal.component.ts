@@ -13,6 +13,7 @@ import { FACULDADE_UNIDADE_OPTIONS, type FaculdadeUnidade } from '../../../core/
 import { PERIODO_OPTIONS } from '../../../core/models/periodo';
 import { UiSelectComponent } from '../ui/select/ui-select.component';
 import { UiButtonComponent } from '../ui/button/ui-button.component';
+import { ModalDirective } from '../../directives/modal.directive';
 import { RetomaSaidaDirective } from '../../directives/retoma-saida.directive';
 
 // Gate obrigatório: sem botão de fechar, sem Esc, sem clique no backdrop.
@@ -21,7 +22,7 @@ import { RetomaSaidaDirective } from '../../directives/retoma-saida.directive';
 @Component({
   selector: 'app-dados-obrigatorios-modal',
   standalone: true,
-  imports: [RetomaSaidaDirective, UiSelectComponent, UiButtonComponent],
+  imports: [ModalDirective, RetomaSaidaDirective, UiSelectComponent, UiButtonComponent],
   templateUrl: './dados-obrigatorios-modal.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

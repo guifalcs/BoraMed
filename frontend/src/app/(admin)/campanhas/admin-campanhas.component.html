@@ -426,6 +426,8 @@
 <!-- ===== MODAL: DESTINATÁRIOS DA CAMPANHA ===== -->
 @if (campanhaAberta(); as campanha) {
   <div
+    appModal
+    (modalEsc)="fecharDestinatarios()"
     class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm"
     role="presentation"
     (click)="fecharDestinatarios()"

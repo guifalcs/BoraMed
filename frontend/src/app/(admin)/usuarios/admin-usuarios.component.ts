@@ -25,6 +25,7 @@ import { NotificationService } from '../../core/services/notification.service';
 import { AuthService } from '../../core/services/auth.service';
 import { ProfileService } from '../../core/services/profile.service';
 import type { Profile } from '../../core/models/auth.types';
+import { ModalDirective } from '../../shared/directives/modal.directive';
 import { UiConfirmDialogComponent } from '../../shared/components/ui/confirm-dialog/ui-confirm-dialog.component';
 import { UiIconComponent } from '../../shared/components/ui/icon/ui-icon.component';
 import {
@@ -38,7 +39,7 @@ import {
 @Component({
   selector: 'app-admin-usuarios',
   standalone: true,
-  imports: [FormsModule, DatePipe, RouterLink, UiConfirmDialogComponent, UiIconComponent],
+  imports: [ModalDirective, FormsModule, DatePipe, RouterLink, UiConfirmDialogComponent, UiIconComponent],
   templateUrl: './admin-usuarios.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

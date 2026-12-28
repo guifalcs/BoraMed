@@ -1,7 +1,6 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  HostListener,
   OnInit,
   computed,
   effect,
@@ -29,6 +28,7 @@ import {
   StatusDestinatarioCampanha,
 } from '../../core/services/admin.service';
 import { NotificationService } from '../../core/services/notification.service';
+import { ModalDirective } from '../../shared/directives/modal.directive';
 import { UiIconComponent } from '../../shared/components/ui/icon/ui-icon.component';
 import { AdminPaginationComponent } from '../../shared/components/admin-pagination/admin-pagination.component';
 import {
@@ -136,7 +136,7 @@ const MODELO_INICIAL = `<!-- hero: cerebro -->
 @Component({
   selector: 'app-admin-campanhas',
   standalone: true,
-  imports: [FormsModule, UiIconComponent, UiSelectComponent, AdminPaginationComponent],
+  imports: [ModalDirective, FormsModule, UiIconComponent, UiSelectComponent, AdminPaginationComponent],
   templateUrl: './admin-campanhas.component.html',
   styleUrl: './admin-campanhas.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -539,11 +539,6 @@ export class AdminCampanhasComponent implements OnInit {
     this.destinatarios.set([]);
     this.totalDestinatarios.set(0);
     this.paginaDestinatarios.set(0);
-  }
-
-  @HostListener('document:keydown.escape')
-  protected onEscape(): void {
-    if (this.campanhaAberta()) this.fecharDestinatarios();
   }
 
   async filtrarDestinatarios(status: StatusDestinatarioCampanha | null): Promise<void> {

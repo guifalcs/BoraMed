@@ -34,6 +34,7 @@ import {
 } from 'lucide-angular';
 import { GabaritoProvaService } from '../../../core/services/gabarito-prova.service';
 import { NotificationService } from '../../../core/services/notification.service';
+import { ModalDirective } from '../../../shared/directives/modal.directive';
 import { UiIconComponent } from '../../../shared/components/ui/icon/ui-icon.component';
 import { UiSelectComponent, type SelectOption } from '../../../shared/components/ui/select/ui-select.component';
 import type { SaidaProtegida } from '../../../core/guards/sair-sem-salvar.guard';
@@ -90,7 +91,7 @@ const PRESETS_TOTAL = [20, 30, 40, 50, 60, 80, 100] as const;
 @Component({
   selector: 'app-admin-gabarito-editor',
   standalone: true,
-  imports: [FormsModule, RouterLink, UiIconComponent, UiSelectComponent],
+  imports: [ModalDirective, FormsModule, RouterLink, UiIconComponent, UiSelectComponent],
   templateUrl: './admin-gabarito-editor.component.html',
   styleUrls: ['../admin-gabaritos.component.css', './admin-gabarito-editor.component.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -143,6 +143,7 @@ interface Chamadas {
   dispensar: { p_pesquisa_id: string }[];
   /** Quantas vezes a fila de pesquisas foi buscada. */
   buscou: number;
+  avisosVistos: number;
 }
 
 /**
@@ -151,9 +152,9 @@ interface Chamadas {
  */
 async function entrarNoDashboard(
   page: PlaywrightPage,
-  options: { pesquisas?: unknown[]; avisos?: unknown[] } = {},
+  options: { pesquisas?: unknown[]; avisos?: unknown[]; tourPendente?: boolean; liberarAvisos?: Promise<void> } = {},
 ): Promise<Chamadas> {
-  const chamadas: Chamadas = { responder: [], dispensar: [], buscou: 0 };
+  const chamadas: Chamadas = { responder: [], dispensar: [], buscou: 0, avisosVistos: 0 };
 
   await page.context().addCookies([
     {
@@ -198,6 +199,11 @@ async function entrarNoDashboard(
   // Tour concluído: a pesquisa só aparece depois do onboarding, e sem este
   // mock o estado default seria `not_started` (tour aberto na frente).
   await page.route('**/rest/v1/user_onboarding_state**', (route) => {
+    // Gravação (pular/concluir o tour): devolve o que foi gravado, como o banco.
+    if (route.request().method() === 'POST') {
+      void route.fulfill({ status: 201, contentType: 'application/json', body: route.request().postData() ?? '{}' });
+      return;
+    }
     void route.fulfill({
       status: 200,
       contentType: 'application/json',
@@ -205,7 +211,7 @@ async function entrarNoDashboard(
         user_id: fakeUser.id,
         flow_key: 'dashboard_intro',
         flow_version: 1,
-        status: 'completed',
+        status: options.tourPendente ? 'not_started' : 'completed',
         current_step: null,
         started_at: '2024-01-01T00:00:00Z',
         completed_at: '2024-01-01T00:05:00Z',
@@ -229,7 +235,13 @@ async function entrarNoDashboard(
     });
   });
 
-  await page.route('**/rest/v1/rpc/buscar_avisos_pendentes**', (route) => {
+  await page.route('**/rest/v1/rpc/marcar_aviso_visto**', (route) => {
+    chamadas.avisosVistos += 1;
+    void route.fulfill({ status: 204, body: '' });
+  });
+
+  await page.route('**/rest/v1/rpc/buscar_avisos_pendentes**', async (route) => {
+    await options.liberarAvisos;
     void route.fulfill({
       status: 200,
       contentType: 'application/json',
@@ -343,5 +355,74 @@ test.describe('Pesquisas in-app', () => {
 
     await expect(modal.modal).not.toBeVisible();
     expect(chamadas.buscou).toBe(0);
+  });
+});
+
+test.describe('Um modal por vez', () => {
+  /** Rótulos dos modais que a pessoa enxerga agora (coberto fica com opacidade 0). */
+  const naTela = (page: PlaywrightPage): Promise<(string | null)[]> =>
+    page.locator('[role="dialog"], dialog[open]').evaluateAll((els) =>
+      els.filter((e) => getComputedStyle(e).opacity !== '0').map((e) => e.getAttribute('aria-label')),
+    );
+
+  test('entrada com tour, aviso e pesquisa pendentes mostra só o tour', async ({ page }) => {
+    const chamadas = await entrarNoDashboard(page, { avisos: [AVISO], tourPendente: true });
+
+    const pular = page.getByRole('button', { name: 'Pular', exact: true });
+    await expect(pular).toBeVisible({ timeout: 10_000 });
+    await page.waitForTimeout(1_000);
+    expect(await naTela(page)).toEqual(['Boas-vindas ao BoraMed']);
+
+    // Pular o tour não abre outro no lugar: aviso e pesquisa ficam para a próxima entrada.
+    await page.keyboard.press('Escape');
+    await expect(pular).toHaveCount(0);
+    await page.waitForTimeout(1_000);
+    expect(await naTela(page)).toEqual([]);
+    expect(chamadas.avisosVistos).toBe(0);
+    expect(chamadas.buscou).toBe(0);
+  });
+
+  test('aviso que chega com o suporte aberto espera, e um Esc fecha só o suporte', async ({ page }) => {
+    let liberar!: () => void;
+    const chamadas = await entrarNoDashboard(page, {
+      avisos: [AVISO],
+      liberarAvisos: new Promise<void>((r) => (liberar = r)),
+    });
+
+    await page.getByRole('button', { name: /suporte/i }).first().click();
+    await expect.poll(() => naTela(page)).toEqual(['Suporte']);
+
+    liberar();
+    await expect(page.locator('app-aviso-modal [role="dialog"]')).toBeAttached({ timeout: 10_000 });
+    await expect.poll(() => naTela(page)).toEqual(['Suporte']);
+
+    await page.keyboard.press('Escape');
+    await expect.poll(() => naTela(page)).toEqual(['Aviso']);
+    expect(chamadas.avisosVistos).toBe(0);
+
+    await page.keyboard.press('Escape');
+    await expect.poll(() => naTela(page)).toEqual([]);
+    expect(chamadas.avisosVistos).toBe(1);
+  });
+
+  test('aviso que chega com o tutorial (<dialog> nativo) aberto só aparece quando ele fecha', async ({ page }) => {
+    let liberar!: () => void;
+    await entrarNoDashboard(page, {
+      avisos: [AVISO],
+      liberarAvisos: new Promise<void>((r) => (liberar = r)),
+    });
+
+    await page.locator('.sidebar-nav').getByRole('link', { name: 'Simulados' }).click();
+    await page.getByRole('button', { name: /Como usar/ }).click();
+    const tutorial = page.locator('app-tutorial-video dialog');
+    await expect(tutorial).toHaveAttribute('open');
+
+    liberar();
+    const aviso = page.locator('app-aviso-modal [role="dialog"]');
+    await expect(aviso).toHaveCSS('opacity', '0', { timeout: 10_000 });
+
+    await page.keyboard.press('Escape');
+    await expect(tutorial).not.toHaveAttribute('open');
+    await expect(aviso).toHaveCSS('opacity', '1');
   });
 });

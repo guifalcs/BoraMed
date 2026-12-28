@@ -459,6 +459,10 @@ dela e mantém o contrato antigo (NULL para quem não paga).
 * **Prioridade dos modais na entrada**: dados obrigatórios → tour de onboarding
   → aviso → pesquisa. Nunca dois ao mesmo tempo; a pesquisa é a última da fila
   porque é a única que pede algo em troca de nada.
+  Só um deles por entrada: o que ficou para trás nem é buscado e aparece na
+  próxima (exceção: dados obrigatórios e tour, que são o mesmo primeiro acesso).
+  Se a pessoa já abriu outro modal, o automático espera ele fechar. Regra
+  técnica em `docs/design-system.md`, "Um modal por vez".
 * **Segmentação de comunicação**: avisos (`avisos.segmento`) e notificações
   in-app (`admin_enviar_notificacao(p_segmento)`) filtram por nível
   (`todos | pagantes | gratuitos | essencial | avancado`), para conteúdo de
