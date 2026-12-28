@@ -45,11 +45,11 @@ Aba `/dashboard/aurora`, para Essencial e Avançado. Regras de produto em [`busi
 
 ## Busca na web
 
-Só em fontes oficiais (lista `allowed_domains`, em `agente.ts`). Quem decide pesquisar é a IA, pela regra `PESQUISE`: não pesquisa o que não muda (conceito, mecanismo, bases); pesquisa o que muda com o tempo e, **na dúvida, pesquisa**. Decisão de 28/12/2026: qualidade antes de economia, porque a busca já desconta do limite do aluno e o teto de gasto não muda. O servidor garante uma busca por pergunta: depois dela, a ferramenta sai do pedido.
+Em qualquer site, por decisão de 28/12/2026: a lista fechada de domínios (`allowed_domains`) saiu, e o prompt só pede preferência por órgão de saúde, sociedade médica e artigo científico. Quem decide pesquisar é a IA, pela regra `PESQUISE`: não pesquisa o que não muda (conceito, mecanismo, bases); pesquisa o que muda com o tempo e, **na dúvida, pesquisa**. Decisão de 28/12/2026: qualidade antes de economia, porque a busca já desconta do limite do aluno e o teto de gasto não muda. O servidor garante uma busca por pergunta: depois dela, a ferramenta sai do pedido.
 
 Medido em 28/12/2026 com a IA de verdade: 1 busca à toa em 14 dúvidas de conceito; em questão aberta sobre vacina, pesquisa. Na versão anterior da regra, mais fechada, pesquisou em 8 de 8 perguntas que precisavam de dado atual. O total de buscas aparece no admin, aba Uso.
 
-O aluno vê a pesquisa acontecer: "Pesquisando em fontes oficiais", "Lendo 9 páginas" com os sites, e "9 páginas consultadas" acima da resposta, com os links. O OpenRouter não avisa quando a busca começa: `agente.ts` deduz pelos comentários `: OPENROUTER PROCESSING` que chegam depois de o fluxo abrir. Se era só demora, o próximo texto desfaz o aviso.
+O aluno vê a pesquisa acontecer: "Pesquisando na web", "Lendo 9 páginas" com os sites, e "9 páginas consultadas" acima da resposta, com os links. O OpenRouter não avisa quando a busca começa: `agente.ts` deduz pelos comentários `: OPENROUTER PROCESSING` que chegam depois de o fluxo abrir. Se era só demora, o próximo texto desfaz o aviso.
 
 Custa como 12 mensagens comuns. Sem ela, a Aurora errou 3 de 6 perguntas sobre normas que mudaram; com ela, acertou as 6. Reduz o erro, não elimina.
 

@@ -67,7 +67,7 @@ export const PAYWALL_CONTEUDO: Record<PaywallContexto, PaywallConteudo> = {
     beneficios: [
       'Ela explica por que você errou, com a questão aberta',
       'Responde sobre o seu desempenho, seus simulados e suas notas',
-      'Consulta fontes oficiais quando a regra pode ter mudado',
+      'Pesquisa na web quando a regra pode ter mudado',
     ],
     fechamento: 'Incluso a partir do plano Essencial.',
     cta: 'Ver planos',

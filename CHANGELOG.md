@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-28 | Mudança | Aurora pesquisa em toda a web
+
+- A busca deixou de ser limitada a uma lista de sites. A Aurora dá preferência a órgão de saúde, sociedade médica e artigo científico, e o aluno continua vendo as páginas consultadas.
+- No chat, no admin, no convite do plano e na política de privacidade, "fontes oficiais" virou "na web".
+
 ## 2026-12-28 | Funcionalidade | Aurora: chat de estudo para Essencial e Avançado
 
 - **Nova aba Aurora**, logo abaixo de Simulados: conversa sobre a matéria, o desempenho, as notas e os erros do aluno. No Avançado, também monta simulado e cria flashcards.
