@@ -53,6 +53,10 @@ O aluno vê a pesquisa acontecer: "Pesquisando na web", "Lendo 9 páginas" com o
 
 Custa como 12 mensagens comuns. Sem ela, a Aurora errou 3 de 6 perguntas sobre normas que mudaram; com ela, acertou as 6. Reduz o erro, não elimina.
 
+## Microfone
+
+Usa o reconhecimento de voz do próprio navegador (`core/utils/ditado.util.ts`): grátis, sem servidor nosso, e o áudio nunca passa pelo BoraMed. O texto cai no campo e o aluno confere antes de enviar. Onde o navegador não tem o recurso (Firefox), o botão não aparece. No celular a escuta termina na pausa, porque o Chrome do Android repete trechos na escuta contínua; um novo toque continua de onde parou.
+
 ## Proteções
 
 | Risco | O que segura |

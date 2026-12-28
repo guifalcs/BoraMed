@@ -124,3 +124,33 @@ test('no celular, a Aurora fica no menu do perfil e o Competitivo na barra de ba
   await page.getByRole('menuitem', { name: 'Aurora' }).filter({ visible: true }).click();
   await expect(page.getByRole('heading', { name: /Vamos estudar/ })).toBeVisible();
 });
+
+test('microfone: a fala cai no campo depois do que já estava escrito, e só vai quando o aluno envia', async ({ page }) => {
+  await page.addInitScript(() => {
+    class Falso {
+      onresult?: (e: unknown) => void;
+      onend?: () => void;
+      start() { Object.assign(window, { fala: (...t: string[]) => this.onresult?.({ results: t.map((transcript) => [{ transcript }]) }) }); }
+      stop() { this.onend?.(); }
+      abort() { this.onend?.(); }
+    }
+    Object.assign(window, { SpeechRecognition: Falso, webkitSpeechRecognition: Falso });
+  });
+  let pedidos = 0;
+  await abrirAurora(page, 'avancado');
+  await page.route('**/functions/v1/aurora-chat', (r) => { pedidos++; return r.fulfill(sse({ tipo: 'texto', dado: 'Certo.' }, { tipo: 'fim', dado: { conversa_id: CONVERSA, uso: USO('avancado') } })); });
+  const campo = page.getByRole('textbox', { name: 'Mensagem para a Aurora' });
+  const fala = (...t: string[]) => page.evaluate((x) => (window as unknown as { fala: (...t: string[]) => void }).fala(...x), t);
+  await campo.fill('Me explica');
+  await page.getByRole('button', { name: 'Falar em vez de escrever' }).click();
+  await expect(page.getByText('Ouvindo. Confira o texto antes de enviar.')).toBeVisible();
+  await fala('o potencial', 'de ação');
+  await expect(campo).toHaveValue('Me explica o potencial de ação');
+  await page.getByRole('button', { name: 'Parar de ouvir' }).click();
+  await expect(page.getByRole('button', { name: 'Falar em vez de escrever' })).toBeVisible();
+  expect(pedidos).toBe(0);
+  await page.getByRole('button', { name: 'Enviar' }).click();
+  await expect(page.getByRole('log')).toContainText('Certo.');
+  await fala('atrasado');
+  await expect(campo).toHaveValue('');
+});
