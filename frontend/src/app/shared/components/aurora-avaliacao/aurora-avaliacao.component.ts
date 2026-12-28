@@ -63,7 +63,7 @@ export class AuroraAvaliacaoComponent implements OnInit {
       try {
         await this.aurora.avaliar(this.tipo(), estrelas, null, this.tentativaRespostaId());
         this.relatando.set(true);
-        requestAnimationFrame(() => this.el.querySelector('.depois')?.scrollIntoView({ block: 'nearest' }));
+        requestAnimationFrame(() => this.el.querySelector('.depois')?.scrollIntoView?.({ block: 'nearest' }));
       } catch {
         this.nota.set(antes);
         this.aviso.set('Não deu para salvar. Tente de novo.');
