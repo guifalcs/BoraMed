@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-28 | Mudança | Aurora na tela de correção do simulado
+
+- Enquanto as discursivas são corrigidas, no fim do simulado, a Aurora aparece lendo no lugar do círculo girando.
+- Com movimento reduzido, o anel dela continua girando enquanto trabalha (aqui, no chat e na correção de cada resposta) e os olhos ficam parados.
+
+## 2026-12-28 | Mudança | Aurora pisca na barra lateral
+
+- A bolha da Aurora na barra lateral pisca, como no chat. Quem usa o aparelho com movimento reduzido continua vendo ela parada.
+
 ## 2026-12-28 | Funcionalidade | Lápis: escrever e desenhar por cima da questão
 
 - Durante a prova, o aluno pode escrever e desenhar sobre a questão e na área cinza em volta, com a caneta do iPad, o dedo ou o mouse. O lápis fica no estojo, acima do marca-texto.

@@ -800,7 +800,7 @@
   font-weight: 600;
   opacity: 1;
 }
-/* Sem o anel e parada: o disco fica com 19px e ocupa os mesmos 20px dos outros ícones. */
+/* Sem o anel: o disco fica com 19px e ocupa os mesmos 20px dos outros ícones. */
 .nav-item--aurora app-aurora-bolha {
   --s: 26.5px;
   --m: #fff;
@@ -809,9 +809,6 @@
 }
 :host ::ng-deep .nav-item--aurora .anel {
   display: none;
-}
-:host ::ng-deep .nav-item--aurora .olho {
-  animation: none;
 }
 
 .nav-item--bloqueado app-upgrade-badge {
