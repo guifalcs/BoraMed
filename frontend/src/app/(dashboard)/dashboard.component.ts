@@ -6,6 +6,7 @@ import { CreditCard, LogOut, User } from '../shared/icons/bm-icons';
 import { BmAurora, BmCadernoErros, BmCompetitivo, BmConectarIa, BmFlashcards, BmGabaritos, BmHistorico, BmInicio, BmMateriais, BmNotas, BmSimulados } from '../shared/icons/bm-icons';
 import { UiIconComponent } from '../shared/components/ui/icon/ui-icon.component';
 import { UiAvatarComponent } from '../shared/components/ui/avatar/ui-avatar.component';
+import { AuroraBolhaComponent } from '../shared/components/aurora-bolha/aurora-bolha.component';
 import { OnboardingTourComponent } from '../shared/components/onboarding-tour/onboarding-tour.component';
 import { ImpersonationBannerComponent } from '../shared/components/impersonation-banner/impersonation-banner.component';
 import { AuthService } from '../core/services/auth.service';
@@ -67,6 +68,8 @@ interface NavItem {
   atrasDaFlagMcp?: boolean;
   /** Na sidebar do desktop aparece como cartão de vidro (fora da lista); no mobile segue como item do menu do perfil. */
   cartaoNaSidebar?: boolean;
+  /** Na sidebar do desktop troca o ícone pela bolha da Aurora, com o nome em branco cheio. */
+  bolhaNaSidebar?: boolean;
 }
 
 /** NavItem já resolvido contra o nível de acesso do usuário. */
@@ -78,7 +81,7 @@ interface NavItemEstado extends NavItem {
   selector: 'app-dashboard',
   standalone: true,
   host: { '(document:keydown.escape)': 'fecharMenu()' },
-  imports: [RetomaSaidaDirective, RouterOutlet, RouterLink, RouterLinkActive, UiIconComponent, UiAvatarComponent, OnboardingTourComponent, ImpersonationBannerComponent, AvisoModalComponent, PesquisaModalComponent, NotificacoesSinoComponent, SuporteWidgetComponent, ImageViewerComponent, PaywallModalComponent, DadosObrigatoriosModalComponent, UpgradeBadgeComponent, UpgradeCardComponent, ConectarIaCardComponent],
+  imports: [RetomaSaidaDirective, RouterOutlet, RouterLink, RouterLinkActive, UiIconComponent, UiAvatarComponent, AuroraBolhaComponent, OnboardingTourComponent, ImpersonationBannerComponent, AvisoModalComponent, PesquisaModalComponent, NotificacoesSinoComponent, SuporteWidgetComponent, ImageViewerComponent, PaywallModalComponent, DadosObrigatoriosModalComponent, UpgradeBadgeComponent, UpgradeCardComponent, ConectarIaCardComponent],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -283,7 +286,7 @@ export class DashboardComponent {
   protected readonly navItems: NavItem[] = [
     { label: 'Início', icon: BmInicio, route: '/dashboard', exact: true },
     { label: 'Simulados', icon: BmSimulados, route: '/dashboard/simulados' },
-    { label: 'Aurora', icon: BmAurora, route: '/dashboard/aurora', ocultoNaBarraMobile: true, requerPago: true, paywall: 'aurora' },
+    { label: 'Aurora', icon: BmAurora, route: '/dashboard/aurora', ocultoNaBarraMobile: true, requerPago: true, paywall: 'aurora', bolhaNaSidebar: true },
     { label: 'Materiais', icon: BmMateriais, route: '/dashboard/materiais', requerAvancado: true, paywall: 'materiais' },
     { label: 'Flashcards', icon: BmFlashcards, route: '/dashboard/flashcards', requerAvancado: true, paywall: 'flashcards' },
     { label: 'Competitivo', icon: BmCompetitivo, route: '/dashboard/competitivo' },
