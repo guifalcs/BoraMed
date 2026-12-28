@@ -279,6 +279,11 @@ export const Pencil = fino(
   'M15 4.5l4.5 4.5L8.5 20H4v-4.5z',
   'M12.5 7l4.5 4.5',
 );
+export const Mic = fino(
+  'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z',
+  'M5.5 11a6.5 6.5 0 0 0 13 0',
+  'M12 17.5V21',
+);
 export const Play = fino(
   'M7.5 4.5v15l12-7.5z',
 );

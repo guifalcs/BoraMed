@@ -523,6 +523,21 @@ app-aurora-bolha {
   color: var(--color-text-muted);
 }
 
+.campo .microfone {
+  background: none;
+  color: var(--color-text-muted);
+}
+
+.campo .ouvindo {
+  background: var(--color-surface-2);
+  color: var(--color-action);
+  animation: ouvindo 900ms ease-in-out infinite alternate;
+}
+
+@keyframes ouvindo {
+  to { box-shadow: 0 0 0 4px rgb(37 84 220 / 0.16); }
+}
+
 .aviso {
   margin-top: 0.5rem;
   font-size: 0.75rem;

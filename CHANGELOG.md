@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-28 | Funcionalidade | Microfone na Aurora
+
+- O aluno pode falar a pergunta: o navegador transforma a voz em texto no campo, e ele confere antes de enviar. Não aparece em navegador sem o recurso (Firefox).
+- A política de privacidade explica que o áudio não passa pelo BoraMed.
+
 ## 2026-12-28 | Mudança | Aurora pesquisa em toda a web
 
 - A busca deixou de ser limitada a uma lista de sites. A Aurora dá preferência a órgão de saúde, sociedade médica e artigo científico, e o aluno continua vendo as páginas consultadas.

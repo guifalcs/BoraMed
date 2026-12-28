@@ -21,11 +21,12 @@ import type { CartaoAurora, ConversaAurora, EventoAurora, FonteAurora, MensagemA
 import { AuroraService, RecusaAurora } from '../../core/services/aurora.service';
 import { PaywallService } from '../../core/services/paywall.service';
 import { ProfileService } from '../../core/services/profile.service';
+import { ditar, podeDitar, type Ditado } from '../../core/utils/ditado.util';
 import { AuroraAvaliacaoComponent } from '../../shared/components/aurora-avaliacao/aurora-avaliacao.component';
 import { AuroraBolhaComponent } from '../../shared/components/aurora-bolha/aurora-bolha.component';
 import { UiConfirmDialogComponent } from '../../shared/components/ui/confirm-dialog/ui-confirm-dialog.component';
 import { UiIconComponent } from '../../shared/components/ui/icon/ui-icon.component';
-import { BmCadernoErros, BmFlashcards, BmHistorico, BmNotas, BmSimulados, ChevronDown, Lock, Plus, Search, Star, Trash2, X } from '../../shared/icons/bm-icons';
+import { BmCadernoErros, BmFlashcards, BmHistorico, BmNotas, BmSimulados, ChevronDown, Lock, Mic, Plus, Search, Star, Trash2, X } from '../../shared/icons/bm-icons';
 import { AuroraTextoComponent } from './aurora-texto.component';
 import { grupoDaConversa } from './grupo-da-conversa.util';
 
@@ -74,7 +75,7 @@ export class AuroraComponent {
   private readonly campo = viewChild<ElementRef<HTMLTextAreaElement>>('campo');
   private readonly painel = viewChild.required<ElementRef<HTMLElement>>('painel');
 
-  protected readonly icones = { ArrowUp, BmFlashcards, BmSimulados, ChevronDown, Lock, PanelLeft, Plus, Search, Star, Trash2, X };
+  protected readonly icones = { ArrowUp, BmFlashcards, BmSimulados, ChevronDown, Lock, Mic, PanelLeft, Plus, Search, Star, Trash2, X };
 
   protected readonly conversas = signal<ConversaAurora[]>([]);
   protected readonly conversaId = signal<string | null>(null);
@@ -88,6 +89,9 @@ export class AuroraComponent {
   protected readonly carregando = signal(false);
   protected readonly avaliando = signal(false);
   protected readonly apagando = signal(false);
+  protected readonly temMicrofone = this.isBrowser && podeDitar();
+  /** Ouvindo pelo microfone; `null` = desligado. */
+  protected readonly ditado = signal<Ditado | null>(null);
 
   private parar: AbortController | null = null;
   /** Cada abertura invalida a anterior: quem clica rápido em duas conversas fica com a última. */
@@ -160,6 +164,10 @@ export class AuroraComponent {
       const p = this.params();
       untracked(() => void this.abrir(p?.get('conversa') ?? null, p?.get('questao') ?? null));
     });
+    // O campo sumiu: sem ele não há botão para parar de ouvir.
+    effect(() => {
+      if (this.bloqueio()) untracked(() => this.ditado()?.cancelar());
+    });
     // Sessão renovou ou a pausa acabou: o campo volta sozinho, sem recarregar.
     effect((limpar) => {
       const volta = this.bloqueio()?.volta;
@@ -169,7 +177,10 @@ export class AuroraComponent {
       const t = setTimeout(() => void this.carregarUso(), espera);
       limpar(() => clearTimeout(t));
     });
-    inject(DestroyRef).onDestroy(() => this.parar?.abort());
+    inject(DestroyRef).onDestroy(() => {
+      this.parar?.abort();
+      this.ditado()?.cancelar();
+    });
   }
 
   private async carregarUso(): Promise<void> {
@@ -186,6 +197,7 @@ export class AuroraComponent {
     if (conversaId && conversaId === this.conversaId()) return;
     const vez = ++this.abertura;
     this.parar?.abort(); // a resposta em curso termina e é salva no servidor
+    this.ditado()?.cancelar();
     this.aoVivo.set(null);
     this.mensagens.set([]);
     this.questao.set(null);
@@ -245,6 +257,7 @@ export class AuroraComponent {
   protected async perguntar(texto: string): Promise<void> {
     const mensagem = texto.trim();
     if (!mensagem || this.aoVivo() || this.carregando() || this.bloqueio()) return;
+    this.ditado()?.cancelar();
     const parar = (this.parar = new AbortController());
     const saiu = () => parar !== this.parar || parar.signal.aborted;
     this.rascunho.set('');
@@ -275,6 +288,7 @@ export class AuroraComponent {
       const { motivo, uso } = e instanceof RecusaAurora ? e : new RecusaAurora('falha');
       this.aoVivo.set(null);
       this.mensagens.update((m) => m.slice(0, -1));
+      this.ditado()?.cancelar();
       this.rascunho.set(mensagem); // ninguém perde o que escreveu
       if (uso) this.uso.set(uso);
       if (motivo === 'plano') this.paywall.abrir('aurora');
@@ -315,8 +329,27 @@ export class AuroraComponent {
   }
 
   protected escrever(texto: string): void {
+    this.ditado()?.cancelar(); // quem corrige à mão manda: a fala não pode sobrescrever
     this.rascunho.set(texto);
     this.ajustarCampo();
+  }
+
+  /** Liga ou desliga o microfone. A fala entra depois do que já estava escrito, e o aluno confere antes de enviar. */
+  protected alternarDitado(): void {
+    const ligado = this.ditado();
+    if (ligado) return ligado.parar();
+    const antes = this.rascunho().trimEnd();
+    this.erro.set('');
+    this.ditado.set(ditar(
+      (fala) => {
+        this.rascunho.set(`${antes} ${fala}`.trimStart().slice(0, 2000));
+        afterNextRender(() => this.ajustarCampo(), { injector: this.injector });
+      },
+      (erro) => {
+        this.ditado.set(null);
+        if (erro) this.erro.set(erro);
+      },
+    ));
   }
 
   protected aoTeclar(evento: KeyboardEvent): void {

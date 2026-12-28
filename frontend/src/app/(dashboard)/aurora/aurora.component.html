@@ -164,13 +164,18 @@
               #campo
               rows="1"
               maxlength="2000"
-              placeholder="Pergunte para a Aurora"
+              [placeholder]="ditado() ? 'Pode falar' : 'Pergunte para a Aurora'"
               aria-label="Mensagem para a Aurora"
               enterkeyhint="enter"
               [value]="rascunho()"
               (input)="escrever(campo.value)"
               (keydown)="aoTeclar($event)"
             ></textarea>
+            @if (temMicrofone) {
+              <button type="button" class="microfone bm-press bm-alvo" [class.ouvindo]="ditado()" [attr.aria-label]="ditado() ? 'Parar de ouvir' : 'Falar em vez de escrever'" (click)="alternarDitado()">
+                <app-ui-icon [icon]="icones.Mic" [size]="20" />
+              </button>
+            }
             <button type="submit" class="bm-press bm-alvo" aria-label="Enviar" [disabled]="!rascunho().trim() || !!aoVivo() || carregando()">
               <app-ui-icon [icon]="icones.ArrowUp" [size]="20" />
             </button>
@@ -178,7 +183,7 @@
         }
         @if (erro() || !bloqueio()) {
           <p class="aviso" [class.aviso--erro]="erro()" [attr.role]="erro() ? 'alert' : null">
-            {{ erro() || avisoDeUso() || 'A Aurora pode errar. Confira o que for importante.' }}
+            {{ erro() || (ditado() ? 'Ouvindo. Confira o texto antes de enviar.' : '') || avisoDeUso() || 'A Aurora pode errar. Confira o que for importante.' }}
           </p>
         }
       </div>
