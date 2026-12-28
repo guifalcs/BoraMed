@@ -21,6 +21,12 @@ export const BmSimulados = fino(
   'M8.2 16h.01',
   'M11.2 16h4.8',
 );
+// A bolha da Aurora em contorno, para o menu; nas telas ela é o `app-aurora-bolha`.
+export const BmAurora = fino(
+  'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z',
+  'M9.4 10.4v3.2',
+  'M14.6 10.4v3.2',
+);
 export const BmMateriais = fino(
   'M4 3.5h2.6a.8.8 0 0 1 .8.8v15.4a.8.8 0 0 1-.8.8H4a.8.8 0 0 1-.8-.8V4.3a.8.8 0 0 1 .8-.8z',
   'M9.4 6.5h2.6a.8.8 0 0 1 .8.8v12.4a.8.8 0 0 1-.8.8H9.4a.8.8 0 0 1-.8-.8V7.3a.8.8 0 0 1 .8-.8z',

@@ -26,12 +26,12 @@
           <button
             type="button"
             class="nav-item nav-item--bloqueado"
-            [attr.aria-label]="item.label + ' (recurso do plano Avançado)'"
+            [attr.aria-label]="item.label + ' (recurso do plano ' + planoDoItem(item) + ')'"
             (click)="abrirPaywall(item)"
           >
             <app-ui-icon [icon]="item.icon" [size]="20" />
             <span>{{ item.label }}</span>
-            <app-upgrade-badge label="Avançado" [comIcone]="false" />
+            <app-upgrade-badge [label]="planoDoItem(item)" [comIcone]="false" />
           </button>
         } @else {
           <a
@@ -150,7 +150,7 @@
                 class="mobile-menu-item mobile-menu-item--bloqueado"
                 type="button"
                 role="menuitem"
-                [attr.aria-label]="item.label + ' (recurso do plano Avançado)'"
+                [attr.aria-label]="item.label + ' (recurso do plano ' + planoDoItem(item) + ')'"
                 (click)="abrirPaywall(item)"
               >
                 @if (item.route === ROTA_CONECTAR_IA) {
@@ -163,7 +163,7 @@
                   <app-ui-icon [icon]="item.icon" [size]="18" />
                 }
                 <span>{{ item.label }}</span>
-                <app-upgrade-badge label="Avançado" [comIcone]="false" />
+                <app-upgrade-badge [label]="planoDoItem(item)" [comIcone]="false" />
               </button>
             } @else {
               <a
@@ -238,7 +238,7 @@
         <button
           type="button"
           class="bottom-nav-item bottom-nav-item--bloqueado"
-          [attr.aria-label]="item.label + ' (recurso do plano Avançado)'"
+          [attr.aria-label]="item.label + ' (recurso do plano ' + planoDoItem(item) + ')'"
           (click)="abrirPaywall(item)"
         >
           <span class="bottom-nav-icon-wrapper">

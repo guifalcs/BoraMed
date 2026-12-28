@@ -1,0 +1,681 @@
+/* A tela ocupa o que sobra entre as barras do app e só a conversa rola, como num app de mensagens. */
+.aurora {
+  display: grid;
+  grid-template-columns: 16.5rem minmax(0, 1fr);
+  height: calc(100dvh - var(--bm-topbar, 0px) - var(--bm-barra, 0px));
+  color: var(--color-text);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+app-aurora-bolha {
+  --s: 1.875rem;
+  flex: none;
+}
+
+/* ── Conversas ───────────────────────────────────────── */
+
+.painel {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0.875rem 0.625rem;
+  border: 0;
+  border-right: 1px solid var(--color-border);
+  background: var(--color-bg);
+  color: inherit;
+}
+
+.nova {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.nova app-ui-icon {
+  color: var(--color-action);
+}
+
+.antigas {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.antigas h2 {
+  padding: 0.875rem 0.875rem 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--color-text-muted);
+}
+
+.antigas h2:first-child {
+  padding-top: 0;
+}
+
+.antigas p {
+  padding: 0.25rem 0.875rem;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.antigas button {
+  display: block;
+  width: 100%;
+  padding: 0.5625rem 0.875rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  color: #3a4260;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.antigas button[aria-current] {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.uso {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.875rem 0.875rem 0.125rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.uso p {
+  display: flex;
+  justify-content: space-between;
+}
+
+.uso b {
+  font-weight: 600;
+}
+
+.uso span,
+.uso small {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.uso small {
+  font-size: 0.6875rem;
+}
+
+.trilho {
+  height: 4px;
+  margin: 0.25rem 0 0.1875rem;
+  border-radius: 999px;
+  background: var(--color-border);
+  overflow: hidden;
+}
+
+.trilho i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-action);
+}
+
+.trilho .alto {
+  background: var(--color-warning);
+}
+
+/* ── Conversa ────────────────────────────────────────── */
+
+.conversa {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.25rem;
+}
+
+.topo h1 {
+  flex: 1;
+  min-width: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.redondo,
+.avaliar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex: none;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: var(--color-surface-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.redondo {
+  width: 2.5rem;
+}
+
+.avaliar {
+  padding: 0 1rem 0 0.875rem;
+}
+
+.so-gaveta {
+  display: none;
+}
+
+.fluxo {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.5rem 1.25rem 1.5rem;
+}
+
+.coluna {
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+.fluxo .coluna {
+  min-height: 100%;
+}
+
+.sobre {
+  margin-bottom: 1.25rem;
+  border-radius: 1rem;
+  background: var(--color-surface);
+  box-shadow: 0 0 0 1px rgb(10 16 51 / 0.05), 0 18px 32px -24px rgb(10 16 51 / 0.28);
+  font-size: 0.875rem;
+}
+
+.sobre summary {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 0.875rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.sobre summary::-webkit-details-marker {
+  display: none;
+}
+
+.sobre summary span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sobre app-ui-icon {
+  color: var(--color-action);
+}
+
+.sobre .seta {
+  color: var(--color-text-muted);
+  transition: rotate 180ms var(--ease-out);
+}
+
+.sobre[open] .seta {
+  rotate: 180deg;
+}
+
+.sobre p {
+  padding: 0 0.875rem 0.875rem;
+  color: var(--color-text-muted);
+  white-space: pre-line;
+}
+
+.eu {
+  width: fit-content;
+  max-width: 82%;
+  margin: 1.25rem 0 1.25rem auto;
+  padding: 0.625rem 1rem;
+  border-radius: 1.25rem 1.25rem 0.375rem 1.25rem;
+  background: var(--color-action);
+  color: #fff;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ela {
+  display: grid;
+  grid-template-columns: 1.875rem minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.fala {
+  padding-top: 0.1875rem;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.atalhos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.875rem;
+}
+
+.atalhos button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.125rem;
+  border-radius: 1.375rem;
+  background: var(--color-surface-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.vazio {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  /* Centraliza no espaço da conversa; com pouca altura, rola do começo. */
+  padding-block: max(1.5rem, 12dvh) 1.5rem;
+  text-align: center;
+}
+
+.vazio app-aurora-bolha {
+  --s: 4.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.vazio h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.vazio > p {
+  max-width: 26rem;
+  color: var(--color-text-muted);
+}
+
+.ideias {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.625rem;
+  width: 100%;
+  max-width: 34rem;
+  margin-top: 1.25rem;
+}
+
+.ideias button {
+  display: flex;
+  gap: 0.625rem;
+  padding: 0.875rem 1rem;
+  border-radius: 1rem;
+  background: var(--color-surface);
+  box-shadow: 0 0 0 1px rgb(10 16 51 / 0.07), 0 6px 14px -10px rgb(30 64 175 / 0.3);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.ideias app-ui-icon {
+  color: var(--color-action);
+}
+
+.ideias button:disabled,
+.atalhos button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Pesquisa na web: "Pesquisando", "Lendo 9 páginas" e "9 páginas consultadas" ocupam a mesma linha, sem pulo. */
+.busca {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  min-height: 2.75rem;
+  margin-top: -0.6875rem; /* centraliza com a bolha */
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.busca app-ui-icon:first-child {
+  color: var(--color-action);
+}
+
+.sites {
+  --sobe: 4px;
+  --dur: 220ms;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.fontes {
+  color: var(--color-text-muted);
+}
+
+.fontes summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.fontes summary::-webkit-details-marker {
+  display: none;
+}
+
+.fontes .seta {
+  transition: rotate 180ms var(--ease-out);
+}
+
+.fontes[open] .seta {
+  rotate: 180deg;
+}
+
+.fontes ul {
+  margin-bottom: 0.875rem;
+  font-size: 0.8125rem;
+}
+
+.fontes li {
+  margin: 0.375rem 0;
+}
+
+.fontes a {
+  margin-right: 0.375rem;
+  color: var(--color-action);
+}
+
+.cartao {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0.75rem 0;
+  padding: 0.875rem;
+  border-radius: 1rem;
+  background: var(--color-surface);
+  box-shadow: 0 0 0 1px rgb(10 16 51 / 0.05), 0 18px 32px -24px rgb(10 16 51 / 0.28);
+}
+
+.selo {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background: var(--color-surface-2);
+  color: var(--color-action);
+}
+
+.cartao > div,
+.fechado > div {
+  flex: 1;
+  min-width: 11rem;
+  line-height: 1.4;
+}
+
+:is(.cartao, .fechado) b {
+  display: block;
+  font-weight: 600;
+}
+
+:is(.cartao, .fechado) small {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.acao-principal,
+.acao-leve {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  border-radius: 999px;
+  background: var(--color-action);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.acao-leve {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+}
+
+/* ── Campo de mensagem ───────────────────────────────── */
+
+.pe {
+  padding: 0.25rem 1.25rem 0.75rem;
+}
+
+.campo {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  padding: 0.375rem 0.375rem 0.375rem 1.125rem;
+  border-radius: 1.5rem;
+  background: var(--color-surface);
+  box-shadow: 0 0 0 1px rgb(10 16 51 / 0.1), 0 6px 14px -10px rgb(30 64 175 / 0.3);
+  transition: box-shadow 0.13s;
+}
+
+.campo:focus-within {
+  box-shadow: 0 0 0 2px var(--color-primary-light);
+}
+
+.campo textarea {
+  flex: 1;
+  min-width: 0;
+  max-height: 9rem;
+  padding: 0.4375rem 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-size: 1rem;
+  line-height: 1.5;
+  resize: none;
+}
+
+.campo button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--color-action);
+  color: #fff;
+}
+
+.campo button:disabled {
+  background: var(--color-surface-2);
+  color: var(--color-text-muted);
+}
+
+.aviso {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.aviso--erro {
+  color: var(--color-danger);
+}
+
+.fechado {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+  padding: 1rem 1.125rem;
+  border-radius: 1.25rem;
+  background: var(--color-surface);
+  box-shadow: 0 0 0 1px rgb(10 16 51 / 0.05), 0 18px 32px -24px rgb(10 16 51 / 0.28);
+}
+
+/* ── Avaliação geral ─────────────────────────────────── */
+
+.geral {
+  position: fixed;
+  inset: calc(var(--bm-topbar, 0px) + 4.25rem) 1.25rem auto auto;
+  width: min(24rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - var(--bm-topbar, 0px) - 5.25rem);
+  margin: 0;
+  padding: 1rem 1.125rem 1.125rem;
+  border: 0;
+  border-radius: 1.25rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 0 0 1px rgb(10 16 51 / 0.07), 0 24px 48px -16px rgb(10 16 51 / 0.35);
+  overflow-y: auto;
+}
+
+.geral-topo {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-bottom: 0.5rem;
+}
+
+.geral-topo h2 {
+  flex: 1;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nova:hover,
+  .antigas button:hover:not([aria-current]) {
+    background: var(--color-surface-2);
+  }
+
+  .ideias button:hover:not(:disabled) {
+    box-shadow: 0 0 0 1px rgb(37 84 220 / 0.35), 0 6px 14px -10px rgb(30 64 175 / 0.4);
+  }
+}
+
+/* ── Celular e iPad em pé: as conversas viram gaveta ─── */
+
+@media (max-width: 1023px) {
+  .aurora {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .so-gaveta {
+    display: inline-flex;
+  }
+
+  .topo {
+    padding: 0.25rem 1rem 0.5rem;
+  }
+
+  .topo h1 {
+    text-align: center;
+  }
+
+  .fluxo {
+    padding-inline: 1rem;
+  }
+
+  .pe {
+    padding: 0.25rem 1rem 0.625rem;
+  }
+
+  .painel {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(19rem, 84vw);
+    height: 100dvh;
+    max-height: none;
+    padding: calc(1rem + env(safe-area-inset-top, 0px)) 0.625rem calc(1rem + env(safe-area-inset-bottom, 0px));
+    background: var(--color-surface);
+    translate: -100% 0;
+    transition: translate 260ms var(--ease-drawer), display 260ms allow-discrete, overlay 260ms allow-discrete;
+  }
+
+  .painel:not(:popover-open) {
+    display: none;
+  }
+
+  .painel:popover-open {
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .painel:popover-open {
+      translate: -100% 0;
+    }
+  }
+
+  .painel::backdrop {
+    background: rgb(10 16 51 / 0.38);
+  }
+
+  .antigas button {
+    min-height: 2.75rem;
+  }
+
+  .avaliar {
+    width: 2.5rem;
+    padding: 0;
+  }
+
+  .avaliar span {
+    display: none;
+  }
+
+  .geral {
+    inset-inline: 1rem;
+    width: auto;
+  }
+}
+
+@media (max-width: 639px) {
+  .ideias {
+    grid-template-columns: 1fr;
+  }
+
+  .vazio {
+    padding-top: 1rem;
+  }
+
+  .eu {
+    max-width: 88%;
+  }
+
+  :is(.cartao, .fechado) > a {
+    width: 100%;
+  }
+}

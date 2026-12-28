@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-28 | Funcionalidade | Aurora: chat de estudo para Essencial e Avançado
+
+- **Nova aba Aurora**, logo abaixo de Simulados: conversa sobre a matéria, o desempenho, as notas e os erros do aluno. No Avançado, também monta simulado e cria flashcards.
+- **Pela questão:** na revisão, o aluno abre a conversa já com a questão que errou.
+- **Fontes oficiais:** para o que muda com o tempo (vacina, diretriz, rastreio), ela pesquisa em páginas oficiais, e o aluno acompanha a pesquisa no chat e abre as páginas consultadas.
+- **Limites** por sessão de 5 horas e por semana, em porcentagem, maiores no Avançado.
+- **Avaliação em estrelas** com relato opcional: em cada correção e uma geral no topo do chat.
+- **Admin:** a página da IA virou um painel com uso, avaliações, limites, alunos e configuração, com filtros por tempo, plano, período e cidade. O ranking antigo saiu.
+- **Menu:** no celular, a Aurora fica no menu do perfil. Itens pagos mostram o plano em que começam.
+- Política de privacidade e termos citam o uso de IA, os serviços envolvidos e o que é enviado.
+- Migration `20261228230000_aurora_chat` e função nova `aurora-chat`. Secret opcional: `AURORA_CHAT_API_KEY`.
+- Docs: [`docs/aurora-chat.md`](docs/aurora-chat.md).
+
 ## 2026-12-27 | Funcionalidade | Notificações automáticas e sino que se lê ao abrir
 
 - **Abrir o sino marca tudo como lido.** O contador zera na hora, as novas mantêm o ponto enquanto o painel está aberto e o botão "Marcar todas" saiu. O suporte dentro da conta do aluno não marca nada.

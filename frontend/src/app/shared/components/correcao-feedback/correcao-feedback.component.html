@@ -48,6 +48,18 @@
           </ul>
         </div>
       }
+
+      <!-- `defer`: a revisão pode ter dezenas de correções, e cada uma busca a própria nota. -->
+      <div class="mt-4 min-h-14 border-t border-[var(--color-border)] pt-2">
+        @defer (on viewport) {
+          <app-aurora-avaliacao tipo="correcao" [tentativaRespostaId]="correcao().tentativa_resposta_id" />
+        } @placeholder {
+          <div class="h-11"></div>
+        }
+      </div>
+
+      <!-- Convite para o chat, quando a tela deixa (só na revisão). -->
+      <ng-content />
     </div>
   }
 

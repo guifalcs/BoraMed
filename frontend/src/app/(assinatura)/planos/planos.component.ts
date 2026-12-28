@@ -51,6 +51,15 @@ const CABECALHO_POR_ORIGEM: Record<string, { titulo: string; subtitulo: string }
     titulo: 'Flashcards no plano Avançado',
     subtitulo: 'Decks oficiais e da comunidade para revisão ativa.',
   },
+  aurora: {
+    titulo: 'Converse com a Aurora',
+    subtitulo: 'Tire dúvidas da matéria e dos seus erros, a partir do plano Essencial.',
+  },
+  // Quem já conversa com ela no Essencial e esbarrou no limite ou num recurso do Avançado.
+  'aurora-avancado': {
+    titulo: 'Vá mais longe com a Aurora',
+    subtitulo: 'No Avançado o limite é mais de 3 vezes maior, e ela monta simulados e flashcards para você.',
+  },
   'conectar-ia': {
     titulo: 'Conecte sua IA no plano Avançado',
     subtitulo: 'Use o Claude, o ChatGPT ou outra IA para analisar seu desempenho e gerar simulados.',
@@ -83,6 +92,7 @@ const CABECALHO_PADRAO = {
 const ESSENCIAL_BENEFICIOS: readonly string[] = [
   'Treinos no modelo das avaliações nacionais, até o 8º período',
   'Correção das questões abertas pela Aurora (IA)',
+  'Chat com a Aurora para tirar dúvidas e analisar seus erros',
   'Modo competitivo',
   'Histórico e estatísticas de desempenho',
   'Impressão dos treinos em PDF',
@@ -101,6 +111,7 @@ const ESSENCIAL_NAO_INCLUSO: readonly string[] = [
 
 const AVANCADO_BENEFICIOS: readonly string[] = [
   'Tudo do plano Essencial',
+  'Aurora com limite mais de 3 vezes maior, que monta simulados e flashcards para você',
   'Montar simulados sem limite (processual e laboratório) até o 2º período, com impressão em PDF',
   'Materiais de estudo',
   'Flashcards',
