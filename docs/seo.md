@@ -21,9 +21,31 @@ Se o domínio principal mudar na Vercel, mudar `SITE_URL`, `frontend/src/index.h
 | Imagem do link compartilhado | `frontend/public/og-boramed-2027.jpg` (1200×630), `DEFAULT_OG_IMAGE` |
 | Dados estruturados | `SeoService` (WebSite, Organization, BreadcrumbList) e `LandingComponent` (SoftwareApplication, FAQPage) |
 | O que o robô não deve ler | `frontend/public/robots.txt` |
-| Lista de páginas | `frontend/scripts/generate-sitemap.mjs` gera o `sitemap.xml` antes de cada build (`npm run build`). Guia novo entra sozinho; rota pública nova entra na lista `staticRoutes` do script. Não editar o XML à mão: o build sobrescreve |
+| Lista de páginas | `frontend/scripts/generate-sitemap.mjs` gera o `sitemap.xml` antes de cada build (`npm run build`). Guia novo e página de medicina Afya entram sozinhos; rota pública nova entra na lista `staticRoutes` do script. Não editar o XML à mão: o build sobrescreve |
 
 Limites: título até 60 caracteres, descrição até 155 (o Google corta o resto).
+
+## Páginas de medicina Afya
+
+Páginas públicas para quem procura no Google por disciplina, período ou prova da Afya ("SOI 3 Afya", "questões HAM 2", "3º período medicina Afya"). São três níveis, todos pré-renderizados no build:
+
+| Página | Endereço | Exemplo |
+| --- | --- | --- |
+| Entrada | `/medicina-afya` | todos os períodos e disciplinas |
+| Período | `/medicina-afya/<n>o-periodo` | `/medicina-afya/3o-periodo` |
+| Disciplina | `/medicina-afya/<n>o-periodo/<sigla>` | `/medicina-afya/3o-periodo/soi-3` |
+
+A página de disciplina mostra o que é o eixo, a lista real de temas com quantas questões cada um tem, como treinar, perguntas frequentes (com FAQPage) e links para as outras disciplinas do período. Período ou disciplina que não existe dá 404 com `noindex`.
+
+**De onde vêm os números.** Não há consulta ao banco na página: os dados saem de um retrato do acervo, `frontend/src/app/(marketing)/medicina-afya/acervo-seo.json`. Para atualizar (depois de uma leva grande de questões ou temas):
+
+1. Rodar `frontend/scripts/seo/acervo-seo.sql` só leitura no banco de produção e salvar o resultado em arquivo.
+2. `node frontend/scripts/seo/montar-acervo-seo.mjs <arquivo>`: regrava o JSON.
+3. `npm run build` gera de novo as páginas e o sitemap.
+
+Só entram temas com 3 ou mais questões ativas e disciplinas com alguma questão (hoje MCM IV e CC I ficam de fora). Os textos de cada eixo (SOI, HAM, IESC, MCM, CC, CI) ficam em `medicina-afya.data.ts`; disciplina de eixo novo precisa ganhar texto lá (o teste acusa).
+
+**Posicionamento.** Toda página tem o aviso de independência no rodapé, e o FAQ responde "não" à pergunta sobre provas antigas da Afya: as questões são autorais, no modelo das avaliações.
 
 ## Quantidade de questões
 
@@ -65,4 +87,4 @@ Em 17/12/2026 o Lighthouse deu SEO 100 na home, login, gabaritos e num guia (ant
 
 - **Desempenho no celular**: no Lighthouse (aparelho lento simulado) a home dá 52, com a primeira pintura em 3,3 s. No desktop dá 97. Vale uma rodada própria.
 - **E-mail de contato**: `contato@boramed.com.br` aparece no rodapé, nas dúvidas, nos termos e na política, mas o domínio `boramed.com.br` não existe. Saiu dos dados estruturados; os links visíveis esperam o endereço certo.
-- **Search Console**: enviar o sitemap novo e pedir reindexação da home e do login.
+- **Search Console**: enviar o sitemap novo (51 páginas desde 31/12/2026) e pedir reindexação da home, do login e de `/medicina-afya`.

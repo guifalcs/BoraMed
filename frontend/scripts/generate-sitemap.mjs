@@ -11,6 +11,7 @@ import { join } from 'path';
 const ROOT = join(import.meta.dirname, '..');
 const SEO_CONFIG = join(ROOT, 'src', 'app', 'core', 'seo', 'seo.config.ts');
 const GUIAS_DATA = join(ROOT, 'src', 'app', '(marketing)', 'guias', 'guias.data.ts');
+const ACERVO_SEO = join(ROOT, 'src', 'app', '(marketing)', 'medicina-afya', 'acervo-seo.json');
 const OUTPUT = join(ROOT, 'public', 'sitemap.xml');
 
 const today = new Date().toISOString().slice(0, 10);
@@ -38,6 +39,26 @@ async function getGuias() {
   }));
 }
 
+/**
+ * Páginas /medicina-afya (hub, período e disciplina). Mesma fonte e mesmos
+ * caminhos que medicina-afya.data.ts: período "3o-periodo", disciplina no slug do JSON.
+ */
+async function getMedicinaAfya() {
+  const acervo = JSON.parse(await readFile(ACERVO_SEO, 'utf-8'));
+  const lastmod = acervo.geradoEm ?? today;
+  const periodos = [...new Set(acervo.disciplinas.map((d) => d.periodo))].sort((a, b) => a - b);
+  return [
+    { path: '/medicina-afya', changefreq: 'weekly', priority: '0.9', lastmod },
+    ...periodos.map((p) => ({ path: `/medicina-afya/${p}o-periodo`, changefreq: 'weekly', priority: '0.8', lastmod })),
+    ...acervo.disciplinas.map((d) => ({
+      path: `/medicina-afya/${d.periodo}o-periodo/${d.slug}`,
+      changefreq: 'weekly',
+      priority: '0.8',
+      lastmod,
+    })),
+  ];
+}
+
 function urlEntry(siteUrl, { path, changefreq, priority, lastmod }) {
   return [
     '  <url>',
@@ -59,7 +80,8 @@ async function getSiteUrl() {
 async function main() {
   const siteUrl = await getSiteUrl();
   const guias = await getGuias();
-  const all = [...staticRoutes, ...guias];
+  const medicinaAfya = await getMedicinaAfya();
+  const all = [...staticRoutes, ...guias, ...medicinaAfya];
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',

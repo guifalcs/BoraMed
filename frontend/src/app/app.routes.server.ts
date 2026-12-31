@@ -1,6 +1,7 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
 
 import { getGuiaSlugs } from './(marketing)/guias/guias.data';
+import { DISCIPLINAS, PERIODOS, slugPeriodo } from './(marketing)/medicina-afya/medicina-afya.data';
 
 export const serverRoutes: ServerRoute[] = [
   { path: '', renderMode: RenderMode.Prerender },
@@ -9,6 +10,17 @@ export const serverRoutes: ServerRoute[] = [
     path: 'guias/:slug',
     renderMode: RenderMode.Prerender,
     getPrerenderParams: async () => getGuiaSlugs().map((slug) => ({ slug })),
+  },
+  { path: 'medicina-afya', renderMode: RenderMode.Prerender },
+  {
+    path: 'medicina-afya/:periodo',
+    renderMode: RenderMode.Prerender,
+    getPrerenderParams: async () => PERIODOS.map((p) => ({ periodo: slugPeriodo(p) })),
+  },
+  {
+    path: 'medicina-afya/:periodo/:disciplina',
+    renderMode: RenderMode.Prerender,
+    getPrerenderParams: async () => DISCIPLINAS.map((d) => ({ periodo: slugPeriodo(d.periodo), disciplina: d.slug })),
   },
   // Gabaritos: SSR por requisição (não prerender) — um gabarito publicado agora
   // precisa aparecer sem novo build, e o HTML do servidor já sai com título/OG

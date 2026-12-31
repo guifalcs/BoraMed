@@ -188,6 +188,28 @@ export const routes: Routes = [
       import('./(marketing)/guias/guia-detail.component').then((m) => m.GuiaDetailComponent),
   },
   {
+    // SEO programático para o aluno da Afya: hub, período e disciplina.
+    // Dados em (marketing)/medicina-afya/acervo-seo.json (docs/seo.md).
+    path: 'medicina-afya',
+    data: { seoTitle: true },
+    loadComponent: () =>
+      import('./(marketing)/medicina-afya/medicina-afya-hub.component').then((m) => m.MedicinaAfyaHubComponent),
+  },
+  {
+    path: 'medicina-afya/:periodo',
+    data: { seoTitle: true },
+    loadComponent: () =>
+      import('./(marketing)/medicina-afya/medicina-afya-periodo.component').then((m) => m.MedicinaAfyaPeriodoComponent),
+  },
+  {
+    path: 'medicina-afya/:periodo/:disciplina',
+    data: { seoTitle: true },
+    loadComponent: () =>
+      import('./(marketing)/medicina-afya/medicina-afya-disciplina.component').then(
+        (m) => m.MedicinaAfyaDisciplinaComponent,
+      ),
+  },
+  {
     // Gabaritos extraoficiais: a lista é pública; ver as respostas exige conta.
     // Dentro do app as telas vivem em /dashboard/gabaritos (`data.embutido`).
     path: 'gabaritos',
