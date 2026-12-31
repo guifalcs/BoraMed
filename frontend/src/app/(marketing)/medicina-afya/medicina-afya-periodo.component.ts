@@ -76,6 +76,10 @@ interface PaginaPeriodo {
             <a routerLink="/gabaritos" class="font-semibold text-indigo-600 hover:text-indigo-700">gabaritos</a>
             para você conferir as respostas.
           </p>
+          <p>
+            Procurando provas antigas do {{ p.numero }}º período? Veja
+            <a routerLink="/guias/provas-antigas-afya" class="font-semibold text-indigo-600 hover:text-indigo-700">como treinar no modelo das provas da Afya</a>.
+          </p>
         </section>
 
         <nav aria-label="Outros períodos" class="mt-12">

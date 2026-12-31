@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-31 | Funcionalidade | Guia "provas antigas da Afya"
+
+- Guia novo em `/guias/provas-antigas-afya` para quem procura provas antigas da Afya no Google: o que dá para aproveitar delas, onde falham e como treinar no modelo com questões autorais. Diz com todas as letras que o BoraMed não tem provas da Afya.
+- As 39 páginas de medicina Afya linkam para ele. Sitemap com 52 endereços.
+- A descrição do guia "Simulado no modelo da Afya" passava de 155 caracteres e foi encurtada. Teste novo confere o tamanho de título e descrição de todos os guias.
+- Docs: [`docs/seo.md`](docs/seo.md#páginas-de-medicina-afya).
+
 ## 2026-12-31 | Funcionalidade | Páginas de medicina Afya para o Google
 
 - 39 páginas públicas novas para o aluno da Afya achar o BoraMed no Google: uma de entrada (`/medicina-afya`), uma por período (1º ao 8º) e uma por disciplina (30, de HAM I a IESC VIII).

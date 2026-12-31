@@ -45,10 +45,82 @@ export interface Guia {
 
 export const GUIAS: readonly Guia[] = [
   {
+    slug: 'provas-antigas-afya',
+    metaTitle: 'Provas antigas Afya medicina: como treinar no modelo',
+    metaDescription:
+      'Procurando provas antigas da Afya? Veja como treinar para N1, N2 e integradora com questões autorais no modelo das provas. Plataforma independente.',
+    h1: 'Provas antigas da Afya: como treinar para N1, N2 e integradora',
+    resumo:
+      'O que dá para aproveitar das provas antigas da Afya, onde elas falham como treino e como chegar preparado com questões autorais no mesmo modelo. O BoraMed é independente e não tem provas da Afya.',
+    atualizadoEm: '2026-12-31',
+    tempoLeituraMin: 5,
+    keywords: [
+      'provas antigas Afya',
+      'provas antigas medicina Afya',
+      'provas anteriores Afya',
+      'prova antiga SOI Afya',
+      'banco de provas Afya',
+    ],
+    secoes: [
+      {
+        heading: 'Por que todo mundo procura provas antigas',
+        paragraphs: [
+          'Perto da N1, da N2 ou da integradora, a primeira busca de quase todo aluno da Afya é por provas antigas. Faz sentido: ver como a prova costuma cobrar um tema ajuda a saber o que estudar e reduz a surpresa no dia.',
+          'O que a prova antiga ensina de verdade é o formato: o tamanho do caso clínico, o tipo de pergunta, o nível de detalhe e o ritmo de prova. É esse formato que vale treinar.',
+        ],
+      },
+      {
+        heading: 'Onde a prova antiga deixa a desejar',
+        paragraphs: [
+          'Os arquivos que circulam em grupo costumam vir sem comentário, às vezes com gabarito errado ou incompleto, e de semestres em que o módulo era diferente. Treinar só com eles dá uma ideia distorcida do que vai cair.',
+          'Também acabam rápido: depois de fazer duas ou três vezes, você decora as respostas e a prova antiga deixa de medir o que você sabe.',
+          'A devolutiva que você recebe depois de cada prova continua sendo o melhor material sobre os seus próprios erros. Vale guardar e revisar antes da próxima.',
+        ],
+      },
+      {
+        heading: 'Como treinar no modelo das provas da Afya',
+        paragraphs: [
+          'O BoraMed tem questões autorais escritas no modelo das provas da Afya, separadas por período, disciplina e tema: SOI, HAM, IESC, MCM, Clínica Cirúrgica e Clínica Integrada. Todas têm comentário explicando o raciocínio de cada alternativa.',
+          'Você monta o simulado com os temas que vão cair na sua próxima prova e com a quantidade de questões que quiser. Como o sorteio muda a cada simulado, dá para treinar o mesmo tema várias vezes sem decorar a resposta.',
+          'Depois de cada prova, quando sai o gabarito extraoficial, ele fica na página de gabaritos do BoraMed para você conferir as respostas.',
+        ],
+      },
+      {
+        heading: 'Um roteiro para as semanas antes da prova',
+        paragraphs: [
+          'Durante o semestre, feche cada tema com um simulado curto logo depois de estudá-lo. Anote os erros por tema, não por questão.',
+          'Na reta final, troque para simulados misturando todos os temas do módulo, cronometrados, para treinar a troca de assunto e o tempo de prova. Revise primeiro os temas em que você mais errou.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'O BoraMed tem provas antigas da Afya?',
+        answer:
+          'Não. O BoraMed é uma plataforma independente, sem vínculo com a Afya, e não reproduz as provas dela. As questões são autorais, escritas no modelo das avaliações, para você treinar o formato e o conteúdo.',
+      },
+      {
+        question: 'Vale a pena estudar só por prova antiga?',
+        answer:
+          'Não é o ideal. Prova antiga mostra o formato, mas costuma vir sem comentário, acaba rápido e pode ser de um módulo que mudou. Combine com questões comentadas por tema.',
+      },
+      {
+        question: 'Tem questões por disciplina, como SOI e HAM?',
+        answer:
+          'Tem. No BoraMed as questões ficam separadas por período, disciplina e tema, do 1º ao 8º período, para você treinar exatamente o que vai cair na próxima prova.',
+      },
+      {
+        question: 'Onde vejo o gabarito da prova que acabei de fazer?',
+        answer:
+          'Quando sai o gabarito extraoficial de uma prova, ele fica na página de gabaritos do BoraMed. Ele é extraoficial: confira sempre o resultado divulgado pela sua faculdade.',
+      },
+    ],
+  },
+  {
     slug: 'simulado-modelo-afya',
     metaTitle: 'Simulado no modelo da Afya: como treinar',
     metaDescription:
-      'Treine com simulados de medicina no modelo das provas da Afya: questões autorais comentadas e revisão por desempenho. Plataforma independente, sem vínculo com a Afya.',
+      'Simulados de medicina no modelo das provas da Afya: questões autorais comentadas e revisão por desempenho. Plataforma independente, sem vínculo com a Afya.',
     h1: 'Simulado de medicina no modelo da Afya',
     resumo:
       'Como treinar com simulados no modelo das provas da Afya usando questões autorais. O BoraMed é independente: não temos vínculo com a Afya nem reproduzimos suas questões.',
