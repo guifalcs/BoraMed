@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-31 | Funcionalidade | Páginas de medicina Afya para o Google
+
+- 39 páginas públicas novas para o aluno da Afya achar o BoraMed no Google: uma de entrada (`/medicina-afya`), uma por período (1º ao 8º) e uma por disciplina (30, de HAM I a IESC VIII).
+- Cada disciplina mostra os temas com questões e quantas tem cada um, como treinar para a prova e perguntas frequentes. Período ou disciplina inexistente dá 404.
+- O sitemap passou de 12 para 51 endereços.
+- Os números vêm de um retrato do acervo salvo no repositório, sem consulta ao banco na página. Sem migration.
+- Docs: [`docs/seo.md`](docs/seo.md#páginas-de-medicina-afya).
+
 ## 2026-12-28 | Mudança | Aurora na tela de correção do simulado
 
 - Enquanto as discursivas são corrigidas, no fim do simulado, a Aurora aparece lendo no lugar do círculo girando.

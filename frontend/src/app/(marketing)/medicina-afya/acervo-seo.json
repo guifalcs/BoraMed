@@ -1,0 +1,2175 @@
+{
+  "geradoEm": "2026-12-31",
+  "disciplinas": [
+    {
+      "slug": "ham-1",
+      "sigla": "HAM I",
+      "nome": "Habilidades e Atitudes Médicas I",
+      "periodo": 1,
+      "questoes": 140,
+      "discursivas": 18,
+      "laboratorio": 0,
+      "temas": [
+        {
+          "nome": "Sinais vitais no adulto e na criança (FC, FR, temperatura, pulsos)",
+          "questoes": 27
+        },
+        {
+          "nome": "Prontuário médico — documentação e ética",
+          "questoes": 21
+        },
+        {
+          "nome": "Exame físico do precórdio e dos vasos cervicais",
+          "questoes": 11
+        },
+        {
+          "nome": "Técnica de aferição da pressão arterial",
+          "questoes": 10
+        },
+        {
+          "nome": "Técnica de higienização das mãos",
+          "questoes": 9
+        },
+        {
+          "nome": "Exame físico do sistema hemolinfopoiético (linfonodos e baço)",
+          "questoes": 8
+        },
+        {
+          "nome": "Introdução ao exame físico / bases da ectoscopia e da inspeção",
+          "questoes": 8
+        },
+        {
+          "nome": "Ausculta cardíaca no paciente hígido",
+          "questoes": 7
+        },
+        {
+          "nome": "Entrevista clínica do paciente / componentes, construção e aspectos éticos relacionados ao prontuário do paciente",
+          "questoes": 7
+        },
+        {
+          "nome": "Introdução ao exame físico do paciente hígido / exame clínico baseado em evidências",
+          "questoes": 6
+        },
+        {
+          "nome": "Exame tegumentar (pele e fâneros) no paciente hígido",
+          "questoes": 5
+        },
+        {
+          "nome": "Programa Nacional de Segurança do Paciente",
+          "questoes": 5
+        },
+        {
+          "nome": "Principais aspectos abordados na entrevista clínica — habilidade de comunicação e coleta de informações",
+          "questoes": 4
+        },
+        {
+          "nome": "Pontos-chave na inspeção, na ausculta e na percussão do abdome — exame clínico baseado em evidências",
+          "questoes": 3
+        },
+        {
+          "nome": "Pressão arterial humana e sua quantificação",
+          "questoes": 3
+        }
+      ]
+    },
+    {
+      "slug": "iesc-1",
+      "sigla": "IESC I",
+      "nome": "Integração Ensino-Serviço-Comunidade I",
+      "periodo": 1,
+      "questoes": 149,
+      "discursivas": 20,
+      "laboratorio": 0,
+      "temas": [
+        {
+          "nome": "Introduzir os conceitos de promoção da saúde e de prevenção de doenças",
+          "questoes": 33
+        },
+        {
+          "nome": "Compreender os Determinantes Sociais do processo saúde-doença e a importância do ambiente neste processo",
+          "questoes": 30
+        },
+        {
+          "nome": "Compreender a consolidação do SUS a partir dos aspectos jurídicos e legais",
+          "questoes": 28
+        },
+        {
+          "nome": "Refletir sobre as diferentes concepções do processo saúde-doença",
+          "questoes": 20
+        },
+        {
+          "nome": "Conhecer a história das Políticas Públicas de Saúde no Brasil- HPPSB",
+          "questoes": 15
+        },
+        {
+          "nome": "Compreender a importância da Reforma Sanitária para criação do SUS",
+          "questoes": 8
+        },
+        {
+          "nome": "Compreender os princípios da Medicina de Família e Comunidade e sua integração com a Saúde Planetária, reconhecendo a relação entre cuidado em saúde, ambiente e sustentabilidade da vida no território",
+          "questoes": 3
+        },
+        {
+          "nome": "Conhecer, sob o ponto de vista ético e humanístico, os sistemas de saúde em diferentes países",
+          "questoes": 3
+        },
+        {
+          "nome": "Entender a importância do planejamento das ações no território por meio do Sistema de Informação da Atenção Básica vigente",
+          "questoes": 3
+        }
+      ]
+    },
+    {
+      "slug": "mcm-1",
+      "sigla": "MCM I",
+      "nome": "Métodos Científicos em Medicina I",
+      "periodo": 1,
+      "questoes": 147,
+      "discursivas": 16,
+      "laboratorio": 0,
+      "temas": [
+        {
+          "nome": "Acolhimento e integração entre ensino, pesquisa e extensão",
+          "questoes": 21
+        },
+        {
+          "nome": "Busca crítica e estratégica de evidências científicas confiáveis",
+          "questoes": 21
+        },
+        {
+          "nome": "Construção de instrumentos e comunicação de experiências em saúde",
+          "questoes": 15
+        },
+        {
+          "nome": "Planejamento metodológico e monitoramento de ações extensionistas",
+          "questoes": 15
+        },
+        {
+          "nome": "Estruturação dos elementos centrais de um projeto de extensão",
+          "questoes": 13
+        },
+        {
+          "nome": "Produção e organização de textos científicos conforme normas acadêmicas",
+          "questoes": 11
+        },
+        {
+          "nome": "Escolha fundamentada entre abordagens qualitativas, quantitativas e mistas",
+          "questoes": 9
+        },
+        {
+          "nome": "Reconhecimento e avaliação de relatos de caso, ensaios e pesquisa-ação",
+          "questoes": 9
+        },
+        {
+          "nome": "Análise de métodos qualitativos e revisões narrativas em contextos de saúde",
+          "questoes": 8
+        },
+        {
+          "nome": "Coerência entre introdução, fundamentação teórica e evidências selecionadas",
+          "questoes": 8
+        },
+        {
+          "nome": "Pensamento científico, evidências e crítica à desinformação em saúde",
+          "questoes": 8
+        },
+        {
+          "nome": "Aplicação crítica da bioética à proteção de pessoas e grupos vulneráveis",
+          "questoes": 5
+        },
+        {
+          "nome": "Possibilidades e limites éticos da inteligência artificial no cuidado em saúde",
+          "questoes": 3
+        }
+      ]
+    },
+    {
+      "slug": "soi-1",
+      "sigla": "SOI I",
+      "nome": "Sistemas Orgânicos Integrados I",
+      "periodo": 1,
+      "questoes": 1997,
+      "discursivas": 658,
+      "laboratorio": 628,
+      "temas": [
+        {
+          "nome": "Ciclo Cardíaco, Débito e Adaptações ao Exercício",
+          "questoes": 119
+        },
+        {
+          "nome": "Embriogênese Cardíaca e Circulação Fetal vs. Neonatal",
+          "questoes": 101
+        },
+        {
+          "nome": "Embriogênese do Sistema Digestório e Fendas Labiopalatinas",
+          "questoes": 94
+        },
+        {
+          "nome": "Eletrofisiologia Cardíaca e Acoplamento Excitação-Contração",
+          "questoes": 92
+        },
+        {
+          "nome": "Histofisiologia Vascular e Retorno Venoso (Membros Inferiores)",
+          "questoes": 87
+        },
+        {
+          "nome": "Anatomia e Histologia Cardíaca (Sistêmica e Coronária)",
+          "questoes": 86
+        },
+        {
+          "nome": "Anatomia Torácica e Mecânica Respiratória",
+          "questoes": 74
+        },
+        {
+          "nome": "Anatomia, Fisiologia e Histologia do Sistema Linfático",
+          "questoes": 74
+        },
+        {
+          "nome": "Anatomia e Histologia do Trato Digestório Alto",
+          "questoes": 73
+        },
+        {
+          "nome": "Controle Neural e Químico da Respiração",
+          "questoes": 72
+        },
+        {
+          "nome": "Hematopoiese e Composição Sanguínea",
+          "questoes": 64
+        },
+        {
+          "nome": "Digestão e Absorção dos Nutrientes",
+          "questoes": 63
+        },
+        {
+          "nome": "Sinais Vitais e Regulação da Pressão Arterial",
+          "questoes": 62
+        },
+        {
+          "nome": "Biologia Celular, Ciclo Celular e Síntese Proteica",
+          "questoes": 59
+        },
+        {
+          "nome": "Embriogênese Respiratória e Surfactante Pulmonar",
+          "questoes": 58
+        },
+        {
+          "nome": "Morfofisiologia das Glândulas Anexas e Digestão de Macronutrientes",
+          "questoes": 58
+        },
+        {
+          "nome": "Embriologia Geral",
+          "questoes": 52
+        },
+        {
+          "nome": "Reações de Hipersensibilidade",
+          "questoes": 47
+        },
+        {
+          "nome": "Estrutura e Tipos de Hemoglobinas",
+          "questoes": 46
+        },
+        {
+          "nome": "Hemostasia e Coagulação Sanguínea",
+          "questoes": 46
+        },
+        {
+          "nome": "Anatomia do Trato Digestório Baixo e Peritônio",
+          "questoes": 41
+        },
+        {
+          "nome": "Hematose e Transporte de Gases",
+          "questoes": 41
+        },
+        {
+          "nome": "Anatomia e Histologia das Vias Aéreas Superiores",
+          "questoes": 36
+        },
+        {
+          "nome": "Bioenergética e Metabolismo de Carboidratos",
+          "questoes": 35
+        },
+        {
+          "nome": "Fisiologia Vocal e Mecanismos de Defesa Respiratória",
+          "questoes": 35
+        },
+        {
+          "nome": "Imunidade Adaptativa (Celular e Humoral)",
+          "questoes": 34
+        },
+        {
+          "nome": "Transporte e Metabolismo de Lipídeos",
+          "questoes": 34
+        },
+        {
+          "nome": "Histologia da Pele e Anexos",
+          "questoes": 32
+        },
+        {
+          "nome": "Genética",
+          "questoes": 31
+        },
+        {
+          "nome": "Inflamação Aguda e Crônica",
+          "questoes": 28
+        },
+        {
+          "nome": "Histologia da Pele e Processo de Reparo Tecidual",
+          "questoes": 27
+        },
+        {
+          "nome": "Metabolismo da Bilirrubina",
+          "questoes": 27
+        },
+        {
+          "nome": "Imunidade Inata e Sistema Complemento",
+          "questoes": 26
+        },
+        {
+          "nome": "Absorção Intestinal e Microbiota",
+          "questoes": 24
+        },
+        {
+          "nome": "Histologia das Glândulas Anexas",
+          "questoes": 24
+        },
+        {
+          "nome": "Metabolismo de Proteínas",
+          "questoes": 24
+        },
+        {
+          "nome": "Histologia das Vias Aéreas Inferiores",
+          "questoes": 23
+        },
+        {
+          "nome": "Imunidade e Hipersensibilidade",
+          "questoes": 21
+        },
+        {
+          "nome": "Histologia do Digestório Baixo e Peritônio",
+          "questoes": 9
+        },
+        {
+          "nome": "Sinais Vitais e Regulação da Pressão Arterial",
+          "questoes": 4
+        },
+        {
+          "nome": "Hemostasia e Coagulação Sanguínea",
+          "questoes": 3
+        },
+        {
+          "nome": "Imunidade Adaptativa (Celular e Humoral)",
+          "questoes": 3
+        }
+      ]
+    },
+    {
+      "slug": "ham-2",
+      "sigla": "HAM II",
+      "nome": "Habilidades e Atitudes Médicas II",
+      "periodo": 2,
+      "questoes": 148,
+      "discursivas": 16,
+      "laboratorio": 0,
+      "temas": [
+        {
+          "nome": "Exame físico do sistema neurológico (força e tônus muscular, exame sensorial e reflexos)",
+          "questoes": 18
+        },
+        {
+          "nome": "Desobstrução do engasgo em adultos, em crianças e em bebês",
+          "questoes": 16
+        },
+        {
+          "nome": "Acuidade, campimetria visual de confrontação, fundoscopia, pupilas e motilidade ocular",
+          "questoes": 14
+        },
+        {
+          "nome": "Exame físico do sistema neurológico (marcha, equilíbrio, coordenação motora)",
+          "questoes": 12
+        },
+        {
+          "nome": "Suporte Básico de Vida (SBV) para Adultos, Crianças e Bebês / Equipes de alto desempenho em SBV",
+          "questoes": 11
+        },
+        {
+          "nome": "Avaliação das mamas",
+          "questoes": 10
+        },
+        {
+          "nome": "Escala de Coma de Glasgow",
+          "questoes": 10
+        },
+        {
+          "nome": "Treinamento de RCP com uso de DEA e o pocket-mask em adultos e crianças",
+          "questoes": 10
+        },
+        {
+          "nome": "Exame do sistema musculoesquelético (ombro, cotovelo e mão)",
+          "questoes": 9
+        },
+        {
+          "nome": "Exame genital feminino, toque vaginal e especular",
+          "questoes": 7
+        },
+        {
+          "nome": "Exame genital masculino e toque retal",
+          "questoes": 7
+        },
+        {
+          "nome": "Acuidade visual, campimetria visual de confrontação, teste do olhinho, fundoscopia e motilidade ocular (pares cranianos II, III, IV e VI)",
+          "questoes": 5
+        },
+        {
+          "nome": "Avaliação do pescoço e da tireoide",
+          "questoes": 5
+        },
+        {
+          "nome": "Exame dos pares cranianos (pares cranianos I, V, VII, VIII, IX, X, XI, XII)",
+          "questoes": 5
+        },
+        {
+          "nome": "Exame do sistema musculoesquelético (quadril, joelho e tornozelo)",
+          "questoes": 4
+        }
+      ]
+    },
+    {
+      "slug": "iesc-2",
+      "sigla": "IESC II",
+      "nome": "Integração Ensino-Serviço-Comunidade II",
+      "periodo": 2,
+      "questoes": 146,
+      "discursivas": 16,
+      "laboratorio": 0,
+      "temas": [
+        {
+          "nome": "Analisar os aspectos do processo de trabalho em saúde e das equipes da saúde na atenção básica",
+          "questoes": 28
+        },
+        {
+          "nome": "Comparar a estruturação dos sistemas de saúde sob a lógica da fragmentação e das redes de atenção à saúde (RAS)",
+          "questoes": 27
+        },
+        {
+          "nome": "Conhecer a Política Nacional da Atenção Básica vigente (PNAB)",
+          "questoes": 16
+        },
+        {
+          "nome": "Compreender o financiamento do Sistema Único de Saúde (SUS), com ênfase na Atenção Primária à Saúde (APS)",
+          "questoes": 14
+        },
+        {
+          "nome": "Entender a aplicabilidade da Educação Popular em saúde nas ações desenvolvidas na atenção primária",
+          "questoes": 14
+        },
+        {
+          "nome": "Conhecer os conceitos básicos de vigilância Epidemiológica",
+          "questoes": 10
+        },
+        {
+          "nome": "Sistematizar o conhecimento sobre os Sistemas de Informação em Saúde",
+          "questoes": 8
+        },
+        {
+          "nome": "Compreender as ações de matriciamento na atenção primária",
+          "questoes": 6
+        },
+        {
+          "nome": "Conhecer os conceitos básicos de Vigilância em saúde",
+          "questoes": 6
+        },
+        {
+          "nome": "Relacionar indicadores de morbimortalidade e sua importância para o planejamento em saúde na APS",
+          "questoes": 6
+        },
+        {
+          "nome": "Compreender o papel da atenção básica na rede de atenção à saúde: coordenadora do cuidado, ordenadora da rede e porta de entrada preferencial",
+          "questoes": 5
+        },
+        {
+          "nome": "Compreender os aspectos relacionados ao Planejamento em saúde",
+          "questoes": 4
+        }
+      ]
+    },
+    {
+      "slug": "mcm-2",
+      "sigla": "MCM II",
+      "nome": "Métodos Científicos em Medicina II",
+      "periodo": 2,
+      "questoes": 231,
+      "discursivas": 8,
+      "laboratorio": 0,
+      "temas": [
+        {
+          "nome": "Fundamentos, transmissão e medidas de ocorrência epidemiológica",
+          "questoes": 32
+        },
+        {
+          "nome": "Indicadores de saúde, comparação populacional e desigualdades",
+          "questoes": 32
+        },
+        {
+          "nome": "Distribuição, variáveis e estatística descritiva",
+          "questoes": 22
+        },
+        {
+          "nome": "Estudos de coorte e caso-controle",
+          "questoes": 20
+        },
+        {
+          "nome": "Organização e interpretação visual de dados",
+          "questoes": 18
+        },
+        {
+          "nome": "Evolução da epidemiologia, dinâmica das doenças e Medicina Baseada em Evidências",
+          "questoes": 16
+        },
+        {
+          "nome": "Incidência, prevalência e dinâmica das doenças",
+          "questoes": 16
+        },
+        {
+          "nome": "Definição de população e seleção de amostras",
+          "questoes": 15
+        },
+        {
+          "nome": "Delineamentos transversal e ecológico",
+          "questoes": 12
+        },
+        {
+          "nome": "Identificação e controle de vieses em pesquisas",
+          "questoes": 11
+        },
+        {
+          "nome": "Proteção ética dos participantes e Plataforma Brasil",
+          "questoes": 8
+        },
+        {
+          "nome": "Relações causais, associações e confundimento",
+          "questoes": 8
+        },
+        {
+          "nome": "Revisões narrativas e integrativas e formulação de perguntas PICO",
+          "questoes": 8
+        },
+        {
+          "nome": "Revisão de escopo, estratégia PCC e transparência",
+          "questoes": 6
+        },
+        {
+          "nome": "Determinantes sociais e iniquidades em saúde",
+          "questoes": 5
+        }
+      ]
+    },
+    {
+      "slug": "soi-2",
+      "sigla": "SOI II",
+      "nome": "Sistemas Orgânicos Integrados II",
+      "periodo": 2,
+      "questoes": 1599,
+      "discursivas": 312,
+      "laboratorio": 501,
+      "temas": [
+        {
+          "nome": "Neurocrânio, Coluna, Medula Espinal e Reflexos",
+          "questoes": 74
+        },
+        {
+          "nome": "Morfofisiologia da Visão, Embriologia do Olho e Vias Ópticas",
+          "questoes": 73
+        },
+        {
+          "nome": "Morfofisiologia da Audição, Gustação, Olfação e Equilíbrio",
+          "questoes": 70
+        },
+        {
+          "nome": "Fisiologia Endócrina",
+          "questoes": 65
+        },
+        {
+          "nome": "Organização Cerebral, Áreas Corticais e Vascularização Encefálica",
+          "questoes": 59
+        },
+        {
+          "nome": "Tecido Muscular, Junção Neuromuscular e Contração Esquelética",
+          "questoes": 57
+        },
+        {
+          "nome": "Cavidades Encefálicas, Barreiras, Meninges e Circulação do Líquor",
+          "questoes": 55
+        },
+        {
+          "nome": "Estrutura básica do sistema nervoso e mecanismos da neurotransmissão",
+          "questoes": 49
+        },
+        {
+          "nome": "Sistema reprodutor feminino, ovogênese e adaptações da gestação",
+          "questoes": 47
+        },
+        {
+          "nome": "Eixo Hipotálamo-Hipófise e Ação do GH",
+          "questoes": 44
+        },
+        {
+          "nome": "Tronco Encefálico e Nervos Cranianos",
+          "questoes": 44
+        },
+        {
+          "nome": "Fisiologia da Reprodução",
+          "questoes": 42
+        },
+        {
+          "nome": "Eixo Hipotálamo-Hipófise-Adrenal e Glicocorticoides",
+          "questoes": 41
+        },
+        {
+          "nome": "Células, Regulação e Remodelamento do Tecido Ósseo",
+          "questoes": 39
+        },
+        {
+          "nome": "Paratireoides, Metabolismo do Cálcio e Modalidades de Erro Médico",
+          "questoes": 39
+        },
+        {
+          "nome": "Histologia das Glândulas Endócrinas",
+          "questoes": 38
+        },
+        {
+          "nome": "Vias aferentes, Receptores somáticos e Integração somatossensorial",
+          "questoes": 37
+        },
+        {
+          "nome": "Sistema motor, Núcleos da base e Cerebelo",
+          "questoes": 36
+        },
+        {
+          "nome": "Fecundação, implantação e desenvolvimento embrionário e fetal",
+          "questoes": 35
+        },
+        {
+          "nome": "Histologia do Tecido Ósseo e Cartilaginoso",
+          "questoes": 35
+        },
+        {
+          "nome": "Pâncreas Endócrino, Insulina e Glucagon",
+          "questoes": 35
+        },
+        {
+          "nome": "Morfofisiologia da Tireoide e Hormônios Tireoidianos",
+          "questoes": 34
+        },
+        {
+          "nome": "Histologia do Tecido Nervoso",
+          "questoes": 33
+        },
+        {
+          "nome": "Histologia do Sistema Urinário",
+          "questoes": 32
+        },
+        {
+          "nome": "Neurofisiologia",
+          "questoes": 32
+        },
+        {
+          "nome": "Fisiologia do parto, contração do músculo liso e células-tronco",
+          "questoes": 31
+        },
+        {
+          "nome": "Embriologia do Sistema Nervoso",
+          "questoes": 30
+        },
+        {
+          "nome": "Sistema reprodutor masculino, gônadas e espermatogênese",
+          "questoes": 30
+        },
+        {
+          "nome": "Histologia do Aparelho Reprodutor Feminino",
+          "questoes": 28
+        },
+        {
+          "nome": "Ombro, Braço, Biomecânica Articular e Tecido Cartilaginoso",
+          "questoes": 28
+        },
+        {
+          "nome": "Embriologia da Hipófise, Tireoide e Paratireoide",
+          "questoes": 27
+        },
+        {
+          "nome": "Metabolismo Ósseo, Pelve e Quadril",
+          "questoes": 27
+        },
+        {
+          "nome": "Ossos, Articulações e Músculos dos Membros Inferiores",
+          "questoes": 26
+        },
+        {
+          "nome": "Hormônios gonadais e diferenciação sexual",
+          "questoes": 25
+        },
+        {
+          "nome": "Sistema Nervoso Autônomo e Sistema Límbico",
+          "questoes": 25
+        },
+        {
+          "nome": "Histologia do sistema renal e funções do néfron",
+          "questoes": 24
+        },
+        {
+          "nome": "Anatomia do Antebraço e da Mão",
+          "questoes": 22
+        },
+        {
+          "nome": "Histologia do Aparelho Reprodutor Masculino",
+          "questoes": 22
+        },
+        {
+          "nome": "Desenvolvimento embrionário, anatomia e vascularização renal",
+          "questoes": 20
+        },
+        {
+          "nome": "Regulação renal da pressão arterial e Controle renal e respiratório do equilíbrio ácido-básico",
+          "questoes": 20
+        },
+        {
+          "nome": "Fisiologia Musculoesquelética",
+          "questoes": 18
+        },
+        {
+          "nome": "Vias urinárias e fisiologia da micção",
+          "questoes": 17
+        },
+        {
+          "nome": "Embriologia do Sistema Urinário",
+          "questoes": 16
+        },
+        {
+          "nome": "Fisiologia dos Sentidos Especiais",
+          "questoes": 12
+        },
+        {
+          "nome": "Fisiologia do Sistema Urinário",
+          "questoes": 4
+        }
+      ]
+    },
+    {
+      "slug": "ham-3",
+      "sigla": "HAM III",
+      "nome": "Habilidades e Atitudes Médicas III",
+      "periodo": 3,
+      "questoes": 123,
+      "discursivas": 16,
+      "laboratorio": 0,
+      "temas": [
+        {
+          "nome": "Manifestações clínicas das cardiopatias congênitas",
+          "questoes": 14
+        },
+        {
+          "nome": "Manifestações semiológicas da insuficiência cardíaca de fração de ejeção normal e reduzida",
+          "questoes": 11
+        },
+        {
+          "nome": "Exame físico da criança (parte II) e técnicas de aferição da pressão arterial na criança / Interpretação da pressão arterial de acordo com a idade da criança",
+          "questoes": 10
+        },
+        {
+          "nome": "Manifestações clínicas das principais valvopatias",
+          "questoes": 10
+        },
+        {
+          "nome": "Método clínico e Habilidades de Comunicação / Exame físico baseado em evidência",
+          "questoes": 8
+        },
+        {
+          "nome": "Entrevista médica e registro / Comunicação",
+          "questoes": 7
+        },
+        {
+          "nome": "Crescimento e desenvolvimento infantil",
+          "questoes": 6
+        },
+        {
+          "nome": "Manifestações clínicas do tromboembolismo venoso e avaliação da insuficiência venosa periférica correlacionados com TEV",
+          "questoes": 6
+        },
+        {
+          "nome": "Aspectos clínicos das coronariopatias",
+          "questoes": 5
+        },
+        {
+          "nome": "Exame físico na insuficiência cardíaca baseado em evidências",
+          "questoes": 5
+        },
+        {
+          "nome": "Anamnese pediátrica nas diferentes faixas etárias",
+          "questoes": 4
+        },
+        {
+          "nome": "Manifestações clínicas da pericardite na infância",
+          "questoes": 4
+        },
+        {
+          "nome": "Manifestações clínicas da pneumonia na infância baseadas em evidência",
+          "questoes": 4
+        },
+        {
+          "nome": "Achados clínicos da insuficiência cardíaca na criança",
+          "questoes": 3
+        },
+        {
+          "nome": "Aspectos clínicos e epidemiológicos da DPOC e da fibrose pulmonar",
+          "questoes": 3
+        },
+        {
+          "nome": "Ectoscopia normal e patológica",
+          "questoes": 3
+        },
+        {
+          "nome": "Manifestações clínicas das doenças exantemáticas na infância",
+          "questoes": 3
+        }
+      ]
+    },
+    {
+      "slug": "iesc-3",
+      "sigla": "IESC III",
+      "nome": "Integração Ensino-Serviço-Comunidade III",
+      "periodo": 3,
+      "questoes": 124,
+      "discursivas": 16,
+      "laboratorio": 0,
+      "temas": [
+        {
+          "nome": "Discutir e entender as ferramentas de abordagem familiar",
+          "questoes": 24
+        },
+        {
+          "nome": "Abordar o PTS como um instrumento de planejamento de cuidado integral à saúde da família",
+          "questoes": 19
+        },
+        {
+          "nome": "Entender os aspectos do MCCP - Método clínico centrado na pessoa",
+          "questoes": 18
+        },
+        {
+          "nome": "Conhecer e refletir sobre o acesso e acolhimento na APS e sobre a política de humanização",
+          "questoes": 14
+        },
+        {
+          "nome": "Conhecer os diferentes padrões e dinâmicas familiares na sociedade",
+          "questoes": 9
+        },
+        {
+          "nome": "Conhecer os aspectos da educação permanente e da educação continuada na qualificação do processo de trabalho em saúde",
+          "questoes": 8
+        },
+        {
+          "nome": "Conhecer a prevenção primária e secundária para doenças cardiovasculares (DCV)",
+          "questoes": 7
+        },
+        {
+          "nome": "Conhecer os atributos da atenção domiciliar (AD)",
+          "questoes": 7
+        },
+        {
+          "nome": "Conhecer a abordagem ao paciente com Hipertensão Arterial Sistêmica (HAS) na APS / Estratégias de manejo primário e monitoramento epidemiológico",
+          "questoes": 6
+        },
+        {
+          "nome": "Conhecer as estratégias comportamentais, de motivação e de autocuidado para mudança de hábitos de vida",
+          "questoes": 4
+        },
+        {
+          "nome": "Conhecer a abordagem da pessoa com diabetes mellitus na atenção Básica / Estratégias de manejo primário e monitoramento epidemiológico",
+          "questoes": 3
+        },
+        {
+          "nome": "Cuidados paliativos na atenção domiciliar",
+          "questoes": 3
+        }
+      ]
+    },
+    {
+      "slug": "mcm-3",
+      "sigla": "MCM III",
+      "nome": "Métodos Científicos em Medicina III",
+      "periodo": 3,
+      "questoes": 30,
+      "discursivas": 6,
+      "laboratorio": 0,
+      "temas": [
+        {
+          "nome": "Delineamentos avançados, fases e análise dos ensaios",
+          "questoes": 10
+        },
+        {
+          "nome": "Métodos e aplicações das revisões da literatura",
+          "questoes": 6
+        },
+        {
+          "nome": "Controle, validade, randomização e perguntas de pesquisa",
+          "questoes": 4
+        },
+        {
+          "nome": "Planejamento, rigor e transparência das revisões sistemáticas",
+          "questoes": 4
+        },
+        {
+          "nome": "Tipos, cegamento e planejamento de ensaios clínicos",
+          "questoes": 4
+        }
+      ]
+    },
+    {
+      "slug": "soi-3",
+      "sigla": "SOI III",
+      "nome": "Sistemas Orgânicos Integrados III",
+      "periodo": 3,
+      "questoes": 336,
+      "discursivas": 17,
+      "laboratorio": 1,
+      "temas": [
+        {
+          "nome": "Insuficiência cardíaca e contexto das doenças negligenciadas",
+          "questoes": 26
+        },
+        {
+          "nome": "Trombose venosa profunda e tromboembolismo pulmonar",
+          "questoes": 22
+        },
+        {
+          "nome": "Endocardite infecciosa: diagnóstico, tratamento e atenção rural",
+          "questoes": 21
+        },
+        {
+          "nome": "Síndrome coronariana aguda: ECG, marcadores e tratamento",
+          "questoes": 21
+        },
+        {
+          "nome": "Febre reumática: bases bacterianas, valvopatias e tratamento",
+          "questoes": 19
+        },
+        {
+          "nome": "Tuberculose: microbiologia, transmissão, diagnóstico e tratamento",
+          "questoes": 18
+        },
+        {
+          "nome": "Doença de Chagas: parasitologia, diagnóstico, tratamento e contexto indígena",
+          "questoes": 17
+        },
+        {
+          "nome": "Aterosclerose e doença arterial coronariana crônica",
+          "questoes": 16
+        },
+        {
+          "nome": "Bases farmacológicas e adesão ao tratamento da hipertensão",
+          "questoes": 16
+        },
+        {
+          "nome": "Doença arterial periférica: circulação, formas clínicas e controle",
+          "questoes": 15
+        },
+        {
+          "nome": "Doenças do pericárdio: diagnóstico, alterações no ECG e tratamento",
+          "questoes": 13
+        },
+        {
+          "nome": "Pneumonia comunitária: agentes, diagnóstico, prognóstico e tratamento",
+          "questoes": 13
+        },
+        {
+          "nome": "Arboviroses e dengue: transmissão, gravidade, diagnóstico e prevenção",
+          "questoes": 12
+        },
+        {
+          "nome": "Complicações da hipertensão, hipertrofia cardíaca e causas secundárias",
+          "questoes": 10
+        },
+        {
+          "nome": "Vias aéreas e broncoaspiração em crianças e adultos",
+          "questoes": 10
+        },
+        {
+          "nome": "Derrame pleural e pneumotórax: diagnóstico e controle",
+          "questoes": 9
+        },
+        {
+          "nome": "Anemias carenciais: hematopoiese, diagnóstico e prevenção",
+          "questoes": 8
+        },
+        {
+          "nome": "Carcinogênese, rastreamento e prevenção do câncer de pulmão",
+          "questoes": 8
+        },
+        {
+          "nome": "DPOC: bronquite, enfisema, gravidade e tratamento",
+          "questoes": 8
+        },
+        {
+          "nome": "Hipertensão arterial: risco, diagnóstico, classificação e prevenção",
+          "questoes": 8
+        },
+        {
+          "nome": "Insuficiência venosa crônica: fisiopatologia, clínica e controle",
+          "questoes": 7
+        },
+        {
+          "nome": "Malária: ciclo, transmissão, diagnóstico, tratamento e ambiente",
+          "questoes": 7
+        },
+        {
+          "nome": "Asma: classificação, avaliação e tratamento farmacológico",
+          "questoes": 6
+        },
+        {
+          "nome": "Anemias hemolíticas: classificação, diagnóstico e prevenção",
+          "questoes": 5
+        },
+        {
+          "nome": "Leucemias e linfomas: fisiopatologia, clínica e diagnóstico",
+          "questoes": 5
+        },
+        {
+          "nome": "Hanseníase: lesão neural, diagnóstico, tratamento e estigma social",
+          "questoes": 3
+        },
+        {
+          "nome": "Hemofilia: hemostasia, hereditariedade, diagnóstico e controle",
+          "questoes": 3
+        },
+        {
+          "nome": "Infecções bacterianas da pele: erisipela, celulite e impetigo",
+          "questoes": 3
+        }
+      ]
+    },
+    {
+      "slug": "ham-4",
+      "sigla": "HAM IV",
+      "nome": "Habilidades e Atitudes Médicas IV",
+      "periodo": 4,
+      "questoes": 66,
+      "discursivas": 6,
+      "laboratorio": 0,
+      "temas": [
+        {
+          "nome": "Avaliação geriátrica ampla e particularidades no exame do idoso / Identificação de sintomas relacionados à terminalidade da vida",
+          "questoes": 5
+        },
+        {
+          "nome": "Avaliação semiológica das síndromes abdominais em neonatos e crianças",
+          "questoes": 5
+        },
+        {
+          "nome": "Manifestações clínicas de abuso sexual na infância",
+          "questoes": 5
+        },
+        {
+          "nome": "Manifestações clínicas da constipação intestinal na infância",
+          "questoes": 4
+        },
+        {
+          "nome": "Manifestações clínicas das dispepsias",
+          "questoes": 4
+        },
+        {
+          "nome": "Peculiaridades da consulta do adolescente / Gestação na adolescência – riscos e reflexões sobre quebra de sigilo",
+          "questoes": 4
+        },
+        {
+          "nome": "Exame da genitália da criança e do adolescente (criptorquidia unilateral, hipospádia mediopeniana, extrofia de bexiga e varicocele unilateral esquerda)",
+          "questoes": 3
+        },
+        {
+          "nome": "Manifestações clínicas da ancilostomíase e interpretação dos achados no exame parasitológico de fezes e no hemograma",
+          "questoes": 3
+        },
+        {
+          "nome": "Manifestações clínicas das hemorragias digestivas",
+          "questoes": 3
+        },
+        {
+          "nome": "Manifestações clínicas de corpo estranho no esôfago",
+          "questoes": 3
+        },
+        {
+          "nome": "Manifestações clínicas e peculiaridades nas infecções do trato urinário em bebês e em crianças – enfoque sindrômico",
+          "questoes": 3
+        }
+      ]
+    },
+    {
+      "slug": "iesc-4",
+      "sigla": "IESC IV",
+      "nome": "Integração Ensino-Serviço-Comunidade IV",
+      "periodo": 4,
+      "questoes": 85,
+      "discursivas": 10,
+      "laboratorio": 0,
+      "temas": [
+        {
+          "nome": "Compreender e aplicar a puericultura como ferramenta de avaliação ampliada da saúde da criança",
+          "questoes": 23
+        },
+        {
+          "nome": "Identificar as principais afecções respiratórias na criança",
+          "questoes": 10
+        },
+        {
+          "nome": "Entender as articulações intersetoriais na abordagem à saúde do escolar – Programa Saúde na Escola (PSE)",
+          "questoes": 9
+        },
+        {
+          "nome": "Conhecer a abordagem da mulher na consulta pré-natal de baixo risco na APS",
+          "questoes": 6
+        },
+        {
+          "nome": "Entender os aspectos básicos da Política Nacional de Atenção à Saúde da Criança (PNAISC)",
+          "questoes": 6
+        },
+        {
+          "nome": "Conhecer a abordagem à saúde da mulher no puerpério",
+          "questoes": 5
+        },
+        {
+          "nome": "Conhecer a abordagem da mulher na consulta pré-natal de alto risco na APS",
+          "questoes": 5
+        },
+        {
+          "nome": "Conhecer a avaliação do recém-nascido na Atenção Primária à Saúde",
+          "questoes": 4
+        },
+        {
+          "nome": "Conhecer e discutir o desenvolvimento da Sexualidade e respeito à Diversidade",
+          "questoes": 4
+        },
+        {
+          "nome": "Conhecer o Programa Nacional de Imunização Vigente (PNI) do Ministério da Saúde com foco na gestante, adolescente e criança",
+          "questoes": 4
+        },
+        {
+          "nome": "Compreender a atenção à saúde do adolescente na APS",
+          "questoes": 3
+        },
+        {
+          "nome": "Conhecer o planejamento familiar no contexto da APS",
+          "questoes": 3
+        }
+      ]
+    },
+    {
+      "slug": "soi-4",
+      "sigla": "SOI IV",
+      "nome": "Sistemas Orgânicos Integrados IV",
+      "periodo": 4,
+      "questoes": 189,
+      "discursivas": 8,
+      "laboratorio": 0,
+      "temas": [
+        {
+          "nome": "Síndromes nefrítica e nefrótica: mecanismos, diagnóstico e manejo",
+          "questoes": 15
+        },
+        {
+          "nome": "Alergias e intolerâncias alimentares: mecanismos, alimentos associados e abordagem clínica",
+          "questoes": 13
+        },
+        {
+          "nome": "Infecções congênitas: transmissão, repercussões fetais e triagem pré-natal",
+          "questoes": 12
+        },
+        {
+          "nome": "Cirrose e hipertensão portal: complicações, tratamento e impacto do álcool",
+          "questoes": 11
+        },
+        {
+          "nome": "Hepatites virais: transmissão, diagnóstico sorológico, tratamento e prevenção",
+          "questoes": 10
+        },
+        {
+          "nome": "Giardíase e amebíase: transmissão, diagnóstico, tratamento e prevenção",
+          "questoes": 9
+        },
+        {
+          "nome": "Helmintíases intestinais: transmissão, diagnóstico, tratamento e prevenção",
+          "questoes": 9
+        },
+        {
+          "nome": "Pólipos e câncer colorretal: progressão, fatores de risco e monitoramento",
+          "questoes": 9
+        },
+        {
+          "nome": "Gastrites, úlcera péptica, H. pylori e neoplasia gástrica",
+          "questoes": 8
+        },
+        {
+          "nome": "Pancreatites aguda e crônica: bases anatômicas, manifestações e diagnóstico",
+          "questoes": 8
+        },
+        {
+          "nome": "Abdome agudo: causas, classificação e investigação clínica e por imagem",
+          "questoes": 7
+        },
+        {
+          "nome": "Infecções do trato urinário: diagnóstico, tratamento e prevenção",
+          "questoes": 7
+        },
+        {
+          "nome": "Nefrolitíase: tipos de cálculos, fatores de risco, diagnóstico e tratamento",
+          "questoes": 7
+        },
+        {
+          "nome": "Diarreias agudas e crônicas: mecanismos, causas e controle dos sintomas",
+          "questoes": 6
+        },
+        {
+          "nome": "Doença do refluxo gastroesofágico: bases anatômicas, diagnóstico e tratamento",
+          "questoes": 6
+        },
+        {
+          "nome": "Doenças inflamatórias intestinais e síndrome do intestino irritável",
+          "questoes": 6
+        },
+        {
+          "nome": "Fisiologia reprodutiva feminina, gestação, diagnóstico e contracepção",
+          "questoes": 6
+        },
+        {
+          "nome": "Abortamento: classificação, manifestações, farmacologia e legislação",
+          "questoes": 4
+        },
+        {
+          "nome": "Aleitamento, alimentação complementar, crescimento e desenvolvimento infantil",
+          "questoes": 4
+        },
+        {
+          "nome": "Assistência pré-natal: exames, nutrição e suplementação na gestação",
+          "questoes": 4
+        },
+        {
+          "nome": "Hiperplasia prostática benigna e câncer de próstata: diagnóstico e tratamento",
+          "questoes": 4
+        },
+        {
+          "nome": "Trabalho de parto, assistência obstétrica e puerpério",
+          "questoes": 4
+        },
+        {
+          "nome": "Alterações mamárias benignas e malignas: avaliação e diagnóstico",
+          "questoes": 3
+        },
+        {
+          "nome": "Doença renal crônica: causas, manifestações, estadiamento e riscos da automedicação",
+          "questoes": 3
+        },
+        {
+          "nome": "Esquistossomose e teníase: transmissão, diagnóstico, tratamento e prevenção",
+          "questoes": 3
+        },
+        {
+          "nome": "HPV: transmissão, manifestações, potencial carcinogênico e vacinação",
+          "questoes": 3
+        },
+        {
+          "nome": "Lesão renal aguda: mecanismos pré-renais, intrarrenais e pós-renais",
+          "questoes": 3
+        }
+      ]
+    },
+    {
+      "slug": "ham-5",
+      "sigla": "HAM V",
+      "nome": "Habilidades e Atitudes Médicas V",
+      "periodo": 5,
+      "questoes": 104,
+      "discursivas": 15,
+      "laboratorio": 0,
+      "temas": [
+        {
+          "nome": "Preparo para cirurgia de pequeno e médio porte - antissepsia e campos cirúrgicos",
+          "questoes": 17
+        },
+        {
+          "nome": "Técnica de anestesia local",
+          "questoes": 9
+        },
+        {
+          "nome": "Como lidar com os instrumentos cirúrgicos",
+          "questoes": 8
+        },
+        {
+          "nome": "Escovação, paramentação e desparamentação",
+          "questoes": 8
+        },
+        {
+          "nome": "Abordagem de Sintomas Psicomotores e Psicóticos",
+          "questoes": 6
+        },
+        {
+          "nome": "Exame clínico do sistema músculo esquelético baseado em evidências: manifestações clínicas do ombro e do quadril",
+          "questoes": 6
+        },
+        {
+          "nome": "Como lidar com os fios",
+          "questoes": 4
+        },
+        {
+          "nome": "Cuidados com as lesões por pressão",
+          "questoes": 4
+        },
+        {
+          "nome": "Exame do paciente portador de artropatia",
+          "questoes": 4
+        },
+        {
+          "nome": "Manejo da via aérea",
+          "questoes": 4
+        },
+        {
+          "nome": "Recomendações da NR 32 e normas de biossegurança",
+          "questoes": 4
+        },
+        {
+          "nome": "TCLE/ Revisão de procedimentos cirúrgicos",
+          "questoes": 3
+        },
+        {
+          "nome": "Tratamento do abscesso cutâneo",
+          "questoes": 3
+        }
+      ]
+    },
+    {
+      "slug": "iesc-5",
+      "sigla": "IESC V",
+      "nome": "Integração Ensino-Serviço-Comunidade V",
+      "periodo": 5,
+      "questoes": 68,
+      "discursivas": 8,
+      "laboratorio": 0,
+      "temas": [
+        {
+          "nome": "Conhecer a abordagem da dor crônica na APS",
+          "questoes": 10
+        },
+        {
+          "nome": "Compreender os aspectos relacionados à queda em pessoas idosas",
+          "questoes": 8
+        },
+        {
+          "nome": "Conhecer a abordagem à Saúde Mental na APS /Habilidades de comunicação / Refletir acerca da abordagem do suicídio e sua prevenção na atenção primária",
+          "questoes": 8
+        },
+        {
+          "nome": "Sistematizar o conhecimento sobre síndromes demenciais",
+          "questoes": 7
+        },
+        {
+          "nome": "Compreender a abordagem de Sintomas depressivos e de ansiedade na APS",
+          "questoes": 6
+        },
+        {
+          "nome": "Compreender a avaliação multidimensional e aspectos da Saúde do idoso",
+          "questoes": 6
+        },
+        {
+          "nome": "Compreender a relevância dos cuidado com o cuidador",
+          "questoes": 5
+        },
+        {
+          "nome": "Compreender os aspectos relacionados à Neuropatia periférica",
+          "questoes": 5
+        },
+        {
+          "nome": "Compreender sarcopenia e síndrome do idoso frágil",
+          "questoes": 5
+        },
+        {
+          "nome": "Refletir sobre abusos e maus-tratos contra os idosos",
+          "questoes": 5
+        },
+        {
+          "nome": "Compreender a utilização de Psicofármacos na APS / Sistematizar o conhecimento sobre desprescrição e polifarmácia na APS / Trabalhar o conceito de Segurança do Paciente na APS: Gestão de Medicamentos",
+          "questoes": 3
+        }
+      ]
+    },
+    {
+      "slug": "soi-5",
+      "sigla": "SOI V",
+      "nome": "Sistemas Orgânicos Integrados V",
+      "periodo": 5,
+      "questoes": 158,
+      "discursivas": 9,
+      "laboratorio": 0,
+      "temas": [
+        {
+          "nome": "AVE isquêmico e hemorrágico: mecanismos, fatores de risco, imagem e tratamento",
+          "questoes": 10
+        },
+        {
+          "nome": "Crises epiléticas, epilepsia e convulsão febril: diagnóstico e tratamento",
+          "questoes": 10
+        },
+        {
+          "nome": "Síndrome do manguito rotador: diagnóstico, tratamento e implicações ocupacionais",
+          "questoes": 10
+        },
+        {
+          "nome": "Complicações crônicas do diabetes: mecanismos, diagnóstico e controle",
+          "questoes": 8
+        },
+        {
+          "nome": "Distúrbios do movimento e doença de Parkinson: mecanismos, manifestações e tratamento",
+          "questoes": 8
+        },
+        {
+          "nome": "Memória, doença de Alzheimer e outras demências: avaliação, tratamento e prevenção",
+          "questoes": 8
+        },
+        {
+          "nome": "Osteomielite: agentes, transmissão, diagnóstico, biofilmes e tratamento antimicrobiano",
+          "questoes": 8
+        },
+        {
+          "nome": "Radiculopatia lombar: compressão nervosa, correlação clínica, imagem e anti-inflamatórios",
+          "questoes": 8
+        },
+        {
+          "nome": "Dores articulares inflamatórias e mecânicas: diferenciação clínica e investigação",
+          "questoes": 7
+        },
+        {
+          "nome": "Osteoporose: metabolismo ósseo, diagnóstico, prevenção e tratamento de fraturas",
+          "questoes": 7
+        },
+        {
+          "nome": "Vertigens: fisiologia do equilíbrio, investigação e tratamento",
+          "questoes": 7
+        },
+        {
+          "nome": "Cefaleias primárias: classificação, sinais de alarme, investigação e tratamento",
+          "questoes": 6
+        },
+        {
+          "nome": "Delirium: mecanismos, manifestações, fatores de risco e impacto funcional e social",
+          "questoes": 6
+        },
+        {
+          "nome": "Diabetes tipo 1: mecanismos, diagnóstico e cuidados farmacológicos e não farmacológicos",
+          "questoes": 5
+        },
+        {
+          "nome": "Displasia congênita do quadril: desenvolvimento, diagnóstico e repercussões funcionais",
+          "questoes": 5
+        },
+        {
+          "nome": "Síndrome do túnel do carpo: diagnóstico, impacto funcional e prevenção",
+          "questoes": 5
+        },
+        {
+          "nome": "Síndromes cerebelares e intoxicação medicamentosa: diagnóstico e manejo",
+          "questoes": 5
+        },
+        {
+          "nome": "Ansiedade normal e patológica: transtornos, manifestações e tratamento",
+          "questoes": 4
+        },
+        {
+          "nome": "Complicações agudas do diabetes: diagnóstico, manejo e responsabilidade no uso da insulina",
+          "questoes": 4
+        },
+        {
+          "nome": "Depressão: mecanismos, manifestações, fatores de risco e tratamento",
+          "questoes": 4
+        },
+        {
+          "nome": "Meningites: transmissão, diagnóstico, tratamento, prevenção e controle",
+          "questoes": 4
+        },
+        {
+          "nome": "Cervicalgia: bases anatômicas, causas, diagnóstico por imagem e relação com a tecnologia",
+          "questoes": 3
+        },
+        {
+          "nome": "Diabetes tipo 2 e síndrome metabólica: mecanismos, diagnóstico e cuidado",
+          "questoes": 3
+        },
+        {
+          "nome": "Distúrbios oculares: manifestações, diagnóstico e tratamento",
+          "questoes": 3
+        },
+        {
+          "nome": "Doenças desmielinizantes e esclerose múltipla: classificação, diagnóstico e tratamento",
+          "questoes": 3
+        },
+        {
+          "nome": "Síndromes do neurônio motor, Guillain-Barré e ELA: diferenciação e manejo",
+          "questoes": 3
+        }
+      ]
+    },
+    {
+      "slug": "cc-2",
+      "sigla": "CC II",
+      "nome": "Clínica Cirúrgica II",
+      "periodo": 6,
+      "questoes": 52,
+      "discursivas": 9,
+      "laboratorio": 0,
+      "temas": [
+        {
+          "nome": "Afecções Benignas e Malignas da Pele",
+          "questoes": 15
+        },
+        {
+          "nome": "Biópsias, Retalhos, Enxertos e Zetaplastia",
+          "questoes": 11
+        },
+        {
+          "nome": "Avaliação Pré-operatória (Nutrição e Cirurgia)",
+          "questoes": 10
+        },
+        {
+          "nome": "Feridas e Cicatrização",
+          "questoes": 7
+        },
+        {
+          "nome": "Anestesia Local",
+          "questoes": 4
+        },
+        {
+          "nome": "Antibioticoprofilaxia Cirúrgica",
+          "questoes": 3
+        }
+      ]
+    },
+    {
+      "slug": "ci-1",
+      "sigla": "CI I",
+      "nome": "Clínica Integrada I",
+      "periodo": 6,
+      "questoes": 145,
+      "discursivas": 11,
+      "laboratorio": 0,
+      "temas": [
+        {
+          "nome": "IVAS",
+          "questoes": 17
+        },
+        {
+          "nome": "Amenorreia",
+          "questoes": 14
+        },
+        {
+          "nome": "Doenças Exantemáticas",
+          "questoes": 14
+        },
+        {
+          "nome": "Síndrome Metabólica",
+          "questoes": 14
+        },
+        {
+          "nome": "Planejamento Familiar",
+          "questoes": 12
+        },
+        {
+          "nome": "Pneumonia Adquirida na Comunidade (PAC) nos Ciclos de Vida",
+          "questoes": 10
+        },
+        {
+          "nome": "Puericultura",
+          "questoes": 9
+        },
+        {
+          "nome": "Câncer de Colo Uterino",
+          "questoes": 6
+        },
+        {
+          "nome": "Crise Asmática",
+          "questoes": 5
+        },
+        {
+          "nome": "Distúrbios Menstruais (Dismenorreia, Endometriose e Adenomiose)",
+          "questoes": 5
+        },
+        {
+          "nome": "Doenças Infecciosas e Parasitárias da Pele",
+          "questoes": 5
+        },
+        {
+          "nome": "Nódulo Mamário",
+          "questoes": 5
+        },
+        {
+          "nome": "Acidentes por Animais Peçonhentos",
+          "questoes": 4
+        },
+        {
+          "nome": "Dermatite Atópica e Dermatite de Contato",
+          "questoes": 4
+        },
+        {
+          "nome": "Insuficiência Cardíaca e Valvulopatias",
+          "questoes": 4
+        },
+        {
+          "nome": "Adenomegalias",
+          "questoes": 3
+        },
+        {
+          "nome": "Hepatites Virais",
+          "questoes": 3
+        },
+        {
+          "nome": "Insuficiência Hepática",
+          "questoes": 3
+        }
+      ]
+    },
+    {
+      "slug": "ham-6",
+      "sigla": "HAM VI",
+      "nome": "Habilidades e Atitudes Médicas VI",
+      "periodo": 6,
+      "questoes": 84,
+      "discursivas": 7,
+      "laboratorio": 0,
+      "temas": [
+        {
+          "nome": "Apresentação da disciplina – Suporte Básico de Vida/ Vias aéreas",
+          "questoes": 14
+        },
+        {
+          "nome": "ACLS: Bradiarritmias",
+          "questoes": 13
+        },
+        {
+          "nome": "ACLS: Síndrome coronariana aguda",
+          "questoes": 11
+        },
+        {
+          "nome": "ACLS: Parada Cardiorrespiratória – Atividade Elétrica sem Pulso / Assistolia",
+          "questoes": 10
+        },
+        {
+          "nome": "ACLS: Acidente Vascular Cerebral Agudo",
+          "questoes": 8
+        },
+        {
+          "nome": "ACLS: Cuidados Imediatos pós-PCR",
+          "questoes": 8
+        },
+        {
+          "nome": "ACLS: Parada Cardiorrespiratória – Fibrilação ventricular / Taquicardia Ventricular",
+          "questoes": 5
+        },
+        {
+          "nome": "PALS: reconhecimento de uma Parada Cardiorrespiratória por ritmos não chocáveis em bebês e crianças",
+          "questoes": 5
+        },
+        {
+          "nome": "ACLS: Taquiarritmias",
+          "questoes": 4
+        },
+        {
+          "nome": "PALS: Abordagem Sistemática Da Criança (TAP / ABCDE)",
+          "questoes": 4
+        }
+      ]
+    },
+    {
+      "slug": "iesc-6",
+      "sigla": "IESC VI",
+      "nome": "Integração Ensino-Serviço-Comunidade VI",
+      "periodo": 6,
+      "questoes": 78,
+      "discursivas": 8,
+      "laboratorio": 0,
+      "temas": [
+        {
+          "nome": "Compreender o diagnóstico e manejo da Diabetes Mellitus (DM) na atenção primária",
+          "questoes": 13
+        },
+        {
+          "nome": "Compreender o diagnóstico e manejo da hipertensão arterial sistêmica (HAS) na atenção primária",
+          "questoes": 13
+        },
+        {
+          "nome": "Compreender o manejo da dispepsia e do refluxo na atenção primária",
+          "questoes": 9
+        },
+        {
+          "nome": "Compreender o diagnóstico e manejo da obesidade na atenção primária",
+          "questoes": 6
+        },
+        {
+          "nome": "Compreender o manejo das anemias na atenção primária",
+          "questoes": 6
+        },
+        {
+          "nome": "Compreender o diagnóstico e manejo da doença pulmonar obstrutiva crônica (DPOC) na APS",
+          "questoes": 5
+        },
+        {
+          "nome": "Compreender o manejo das diarreias e constipação na atenção primária",
+          "questoes": 5
+        },
+        {
+          "nome": "Compreender os fundamentos, aplicações e desafios éticos, técnicos e organizacionais da saúde digital no contexto do Sistema Único de Saúde (SUS) /Apresentação do plano de ensino/ Cronograma",
+          "questoes": 5
+        },
+        {
+          "nome": "Conhecer a atenção à saúde da População Privada de Liberdade",
+          "questoes": 4
+        },
+        {
+          "nome": "Compreender o diagnóstico e acompanhamento das principais parasitoses intestinais na APS",
+          "questoes": 3
+        },
+        {
+          "nome": "Compreender o manejo das tonturas e vertigens na atenção primária",
+          "questoes": 3
+        },
+        {
+          "nome": "Conhecer os principais aspectos de atenção à saúde do homem (acessibilidade e integralidade do cuidado)",
+          "questoes": 3
+        }
+      ]
+    },
+    {
+      "slug": "cc-3",
+      "sigla": "CC III",
+      "nome": "Clínica Cirúrgica III",
+      "periodo": 7,
+      "questoes": 80,
+      "discursivas": 6,
+      "laboratorio": 0,
+      "temas": [
+        {
+          "nome": "Cuidados Pré e Pós-operatórios",
+          "questoes": 15
+        },
+        {
+          "nome": "Síndrome das Vias Biliares",
+          "questoes": 10
+        },
+        {
+          "nome": "Síndromes Colônicas, Retais e Orificiais + HDB",
+          "questoes": 9
+        },
+        {
+          "nome": "Anestesia Geral",
+          "questoes": 8
+        },
+        {
+          "nome": "Síndromes Esofagianas (Câncer + Varizes)",
+          "questoes": 8
+        },
+        {
+          "nome": "Abdome Agudo Obstrutivo, Perfurativo e Vascular",
+          "questoes": 7
+        },
+        {
+          "nome": "Síndromes Pancreáticas",
+          "questoes": 6
+        },
+        {
+          "nome": "Abdome Agudo Inflamatório (Apendicite)",
+          "questoes": 4
+        },
+        {
+          "nome": "Hemorragia Digestiva Alta (HDA)",
+          "questoes": 4
+        }
+      ]
+    },
+    {
+      "slug": "ci-2",
+      "sigla": "CI II",
+      "nome": "Clínica Integrada II",
+      "periodo": 7,
+      "questoes": 152,
+      "discursivas": 10,
+      "laboratorio": 0,
+      "temas": [
+        {
+          "nome": "Pré-natal + TORCHSZ",
+          "questoes": 16
+        },
+        {
+          "nome": "Distúrbios Hidroeletrolíticos",
+          "questoes": 13
+        },
+        {
+          "nome": "ITU (Adulto) + Nefrolitíase",
+          "questoes": 13
+        },
+        {
+          "nome": "Sepse + HIV/AIDS",
+          "questoes": 13
+        },
+        {
+          "nome": "Doença Renal Crônica e Aguda",
+          "questoes": 12
+        },
+        {
+          "nome": "Transtornos Somáticos e Conversivos",
+          "questoes": 12
+        },
+        {
+          "nome": "Anemias",
+          "questoes": 10
+        },
+        {
+          "nome": "Distúrbios de Hemostasia",
+          "questoes": 10
+        },
+        {
+          "nome": "Transtornos do Neurodesenvolvimento (TEA/TDAH)",
+          "questoes": 10
+        },
+        {
+          "nome": "Glomerulopatias (Infância)",
+          "questoes": 9
+        },
+        {
+          "nome": "Depressão + Suicídio",
+          "questoes": 8
+        },
+        {
+          "nome": "Sangramento Uterino Anormal",
+          "questoes": 8
+        },
+        {
+          "nome": "Trabalho de Parto + Partograma",
+          "questoes": 5
+        },
+        {
+          "nome": "Espectro da Esquizofrenia + Antipsicóticos",
+          "questoes": 4
+        },
+        {
+          "nome": "Transtornos Alimentares",
+          "questoes": 4
+        },
+        {
+          "nome": "Maus-tratos na Infância",
+          "questoes": 3
+        }
+      ]
+    },
+    {
+      "slug": "ham-7",
+      "sigla": "HAM VII",
+      "nome": "Habilidades e Atitudes Médicas VII",
+      "periodo": 7,
+      "questoes": 75,
+      "discursivas": 6,
+      "laboratorio": 0,
+      "temas": [
+        {
+          "nome": "PALS: Tratamento do choque distributivo no paciente pediátrico",
+          "questoes": 10
+        },
+        {
+          "nome": "ALSO: Classificação clínica dos abortos/ Condutas nos diferentes tipos de aborto",
+          "questoes": 8
+        },
+        {
+          "nome": "PALS: Diagnóstico e tratamento de desconforto e insuficiência respiratória no paciente pediátrico (via aérea superior e inferior)",
+          "questoes": 8
+        },
+        {
+          "nome": "PALS: Tratamento do choque cardiogênico e obstrutivo no paciente pediátrico",
+          "questoes": 8
+        },
+        {
+          "nome": "NALS: Reanimação neonatal e estabilização de RN pré-termo",
+          "questoes": 7
+        },
+        {
+          "nome": "PALS: Diagnóstico e tratamento de desconforto e insuficiência respiratória no paciente pediátrico (doenças do tecido pulmonar e distúrbios de controle neurológico)",
+          "questoes": 7
+        },
+        {
+          "nome": "ALSO: Trabalho de parto prematuro (TPP) e rotura prematura de membranas (RPM)",
+          "questoes": 6
+        },
+        {
+          "nome": "NALS: Reanimação neonatal - RN a termo - Passos iniciais e Ventilação por Pressão Positiva",
+          "questoes": 6
+        },
+        {
+          "nome": "PALS: Classificação de choque no paciente pediátrico/ Tratamento do choque hipovolêmico no paciente pediátrico",
+          "questoes": 5
+        },
+        {
+          "nome": "ALSO: Emergências hipertensivas da gestação",
+          "questoes": 3
+        },
+        {
+          "nome": "NALS: Reanimação neonatal - RN a termo - massagem cardíaca e medicamentos",
+          "questoes": 3
+        }
+      ]
+    },
+    {
+      "slug": "iesc-7",
+      "sigla": "IESC VII",
+      "nome": "Integração Ensino-Serviço-Comunidade VII",
+      "periodo": 7,
+      "questoes": 60,
+      "discursivas": 6,
+      "laboratorio": 0,
+      "temas": [
+        {
+          "nome": "Manejo do HIV na APS",
+          "questoes": 10
+        },
+        {
+          "nome": "Infecções sexualmente transmissíveis",
+          "questoes": 9
+        },
+        {
+          "nome": "Abordar urgências e emergências na Estratégia de Saúde da Família",
+          "questoes": 7
+        },
+        {
+          "nome": "Manejo das Hepatites Virais na APS",
+          "questoes": 7
+        },
+        {
+          "nome": "Hanseníase Manejo na APS",
+          "questoes": 6
+        },
+        {
+          "nome": "Principais Arboviroses na APS – Dengue, Zika e Chikungunya",
+          "questoes": 5
+        },
+        {
+          "nome": "Doenças Endêmicas na APS: Malária, Doença de Chagas e Leishmaniose",
+          "questoes": 4
+        },
+        {
+          "nome": "Atenção à saúde da população dependente de substâncias psicoativas",
+          "questoes": 3
+        },
+        {
+          "nome": "Principais Arboviroses na APS – Febre amarela",
+          "questoes": 3
+        },
+        {
+          "nome": "Tuberculose Manejo na APS",
+          "questoes": 3
+        }
+      ]
+    },
+    {
+      "slug": "cc-4",
+      "sigla": "CC IV",
+      "nome": "Clínica Cirúrgica IV",
+      "periodo": 8,
+      "questoes": 45,
+      "discursivas": 4,
+      "laboratorio": 0,
+      "temas": [
+        {
+          "nome": "Afecções da Próstata (HPB e Câncer de Próstata)",
+          "questoes": 7
+        },
+        {
+          "nome": "Fraturas, Entorses e Luxações",
+          "questoes": 7
+        },
+        {
+          "nome": "Neoplasias Pulmonares",
+          "questoes": 7
+        },
+        {
+          "nome": "Afecções Otorrinolaringológicas (Disfonia, Disfagia e Apneia do Sono)",
+          "questoes": 6
+        },
+        {
+          "nome": "Afecções Urológicas (Pênis, Escroto, Disfunção Erétil e Litíase)",
+          "questoes": 5
+        },
+        {
+          "nome": "Doença Arterial Periférica e Doença Venosa Crônica",
+          "questoes": 5
+        },
+        {
+          "nome": "Aneurisma de Aorta",
+          "questoes": 3
+        },
+        {
+          "nome": "Queimaduras Superficiais e Avaliação Nutricional",
+          "questoes": 3
+        }
+      ]
+    },
+    {
+      "slug": "ci-3",
+      "sigla": "CI III",
+      "nome": "Clínica Integrada III",
+      "periodo": 8,
+      "questoes": 128,
+      "discursivas": 6,
+      "laboratorio": 0,
+      "temas": [
+        {
+          "nome": "Espondiloartrites e Artropatias",
+          "questoes": 18
+        },
+        {
+          "nome": "Síndromes Demenciais",
+          "questoes": 15
+        },
+        {
+          "nome": "Icterícia Neonatal",
+          "questoes": 13
+        },
+        {
+          "nome": "Neoplasias na Infância",
+          "questoes": 13
+        },
+        {
+          "nome": "Sangramento na 1ª Metade da Gestação",
+          "questoes": 12
+        },
+        {
+          "nome": "TOC e Transtornos de Ansiedade",
+          "questoes": 11
+        },
+        {
+          "nome": "Transtorno Bipolar e Personalidade Borderline",
+          "questoes": 10
+        },
+        {
+          "nome": "Cefaleias e AVC",
+          "questoes": 8
+        },
+        {
+          "nome": "Epilepsias e Meningites na Infância",
+          "questoes": 8
+        },
+        {
+          "nome": "Transtorno por Uso de Álcool e Abstinência",
+          "questoes": 8
+        },
+        {
+          "nome": "Olho Vermelho",
+          "questoes": 4
+        },
+        {
+          "nome": "Síndromes Hipertensivas na Gestação",
+          "questoes": 4
+        },
+        {
+          "nome": "Sangramento na 2ª Metade da Gestação",
+          "questoes": 3
+        }
+      ]
+    },
+    {
+      "slug": "ham-8",
+      "sigla": "HAM VIII",
+      "nome": "Habilidades e Atitudes Médicas VIII",
+      "periodo": 8,
+      "questoes": 65,
+      "discursivas": 10,
+      "laboratorio": 0,
+      "temas": [
+        {
+          "nome": "Via aérea e ventilação (do básico ao avançado)",
+          "questoes": 14
+        },
+        {
+          "nome": "PHTLS: Queimaduras / Trauma ambiental I: Calor e Frio",
+          "questoes": 11
+        },
+        {
+          "nome": "Atendimento ao politraumatizado – exame primário e secundário",
+          "questoes": 7
+        },
+        {
+          "nome": "ATLS: Traumatismo cranioencefálico",
+          "questoes": 6
+        },
+        {
+          "nome": "ATLS: Trauma na gestante e violência conjugal",
+          "questoes": 5
+        },
+        {
+          "nome": "Choque",
+          "questoes": 5
+        },
+        {
+          "nome": "Incidente por submersão",
+          "questoes": 5
+        },
+        {
+          "nome": "ATLS: Trauma pediátrico / idosos (particularidades)",
+          "questoes": 3
+        },
+        {
+          "nome": "PHTLS: Atendimento a desastres – triagem START",
+          "questoes": 3
+        }
+      ]
+    },
+    {
+      "slug": "iesc-8",
+      "sigla": "IESC VIII",
+      "nome": "Integração Ensino-Serviço-Comunidade VIII",
+      "periodo": 8,
+      "questoes": 62,
+      "discursivas": 6,
+      "laboratorio": 0,
+      "temas": [
+        {
+          "nome": "Gerenciamento da Unidade de Saúde",
+          "questoes": 9
+        },
+        {
+          "nome": "Atenção à saúde do trabalhador na APS",
+          "questoes": 8
+        },
+        {
+          "nome": "Gestão em Saúde e Administração Pública no contexto do SUS",
+          "questoes": 8
+        },
+        {
+          "nome": "Vigilância em saúde e em sistemas de informação em saúde",
+          "questoes": 8
+        },
+        {
+          "nome": "Analisar criticamente a organização, os fundamentos jurídicos e a evolução do Sistema Único de Saúde (SUS)",
+          "questoes": 7
+        },
+        {
+          "nome": "Compreender os processos relacionados à regulação em saúde",
+          "questoes": 6
+        },
+        {
+          "nome": "Ética na gestão em saúde / Judicialização",
+          "questoes": 4
+        },
+        {
+          "nome": "Identificação das instâncias de controle social para planejamento e gestão em saúde",
+          "questoes": 4
+        },
+        {
+          "nome": "Compreender os processos relacionados à auditoria em saúde",
+          "questoes": 3
+        },
+        {
+          "nome": "Gestão em saúde privada e empreendedorismo",
+          "questoes": 3
+        }
+      ]
+    }
+  ]
+}
