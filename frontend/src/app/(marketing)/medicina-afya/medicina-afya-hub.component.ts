@@ -58,6 +58,10 @@ import {
           das provas, para conferir as respostas assim que são publicados.
         </p>
         <p>
+          <a routerLink="/guias/provas-antigas-afya" class="font-semibold text-indigo-600 hover:text-indigo-700">Provas antigas da Afya</a>: o que aproveitar delas e como treinar no
+          modelo das provas com questões autorais.
+        </p>
+        <p>
           <a routerLink="/guias" class="font-semibold text-indigo-600 hover:text-indigo-700">Guias de estudo</a>
           sobre como funcionam as avaliações e como montar a rotina de treino.
         </p>

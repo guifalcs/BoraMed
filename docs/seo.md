@@ -47,6 +47,8 @@ Só entram temas com 3 ou mais questões ativas e disciplinas com alguma questã
 
 **Posicionamento.** Toda página tem o aviso de independência no rodapé, e o FAQ responde "não" à pergunta sobre provas antigas da Afya: as questões são autorais, no modelo das avaliações.
 
+**Provas antigas.** A busca "provas antigas Afya" tem um guia próprio, `/guias/provas-antigas-afya`: explica o que a prova antiga ensina, onde falha como treino e como treinar no modelo, sem prometer prova da Afya. Entrada, períodos e disciplinas linkam para ele.
+
 ## Quantidade de questões
 
 O número aparece em mais de um lugar e já ficou desatualizado uma vez (o login dizia "5 mil" com o acervo em 7 mil). Ao mudar, conferir todos:
@@ -87,4 +89,4 @@ Em 17/12/2026 o Lighthouse deu SEO 100 na home, login, gabaritos e num guia (ant
 
 - **Desempenho no celular**: no Lighthouse (aparelho lento simulado) a home dá 52, com a primeira pintura em 3,3 s. No desktop dá 97. Vale uma rodada própria.
 - **E-mail de contato**: `contato@boramed.com.br` aparece no rodapé, nas dúvidas, nos termos e na política, mas o domínio `boramed.com.br` não existe. Saiu dos dados estruturados; os links visíveis esperam o endereço certo.
-- **Search Console**: enviar o sitemap novo (51 páginas desde 31/12/2026) e pedir reindexação da home, do login e de `/medicina-afya`.
+- **Search Console**: enviar o sitemap novo (52 páginas desde 31/12/2026) e pedir reindexação da home, do login de `/medicina-afya` e de `/guias/provas-antigas-afya`.

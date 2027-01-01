@@ -58,7 +58,12 @@ test('pesquisa na web aparece enquanto acontece: pesquisando, lendo as páginas 
       return Promise.resolve(new Response(corpo, { headers: { 'Content-Type': 'text/event-stream' } }));
     };
   });
-  const solta = (tipo: string, dado: unknown = null) => page.evaluate((e) => (window as unknown as { solta: (e: unknown) => void }).solta(e), { tipo, dado });
+  // `solta` só existe depois que o app chama o fetch da Aurora, o que pode vir
+  // depois do "Pensando…" aparecer: espera por ela antes de soltar o evento.
+  const solta = async (tipo: string, dado: unknown = null) => {
+    await page.waitForFunction(() => 'solta' in window);
+    await page.evaluate((e) => (window as unknown as { solta: (e: unknown) => void }).solta(e), { tipo, dado });
+  };
   await abrirAurora(page, 'avancado');
   await page.getByRole('textbox', { name: 'Mensagem para a Aurora' }).fill('Com que idade toma a vacina da dengue?');
   await page.keyboard.press('Enter');

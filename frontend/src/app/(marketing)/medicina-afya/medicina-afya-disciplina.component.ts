@@ -85,6 +85,10 @@ interface PaginaDisciplina {
                 </div>
               }
             </div>
+            <p class="mt-6 text-sm text-gray-600">
+              Procurando provas antigas de {{ p.d.sigla }}? Veja
+              <a routerLink="/guias/provas-antigas-afya" class="font-semibold text-indigo-600 hover:text-indigo-700">como treinar no modelo das provas da Afya</a>.
+            </p>
           </section>
 
           @if (p.irmas.length > 0) {
